@@ -60,7 +60,7 @@ No third-party game assets, logos, music, or franchise-specific designs are used
 - Kept the existing click-to-walk, keyboard/touch controls, background cache and pixel-art sprite cache.
 - Added two cached pixel-art gait poses so Mohammad visibly walks when moving.
 - The three cyclists leave Kwame during the opening cutscene and reset correctly on replay.
-- JavaScript compile-only and static acceptance checks are pending this pass; browser/device QA and performance profiling remain pending.
+- JavaScript V8 compile-only and static acceptance checks passed; browser/device QA and performance profiling remain pending.
 
 ## Previous polish pass (0.6.0)
 
