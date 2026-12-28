@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.4 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.5 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -149,3 +149,16 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 - Touch controls remain available on supported mobile layouts.
 
 The current five-chapter build includes direct hit-testing for story subjects, ground-aligned pixel-art characters, contact shadows, mission-object cues, cached walking poses, and a cinematic dialogue layer. The family shop is named The Neighborhood Store (TNS); the lower-street children have a distinct fictional streetwear palette and silhouette. Manual browser/device QA, profiling, and owner visual approval remain pending.
+
+
+## Character, story and graffiti repair (0.8.5)
+
+- Connected the shoulder/sleeve silhouette to the upper arms in the cached pixel sprite so gait changes do not create a visibly detached shoulder/arm.
+- Raised the default walking speed from 2.55 to 3.65 virtual pixels per frame; sprint remains bounded.
+- Clarified the TNS family roles: Auntie owns the TNS shop; Ama is her daughter and Kwame’s cousin. Kwame’s visual outfit remains consistent across scenes.
+- Replaced the generic brick wall scene with clean white villa plaster, gates and restrained architectural trim.
+- Removed the click-to-complete graffiti shortcut. The player activates spray mode and places three separate marks on the wall; each click creates green paint lettering and a bounded spray-particle burst. Marks are drawn dynamically without rebuilding the static background cache.
+- Expanded the chapter timeline and cutscenes to include home hospitality/night, next-morning TNS visit, the quiet alley and snack, lower-street confrontation, calling the green-shirt friends, first-aid supplies, repayment at TNS, bandanas/spray handoff, police lights and dispersal, safe courtyard, neighborhood morning, Auntie’s club invitation, and registration/card ending.
+- Added story-time labels to the HUD (summer afternoon/evening, sunset-to-morning, daytime, winter night).
+- Preserved the existing Canvas renderer, one static background cache, cached character sprites, single RAF loop, and mainline main branch. No second renderer, runtime, repository, or asset pipeline was added.
+- V8 JavaScript compile-only and GitHub source write/read-back checks passed. Live browser playthrough, shoulder animation visual check, full story-state verification, mobile screenshots, performance profiling, and FPS/memory measurements remain pending. No claim of visual acceptance or measured performance improvement is made.
