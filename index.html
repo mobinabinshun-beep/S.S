@@ -400,8 +400,8 @@ function draw(){
  if(cutscene){ctx.fillStyle='rgba(12,18,26,.9)';ctx.beginPath();ctx.roundRect(38,385,884,126,18);ctx.fill();ctx.strokeStyle='#d9ef9a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#d8ef93';ctx.font='900 12px system-ui';ctx.fillText('STREET STARS · STORY',62,413);ctx.fillStyle='#fff4dc';ctx.font='700 18px system-ui';ctx.fillText(cutscene.lines[cutscene.index]||'',62,451,820);ctx.fillStyle='#b9c9b0';ctx.font='600 11px system-ui';ctx.fillText('CLICK / SPACE / E · CONTINUE  '+(cutscene.index+1)+'/'+cutscene.lines.length,62,490);}
  // top HUD and objective strip
  ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','PLAY TOGETHER','VISIT TNS','HELP KWAME','PAINT THE WALL'][scene],32,43,14,'#e2f17a');text(['SUMMER · AFTERNOON','SUMMER · LATE AFTERNOON','SUNSET → NEXT MORNING','DAYTIME · ALLEY & STREET','WINTER · NIGHT'][scene],32,62,11,'#f7edda','600');
- if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
- if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H);fade=Math.max(0,fade-.035)}
+ if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700')}
+ if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
 function updateSceneEffects(dt){
@@ -412,7 +412,8 @@ function updateSceneEffects(dt){
   if(p.life<=0)sprayFx.splice(i,1);
  }
 }
-function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;updateSceneEffects(dt);
+function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt)}
+function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;updateSceneEffects(dt);updateVisualTimers(dt);
  if(!paused){
  tickSceneTimers(dt);
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
