@@ -1,0 +1,68 @@
+# S.S — Street Stars: Playable Episode Prototype
+
+**Build:** 0.1.0 · **Status:** Playable prototype / team evaluation  
+**IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
+
+A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
+
+## Play
+
+Open `index.html` in a modern desktop or mobile browser. No install, build tools, external assets, or network access are required.
+
+- **Move:** WASD or arrow keys
+- **Interact / action:** Space or E
+- **Sprint:** Shift
+- **Pause:** P
+- **Touch:** on-screen directional and action buttons
+
+## Prototype episode
+
+This short vertical slice adapts the opening childhood-origin beats:
+1. Meet Mohammad and Kwame after the bicycle near-miss.
+2. Follow Kwame through the neighborhood and find a ball.
+3. Explore the alley and share snacks.
+4. Work together to recover the playground ball through a non-violent keep-away challenge.
+5. Finish with a small street-art wall activity and a team reflection.
+
+The game treats the protagonists as very young children. The playable verbs emphasize movement, curiosity, cooperation, play, and evasion—not adult-style fighting. Later story beats involving training or more serious conflict are intentionally not represented as combat in this first build.
+
+## Why this prototype is more than a story recap
+
+- Player agency in exploring the neighborhood.
+- A small skill loop: movement, interaction, timing, and cooperation.
+- A readable beginning, middle, and ending.
+- An original street-culture visual language built from procedural shapes and lettering.
+- A playable test for the team to evaluate before committing to a larger production.
+
+## Scope and limitations
+
+This is a **vertical-slice prototype**, not a complete commercial game, finished art package, full adaptation, or final representation of all S.S canon. Character and location presentation is deliberately provisional. The source episode and approved N.U records remain authoritative. Any additions in this build are prototype inventions and must be reviewed before canon adoption.
+
+No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
+
+## Team evaluation
+
+Please evaluate:
+- Does the neighborhood feel like a place worth spending time in?
+- Is the interaction loop enjoyable without relying on combat?
+- Does play add something to the existing story?
+- Are Mohammad and Kwame's ages, behavior, and relationship credible?
+- Which mechanics should be expanded, removed, or tested next?
+
+## Run locally
+
+Double-click `index.html`, or serve the repository with any static file server. To share with the team, enable GitHub Pages for this repository using the `main` branch and root folder, then share the Pages URL once GitHub publishes it.
+
+## Credits and source
+
+Story basis: [S.S 1 C *** — STREET STARS: Childhood Origins](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
+
+Owner-provided direction in this project conversation: Mehraban authorizes the episode to be adapted under repository rules, with NUGS accompanying the process, provided the result remains story-faithful and offers an engaging experience beyond simply retelling the story.
+
+## Next production gates
+
+1. Team playtest and written feedback.
+2. Source/canon and character-design review by the S.S/N.U owners.
+3. NUGS technical/art review.
+4. Agree the next vertical slice based on evidence from this build.
+5. Only then scope the full campaign, production team, engine, schedule, and budget.
