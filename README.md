@@ -1,13 +1,13 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.7.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.39)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.40)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -32,7 +32,7 @@ Both experiences share the character's narrative continuity, but keep separate g
 
 ## Prototype episode
 
-This six-chapter playable slice follows the childhood-origin sequence from the first bicycle encounter through the neighborhood-club invitation. Story beats are presented in short, click/keyboard-advanceable cutscenes between direct movement and interaction missions.
+This five-chapter playable slice follows the childhood-origin sequence from the first bicycle encounter through the winter G.S wall-painting scene. The unsupported neighborhood-club branch has been removed. Story beats are presented in short, click/keyboard-advanceable cutscenes between direct movement and interaction missions.
 
 The game treats the protagonists as very young children. The playable verbs emphasize movement, curiosity, cooperation, play, and evasion—not adult-style fighting. Later story beats involving training or more serious conflict are intentionally not represented as combat in this first build.
 
@@ -50,13 +50,17 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.7.0)
+## Latest polish pass (0.8.0)
 
-- Removed the floating direction arrow and replaced it with subtle V-shaped ground shadows for Mohammad, selected subjects, and mission targets.
-- Constrained point-and-click and keyboard movement to the walkable ground plane; wall/object interactions now approach from a grounded position.
+- Removed the airborne-looking intro pose; Mohammad stays grounded and walks through the street instead of flying.
+- Made visible people and key objects clickable, with walk-to interaction and non-blocking free-roam movement.
+- Added neighborhood children to the alley scene and person/object inspection interactions.
+- Removed the unsupported neighborhood-club chapter; the playable childhood slice ends at the canonical winter wall scene.
+- Replaced the wall lettering with original green G.S graffiti art and added green face-covering bandanas to the three riders.
+- Kept the existing click-to-walk, keyboard/touch controls, background cache and pixel-art sprite cache.
 - Added two cached pixel-art gait poses so Mohammad visibly walks when moving.
 - The three cyclists leave Kwame during the opening cutscene and reset correctly on replay.
-- JavaScript compile-only and static acceptance checks pass; browser/device QA and performance profiling remain pending.
+- JavaScript compile-only and static acceptance checks are pending this pass; browser/device QA and performance profiling remain pending.
 
 ## Previous polish pass (0.6.0)
 
