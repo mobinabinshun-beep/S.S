@@ -36,18 +36,18 @@ p{color:#d8e0e9;line-height:1.55}.primary{border:0;border-radius:12px;padding:14
 <script>
 (()=>{
 const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d'),W=960,H=540;
-let state='title',score=0,level=1,health=3,frame=0,last=0,spawn=0,shake=0,soundOn=true,audio=null,keys={},touch={},enemies=[],particles=[],camera=0;
+let state='title',score=0,level=1,health=3,frame=0,last=0,rafId=0,spawn=0,shake=0,soundOn=true,audio=null,keys={},touch={},enemies=[],particles=[],camera=0;
 const player={x:170,y:380,face:1,speed:3.2,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 function tone(f=420,d=.1){if(!soundOn)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,audio.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.35,audio.currentTime+d);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
 function say(t){$('hint').textContent=t}
 function updateHud(){$('score').textContent='SCORE '+String(score).padStart(6,'0');$('level').textContent='LEVEL '+String(level).padStart(2,'0');$('health').textContent='HEALTH '+'♥'.repeat(health)+'♡'.repeat(3-health);$('status').textContent=state.toUpperCase()}
-function start(){state='playing';score=0;level=1;health=3;frame=0;spawn=0;camera=0;enemies=[];particles=[];Object.assign(player,{x:170,y:390,face:1,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0});$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';say('Move forward. Watch the challengers.');updateHud();tone(520,.18)}
-function end(){state='defeat';$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><div class="kicker">RUN COMPLETE</div><h1>KEEP<br>YOUR SPIRIT.</h1><p>Your score: <strong>'+score+'</strong> · Level reached: <strong>'+level+'</strong></p><button class="primary" id="restart">TRY AGAIN</button><div class="note">Every run is a new chance to go further.</div></div>';$('restart').onclick=start;updateHud();tone(180,.3)}
-function pause(){if(state==='playing'){state='paused';$('pause').textContent='▶ RESUME';say('Paused — take a breath.')}else if(state==='paused'){state='playing';$('pause').textContent='Ⅱ PAUSE';say('Back into the streets.')}updateHud()}
+function start(){state='playing';score=0;level=1;health=3;frame=0;spawn=0;camera=0;enemies=[];particles=[];Object.assign(player,{x:170,y:390,face:1,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0});$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';say('Move forward. Watch the challengers.');updateHud();last=0;if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);tone(520,.18)}
+function end(){state='defeat';if(rafId){cancelAnimationFrame(rafId);rafId=0;}$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><div class="kicker">RUN COMPLETE</div><h1>KEEP<br>YOUR SPIRIT.</h1><p>Your score: <strong>'+score+'</strong> · Level reached: <strong>'+level+'</strong></p><button class="primary" id="restart">TRY AGAIN</button><div class="note">Every run is a new chance to go further.</div></div>';$('restart').onclick=start;updateHud();tone(180,.3)}
+function pause(){if(state==='playing'){state='paused';if(rafId){cancelAnimationFrame(rafId);rafId=0;}$('pause').textContent='▶ RESUME';say('Paused — take a breath.');draw()}else if(state==='paused'){state='playing';$('pause').textContent='Ⅱ PAUSE';say('Back into the streets.');last=0;if(!rafId)rafId=requestAnimationFrame(loop)}updateHud()}
 $('pause').onclick=pause;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)tone(500,.1)};$('start').onclick=start;
 window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='p')pause();if((k===' '||k==='enter')&&state==='playing')attack();if(k==='j'&&state==='playing')jump()});
-window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};touch={};if(state==='playing')pause()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};touch={};if(state==='playing')pause()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&state==='playing')pause()});
 function bind(id,key){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>touch[key]=false))}
 [['up','up'],['down','down'],['left','left'],['right','right'],['attack','attack'],['jump','jump']].forEach(x=>bind(...x));
 function held(k){return !!(keys[k]||touch[k])}
@@ -81,7 +81,7 @@ player.x=clamp(player.x,70,900);player.y=clamp(player.y,355,490);camera+=Math.ma
 spawn-=dt;if(spawn<=0&&enemies.length<Math.min(7,2+Math.floor(level/2))){spawn=Math.max(38,110-level*3);spawnEnemy()}
 for(const e of enemies){if(e.hp<=0)continue;if(e.stun>0){e.stun-=dt;e.x+=e.vx*dt;e.vx*=.85;continue}const diff=player.x-e.x,depth=player.y-e.y;if(Math.abs(diff)>44)e.x+=Math.sign(diff)*e.speed*dt;else if(Math.abs(depth)>18)e.y+=Math.sign(depth)*e.speed*.5*dt;else{e.wait-=dt;if(e.wait<=0){e.attack=12;e.wait=70-level*1.5;if(Math.abs(diff)<58&&player.invuln<=0&&player.jump===0){health--;player.invuln=75;shake=8;tone(120,.18);say('You took a hit — keep moving!');updateHud();if(health<=0){end();return}}}}if(e.attack>0)e.attack-=dt}
 enemies=enemies.filter(e=>e.hp>0&&e.x>-120);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.18*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);if(shake>0)shake-=dt;checkLevel();if(held('attack')||held('jump')){touch.attack=false;touch.jump=false}}
-function loop(t){const dt=Math.min(2.2,(t-last)/16.67||1);last=t;if(state==='playing')update(dt);draw();requestAnimationFrame(loop)}
-updateHud();draw();requestAnimationFrame(loop);
+function loop(t){rafId=0;if(state!=='playing')return;const dt=Math.min(2.2,(t-last)/16.67||1);last=t;update(dt);if(state==='playing'){draw();rafId=requestAnimationFrame(loop)}else draw()}
+updateHud();draw();
 })();
 </script></body></html>
