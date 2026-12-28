@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.8.8</title>
+<title>S.S — Street Stars | Story Build 0.8.9</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -60,7 +60,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 const c=document.getElementById('game'),cinema=document.getElementById('cinema');let ctx=c.getContext('2d'),cinemaCtx=cinema.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
-let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0;
+let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const reducedMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
 const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Several children rush toward them, shouting, and the boys run through alleys and gardens.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to the family home in Grove Street.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.'],3:['In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.','Mohammad asks why Kwame steals. Kwame says the streets have their own lessons.','A few children from the upper street approach and challenge the boys. Kwame stands up for Mohammad.','Kwame is hurt in the scuffle and tells Mohammad to run and get the others.'],4:['Time passes. It is a winter night, and Mohammad is five. Kwame calls him outside his window.','Mohammad finds Kwame and his cousin Ama in the quiet alley beside the neighborhood.','Kwame hands out bandanas and opens a bag of spray-paint cans. The group sets out toward the clean walls of the lower-street neighborhood.']};
@@ -73,7 +73,7 @@ const animationLoops=Object.freeze({idle:(tick,x)=>Math.sin(tick*.12+x*.017)*.45
 const player={x:170,y:365,r:13,speed:3.65,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
-let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}],spark=[];
+let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}],spark=[];
 let openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 function say(t){toast=t;toastT=230;$('hint').textContent=t}
@@ -84,9 +84,10 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){scene=n;if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}];}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
+function next(n){scene=n;if(n===1){ballChase=false;ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}];}if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}];}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
 function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
+  if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
  if(scene===2&&!collected.snack)return {x:390,y:310,label:'MEET AMA AT TNS',kind:'person'};
@@ -100,7 +101,7 @@ function interactiveTargets(){
  const list=[];
  const personTarget=(x,y,label,radius=42)=>list.push({x,y,radius,label,person:true,name:label});
  if(scene===0){personTarget(kwame.x,kwame.y-12,'Kwame',54);openingRiders.forEach((r,i)=>personTarget(r.x,r.y-2,'Cyclist '+(i+1),34));}
- if(scene===1){personTarget(kwame.x,kwame.y-12,'Kwame',48);[0,1,2].forEach(i=>personTarget(700+i*75,330+(i%2)*30,'Chaser '+(i+1),38));list.push({x:ball.x,y:ball.y,radius:42,label:'Ball',object:true});}
+ if(scene===1&&!ballChase){personTarget(kwame.x,kwame.y-12,'Kwame',48);ballChasers.forEach((r,i)=>personTarget(r.x,r.y,'Chaser '+(i+1),38));list.push({x:ball.x,y:ball.y,radius:42,label:'Ball',object:true});}
  if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(350,330,'Cyclist 1',42);personTarget(560,330,'Cyclist 2',42);personTarget(660,330,'Cyclist 3',42);personTarget(805,300,'Older brother',48);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Upper-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[430,342],[490,342],[550,342]].forEach((p,i)=>personTarget(p[0],p[1],'Grove friend '+(i+1),44));}
@@ -151,7 +152,7 @@ function action(){
  if(cutscene)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();beginCutscene(['Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”'],()=>{if(scene===0)next(1)});return}
- if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();beginCutscene(['Mohammad finds the ball.','Kwame: “Wanna play?”'],()=>{if(scene===1)next(2)});return}
+ if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();beginCutscene(['Mohammad finds the ball.','Kwame: “Wanna play?”','Several children rush toward them, shouting.','Kwame: “We gotta run for now!”'],()=>{if(scene===1){ballChase=true;ballChasers=[{x:72,y:350},{x:96,y:390},{x:116,y:320}];say('CHASE · Run right through the alley and gardens!');}});return}
  if(scene===2&&!homeInterior&&!collected.snack&&near(player,{x:390,y:310})){collected.snack=true;addStar();say('Ama: “You’re new around here, aren’t you? Welcome!”');beginCutscene(['Ama, Kwame’s cousin, is working at her aunt’s neighborhood store.','Ama notices Kwame slipping a pack into his shorts.','Ama: “Pay for it, or I’ll call the police!”','Kwame: “Run!” Mohammad follows him out of the store.','In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.'],()=>{if(scene===2)next(3)});return}
  if(scene===3&&!collected.goal&&near(player,{x:490,y:342},100)){collected.goal=true;addStar();say('The friends understand and run back with Mohammad.');beginCutscene(['Mohammad reaches the front steps. One of the boys steps in front of him, and the friend who used to argue with Kwame threatens the newcomer.','Mohammad explains: “Kwame got into a fight. Some kids from the upper street came over!”','Everyone gets up and runs back together. The upper-street children let Kwame go and flee.','Kwame’s nose is bleeding. He refuses to go home because his mother would worry.','Mohammad enters the store to buy bandages, gauze and water while Kwame hides outside behind the trash.','Ama finds them, cleans and wraps Kwame’s injuries, and tells him he needs a hospital.','Kwame pays Ama for the supplies and for the pack he took earlier.'],()=>{if(scene===3)next(4)});return}
  if(scene===4&&selectedTarget?.name==='Ama'){beginCutscene(['Ama: “Keep your eyes on the street. I will watch the other side.”','Kwame: “One mark at a time. We do this together.”']);selectedTarget=null;return;}
@@ -396,7 +397,7 @@ function draw(){
   const riderShirts=['#b85d43','#496f9a','#d2a24e'];for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)cyclist(rider.x,rider.y,riderShirts[i],'');}
   bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
  }
- if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<3;i++)person(700+i*75,330+(i%2)*30,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
+ if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<ballChasers.length;i++){const r=ballChasers[i];person(r.x,r.y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2&&homeInterior){
   person(460,310,'#8050a0','#503c52','#171414','Kwame’s mother',false,'#70422e','stout',true);
   cyclist(350,330,'#4e9a48','',false);cyclist(560,330,'#68ad50','',false,'stout');cyclist(660,330,'#438a45','',false);
@@ -423,7 +424,8 @@ function draw(){
  // The player direction cue is painted into the ground shadow, never floated above the sprite.
  const moveAngle=player.face>=0?1:-1;groundV(player.x+moveAngle*10,player.y+19,moveTarget?0.28:0.14,0.72);
  if(selectedTarget){groundShadow(selectedTarget.x,selectedTarget.y+15,22,6,.22);groundV(selectedTarget.x,selectedTarget.y+12,0.34,1.05);}
- if(policeChase){ctx.fillStyle='#20232ddd';ctx.fillRect(18,84,260,32);text('POLICE CHASE · REACH THE ALLEY',30,105,12,'#ffb8a8','900');}if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
+ if(ballChase){ctx.fillStyle='#20232ddd';ctx.fillRect(18,84,290,32);text('CHASE · REACH THE GARDEN EXIT',30,105,12,'#ffe19a','900');}
+  if(policeChase){ctx.fillStyle='#20232ddd';ctx.fillRect(18,84,260,32);text('POLICE CHASE · REACH THE ALLEY',30,105,12,'#ffb8a8','900');}if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  if(cutscene){ctx.fillStyle='rgba(255,244,220,.08)';ctx.fillRect(0,0,W,H);}
  // top HUD and objective strip
  ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','VISIT AUNTIE AT TNS','GET HELP FOR KWAME','PAINT 3 WALL SECTIONS'][scene],32,43,14,'#e2f17a');text(graffitiMode?'SPRAY MODE · '+graffitiMarks.length+'/3 WALL SECTIONS':['SUMMER · AGE 3','SUMMER · AGE 3 · AFTERNOON','SUNSET → NEXT DAY','DAYTIME · ALLEY & TNS','WINTER · NIGHT · AGE 5'][scene],32,62,11,'#f7edda','600');
@@ -481,8 +483,10 @@ function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);la
   }else{player.x+=vx/dist*speed;player.y+=vy/dist*speed;player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
  if(scene===0&&cutscene&&cutscene.index>=3){for(const rider of openingRiders)rider.x+=rider.speed*dt;}
- if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(70,ama.x-1.8*dt);graffitiFriends.forEach(a=>a.x=Math.max(55,a.x-a.speed*dt));}if(policeChase&&player.x<86){policeChase=false;policeFlash=false;beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and praise the work.','TIME JUMP · AGE SIX · SUMMER. Kwame and Mohammad visit his aunt’s store.','Kwame’s aunt shows them an advertisement for a neighborhood club.','Later, Ama joins the boys beside the fence. They share sandwiches and talk about the club.','The next day, Kwame’s aunt takes the boys to register. Chapter One: Childhood Origins.'],()=>finish());}}
- const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash);
+ if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}if(ballChase){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
+ if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
+ if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(70,ama.x-1.8*dt);graffitiFriends.forEach(a=>a.x=Math.max(55,a.x-a.speed*dt));}if(policeChase&&player.x<86){policeChase=false;policeFlash=false;beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and praise the work.','TIME JUMP · AGE SIX · SUMMER. Kwame and Mohammad visit his aunt’s store.','Kwame’s aunt shows them an advertisement for a neighborhood club.','Later, Ama joins the boys beside the fence. They share sandwiches and talk about the club.','The next day, Kwame’s aunt takes the boys to register. Chapter One: Childhood Origins.'],()=>finish());}}
+ const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||ballChase);
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
   if(!lastRender||t-lastRender>=renderInterval){draw();drawCutscene();lastRender=t;}
   if(started&&!paused)rafId=requestAnimationFrame(loop)}
