@@ -29,7 +29,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 7</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
- <div id="below"><span id="hint">Click a destination to walk there · Click a mission marker to interact.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
+ <div id="below"><span id="hint">Click a person or object to walk to it and interact · Click the street to move.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
 <div id="controls">
  <div class="pad"><button class="touch" id="up">▲</button><button class="touch" id="left">◀</button><button class="touch" id="down">▼</button><button class="touch" id="right">▶</button></div>
@@ -41,7 +41,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <p>It is a hot summer afternoon. Three-year-old Mohammad has just tumbled into the path of a bicycle. Kwame stops. The neighborhood is waiting.</p>
  <p class="small">A short, playable team demo inspired by the opening of S.S: Childhood Origins. This prototype focuses on discovery, play, and friendship.</p>
  <button class="btn" id="start">START THE AFTERNOON →</button>
- <p class="small">Click the street to walk. Click a glowing mission marker to walk up and interact. WASD / arrows and E still work; touch controls remain available.</p>
+ <p class="small">Click a person or object directly to approach and interact. Click the street to move. WASD / arrows and E still work; touch controls remain available.</p>
  </div></div>
 <script>
 (()=>{
@@ -49,7 +49,7 @@ const c=document.getElementById('game');let ctx=c.getContext('2d');const mainCtx
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0,introFall=0;
 let cutscene=null;
-const chapterCutscenes={1:['Kwame stops his bicycle. The other three riders argue, then pedal away.','Kwame: “You okay?”','Mohammad: “Yeah, I’m fine.”','Kwame: “I’m Kwame. Welcome to our neighborhood, newcomer.”','Later, Kwame returns with a ball. Angry kids rush toward them.','They race through alleys and gardens, then play until sunset.'],2:['At sunset, Kwame’s mother waits at the front door.','Mother: “Some angry kids were looking for you and their ball.”','She welcomes Mohammad inside and invites him to eat with the boys.','The cyclists laugh around the family table. Their older brother gives Mohammad a cold look.'],3:['The next morning, Mohammad and Kwame walk to Ama’s store.','Ama: “Welcome! But don’t get mixed up in trouble with that one.”','Ama catches Kwame hiding a pack. “Pay for it, or I’ll call the police!”','Kwame: “Run!” They escape into a quiet alley, share snacks and soda.','Mohammad asks why he steals. Kwame calls it a lesson of the streets.'],4:['Kids from the upper street confront them in the alley.','Kwame steps between them and Mohammad. “Leave him alone!”','Kwame is hurt. “Mohammad! Run and get the others!”','The cyclists rush back together and the attackers retreat.','Mohammad buys bandages, gauze and water. Ama treats Kwame and insists he needs a hospital.'],5:['Time passes. The empty lot becomes the children’s playground.','At age four, the lower-street kids take their ball and reach for their bicycles.','The neighborhood rivalry grows.','At age five, on a winter night, Kwame and Ama bring green bandanas and spray cans.','The crew paints a bright green STREET STARS piece. Police sirens rise; everyone runs.','The next day, the children laugh about the night and the old rival accepts Mohammad.'],6:['At age six, Kwame secretly slips a pack into his shorts at the family store.','His aunt points to a club advertisement: “Wouldn’t it be better to learn something?”','Ama reminds them that training could help them protect themselves.','The next day, they return to the store. The aunt takes them to the club to sign up.']};
+const chapterCutscenes={1:['Later that afternoon, Kwame returns with a ball.','Kwame: “Wanna play?” Mohammad agrees. Several angry kids come running toward them.','Kwame: “We gotta run for now!” They race through alleys and gardens.','They escape, share the ball and play until sunset.'],2:['At sunset, Kwame’s mother waits at the front door.','Mother: “Some angry kids were looking for you and their ball.”','She welcomes Mohammad inside and invites him to eat with the boys.','The cyclists laugh around the family table. Their older brother gives Mohammad a cold look.'],3:['After the alley snack break, children from the upper street confront the boys.','They point at Mohammad. Kwame steps forward and tells them to leave his friend alone.','The argument turns into a struggle. Kwame calls for help.'],4:['Mohammad runs to the house and finds the other cyclists on the steps.','The friends rush back together. The attackers let Kwame go and retreat.','Mohammad buys bandages, gauze and water. Ama wraps Kwame’s wounds and tells him to go to hospital.','Time passes. The empty lot becomes the children’s playground.','At age four, the lower-street kids take their ball and try to steal their bicycles.','At age five, winter arrives. Kwame and Ama bring green bandanas and spray cans.'],5:['At age six, the boys visit the family store. Kwame secretly slips a pack into his shorts.','Their aunt points to a neighborhood club advertisement and suggests they learn something new.','Ama later explains that training could help them protect themselves.'],6:['At age six, Kwame secretly slips a pack into his shorts at the family store.','His aunt points to a club advertisement: “Wouldn’t it be better to learn something?”','Ama reminds them that training could help them protect themselves.','The next day, they return to the store. The aunt takes them to the club to sign up.']};
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null};moveTarget=null;autoInteract=false;}
 function advanceCutscene(){if(!cutscene)return;cutscene.index++;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;if(done)done();}}
 const sceneTimers=new Map();let sceneTimerId=0;function scheduleScene(fn,delay){const id=++sceneTimerId;sceneTimers.set(id,{fn,frames:Math.max(1,Math.ceil(delay/16.67))});return id}function clearSceneTimers(){sceneTimers.clear()}function tickSceneTimers(dt){for(const [id,timer] of sceneTimers){timer.frames-=dt;if(timer.frames<=0){sceneTimers.delete(id);timer.fn()}}}
@@ -78,8 +78,8 @@ function objectivePoint(){
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
  if(scene===2&&!collected.snack)return {x:430,y:298,label:'VISIT AMA',kind:'person'};
  if(scene===2&&collected.snack)return {x:490,y:250,label:'SNACK BREAK',kind:'place'};
- if(scene===3)return {x:820,y:360,label:'PLAY TOGETHER',kind:'object'};
- if(scene===4&&!collected.tag)return {x:730,y:270,label:'MAKE YOUR MARK',kind:'place'};
+ if(scene===3)return {x:820,y:360,label:'CALL THE FRIENDS',kind:'object'};
+ if(scene===4&&!collected.tag)return {x:730,y:270,label:'PAINT THE GREEN WALL',kind:'place'};
  if(scene===4&&collected.tag)return {x:470,y:420,label:'HEAD HOME',kind:'place'};
  if(scene===5)return {x:ama.x,y:ama.y-12,label:'VISIT THE CLUB',kind:'person'};
  return null;
@@ -123,7 +123,7 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
-$('act').addEventListener('pointerdown',e=>{e.preventDefault();action()});
+$('act').addEventListener('pointerdown',e=>{e.preventDefault();if(cutscene)advanceCutscene();else action()});
 $('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;introFall=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. One rider rushes past; Mohammad stumbles into another bicycle and falls.','Kwame brakes hard. His gold chain flashes in the sun.','Kwame: “You okay?” The other riders argue with him, then ride ahead.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{introFall=72;say('Kwame is waiting. Click him to talk.');});last=performance.now();rafId=requestAnimationFrame(loop)};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
@@ -164,7 +164,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(isPlayer&&introFall>0){ctx.translate(Math.round(x),Math.round(y+3));ctx.rotate(-Math.PI/2);ctx.drawImage(sprite,-15,-22,30,45);}
  else{if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const sw=isPlayer?30:36,sh=isPlayer?45:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y-40+bob),sw,sh);}ctx.restore();
  if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);ctx.restore();}
- if(scene===4&&label&&label!=='Mohammad'){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
+ if(scene===4&&!isPlayer){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
  if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function cyclist(x,y,shirt='#65a84d',label=''){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f','slim',true)}
@@ -211,6 +211,9 @@ function draw(){
  for(let x=0;x<W;x+=48){rect(x,279,45,7,x%96?'#e8d6b8':'#f8e9ca');rect(x+44,281,4,4,'#b59b7a');}
  for(let i=0;i<46;i++){const x=(i*173)%W,y=300+(i*67)%195;rect(x,y,3+(i%4),1+(i%2),'#ffffff0d');}
  rect(0,497,W,3,'#4e5854');
+ // A connected side street and alley mouth link the foreground asphalt to distant blocks.
+ ctx.fillStyle='#77786e';ctx.beginPath();ctx.moveTo(420,278);ctx.lineTo(545,278);ctx.lineTo(645,500);ctx.lineTo(320,500);ctx.closePath();ctx.fill();ctx.strokeStyle='#d5c4a8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(420,278);ctx.lineTo(320,500);ctx.moveTo(545,278);ctx.lineTo(645,500);ctx.stroke();
+ for(let x=360;x<610;x+=38){ctx.fillStyle=x%2?'#b9a58b':'#d8c6a9';ctx.fillRect(x,315,18,3);}
  ctx.fillStyle='#ffffff0b';for(let i=0;i<12;i++){ctx.beginPath();ctx.ellipse(i*93+20,345+(i%3)*38,22,2,0,0,7);ctx.fill()}
  for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#c5b7a3');
  for(let i=0;i<20;i++)rect(i*49,274,43,4,i%2?'#b49c7c':'#f1dfbf');
@@ -221,10 +224,7 @@ function draw(){
  if(scene===2){rect(330,120,190,165,'#9b6148');rect(343,140,164,92,'#d7b17a');rect(343,140,164,15,'#f0d7a4');for(let x=343;x<507;x+=20)rect(x,140,10,15,'#c36e55');rect(354,164,54,60,'#597b78');rect(421,164,75,60,'#765043');text('AMA’S FAMILY SHOP',350,255,11,'#fff0cf')}
  if(scene===3){rect(0,292,W,208,'#8da36b');rect(65,320,830,150,'#b4a77d');rect(65,320,830,8,'#e8d9b5');for(let x=130;x<860;x+=150){ctx.fillStyle='#d9c99b';ctx.beginPath();ctx.arc(x,350,18,0,Math.PI*2);ctx.fill()}text('COMMUNITY PLAYGROUND',340,490,14,'#fff0d4')}
  if(scene===4){rect(0,140,W,115,'#a78d72');rect(0,255,W,6,'#6c594d');rect(0,261,W,30,'#d4bd96');for(let x=35;x<930;x+=95){rect(x,160,72,78,'#bda58a');rect(x+5,166,62,66,'#c6ad90')}text('COMMUNITY ART WALL',340,220,15,'#fff0d4')}
- // wall, graffiti
- rect(0,145,W,64,'#b9a58b');rect(0,202,W,6,'#806c60');
- text('STREET',42,187,27,'#f4dfb9','1000');text('STARS',160,187,27,'#f07e68','1000');
- for(let i=0;i<5;i++){ctx.fillStyle=['#e87c68','#e6ce75','#7d9d89'][i%3];ctx.beginPath();ctx.arc(780+i*18,174+Math.sin(i)*8,8,0,7);ctx.fill()}
+ // Continuous boundary wall; graffiti is rendered as its dedicated reusable SVG only in the winter mission.
  // side alley, low garden fence and a neighborhood shopfront
  rect(630,210,210,65,'#8eaa78');rect(650,225,12,52,'#d8c69f');rect(825,225,12,52,'#d8c69f');rect(680,260,150,8,'#d8c69f');
  for(let x=664;x<833;x+=18){rect(x,228,4,45,'#9b7959');rect(x-2,226,8,4,'#e5d1a7');}
