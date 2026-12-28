@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#111a2b">
+<title>M-S.S — Mohammad Street Stars</title>
+<style>
+:root{color-scheme:dark;--gold:#f2d58a;--blue:#77d8ff;--paper:#f6ead0}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#101827;color:var(--paper);font-family:ui-rounded,"Avenir Next",system-ui,sans-serif}
+body{display:flex;justify-content:center;align-items:center;min-height:100vh;padding:14px;background:radial-gradient(ellipse at 50% 0%,#263d5a,#101827 65%)}
+.shell{width:min(1120px,100%);display:grid;gap:12px}.bar{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.logo{font-size:14px;letter-spacing:.2em;font-weight:1000;color:var(--gold)}.meta{display:flex;gap:8px;flex-wrap:wrap}.pill{border:1px solid #ffffff24;background:#ffffff0b;border-radius:999px;padding:8px 12px;font-size:11px;color:#e6dbc4}
+.stage{position:relative;border:1px solid #ffffff3d;border-radius:18px;overflow:hidden;box-shadow:0 28px 90px #0009,0 0 0 6px #ffffff08;background:#111a2b}
+canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;touch-action:none}
+.footer{display:flex;justify-content:space-between;gap:10px;align-items:center;color:#b8c2d0;font-size:12px}.footer strong{color:var(--gold)}
+button,a{font:inherit}.quiet{border:1px solid #ffffff28;background:#ffffff0b;color:#eee3ce;padding:9px 12px;border-radius:999px;text-decoration:none;font-size:11px;cursor:pointer}
+.overlay{position:absolute;inset:0;display:grid;place-items:center;padding:18px;background:linear-gradient(135deg,#0c1422eF,#16243aeF);backdrop-filter:blur(8px)}
+.panel{width:min(580px,100%);padding:clamp(22px,4vw,38px);border:1px solid #ffffff38;border-radius:22px;background:linear-gradient(145deg,#293b54,#172337);box-shadow:0 25px 80px #0009}
+.kicker{font-size:10px;letter-spacing:.24em;color:#8fdcff;font-weight:900}h1{font-size:clamp(38px,7vw,68px);line-height:.88;letter-spacing:-.07em;margin:12px 0;color:var(--gold);text-shadow:0 5px #8a653d}
+p{color:#d8e0e9;line-height:1.55}.primary{border:0;border-radius:12px;padding:14px 22px;background:linear-gradient(135deg,#ffe6a4,#d6a957);color:#182235;font-weight:1000;cursor:pointer;box-shadow:0 6px #956b36}.primary:active{transform:translateY(3px);box-shadow:0 2px #956b36}
+.note{font-size:11px;color:#aab8ca;margin-top:16px}.hidden{display:none!important}
+#touch{display:none;position:absolute;inset:auto 12px 12px;justify-content:space-between;align-items:end;pointer-events:none}
+.pad,.acts{display:grid;gap:6px;pointer-events:auto}.pad{grid-template-columns:45px 45px 45px;grid-template-rows:45px 45px}.acts{grid-template-columns:58px 58px}
+.tbtn{height:45px;border:1px solid #ffffff55;border-radius:13px;background:#111d31d9;color:#fff;font-size:17px;font-weight:900;touch-action:none;backdrop-filter:blur(8px)}
+#up{grid-column:2}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
+@media(pointer:coarse){#touch{display:flex}.footer{font-size:10px}.stage{border-radius:12px}}
+</style></head>
+<body><main class="shell">
+<header class="bar"><div class="logo">N.U GAME STUDIO <span style="color:#fff">/</span> M-S.S</div><div class="meta"><span class="pill" id="status">TITLE SCREEN</span><span class="pill" id="score">SCORE 000000</span><span class="pill" id="level">LEVEL 01</span><span class="pill" id="health">HEALTH ♥♥♥</span><button class="quiet" id="pause">Ⅱ PAUSE</button><button class="quiet" id="sound">♫ SOUND ON</button></div></header>
+<section class="stage"><canvas id="game" width="960" height="540" aria-label="M-S.S arcade beat em up game"></canvas>
+<div class="overlay" id="overlay"><div class="panel"><div class="kicker">A NEW ARCADE JOURNEY</div><h1>MOHAMMAD<br>STREET STARS</h1><p>A side-scrolling arcade adventure. Move through the city, face fictional street challengers and keep pushing forward.</p><p><strong>Move</strong> WASD / arrows · <strong>Attack</strong> Space / Enter · <strong>Jump</strong> J · <strong>Pause</strong> P</p><button class="primary" id="start">START THE JOURNEY</button><div class="note">Prototype 0.1 · Original procedural pixel-style art · Character appearance is provisional pending owner art review.</div></div></div>
+<div id="touch"><div class="pad"><button class="tbtn" id="up">▲</button><button class="tbtn" id="left">◀</button><button class="tbtn" id="down">▼</button><button class="tbtn" id="right">▶</button></div><div class="acts"><button class="tbtn" id="jump">JUMP</button><button class="tbtn" id="attack">HIT</button></div></div>
+</section>
+<footer class="footer"><span id="hint">A city of stories is waiting.</span><span>Prototype build · <strong>Keyboard + touch</strong></span></footer>
+</main>
+<script>
+(()=>{
+const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d'),W=960,H=540;
+let state='title',score=0,level=1,health=3,frame=0,last=0,spawn=0,shake=0,soundOn=true,audio=null,keys={},touch={},enemies=[],particles=[],camera=0;
+const player={x:170,y:380,face:1,speed:3.2,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0};
+const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+function tone(f=420,d=.1){if(!soundOn)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,audio.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.35,audio.currentTime+d);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
+function say(t){$('hint').textContent=t}
+function updateHud(){$('score').textContent='SCORE '+String(score).padStart(6,'0');$('level').textContent='LEVEL '+String(level).padStart(2,'0');$('health').textContent='HEALTH '+'♥'.repeat(health)+'♡'.repeat(3-health);$('status').textContent=state.toUpperCase()}
+function start(){state='playing';score=0;level=1;health=3;frame=0;spawn=0;camera=0;enemies=[];particles=[];Object.assign(player,{x:170,y:390,face:1,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0});$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';say('Move forward. Watch the challengers.');updateHud();tone(520,.18)}
+function end(){state='defeat';$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><div class="kicker">RUN COMPLETE</div><h1>KEEP<br>YOUR SPIRIT.</h1><p>Your score: <strong>'+score+'</strong> · Level reached: <strong>'+level+'</strong></p><button class="primary" id="restart">TRY AGAIN</button><div class="note">Every run is a new chance to go further.</div></div>';$('restart').onclick=start;updateHud();tone(180,.3)}
+function pause(){if(state==='playing'){state='paused';$('pause').textContent='▶ RESUME';say('Paused — take a breath.')}else if(state==='paused'){state='playing';$('pause').textContent='Ⅱ PAUSE';say('Back into the streets.')}updateHud()}
+$('pause').onclick=pause;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)tone(500,.1)};$('start').onclick=start;
+window.addEventListener('keydown',e=>{const k=e.key.toLowerCase();keys[k]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(k))e.preventDefault();if(k==='p')pause();if((k===' '||k==='enter')&&state==='playing')attack();if(k==='j'&&state==='playing')jump()});
+window.addEventListener('keyup',e=>keys[e.key.toLowerCase()]=false);window.addEventListener('blur',()=>{keys={};touch={};if(state==='playing')pause()});
+function bind(id,key){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[key]=true;el.setPointerCapture(e.pointerId)});['pointerup','pointercancel','lostpointercapture'].forEach(ev=>el.addEventListener(ev,()=>touch[key]=false))}
+[['up','up'],['down','down'],['left','left'],['right','right'],['attack','attack'],['jump','jump']].forEach(x=>bind(...x));
+function held(k){return !!(keys[k]||touch[k])}
+function attack(){if(player.cool>0)return;player.attack=13;player.cool=25;tone(250,.08);let hit=false;for(const e of enemies){if(e.hp>0&&Math.abs(e.x-player.x)<88&&Math.abs(e.y-player.y)<45&&Math.sign(e.x-player.x)===player.face){e.hp--;e.stun=16;e.vx=player.face*5;hit=true;for(let i=0;i<7;i++)particles.push({x:e.x,y:e.y-25,vx:(Math.random()-.5)*4,vy:-Math.random()*4,life:22,color:'#ffd778'})}}if(hit){score+=100;tone(680,.09);checkLevel()}}
+function jump(){if(player.jump===0){player.jumpV=-8.8;tone(390,.07)}}
+function checkLevel(){const n=1+Math.floor(score/1000);if(n>level){level=n;tone(850,.22);say('LEVEL UP! The streets grow tougher.')}updateHud()}
+function spawnEnemy(){const side=Math.random()<.5?1:-1;enemies.push({x:side===1?Math.max(800,player.x+460):Math.max(500,player.x+250),y:300+Math.random()*150,hp:1+Math.floor((level-1)/5),speed:1+Math.min(1.3,level*.045),vx:0,stun:0,attack:0,wait:20+Math.random()*50,phase:Math.random()*6})}
+function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
+function city(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#1a2e4a');sky.addColorStop(.55,'#48627a');sky.addColorStop(1,'#c38b65');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#f4d99a';ctx.beginPath();ctx.arc(750,105,43,0,7);ctx.fill();
+for(let i=0;i<13;i++){const x=((i*103-camera*.18)%1250+1250)%1250-120,h=95+(i*47)%110;rect(x,235-h,78,h,'#27394b');rect(x+8,245-h,62,h-8,'#35495a');for(let j=0;j<4;j++)rect(x+13+j*14,258-h,5,10,'#e6b97777');}
+for(let i=0;i<5;i++){const x=((i*250-camera*.32)%1250+1250)%1250-130;rect(x,210,120,105,'#b67c5e');rect(x+12,190,96,24,'#d7a26e');rect(x+45,150,30,40,'#b67c5e');rect(x+53,135,14,15,'#d9b17a');}
+rect(0,320,W,220,'#2a303a');rect(0,315,W,9,'#d4b28b');rect(0,430,W,110,'#343941');
+for(let i=0;i<18;i++){let x=((i*82-camera*.8)%1100+1100)%1100-70;rect(x,326,60,3,'#7c7270');}
+for(let i=0;i<10;i++){let x=((i*120-camera)%1200+1200)%1200-90;rect(x,476,62,4,'#59616a');}
+for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14,52,'#172a30');rect(x-9,260,32,12,'#56745c');}}
+function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){ctx.save();ctx.translate(Math.round(x),Math.round(y-jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.5;
+rect(-17,11,34,7,'#11172277');rect(-10,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(2,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(-13,13,11,5,'#11151d');rect(2,13,12,5,'#11151d');
+rect(-12,-27+bob,24,28,enemy?'#8a5360':'#151b27');rect(-15,-24+bob,5,21,enemy?'#8a5360':'#151b27');rect(10,-24+bob,5,21,enemy?'#8a5360':'#151b27');
+if(!enemy){rect(-14,-18,4,5,'#c3484f');rect(10,-6,5,4,'#4eaa7a');rect(-4,-25,8,3,'#b8c6d6');}
+rect(-9,-47+bob,18,19,'#9b624c');rect(-11,-51+bob,22,10,enemy?'#242c3b':'#171a22');rect(-8,-34+bob,16,5,'#29212a');
+rect(3,-43+bob,2,2,'#f8e6c8');if(attackFrame>0){rect(10,-25+bob,22,7,'#bd8e68');rect(25,-28+bob,10,11,'#e4b58d')}else{rect(10,-23+bob,6,17,'#9b624c');rect(-15,-23+bob,6,17,'#9b624c')}
+ctx.restore()}
+function draw(){ctx.clearRect(0,0,W,H);city();const sorted=[...enemies.filter(e=>e.hp>0).map(e=>({...e,enemy:true})),{...player,enemy:false}].sort((a,b)=>a.y-b.y);for(const a of sorted)drawHero(a.x,a.y,a.face,a.enemy?0:player.attack, a.enemy?0:player.jump,a.enemy);
+for(const p of particles){ctx.globalAlpha=clamp(p.life/22,0,1);rect(p.x,p.y,4,4,p.color)}ctx.globalAlpha=1;
+if(state==='paused'){rect(0,0,W,H,'#0b1429aa');ctx.fillStyle='#fff';ctx.font='900 30px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',480,260)}
+if(state==='title'){ctx.fillStyle='#8fdcff';ctx.font='900 14px system-ui';ctx.textAlign='center';ctx.fillText('BLUE HOUR · THE CITY AWAITS',480,80)}}
+function update(dt){frame++;if(player.cool>0)player.cool-=dt;if(player.attack>0)player.attack-=dt;if(player.invuln>0)player.invuln-=dt;if(player.jump>0||player.jumpV!==0){player.jump+=player.jumpV*dt;player.jumpV+=.48*dt;if(player.jump>=0){player.jump=0;player.jumpV=0}}
+let dx=(held('right')||held('arrowright')||held('d')?1:0)-(held('left')||held('arrowleft')||held('a')?1:0),dy=(held('down')||held('arrowdown')||held('s')?1:0)-(held('up')||held('arrowup')||held('w')?1:0);if(dx||dy){let m=Math.hypot(dx,dy);player.x+=dx/m*player.speed*dt;player.y+=dy/m*player.speed*.68*dt;player.walk+=dt;if(dx)player.face=Math.sign(dx)}if(held('attack'))attack();if(held('jump'))jump();
+player.x=clamp(player.x,70,900);player.y=clamp(player.y,355,490);camera+=Math.max(0,dx)*.7*dt;
+spawn-=dt;if(spawn<=0&&enemies.length<Math.min(7,2+Math.floor(level/2))){spawn=Math.max(38,110-level*3);spawnEnemy()}
+for(const e of enemies){if(e.hp<=0)continue;if(e.stun>0){e.stun-=dt;e.x+=e.vx*dt;e.vx*=.85;continue}const diff=player.x-e.x,depth=player.y-e.y;if(Math.abs(diff)>44)e.x+=Math.sign(diff)*e.speed*dt;else if(Math.abs(depth)>18)e.y+=Math.sign(depth)*e.speed*.5*dt;else{e.wait-=dt;if(e.wait<=0){e.attack=12;e.wait=70-level*1.5;if(Math.abs(diff)<58&&player.invuln<=0&&player.jump===0){health--;player.invuln=75;shake=8;tone(120,.18);say('You took a hit — keep moving!');updateHud();if(health<=0){end();return}}}}if(e.attack>0)e.attack-=dt}
+enemies=enemies.filter(e=>e.hp>0&&e.x>-120);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.18*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);if(shake>0)shake-=dt;checkLevel();if(held('attack')||held('jump')){touch.attack=false;touch.jump=false}}
+function loop(t){const dt=Math.min(2.2,(t-last)/16.67||1);last=t;if(state==='playing')update(dt);draw();requestAnimationFrame(loop)}
+updateHud();draw();requestAnimationFrame(loop);
+})();
+</script></body></html>
