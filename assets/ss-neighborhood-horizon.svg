@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-label="Street Stars neighborhood skyline blending Los Angeles low-rise streets, Tehran and Milad Tower, and Miami Art Deco silhouettes">
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a98d"/><stop offset=".52" stop-color="#f6c39b"/><stop offset="1" stop-color="#f4d8ac"/></linearGradient>
+ <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#5a9eaa"/><stop offset=".55" stop-color="#7bc0bd"/><stop offset="1" stop-color="#f5d6a0"/></linearGradient>
+ <linearGradient id="tower" x2="0" y2="1"><stop stop-color="#e7eee2"/><stop offset="1" stop-color="#8ba9a4"/></linearGradient>
+</defs>
+<rect width="960" height="260" fill="url(#sky)"/>
+<circle cx="790" cy="58" r="31" fill="#fff0bd" opacity=".8"/>
+<path d="M0 194h960v66H0z" fill="#b88772"/>
+<!-- distant Iranian foothills -->
+<path d="M0 170l68-33 42 17 70-48 54 41 59-24 67 38 64-25 67 34 58-19 60 30v45H0z" fill="#a88e80" opacity=".56"/>
+<!-- LA-inspired low rise and residential silhouettes -->
+<g fill="#c47f6e" stroke="#875e59" stroke-width="2">
+<path d="M0 176v-54h84v54zM90 176v-72h75v72zM172 176v-46h91v46zM276 176v-83h82v83zM370 176v-56h90v56z"/>
+<path d="M0 122l42-22 42 22M90 104l37-22 38 22M276 93l41-24 41 24" fill="#a96962"/>
+</g>
+<g fill="#f3d9a8"><path d="M15 139h14v19H15zM47 139h14v19H47zM107 119h13v20h-13zM138 119h13v20h-13zM294 112h15v19h-15zM327 112h15v19h-15zM389 137h14v18h-14zM423 137h14v18h-14z"/></g>
+<!-- Miami Art Deco hotel blocks -->
+<g stroke="#8a6e78" stroke-width="2">
+<path d="M500 176V93h77v83z" fill="#f1c5a5"/><path d="M493 96h91v-9h-91z" fill="#e7a5a0"/>
+<path d="M592 176V111h68v65z" fill="#8bb8b1"/><path d="M585 113h82v-8h-82z" fill="#e9c2a4"/>
+<path d="M674 176V82h86v94z" fill="#f0c4a4"/><path d="M667 84h100v-9H667z" fill="#d88f91"/>
+</g>
+<g fill="#5b8990"><path d="M512 112h12v24h-12zM535 112h12v24h-12zM558 112h12v24h-12zM606 127h12v20h-12zM633 127h12v20h-12zM689 101h13v24h-13zM716 101h13v24h-13zM743 101h10v24h-10z"/></g>
+<!-- Milad Tower: unmistakable Tehran horizon landmark -->
+<g transform="translate(820 0)">
+ <path d="M-5 184L-1 75 1 75 5 184z" fill="url(#tower)" stroke="#66858b" stroke-width="2"/>
+ <path d="M-18 83Q0 66 18 83L15 91Q0 98-15 91z" fill="#e6eee0" stroke="#66858b" stroke-width="2"/>
+ <path d="M-11 78L-8 66Q0 59 8 66L11 78z" fill="#d9e8dd" stroke="#66858b" stroke-width="2"/>
+ <path d="M-7 65L-4 35 0 18 4 35 7 65z" fill="#e5eee4" stroke="#66858b" stroke-width="2"/>
+ <path d="M-3 18L0 5 3 18z" fill="#f7ead0"/>
+ <path d="M-21 94h42M-12 107h24" stroke="#d9e9df" stroke-width="3"/>
+</g>
+<!-- street trees and foreground rooftops -->
+<g fill="#557f68"><circle cx="70" cy="167" r="17"/><circle cx="240" cy="169" r="19"/><circle cx="470" cy="169" r="16"/><circle cx="900" cy="166" r="20"/></g>
+<g stroke="#755746" stroke-width="5"><path d="M70 178v35M240 180v33M470 179v34M900 179v34"/></g>
+<path d="M0 207H960" stroke="#f6dfbd" stroke-width="4" opacity=".8"/>
+</svg>
