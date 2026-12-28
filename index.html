@@ -4,27 +4,27 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
 <title>S.S — Street Stars | Playable Episode 0.1</title>
-<style>
-:root{color-scheme:dark;--ink:#f7edda;--muted:#b9b3a5;--lime:#d8f36a;--pink:#ff7f87}
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#171a22;color:var(--ink);font-family:ui-rounded,system-ui,-apple-system,Segoe UI,sans-serif}
-#wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:10px;gap:8px}
-#top{width:min(100%,1000px);display:flex;align-items:center;justify-content:space-between;gap:8px;font-size:12px;color:var(--muted)}
-.brand{font-weight:1000;letter-spacing:.13em;color:var(--lime);font-size:14px}
-#game{width:min(100%,1000px);aspect-ratio:16/9;max-height:calc(100vh - 150px);border:2px solid #444653;border-radius:14px;box-shadow:0 16px 70px #0009;background:#d8a96e;display:block;touch-action:none}
-#below{width:min(100%,1000px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}
-#hint{color:var(--ink);font-weight:650}
-#controls{display:none;position:fixed;inset:auto 0 12px;justify-content:space-between;padding:0 18px;pointer-events:none}
+<style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
+#wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
+#top{width:min(100%,1120px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.08em}
+.brand{font-weight:1000;letter-spacing:.19em;color:var(--lime);font-size:15px;text-shadow:0 0 24px #d8f36a44}
+#chapter,#score{padding:9px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;backdrop-filter:blur(12px)}#score{color:#f7e7a4;font-weight:900}
+#game{width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e;display:block;touch-action:none}
+#below{width:min(100%,1120px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}#hint{color:var(--ink);font-weight:750;letter-spacing:.01em}
+#controls{display:none;position:fixed;inset:auto 0 12px;justify-content:space-between;padding:0 18px;pointer-events:none;z-index:4}
 .pad,.actions{display:grid;gap:7px;pointer-events:auto}.pad{grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px}.actions{grid-template-columns:58px 58px;align-items:end}
-.touch{border:1px solid #ffffff55;background:#171a22cc;color:white;border-radius:14px;font-size:18px;font-weight:900;touch-action:none}
+.touch{border:1px solid #ffffff66;background:#202630dc;color:white;border-radius:16px;font-size:18px;font-weight:900;touch-action:none;box-shadow:0 8px 24px #0005;backdrop-filter:blur(10px)}.touch:active{transform:scale(.94);background:#56634b}
 #up{grid-column:2}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
-@media(pointer:coarse){#controls{display:flex}#below{font-size:10px}}
-#overlay{position:fixed;inset:0;background:#10131bea;display:flex;align-items:center;justify-content:center;padding:18px;z-index:5}
-.panel{width:min(560px,100%);background:#242834;border:1px solid #555968;border-radius:22px;padding:26px;box-shadow:0 24px 80px #0009}
-h1{font-size:clamp(28px,6vw,48px);line-height:.95;margin:0 0 8px;color:var(--lime);letter-spacing:-.05em}
-.kicker{font-size:11px;letter-spacing:.2em;color:#ff9b8e;font-weight:900}
-p{color:#d8d2c4;line-height:1.55}.btn{border:0;border-radius:12px;padding:13px 20px;background:var(--lime);color:#171a22;font-weight:950;font-size:15px;cursor:pointer}
-.small{font-size:12px;color:#a8a9b0}.hide{display:none!important}
-</style></head>
+@media(pointer:coarse){#controls{display:flex}#below{font-size:10px}#game{max-height:calc(100vh - 180px);border-radius:13px}}
+#overlay{position:fixed;inset:0;background:linear-gradient(135deg,#141923ef,#242a35ef);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5;backdrop-filter:blur(12px)}
+.panel{width:min(590px,100%);background:linear-gradient(145deg,#303846,#202630);border:1px solid #ffffff35;border-radius:26px;padding:clamp(22px,4vw,36px);box-shadow:0 28px 100px #000b;position:relative;overflow:hidden}
+.panel:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-95px;top:-105px;background:radial-gradient(circle,#d8f36a22,transparent 70%);pointer-events:none}
+h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(--lime);letter-spacing:-.065em;text-shadow:0 5px 0 #82934a55}
+.kicker{font-size:10px;letter-spacing:.23em;color:#ffad98;font-weight:950}p{color:#e0d9ca;line-height:1.6}
+.btn{border:0;border-radius:14px;padding:14px 22px;background:linear-gradient(135deg,#e9f887,#c8e35e);color:#20252d;font-weight:1000;font-size:14px;letter-spacing:.03em;cursor:pointer;box-shadow:0 8px 0 #899d43,0 14px 28px #0004;transition:transform .15s,filter .15s}
+.btn:hover{filter:brightness(1.08);transform:translateY(-2px)}.btn:active{transform:translateY(4px);box-shadow:0 3px 0 #899d43}
+.small{font-size:12px;color:#b9bdc2}.hide{display:none!important}</style></head>
 <body>
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div id="score">STARS 0 / 5</div></div>
@@ -85,25 +85,34 @@ function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function person(x,y,shirt,shorts,hair,label,isPlayer=false){
- ctx.save();ctx.translate(x,y);
- ctx.fillStyle='#17182155';ctx.beginPath();ctx.ellipse(0,14,15,6,0,0,Math.PI*2);ctx.fill();
- rect(-10,-8,20,19,shirt);rect(-9,8,8,9,shorts);rect(2,8,8,9,shorts);
- ctx.fillStyle='#8c573a';ctx.beginPath();ctx.arc(0,-17,10,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-21,10,Math.PI,Math.PI*2);ctx.fill();
- ctx.fillStyle='#171821';ctx.fillRect(3,-18,2,2);
- if(isPlayer){ctx.strokeStyle='#e7f47c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,-16,14,0,Math.PI*2);ctx.stroke()}
- ctx.restore();text(label,x-24,y+31,11,'#29252a','800');
+ ctx.save();const bob=Math.sin(frame*.12+x*.017)*1.15;ctx.translate(x,y+bob);
+ ctx.fillStyle='#22252b45';ctx.beginPath();ctx.ellipse(0,16,19,7,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#f1d9b6';ctx.fillRect(-10,13,9,4);ctx.fillRect(2,13,9,4);
+ ctx.fillStyle=shorts;ctx.fillRect(-9,5,8,10);ctx.fillRect(2,5,8,10);
+ ctx.strokeStyle='#8b563e';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-5);ctx.lineTo(-14,5+Math.sin(frame*.1)*1.5);ctx.moveTo(9,-5);ctx.lineTo(14,5-Math.sin(frame*.1)*1.5);ctx.stroke();
+ ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-11,-11,22,20,5);ctx.fill();ctx.fillStyle='#ffffff55';ctx.fillRect(-7,-8,3,11);
+ ctx.fillStyle='#f0c39b';ctx.beginPath();ctx.arc(0,-22,11,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-26,11,Math.PI,Math.PI*2);ctx.lineTo(11,-22);ctx.quadraticCurveTo(6,-26,2,-23);ctx.quadraticCurveTo(-3,-28,-8,-22);ctx.closePath();ctx.fill();
+ ctx.fillStyle='#24232b';ctx.beginPath();ctx.arc(4,-22,1.35,0,7);ctx.fill();
+ ctx.strokeStyle='#9e6049';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(3,-17,3,.2,1.8);ctx.stroke();
+ if(isPlayer){ctx.strokeStyle='#e7f47c';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,-17,17,28,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e7f47c';ctx.beginPath();ctx.arc(0,-51,3,0,7);ctx.fill()}
+ ctx.restore();if(label)text(label,x-24,y+34,11,'#29252a','900');
 }
 function bike(x,y){ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
 function draw(){
  ctx.clearRect(0,0,W,H);
- // warm summer street
- rect(0,0,W,H,'#e7b879');rect(0,0,W,150,'#e8c994');
+ // warm illustrated summer neighborhood
+ const sky=ctx.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#f5d9a6');sky.addColorStop(.58,'#f2c98e');sky.addColorStop(1,'#e5b77f');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ ctx.fillStyle='#fff0c966';ctx.beginPath();ctx.arc(810,82,53,0,7);ctx.fill();ctx.fillStyle='#fff1c9';ctx.beginPath();ctx.arc(810,82,27,0,7);ctx.fill();
+ for(const [cx,cy,sc] of [[180,62,1],[470,104,.72],[680,48,.58]]){ctx.fillStyle='#fff4d077';ctx.beginPath();ctx.ellipse(cx,cy,35*sc,10*sc,0,0,7);ctx.ellipse(cx+22*sc,cy-5*sc,19*sc,12*sc,0,0,7);ctx.ellipse(cx-18*sc,cy-3*sc,18*sc,9*sc,0,0,7);ctx.fill()}
  // distant buildings
  for(let i=0;i<8;i++){let x=i*128-20;rect(x,70,105,125,['#c87555','#d99b68','#b96c57','#e0a76e'][i%4]);rect(x+13,91,23,35,'#66818a');rect(x+57,91,23,35,'#66818a');rect(x+5,58,95,13,'#6e5149')}
- // sidewalk and road
- rect(0,205,W,75,'#d7c09a');rect(0,280,W,260,'#6d6c68');rect(0,280,W,8,'#e9d8b8');rect(0,510,W,30,'#d8c29d');
- for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#b4aaa0');
+ // sidewalk, curb and sun-warmed asphalt
+ rect(0,205,W,75,'#d9c39e');rect(0,280,W,260,'#77736d');rect(0,280,W,8,'#f0dfc0');rect(0,510,W,30,'#d8c29d');
+ ctx.fillStyle='#ffffff0b';for(let i=0;i<12;i++){ctx.beginPath();ctx.ellipse(i*93+20,345+(i%3)*38,22,2,0,0,7);ctx.fill()}
+ for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#c5b7a3');
+ for(let i=0;i<20;i++)rect(i*49,274,43,4,i%2?'#b49c7c':'#f1dfbf');
+ for(const [fx,fy] of [[115,265],[540,267],[910,268]]){ctx.fillStyle='#6c8c58';ctx.fillRect(fx,fy-12,3,13);ctx.fillStyle='#f2d47c';ctx.beginPath();ctx.arc(fx+1,fy-13,4,0,7);ctx.fill()}
  // wall, graffiti
  rect(0,145,W,64,'#b9a58b');rect(0,202,W,6,'#806c60');
  text('STREET',42,187,27,'#f4dfb9','1000');text('STARS',160,187,27,'#f07e68','1000');
