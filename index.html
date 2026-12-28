@@ -76,7 +76,7 @@ function action(){
 function finish(){started=false;$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">END OF PLAYABLE EPISODE</div><h1>OUR<br>STREET.</h1><p>You met a new friend, explored the neighborhood, shared a snack, worked together, and left your mark.</p><p><b>That is the beginning of a Street Star.</b></p><p class="small">Team question: did exploring and playing add something beyond simply reading the story?</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')action();if(e.key.toLowerCase()==='p')paused=!paused}
 function up(e){keys[e.key.toLowerCase()]=false}
-window.addEventListener('keydown',down);window.addEventListener('keyup',up);
+window.addEventListener('keydown',down);window.addEventListener('keyup',up);\ndocument.addEventListener('visibilitychange',()=>{last=performance.now()});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();action()});
@@ -84,6 +84,33 @@ $('start').onclick=()=>{$('overlay').classList.add('hide');started=true;last=per
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
+ // Static world layer: painted once, reused every frame.
+const background=document.createElement('canvas');
+background.width=W;background.height=H;
+const bg=background.getContext('2d');
+function paintBackground(){
+ const R=(x,y,w,h,col)=>{bg.fillStyle=col;bg.fillRect(x,y,w,h)};
+ const T=(t,x,y,size,col)=>{bg.fillStyle=col;bg.font='900 '+size+'px system-ui';bg.fillText(t,x,y)};
+ R(0,0,W,H,'#e7b879');R(0,0,W,150,'#e8c994');
+ // Sunlit skyline with layered roofs and window highlights.
+ for(let i=0;i<8;i++){const x=i*128-20;R(x,70,105,125,['#c87555','#d99b68','#b96c57','#e0a76e'][i%4]);R(x+13,91,23,35,'#66818a');R(x+57,91,23,35,'#66818a');R(x+5,58,95,13,'#6e5149');R(x+16,95,4,27,'#a8c0b5');R(x+60,95,4,27,'#a8c0b5');}
+ // Distant green canopy and warm public-space architecture.
+ R(0,205,W,75,'#d7c09a');R(0,280,W,260,'#6d6c68');R(0,280,W,8,'#e9d8b8');R(0,510,W,30,'#d8c29d');
+ for(let i=0;i<9;i++){R(i*125+20,410,62,5,'#b4aaa0');}
+ R(0,145,W,64,'#b9a58b');R(0,202,W,6,'#806c60');
+ T('STREET',42,187,27,'#f4dfb9');T('STARS',160,187,27,'#f07e68');
+ for(let i=0;i<5;i++){bg.fillStyle=['#e87c68','#e6ce75','#7d9d89'][i%3];bg.beginPath();bg.arc(780+i*18,174+Math.sin(i)*8,8,0,7);bg.fill();}
+ R(630,210,210,65,'#8eaa78');R(650,225,12,52,'#d8c69f');R(825,225,12,52,'#d8c69f');R(680,260,150,8,'#d8c69f');
+ for(const x of [70,570,890]){R(x-4,185,9,85,'#745340');bg.fillStyle='#63835a';bg.beginPath();bg.arc(x,174,34,0,7);bg.fill();bg.fillStyle='#85a56d';bg.beginPath();bg.arc(x-11,164,11,0,7);bg.fill();}
+ // Small material cues: paving seams, shop awnings, window glints and planted edges.
+ for(let x=0;x<W;x+=48){R(x,279,1,7,'#b7a58d');}
+ R(48,214,124,44,'#e4d3b1');R(48,214,124,7,'#bd6f58');R(55,225,22,25,'#73949a');R(91,225,22,25,'#73949a');R(127,225,37,25,'#c7a77b');
+ R(52,221,5,4,'#e8f1d8');R(98,221,5,4,'#e8f1d8');
+ R(860,218,58,55,'#a8b88b');R(868,229,42,36,'#6d8d72');
+ // Soft sunlit flecks are static, so they cost no per-frame drawing.
+ for(let i=0;i<22;i++){const x=(i*83+31)%W,y=285+(i*47)%220;R(x,y,2,2,'#d8c7a4');}
+}
+paintBackground();
 function person(x,y,shirt,shorts,hair,label,isPlayer=false){
  ctx.save();ctx.translate(x,y);
  ctx.fillStyle='#17182155';ctx.beginPath();ctx.ellipse(0,14,15,6,0,0,Math.PI*2);ctx.fill();
@@ -97,22 +124,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false){
 function bike(x,y){ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
 function draw(){
  ctx.clearRect(0,0,W,H);
- // warm summer street
- rect(0,0,W,H,'#e7b879');rect(0,0,W,150,'#e8c994');
- // distant buildings
- for(let i=0;i<8;i++){let x=i*128-20;rect(x,70,105,125,['#c87555','#d99b68','#b96c57','#e0a76e'][i%4]);rect(x+13,91,23,35,'#66818a');rect(x+57,91,23,35,'#66818a');rect(x+5,58,95,13,'#6e5149')}
- // sidewalk and road
- rect(0,205,W,75,'#d7c09a');rect(0,280,W,260,'#6d6c68');rect(0,280,W,8,'#e9d8b8');rect(0,510,W,30,'#d8c29d');
- for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#b4aaa0');
- // wall, graffiti
- rect(0,145,W,64,'#b9a58b');rect(0,202,W,6,'#806c60');
- text('STREET',42,187,27,'#f4dfb9','1000');text('STARS',160,187,27,'#f07e68','1000');
- for(let i=0;i<5;i++){ctx.fillStyle=['#e87c68','#e6ce75','#7d9d89'][i%3];ctx.beginPath();ctx.arc(780+i*18,174+Math.sin(i)*8,8,0,7);ctx.fill()}
- // alley/playground accents
- rect(630,210,210,65,'#8eaa78');rect(650,225,12,52,'#d8c69f');rect(825,225,12,52,'#d8c69f');
- rect(680,260,150,8,'#d8c69f');
- // trees
- for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
+ ctx.drawImage(background,0,0);
  if(scene===0){bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');}
  if(scene===1){person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2){person(ama.x,ama.y,'#e3a06b','#5b6d59','#30222b','Ama');rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')}
@@ -127,10 +139,10 @@ function draw(){
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
-function loop(t){if(!started)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
- if(!paused){let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);let mag=Math.hypot(dx,dy)||1;let speed=player.speed*(held('shift')?1.55:1)*dt;player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(245,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);
+function loop(t){if(!started)return;let dt=Math.min(1.5,(t-last)/16.67);last=t;frame++;
+ if(!paused&&!document.hidden){let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);let mag=Math.hypot(dx,dy)||1;let speed=player.speed*(held('shift')?1.55:1)*dt;player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(245,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);
  if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}}
- draw();requestAnimationFrame(loop)}
+ if(!document.hidden)draw();requestAnimationFrame(loop)}
 // initial illustration while title screen is open
 draw();
 })();
