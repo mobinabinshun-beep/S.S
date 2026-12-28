@@ -1,13 +1,13 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.6.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.7.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.38)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.39)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -50,7 +50,15 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.6.0)
+## Latest polish pass (0.7.0)
+
+- Removed the floating direction arrow and replaced it with subtle V-shaped ground shadows for Mohammad, selected subjects, and mission targets.
+- Constrained point-and-click and keyboard movement to the walkable ground plane; wall/object interactions now approach from a grounded position.
+- Added two cached pixel-art gait poses so Mohammad visibly walks when moving.
+- The three cyclists leave Kwame during the opening cutscene and reset correctly on replay.
+- JavaScript compile-only and static acceptance checks pass; browser/device QA and performance profiling remain pending.
+
+## Previous polish pass (0.6.0)
 
 - Story transition timers now advance only inside the active game loop; pausing or hiding the page suspends them, preventing chapter changes while the player is away and avoiding background timer work.
 - Repositioned Ama into the actual family-shop frontage so the objective marker, character, and interaction target agree.
@@ -106,4 +114,4 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 - Keyboard: WASD / arrow keys, E / Space to interact, Shift to run, P to pause.
 - Touch controls remain available on supported mobile layouts.
 
-The current build includes direct hit-testing for story subjects, a rotating beveled SVG direction pointer, distinct selection ground cues, contact shadows, and a cinematic dialogue layer. Local SVG assets add a connected neighborhood horizon with Milad Tower, a green STREET STARS graffiti mark, and the directional pointer. The six chapters now cover the first meeting, ball chase, family welcome, shop incident, street conflict and aid, winter graffiti/police chase, and club invitation. Manual browser/device QA, profiling, and owner art approval remain pending.
+The current build includes direct hit-testing for story subjects, subtle V-shaped ground movement cues, mission-object ground shadows, distinct selection cues, contact shadows, and a cinematic dialogue layer. Local SVG assets add a connected neighborhood horizon with Milad Tower, a green STREET STARS graffiti mark, and cached pixel-art walking poses. The six chapters now cover the first meeting, ball chase, family welcome, shop incident, street conflict and aid, winter graffiti/police chase, and club invitation. Manual browser/device QA, profiling, and owner art approval remain pending.
