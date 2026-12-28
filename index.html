@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.8.1</title>
+<title>S.S — Street Stars | Story Build 0.8.2</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -65,7 +65,7 @@ $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOU
 function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){cancelAnimationFrame(rafId);draw();}else if(started){last=performance.now();rafId=requestAnimationFrame(loop);}}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
-function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 7';sfx(760,.16)}
+function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
 function next(n){clearSceneTimers();scene=n;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>say(scenes[n].hint));}
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
@@ -86,6 +86,40 @@ function interactiveTargets(){
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Lower-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);list.push({x:820,y:360,radius:52,label:'The ball',object:true});}
  if(scene===4){list.push({x:480,y:200,radius:82,label:'G.S graffiti wall',object:true});[[340,353],[430,388],[520,343]].forEach((p,i)=>personTarget(p[0],p[1],'Green-bandana rider '+(i+1),42));personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
  return list;
+}
+function bindPointAndClick(){
+ c.addEventListener('pointerdown',e=>{
+  if(e.button!==undefined&&e.button!==0)return;
+  if(!started||paused)return;
+  const bounds=c.getBoundingClientRect();
+  if(!bounds.width||!bounds.height)return;
+  const x=(e.clientX-bounds.left)*W/bounds.width;
+  const y=(e.clientY-bounds.top)*H/bounds.height;
+  if(cutscene){advanceCutscene();return;}
+  const targets=interactiveTargets();
+  let hit=null,best=Infinity;
+  for(const target of targets){
+   const distance=Math.hypot(target.x-x,target.y-y);
+   if(distance<=target.radius&&distance<best){hit=target;best=distance;}
+  }
+  if(hit){
+   selectedTarget=hit;
+   const vx=hit.x-player.x,vy=hit.y-player.y,dist=Math.hypot(vx,vy);
+   const stopDistance=Math.min(38,Math.max(22,hit.radius*.55));
+   if(dist<=stopDistance+4){moveTarget=null;autoInteract=false;action();return;}
+   const approach=Math.max(0,dist-stopDistance);
+   moveTarget={
+    x:Math.max(28,Math.min(W-28,player.x+vx/dist*approach)),
+    y:Math.max(285,Math.min(490,player.y+vy/dist*approach))
+   };
+   autoInteract=true;
+   say('Walking to '+hit.label+'…');
+   return;
+  }
+  selectedTarget=null;
+  moveTarget={x:Math.max(28,Math.min(W-28,x)),y:Math.max(285,Math.min(490,y))};
+  autoInteract=false;
+ });
 }
 bindPointAndClick();
 function action(){
