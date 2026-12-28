@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.8</title>
+<title>S.S — Street Stars | Story Build 0.8.1</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -250,7 +250,7 @@ function draw(){
   person(545,310,'#d1a34e','#55443c','#171414','Auntie',false,'#79472f','slim',true);
   rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')
  }
- if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Lower-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
+ if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Lower-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
  if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
