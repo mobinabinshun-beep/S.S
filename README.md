@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.2 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.3 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -49,6 +49,14 @@ The game treats the protagonists as very young children. The playable verbs emph
 This is a **vertical-slice prototype**, not a complete commercial game, finished art package, full adaptation, or final representation of all S.S canon. Character and location presentation is deliberately provisional. The source episode and approved N.U records remain authoritative. Any additions in this build are prototype inventions and must be reviewed before canon adoption.
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
+
+## Latest visual and render-lifecycle pass (0.8.3)
+
+- Added a reusable, original pixel-art neighborhood detail layer with street lamps, planted boxes, sidewalk drainage, street furniture, bollards and pavement details; it is baked into the existing static background cache once per scene.
+- Added viewport culling for character and bicycle drawing so off-canvas actors skip sprite, shadow and label work.
+- Added page-teardown cleanup for the active animation frame, transient input state and Web Audio context; pause now also releases the audio context and clears held inputs.
+- Preserved the existing Canvas renderer, background/sprite caches, point-and-click movement, keyboard/touch controls, five canonical story chapters and single mainline runtime.
+- GitHub source read-back passed. Live browser/device QA, visual inspection, performance profiling and memory measurements have not yet been run; no FPS or memory improvement is claimed.
 
 ## Latest repair and polish pass (0.8.2)
 
