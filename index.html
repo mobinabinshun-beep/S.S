@@ -231,6 +231,8 @@ function draw(){
   for(const [sx,sy] of [[90,65],[210,42],[365,86],[610,48],[740,120],[910,35]]){ctx.fillStyle='#fff0c8';ctx.fillRect(sx,sy,3,3)}
   for(const lx of [145,493,846]){ctx.fillStyle='#ffd98b';ctx.beginPath();ctx.arc(lx+2,123,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0b0';ctx.beginPath();ctx.arc(lx+2,123,5,0,Math.PI*2);ctx.fill()}
  }
+ // The G.S mural is static scene art: bake it into the background cache instead of redrawing it every frame.
+ if(scene===4){if(graffitiArt.complete&&graffitiArt.naturalWidth)ctx.drawImage(graffitiArt,270,145,420,106);else text('G.S',390,205,42,'#70e17b');}
  // Finish the immutable scene layer once; dynamic actors and HUD stay on the live canvas.
  bgScene=scene;bgCacheValid=true;
  }
@@ -248,7 +250,7 @@ function draw(){
   rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')
  }
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,'#e38b70','#536b82','#30232a','');}groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
- if(scene===4){if(graffitiArt.complete&&graffitiArt.naturalWidth)ctx.drawImage(graffitiArt,270,145,420,106);else text('G.S',390,205,42,'#70e17b');cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
+ if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
  person(player.x,player.y,'#54718a','#4b5260','#171719','Mohammad',true,'#bd805c','slim',false);
