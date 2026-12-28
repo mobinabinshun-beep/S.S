@@ -64,7 +64,7 @@ rect(0,320,W,220,'#2a303a');rect(0,315,W,9,'#d4b28b');rect(0,430,W,110,'#343941'
 for(let i=0;i<18;i++){let x=((i*82-camera*.8)%1100+1100)%1100-70;rect(x,326,60,3,'#7c7270');}
 for(let i=0;i<10;i++){let x=((i*120-camera)%1200+1200)%1200-90;rect(x,476,62,4,'#59616a');}
 for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14,52,'#172a30');rect(x-9,260,32,12,'#56745c');}}
-function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){ctx.save();ctx.translate(Math.round(x),Math.round(y-jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.5;
+function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){ctx.save();ctx.translate(Math.round(x),Math.round(y+jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.5;
 rect(-17,11,34,7,'#11172277');rect(-10,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(2,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(-13,13,11,5,'#11151d');rect(2,13,12,5,'#11151d');
 rect(-12,-27+bob,24,28,enemy?'#8a5360':'#151b27');rect(-15,-24+bob,5,21,enemy?'#8a5360':'#151b27');rect(10,-24+bob,5,21,enemy?'#8a5360':'#151b27');
 if(!enemy){rect(-14,-18,4,5,'#c3484f');rect(10,-6,5,4,'#4eaa7a');rect(-4,-25,8,3,'#b8c6d6');}
