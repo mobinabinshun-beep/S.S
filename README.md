@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.2.0 · **Status:** Playable prototype / visual and game-feel polish in progress  
+**Build:** 0.3.0 · **Status:** Playable prototype / visual and game-feel polish in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -97,4 +97,4 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 - Keyboard: WASD / arrow keys, E / Space to interact, Shift to run, P to pause.
 - Touch controls remain available on supported mobile layouts.
 
-The current browser build includes the first neighborhood-map detailing pass and stops its animation loop while paused or when the page is hidden. Manual browser playtesting and N.U art approval remain pending; see the canonical roadmap for acceptance gates.
+The current browser build includes six playable story chapters: meeting Kwame, finding the ball, visiting Ama’s family shop, the community playground, a winter wall scene, and a neighborhood-club invitation. It stops its animation loop while paused or when the page is hidden. Manual browser playtesting and N.U art approval remain pending; see the canonical roadmap for acceptance gates.
