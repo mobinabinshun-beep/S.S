@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.7 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.8 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -224,7 +224,7 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 
 - Added the measurable definition of 100% acceptance, phase gates from baseline through release, story traceability for ages 3/4/5/6, technical/art/product acceptance criteria, prioritized backlog, and the mandatory one-change-at-a-time verification cycle.
 - This is an execution roadmap, not a claim that the game is complete. Browser/device QA, visual approval, performance profiling, full playthrough and live deployment remain unverified until evidence is recorded.
-- Canonical plan: [Strategic Operational Roadmap v1.0.54](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Canonical plan: [Strategic Operational Roadmap v1.0.55](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 
 
 ### S.S cinematic, cast and graffiti pass (0.8.7)
@@ -236,4 +236,17 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Strengthened the Milad Tower skyline silhouette and added low-cost ambient cloud/bird motion; shared idle/look/spray loop helpers introduced.
 - V8 syntax and source read-back passed. Real browser, mobile, visual, performance and deployment verification remain NOT RUN / NOT VERIFIED.
 - Canonical roadmap v1.0.54: [S.S calibration and production rules](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
+
+
+### S.S rendering lifecycle pass (0.8.8)
+
+- Added adaptive draw cadence: standard devices render at up to 60 FPS during active play and 30 FPS while idle; low-power devices use a 30 FPS active / 20 FPS idle draw budget based on available hardware hints.
+- Cinematic dialogue now redraws only when its visible text or line state changes; the gameplay canvas and dialogue canvas remain separate.
+- The ambient cloud/bird layer respects the operating system's reduced-motion preference.
+- Police flash state is released when the escape objective completes, preventing a permanent high-frequency visual effect in the remaining scene.
+- Existing Canvas renderer, static background cache and single animation loop remain the only rendering path. Simulation callbacks still follow requestAnimationFrame; this pass throttles raster drawing, not the simulation tick.
+- V8 inline-script syntax validation and GitHub source read-back passed. Browser/device QA, frame-time profiling, memory profiling and live deployment verification remain NOT RUN / NOT VERIFIED.
+- Latest source commit: `d6743bff1e0b0dfd6c7ccb41d70056c999361de1`; `index.html` blob: `dcd7c456ea11a205de500dea6e9a8d322502d913`.
+- Canonical roadmap v1.0.55: [Strategic Operational Roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 - QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
