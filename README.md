@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.3 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.4 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -50,7 +50,13 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest visual and render-lifecycle pass (0.8.3)
+## Latest visual composition repair (0.8.4)
+
+- Removed the mixed Los Angeles / Tehran / Miami skyline: the story source does not establish a real-world city, so the background now uses one coherent fictional residential neighborhood without an unsupported landmark.
+- Rebuilt all five chapter backdrops as distinct, self-consistent spaces: residential street corner, converging alley, single family-shop frontage, enclosed neighborhood play lot, and winter masonry wall.
+- Removed the full-screen generic detail SVG from the shared chapter composite; its bench, bollards, drains and other props were being painted over unrelated scene architecture and creating visual contradictions. The existing background cache remains the sole static-scene cache.
+- Kept the Canvas renderer, actor drawing, input, missions, story beats, and asset loading model; no second rendering path or scene runtime was introduced.
+- Source and asset writes are recorded in the canonical roadmap. Browser screenshot review and device QA remain required before visual acceptance.
 
 - Added a reusable, original pixel-art neighborhood detail layer with street lamps, planted boxes, sidewalk drainage, street furniture, bollards and pavement details; it is baked into the existing static background cache once per scene.
 - Added viewport culling for character and bicycle drawing so off-canvas actors skip sprite, shadow and label work.
