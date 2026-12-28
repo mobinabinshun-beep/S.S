@@ -1,17 +1,17 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.5.0 · **Status:** Playable prototype / lifecycle-safe story transitions / cached pixel-art  
+**Build:** 0.6.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.36)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.37)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
-Open `index.html` in a modern desktop or mobile browser. No install, build tools, external assets, or network access are required.
+Open `index.html` in a modern desktop or mobile browser. No install, build tools, external runtime dependencies, or network access are required; the reusable SVG art ships in `assets/`.
 
 - **Move:** WASD or arrow keys
 - **Interact / action:** Space or E
@@ -32,12 +32,7 @@ Both experiences share the character's narrative continuity, but keep separate g
 
 ## Prototype episode
 
-This short vertical slice adapts the opening childhood-origin beats:
-1. Meet Mohammad and Kwame after the bicycle near-miss.
-2. Follow Kwame through the neighborhood and find a ball.
-3. Explore the alley and share snacks.
-4. Work together to recover the playground ball through a non-violent keep-away challenge.
-5. Finish with a small street-art wall activity and a team reflection.
+This six-chapter playable slice follows the childhood-origin sequence from the first bicycle encounter through the neighborhood-club invitation. Story beats are presented in short, click/keyboard-advanceable cutscenes between direct movement and interaction missions.
 
 The game treats the protagonists as very young children. The playable verbs emphasize movement, curiosity, cooperation, play, and evasion—not adult-style fighting. Later story beats involving training or more serious conflict are intentionally not represented as combat in this first build.
 
@@ -55,7 +50,7 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.5.0)
+## Latest polish pass (0.6.0)
 
 - Story transition timers now advance only inside the active game loop; pausing or hiding the page suspends them, preventing chapter changes while the player is away and avoiding background timer work.
 - Repositioned Ama into the actual family-shop frontage so the objective marker, character, and interaction target agree.
@@ -106,9 +101,9 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 
 ## Current S.S controls
 
-- Point & click: click a walkable street destination to move Mohammad.
-- Click the glowing story objective: walk to it and trigger the mission interaction on arrival.
+- Point & click: click a character or mission object directly to approach and interact; click walkable street space to move.
+- Story scenes: click the canvas or press E / Space to advance dialogue.
 - Keyboard: WASD / arrow keys, E / Space to interact, Shift to run, P to pause.
 - Touch controls remain available on supported mobile layouts.
 
-The current browser build includes six playable story chapters: meeting Kwame, finding the ball, visiting Ama’s family shop, the community playground, a winter wall scene, and a neighborhood-club invitation. It stops its animation loop while paused or when the page is hidden. Manual browser playtesting and N.U art approval remain pending; see the canonical roadmap for acceptance gates.
+The current build includes direct hit-testing for story subjects, a rotating beveled SVG direction pointer, distinct selection ground cues, contact shadows, and a cinematic dialogue layer. Local SVG assets add a connected neighborhood horizon with Milad Tower, a green STREET STARS graffiti mark, and the directional pointer. The six chapters now cover the first meeting, ball chase, family welcome, shop incident, street conflict and aid, winter graffiti/police chase, and club invitation. Manual browser/device QA, profiling, and owner art approval remain pending.
