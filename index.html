@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Playable Episode 0.1</title>
+<title>S.S — Street Stars | Playable Episode 0.2</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 .small{font-size:12px;color:#b9bdc2}.hide{display:none!important}</style></head>
 <body>
 <div id="wrap">
- <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
+ <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 8</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
  <div id="below"><span id="hint">Click a destination to walk there · Click a mission marker to interact.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
@@ -56,9 +56,10 @@ let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
 const scenes=[
  {name:'CHAPTER 01 · THE NEW NEIGHBOR',hint:'Click the glowing marker to meet Kwame.'},
  {name:'CHAPTER 02 · THE BALL',hint:'Find the ball, then play together.'},
- {name:'CHAPTER 03 · THE ALLEY',hint:'Explore the alley and share a snack.'},
+ {name:'CHAPTER 03 · AMA’S FAMILY SHOP',hint:'Visit Ama, share a snack, and look around.'},
  {name:'CHAPTER 04 · OUR PLAYGROUND',hint:'Work together. Get the ball back!'},
- {name:'CHAPTER 05 · OUR LITTLE CORNER',hint:'Make a street-art mark and finish the day.'}
+ {name:'CHAPTER 05 · WINTER WALL',hint:'Leave your mark, then head home together.'},
+ {name:'CHAPTER 06 · THE CLUB INVITATION',hint:'Find Ama and discover what comes next.'}
 ];
 function say(t){toast=t;toastT=230;$('hint').textContent=t}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
@@ -66,7 +67,7 @@ $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOU
 function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){cancelAnimationFrame(rafId);draw();}else if(started){last=performance.now();rafId=requestAnimationFrame(loop);}}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
-function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
+function addStar(){stars=Math.min(8,stars+1);$('score').textContent='STARS '+stars+' / 8';sfx(760,.16)}
 function next(n){clearSceneTimers();scene=n;bgCacheValid=false;moveTarget=null;autoInteract=false;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2)}
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
@@ -75,7 +76,8 @@ function objectivePoint(){
  if(scene===2&&collected.snack)return {x:490,y:250,label:'SNACK BREAK',kind:'place'};
  if(scene===3)return {x:820,y:360,label:'PLAY TOGETHER',kind:'object'};
  if(scene===4&&!collected.tag)return {x:730,y:270,label:'MAKE YOUR MARK',kind:'place'};
- if(scene===4&&collected.tag)return {x:470,y:420,label:'FINISH THE AFTERNOON',kind:'place'};
+ if(scene===4&&collected.tag)return {x:470,y:420,label:'HEAD HOME',kind:'place'};
+ if(scene===5)return {x:ama.x,y:ama.y-12,label:'VISIT THE CLUB',kind:'person'};
  return null;
 }
 function bindPointAndClick(){
@@ -105,10 +107,11 @@ function action(){
  if(scene===2&&collected.snack&&near(player,{x:490,y:250},85)){addStar();say('Snack break complete. The afternoon breeze feels good.');scheduleScene(()=>{if(scene===2)next(3)},1400);return}
  if(scene===3&&!collected.goal&&near(player,{x:820,y:360},100)){collected.goal=true;addStar();say('Teamwork! You got the ball back without giving up on each other.');scheduleScene(()=>{if(scene===3)next(4)},1500);return}
  if(scene===4&&!collected.tag&&near(player,{x:730,y:270},85)){collected.tag=true;addStar();say('A bright little star on the wall. Your corner, your mark.');return}
- if(scene===4&&collected.tag&&near(player,{x:470,y:420},90)){addStar();say('THE AFTERNOON IS YOURS. Friendship level: unlocked.');scheduleScene(()=>finish(),1300);return}
+ if(scene===4&&collected.tag&&near(player,{x:470,y:420},90)){say('A whistle echoes down the winter street. Kwame waves: “Come on, let’s get home together.”');scheduleScene(()=>{if(scene===4)next(5)},1800);return}
+ if(scene===5&&near(player,ama)){addStar();say('Ama: “There’s a neighborhood club starting soon. You should come with us.” A new chapter is waiting.');scheduleScene(()=>finish(),2200);return}
  say('Not quite close enough. Explore the street and look around.');
 }
-function finish(){clearSceneTimers();started=false;cancelAnimationFrame(rafId);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">END OF PLAYABLE EPISODE</div><h1>OUR<br>STREET.</h1><p>You met a new friend, explored the neighborhood, shared a snack, worked together, and left your mark.</p><p><b>That is the beginning of a Street Star.</b></p><p class="small">Team question: did exploring and playing add something beyond simply reading the story?</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
+function finish(){clearSceneTimers();started=false;cancelAnimationFrame(rafId);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">END OF PLAYABLE EPISODE</div><h1>OUR<br>STREET.</h1><p>You met Kwame, found the ball, visited Ama’s shop, brought your friends together, faced a winter-night consequence, and discovered a new club.</p><p><b>One neighborhood. Many years. A friendship that keeps growing.</b></p><p class="small">Team question: did exploring and playing add something beyond simply reading the story?</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')action();if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
@@ -202,6 +205,24 @@ function draw(){
  for(const x of [145,493,846]){rect(x,101,4,19,'#594a42');rect(x-5,115,14,5,'#6a5548');ctx.fillStyle='#ffe3a1';ctx.beginPath();ctx.arc(x+2,123,4,0,Math.PI*2);ctx.fill();}
  // trees
  for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
+ // Chapter-specific lighting and architecture are baked into the static scene cache.
+ if(scene===4){
+  const night=ctx.createLinearGradient(0,0,0,H);night.addColorStop(0,'rgba(22,35,62,.76)');night.addColorStop(1,'rgba(28,38,55,.52)');ctx.fillStyle=night;ctx.fillRect(0,0,W,H);
+  ctx.fillStyle='#f8e6b2';ctx.beginPath();ctx.arc(830,76,23,0,Math.PI*2);ctx.fill();
+  for(const [sx,sy] of [[90,65],[210,42],[365,86],[610,48],[740,120],[910,35]]){ctx.fillStyle='#fff0c8';ctx.fillRect(sx,sy,3,3)}
+  for(const lx of [145,493,846]){ctx.fillStyle='#ffd98b';ctx.beginPath();ctx.arc(lx+2,123,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0b0';ctx.beginPath();ctx.arc(lx+2,123,5,0,Math.PI*2);ctx.fill()}
+ }
+ if(scene===5){
+  rect(0,178,W,102,'#6d8b72');rect(0,278,W,8,'#d7c69e');
+  rect(575,92,300,188,'#b87955');rect(590,108,270,172,'#d9b17a');
+  ctx.fillStyle='#704e49';ctx.beginPath();ctx.moveTo(560,112);ctx.lineTo(725,35);ctx.lineTo(890,112);ctx.closePath();ctx.fill();
+  rect(625,151,66,82,'#52777a');rect(634,160,48,64,'#b5d5c7');rect(710,150,55,130,'#765047');rect(719,159,38,121,'#4e6d65');
+  rect(604,122,230,18,'#f1d99f');text('NEIGHBORHOOD CLUB',620,135,13,'#67473e','1000');
+  rect(80,330,800,150,'#71905d');rect(110,355,740,105,'#b8a879');rect(110,355,740,6,'#eee0b9');
+  for(let x=145;x<830;x+=110){rect(x,372,5,55,'#eee0b9');rect(x+5,372,36,5,'#eee0b9')}
+  for(const x of [115,475,900]){rect(x,196,10,88,'#77513d');ctx.fillStyle='#658657';ctx.beginPath();ctx.arc(x+5,185,34,0,Math.PI*2);ctx.fill()}
+  text('A PLACE TO PLAY · LEARN · GROW',275,500,14,'#fff0d4','900');
+ }
  // Finish the immutable scene layer once; dynamic actors and HUD stay on the live canvas.
  bgScene=scene;bgCacheValid=true;
  }
@@ -220,6 +241,7 @@ function draw(){
  }
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,'#e38b70','#536b82','#30232a','');}ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('GET THE BALL',755,400,12)}
  if(scene===4){rect(675,230,180,90,'#927b6a');text('YOUR WALL',710,255,15,'#f1e5c9');if(collected.tag){text('★',735,300,42,'#e9d15e')}person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
+ if(scene===5){person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  person(player.x,player.y,'#54718a','#4b5260','#171719','Mohammad',true,'#bd805c','slim',false);
  // Minimal ground shadow marker and a floating arrow; no dotted route or target rings.
@@ -227,7 +249,7 @@ function draw(){
  if(marker){const pulse=Math.sin(frame*.08)*.5+.5;ctx.save();ctx.fillStyle='rgba(25,31,34,'+(.22+pulse*.08)+')';ctx.beginPath();ctx.ellipse(marker.x,marker.y+12,15+pulse*2,4,0,0,Math.PI*2);ctx.fill();ctx.translate(marker.x,marker.y-25-Math.sin(frame*.09)*3);ctx.fillStyle='#f3e7ad';ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(-7,-1);ctx.lineTo(-2,-1);ctx.lineTo(-2,-13);ctx.lineTo(2,-13);ctx.lineTo(2,-1);ctx.lineTo(7,-1);ctx.closePath();ctx.fill();ctx.fillStyle='#5e7042';ctx.fillRect(-1,-10,2,12);ctx.restore();}
  if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  // top HUD and objective strip
- ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','TAKE A BREATHER','PLAY TOGETHER','MAKE YOUR MARK'][scene],32,43,14,'#e2f17a');text(['A new friend is waiting','The ball is around here','Find Ama and the snack','Get close to the ball','Find the mural'][scene],32,62,11,'#f7edda','600');
+ ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','VISIT AMA','PLAY TOGETHER','MAKE YOUR MARK','THE CLUB INVITATION'][scene],32,43,14,'#e2f17a');text(['A new friend is waiting','The ball is around here','A family shop on the corner','Get close to the ball','A winter evening with friends','A new place to grow'][scene],32,62,11,'#f7edda','600');
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H);fade=Math.max(0,fade-.035)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
