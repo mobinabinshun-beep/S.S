@@ -172,3 +172,11 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Source syntax check passed. The hosted Pages URL could not be independently opened by the available browser checker during this pass; deployment visibility and real-device screenshots remain pending.
 
 - Final scene continuity pass: the three green-shirt cyclists are now visibly waiting together on the Grove Street front steps during the help sequence.
+
+
+### Render/update separation follow-up
+
+- Moved spray-particle simulation out of the draw function into the existing main-loop update step. Extra redraws and paused/manual draws no longer advance particle lifetime.
+- Particle motion and lifetime now scale with frame delta; scene-local spray effects are cleared when leaving the graffiti scene.
+- Kept the single Canvas renderer, existing caches, and one RAF loop. V8 syntax check passed; real-device profiling and visual verification remain pending.
+- Source commit: 0c0e956e3ef8d72ce3ddbb26460dc0328bee70a1.
