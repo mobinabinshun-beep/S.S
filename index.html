@@ -142,7 +142,7 @@ window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 // Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
-window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();});
+window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}releaseAudio();});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();if(cutscene)advanceCutscene();else action()});
