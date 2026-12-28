@@ -51,13 +51,13 @@ Please evaluate:
 
 ## Run locally
 
-Double-click `index.html`, or serve the repository with any static file server. To share with the team, enable GitHub Pages for this repository using the `main` branch and root folder, then share the Pages URL once GitHub publishes it.
+Double-click `index.html`, or serve the repository with any static file server. **Online play (GitHub Pages):** NUGS has confirmed that the project Pages site is active. Try [S.S online](https://mobinabinshun-beep.github.io/S.S/). If the page does not load, check the repository's Settings → Pages for the published URL and deployment status; this chat has not independently verified the live deployment.
 
 ## Credits and source
 
 Story basis: [S.S 1 C *** — STREET STARS: Childhood Origins](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
 
-Owner-provided direction in this project conversation: Mehraban authorizes the episode to be adapted under repository rules, with NUGS accompanying the process, provided the result remains story-faithful and offers an engaging experience beyond simply retelling the story.
+Owner-provided direction in this project conversation: **Mehraban (Binam Binshun)** authorizes the episode to be adapted under repository rules, with NUGS accompanying the process, provided the result remains story-faithful and offers an engaging experience beyond simply retelling the story.
 
 ## Next production gates
 
