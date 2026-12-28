@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.8 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.9 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -224,7 +224,7 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 
 - Added the measurable definition of 100% acceptance, phase gates from baseline through release, story traceability for ages 3/4/5/6, technical/art/product acceptance criteria, prioritized backlog, and the mandatory one-change-at-a-time verification cycle.
 - This is an execution roadmap, not a claim that the game is complete. Browser/device QA, visual approval, performance profiling, full playthrough and live deployment remain unverified until evidence is recorded.
-- Canonical plan: [Strategic Operational Roadmap v1.0.55](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Canonical plan: [Strategic Operational Roadmap v1.0.56](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 
 
 ### S.S cinematic, cast and graffiti pass (0.8.7)
@@ -249,4 +249,16 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - V8 inline-script syntax validation and GitHub source read-back passed. Browser/device QA, frame-time profiling, memory profiling and live deployment verification remain NOT RUN / NOT VERIFIED.
 - Latest source commit: `d6743bff1e0b0dfd6c7ccb41d70056c999361de1`; `index.html` blob: `dcd7c456ea11a205de500dea6e9a8d322502d913`.
 - Canonical roadmap v1.0.55: [Strategic Operational Roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
+
+
+### S.S playable neighborhood chase (0.8.9)
+
+- The ball sequence now transitions into an actual player-controlled escape mission instead of describing the chase only in dialogue.
+- Three pursuers follow Mohammad through the alley/garden route; the player must reach the marked exit at the right side of the scene to complete the sequence.
+- Escape completion triggers the sunset/home transition and then the existing family-home chapter.
+- The chase reuses the existing scene, actors, point-and-click movement, keyboard/touch controls and renderer; no parallel mission system was introduced.
+- V8 inline-script syntax validation passed. Chase balance, collision/fail states, visual review, browser/mobile QA and performance profiling remain NOT RUN / NOT VERIFIED.
+- Latest source commit: `80e842f233b40b4fbc5e6ba9a0fcc67ad0181585`; `index.html` blob: `cbe8f5ecbfd340213b584c82baf0122444fee8b9`.
+- Canonical roadmap v1.0.56: [Strategic Operational Roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 - QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
