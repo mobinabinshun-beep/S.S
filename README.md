@@ -56,7 +56,7 @@ No third-party game assets, logos, music, or franchise-specific designs are used
 - Made visible people and key objects clickable, with walk-to interaction and non-blocking free-roam movement.
 - Added neighborhood children to the alley scene and person/object inspection interactions.
 - Removed the unsupported neighborhood-club chapter; the playable childhood slice ends at the canonical winter wall scene.
-- Replaced the wall lettering with original green G.S graffiti art and added green face-covering bandanas to the three riders.
+- Replaced the wall lettering with original green G.S graffiti art, baked into the static scene cache, and added green face-covering bandanas to the three riders.
 - Kept the existing click-to-walk, keyboard/touch controls, background cache and pixel-art sprite cache.
 - Added two cached pixel-art gait poses so Mohammad visibly walks when moving.
 - The three cyclists leave Kwame during the opening cutscene and reset correctly on replay.
