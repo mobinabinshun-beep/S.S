@@ -31,7 +31,7 @@ The game treats the protagonists as very young children. The playable verbs emph
 - Player agency in exploring the neighborhood.
 - A small skill loop: movement, interaction, timing, and cooperation.
 - A readable beginning, middle, and ending.
-- An original street-culture visual language built from procedural shapes and lettering.
+- An original street-culture visual language built from procedural shapes and lettering.\n- A cached static-world render layer: architecture, streets, trees, and mural scenery are painted once to an offscreen canvas and composited each frame.\n- Scene-specific drawing remains isolated so inactive scene actors and props are not submitted to the renderer.\n- The animation loop clamps large frame deltas and skips simulation/render work while the document is hidden.
 - A playable test for the team to evaluate before committing to a larger production.
 
 ## Scope and limitations
