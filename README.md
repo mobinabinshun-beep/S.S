@@ -170,3 +170,5 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Replaced the generic fenced-lot background in the help sequence with a residential alley and the Grove Street front steps where the three green-shirt friends gather.
 - Added alternating red/blue police-light sweeps after the third player-placed graffiti mark.
 - Source syntax check passed. The hosted Pages URL could not be independently opened by the available browser checker during this pass; deployment visibility and real-device screenshots remain pending.
+
+- Final scene continuity pass: the three green-shirt cyclists are now visibly waiting together on the Grove Street front steps during the help sequence.
