@@ -39,7 +39,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <div class="kicker">N.U · INTERACTIVE STORY PROTOTYPE</div><h1>STREET<br>STARS</h1>
  <p><b>One neighborhood. One new friend. A thousand little adventures.</b></p>
  <p>It is a hot summer afternoon. Three-year-old Mohammad has just tumbled into the path of a bicycle. Kwame stops. The neighborhood is waiting.</p>
- <p class="small">A five-chapter playable story slice adapting S.S: Childhood Origins from the first meeting through the winter G.S wall-painting scene.</p>
+ <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, TNS, the green crew, the wall-painting night and club registration.</p>
  <button class="btn" id="start">START THE AFTERNOON →</button>
  <p class="small">Click a person or object directly to approach and interact. Click the street to move. Advance story scenes with click, E or Space. WASD / arrows and touch controls remain available.</p>
  </div></div>
@@ -71,7 +71,7 @@ function next(n){clearSceneTimers();scene=n;bgCacheValid=false;moveTarget=null;a
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
- if(scene===2&&!collected.snack)return {x:430,y:298,label:'VISIT TNS / AMA',kind:'person'};
+ if(scene===2&&!collected.snack)return {x:545,y:298,label:'VISIT AUNTIE AT TNS',kind:'person'};
  if(scene===2&&collected.snack)return {x:490,y:250,label:'SNACK BREAK',kind:'place'};
  if(scene===3)return {x:820,y:360,label:'CALL THE FRIENDS',kind:'object'};
  if(scene===4&&!collected.tag)return {x:480,y:200,label:'PAINT THE G.S WALL',kind:'place'};
@@ -135,7 +135,7 @@ function action(){
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();say('Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”');scheduleScene(()=>{if(scene===0)next(1)},1500);return}
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();say('You found the ball. Kwame grins: “Wanna play?”');scheduleScene(()=>{if(scene===1)next(2)},1400);return}
- if(scene===2&&!collected.snack&&near(player,{x:430,y:310})){collected.snack=true;addStar();say('Ama: “Welcome to the neighborhood. Keep Kwame out of trouble.”');beginCutscene(['Ama catches Kwame slipping a pack into his shorts.','Ama: “Pay for it, or I’ll call the police!”','Kwame grabs Mohammad’s hand: “Run!”','In the quiet alley they share snacks and soda. Mohammad asks why he steals.'],()=>{if(scene===2)next(3)});return}
+ if(scene===2&&!collected.snack&&near(player,{x:545,y:310})){collected.snack=true;addStar();say('Auntie: “Welcome to TNS. Keep Kwame out of trouble.”');beginCutscene(['Auntie catches Kwame slipping a pack into his shorts.','Ama: “Pay for it, or I’ll call the police!”','Kwame grabs Mohammad’s hand: “Run!”','In the quiet alley they share snacks and soda. Mohammad asks why he steals.'],()=>{if(scene===2)next(3)});return}
  if(scene===3&&!collected.goal&&near(player,{x:820,y:360},100)){collected.goal=true;addStar();say('The alley conflict turns into a call for help.');beginCutscene(['The upper-street kids surround Mohammad and Kwame.','Kwame protects Mohammad and is hurt in the struggle.','Kwame: “Run and get the others!” Mohammad sprints to the house.','The cyclists return together. The attackers let Kwame go.','Mohammad buys bandages, gauze and water. Ama cleans and wraps Kwame’s injuries.','Ama: “You need a hospital. Take him there.”'],()=>{if(scene===3)next(4)});return}
  if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){collected.tag=true;graffitiMode=true;addStar();beginCutscene(['The green-shirt friends each choose a separate place on the clean villa wall.','They pull their green bandanas over their faces and shake the spray cans.','A fine green mist settles on the plaster as bold lettering appears.','Mohammad watches their hands and learns how to control the spray.','Now choose where Mohammad will leave his own mark: click the wall three times.'],()=>say('SPRAY MODE · Click three different spots on the clean wall.'));return}
  if(selectedTarget?.person){say('You greet '+selectedTarget.name+'.');sfx(520,.08);selectedTarget=null;return}
@@ -271,7 +271,7 @@ function draw(){
   rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')
  }
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Lower-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
- if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true);
+ if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.translate(mark.x,mark.y);ctx.scale(mark.scale,mark.scale);ctx.font='1000 36px system-ui';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#174d32';ctx.strokeText('G.S',-32,0);ctx.fillStyle='#38a957';ctx.fillText('G.S',-32,0);ctx.fillStyle='#a5ed8b';ctx.fillRect(-28,-26,5,4);ctx.fillRect(20,-19,4,4);ctx.restore();}
    for(let i=sprayFx.length-1;i>=0;i--){const p=sprayFx[i];ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life<=0)sprayFx.splice(i,1);}
   }
@@ -288,7 +288,7 @@ function draw(){
  if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  if(cutscene){ctx.fillStyle='rgba(12,18,26,.9)';ctx.beginPath();ctx.roundRect(38,385,884,126,18);ctx.fill();ctx.strokeStyle='#d9ef9a';ctx.lineWidth=2;ctx.stroke();ctx.fillStyle='#d8ef93';ctx.font='900 12px system-ui';ctx.fillText('STREET STARS · STORY',62,413);ctx.fillStyle='#fff4dc';ctx.font='700 18px system-ui';ctx.fillText(cutscene.lines[cutscene.index]||'',62,451,820);ctx.fillStyle='#b9c9b0';ctx.font='600 11px system-ui';ctx.fillText('CLICK / SPACE / E · CONTINUE  '+(cutscene.index+1)+'/'+cutscene.lines.length,62,490);}
  // top HUD and objective strip
- ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','PLAY TOGETHER','VISIT TNS','HELP KWAME','PAINT THE WALL'][scene],32,43,14,'#e2f17a');text(['A bicycle accident begins a friendship','A ball, a chase and a new neighborhood','Auntie owns TNS · Ama is her daughter','Bring friends and first-aid supplies','Learn the spray technique · '+graffitiMarks.length+'/3'][scene],32,62,11,'#f7edda','600');
+ ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','PLAY TOGETHER','VISIT TNS','HELP KWAME','PAINT THE WALL'][scene],32,43,14,'#e2f17a');text(['SUMMER · AFTERNOON','SUMMER · LATE AFTERNOON','SUNSET → NEXT MORNING','DAYTIME · ALLEY & STREET','WINTER · NIGHT'][scene],32,62,11,'#f7edda','600');
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H);fade=Math.max(0,fade-.035)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
