@@ -16,6 +16,16 @@ Open `index.html` in a modern desktop or mobile browser. No install, build tools
 - **Sound:** M or the on-screen sound toggle
 - **Touch:** on-screen directional and action buttons
 
+## M-S.S — separate adult-Mohammad game
+
+The adult-Mohammad arcade beat-'em-up now lives in its own product folder in this same repository. It is not mixed into the childhood S.S prototype above.
+
+- **Play M-S.S:** [M-S.S browser prototype](./m-ss/)
+- **Product details and controls:** [m-ss/README.md](./m-ss/README.md)
+- **Product ID:** `NUGS-GAME-MSS-001`
+
+Both experiences share the character's narrative continuity, but keep separate game loops, art direction, age portrayal, and executable entry points. The M-S.S character art is currently provisional and awaits owner review.
+
 ## Prototype episode
 
 This short vertical slice adapts the opening childhood-origin beats:
