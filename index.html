@@ -8,7 +8,7 @@
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
 #top{width:min(100%,1120px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.08em}
-.brand{font-weight:1000;letter-spacing:.19em;color:var(--lime);font-size:15px;text-shadow:0 0 24px #d8f36a44}
+.product-link{color:#d8e9ff;text-decoration:none;border:1px solid #ffffff24;background:#ffffff0b;padding:8px 11px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;white-space:nowrap}.product-link:hover{background:#ffffff1a;color:#e4f477}.brand{font-weight:1000;letter-spacing:.19em;color:var(--lime);font-size:15px;text-shadow:0 0 24px #d8f36a44}
 #chapter,#score{padding:9px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;backdrop-filter:blur(12px)}#score{color:#f7e7a4;font-weight:900}.sound{border:1px solid #ffffff24;background:#ffffff0b;color:#e8e1d3;border-radius:999px;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}.sound:hover{background:#ffffff18}
 #game{width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e;display:block;touch-action:none}
 #below{width:min(100%,1120px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}#hint{color:var(--ink);font-weight:750;letter-spacing:.01em}
@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 .small{font-size:12px;color:#b9bdc2}.hide{display:none!important}</style></head>
 <body>
 <div id="wrap">
- <div id="top"><div class="brand">S.S / STREET STARS</div><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
+ <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
  <div id="below"><span id="hint">Find Kwame. Press E near people and objects.</span><span>WASD / ARROWS · SPACE / E · SHIFT · P</span></div>
 </div>
