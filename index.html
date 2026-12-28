@@ -79,13 +79,13 @@ function objectivePoint(){
  if(scene===2&&!collected.snack)return {x:430,y:298,label:'VISIT AMA',kind:'person'};
  if(scene===2&&collected.snack)return {x:490,y:250,label:'SNACK BREAK',kind:'place'};
  if(scene===3)return {x:820,y:360,label:'CALL THE FRIENDS',kind:'object'};
- if(scene===4&&!collected.tag)return {x:730,y:270,label:'PAINT THE GREEN WALL',kind:'place'};
+ if(scene===4&&!collected.tag)return {x:480,y:200,label:'PAINT THE GREEN WALL',kind:'place'};
  if(scene===4&&collected.tag)return {x:470,y:420,label:'HEAD HOME',kind:'place'};
  if(scene===5)return {x:ama.x,y:ama.y-12,label:'VISIT THE CLUB',kind:'person'};
  return null;
 }
 let selectedTarget=null;
-function interactiveTargets(){const list=[];if(scene===0)list.push({x:kwame.x,y:kwame.y-12,radius:54,label:'Kwame'});if(scene===1)list.push({x:ball.x,y:ball.y,radius:42,label:'Ball'});if(scene===2)list.push({x:430,y:310,radius:58,label:'Ama'});if(scene===3)list.push({x:820,y:360,radius:52,label:'The ball'});if(scene===4)list.push({x:730,y:270,radius:70,label:'Graffiti wall'});if(scene===5)list.push({x:ama.x,y:ama.y-12,radius:58,label:'Ama'});return list;}
+function interactiveTargets(){const list=[];if(scene===0)list.push({x:kwame.x,y:kwame.y-12,radius:54,label:'Kwame'});if(scene===1)list.push({x:ball.x,y:ball.y,radius:42,label:'Ball'});if(scene===2)list.push({x:430,y:310,radius:58,label:'Ama'});if(scene===3)list.push({x:820,y:360,radius:52,label:'The ball'});if(scene===4)list.push({x:480,y:200,radius:82,label:'Graffiti wall'});if(scene===5)list.push({x:ama.x,y:ama.y-12,radius:58,label:'Ama'});return list;}
 function bindPointAndClick(){
  c.style.cursor='crosshair';
  c.addEventListener('pointerdown',e=>{
@@ -111,7 +111,7 @@ function action(){
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();say('You found the ball. Kwame grins: “Wanna play?”');scheduleScene(()=>{if(scene===1)next(2)},1400);return}
  if(scene===2&&!collected.snack&&near(player,{x:430,y:310})){collected.snack=true;addStar();say('Ama: “Welcome to the neighborhood. Keep Kwame out of trouble.”');beginCutscene(['Ama catches Kwame slipping a pack into his shorts.','Ama: “Pay for it, or I’ll call the police!”','Kwame grabs Mohammad’s hand: “Run!”','In the quiet alley they share snacks and soda. Mohammad asks why he steals.'],()=>{if(scene===2)next(3)});return}
  if(scene===3&&!collected.goal&&near(player,{x:820,y:360},100)){collected.goal=true;addStar();say('The alley conflict turns into a call for help.');beginCutscene(['The upper-street kids surround Mohammad and Kwame.','Kwame protects Mohammad and is hurt in the struggle.','Kwame: “Run and get the others!” Mohammad sprints to the house.','The cyclists return together. The attackers let Kwame go.','Mohammad buys bandages, gauze and water. Ama cleans and wraps Kwame’s injuries.','Ama: “You need a hospital. Take him there.”'],()=>{if(scene===3)next(4)});return}
- if(scene===4&&!collected.tag&&near(player,{x:730,y:270},85)){collected.tag=true;addStar();say('Green bandanas up — the crew paints STREET STARS. Police sirens in the distance!');beginCutscene(['Winter night. Kwame hands out green bandanas and opens a bag of spray cans.','The friends paint a large green STREET STARS mark across the wall.','A police siren cuts through the quiet street. The crew scatters through the alleys.','The next day, everyone laughs about the night; even the old rival accepts Mohammad.'],()=>{if(scene===4)next(5)});return}
+ if(scene===4&&!collected.tag&&near(player,{x:480,y:200},90)){collected.tag=true;addStar();say('Green bandanas up — the crew paints STREET STARS. Police sirens in the distance!');beginCutscene(['Winter night. Kwame hands out green bandanas and opens a bag of spray cans.','The friends paint a large green STREET STARS mark across the wall.','A police siren cuts through the quiet street. The crew scatters through the alleys.','The next day, everyone laughs about the night; even the old rival accepts Mohammad.'],()=>{if(scene===4)next(5)});return}
  if(scene===5&&near(player,ama)){addStar();say('The family points the boys toward a neighborhood club.');beginCutscene(chapterCutscenes[6],()=>finish());return}
  say('Not quite close enough. Explore the street and look around.');
 }
@@ -271,7 +271,7 @@ function draw(){
   rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')
  }
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,'#e38b70','#536b82','#30232a','');}groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
- if(scene===4){rect(675,230,180,90,'#927b6a');text('YOUR WALL',710,255,15,'#f1e5c9');if(graffitiArt.complete&&graffitiArt.naturalWidth)ctx.drawImage(graffitiArt,665,252,205,52);else if(collected.tag)text('STREET STARS',682,290,18,'#70e17b');cyclist(340,355,'#4e9a48','');cyclist(430,390,'#68ad50','');cyclist(520,345,'#438a45','');person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
+ if(scene===4){if(graffitiArt.complete&&graffitiArt.naturalWidth)ctx.drawImage(graffitiArt,270,145,420,106);else text('STREET STARS',390,205,24,'#70e17b');cyclist(340,355,'#4e9a48','');cyclist(430,390,'#68ad50','');cyclist(520,345,'#438a45','');person(kwame.x+70,kwame.y,'#3e9150','#4b5260','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
  if(scene===5){person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
