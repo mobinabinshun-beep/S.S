@@ -7,7 +7,7 @@ A self-contained browser game prototype for the N.U team to experience the core 
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.5)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.6)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -89,3 +89,12 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 3. NUGS technical/art review.
 4. Agree the next vertical slice based on evidence from this build.
 5. Only then scope the full campaign, production team, engine, schedule, and budget.
+
+## Current S.S controls
+
+- Point & click: click a walkable street destination to move Mohammad.
+- Click the glowing story objective: walk to it and trigger the mission interaction on arrival.
+- Keyboard: WASD / arrow keys, E / Space to interact, Shift to run, P to pause.
+- Touch controls remain available on supported mobile layouts.
+
+The current browser build includes the first neighborhood-map detailing pass and stops its animation loop while paused or when the page is hidden. Manual browser playtesting and N.U art approval remain pending; see the canonical roadmap for acceptance gates.
