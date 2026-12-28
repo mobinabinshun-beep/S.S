@@ -1,13 +1,13 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.1 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.40)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.41)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -50,9 +50,17 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.8.0)
+## Latest polish pass (0.8.1)
 
-- Removed the airborne-looking intro pose; Mohammad stays grounded and walks through the street instead of flying.
+- Increased Mohammad's relative sprite scale and added gradual age progression across the story chapters.
+- Anchored the bottom of Mohammad's sprite to the ground baseline so his feet and contact shadow align; removed the visible floating gap while walking and idling.
+- Renamed the family shop to **The Neighborhood Store (TNS)** in the storefront and mission objective.
+- Gave the lower-street / lower-alley children a distinct fictional streetwear identity using a coordinated palette, caps, bandanas, loose clothing, and small accessories.
+- Preserved the existing Canvas loop, cached sprite poses, static background cache, point-and-click navigation, keyboard and touch controls.
+- JavaScript V8 compile-only and static read-back checks passed; browser/device QA, visual owner review, and performance profiling remain pending.
+
+## Previous polish pass (0.8.0)
+
 - Made visible people and key objects clickable, with walk-to interaction and non-blocking free-roam movement.
 - Added neighborhood children to the alley scene and person/object inspection interactions.
 - Removed the unsupported neighborhood-club chapter; the playable childhood slice ends at the canonical winter wall scene.
@@ -118,4 +126,4 @@ Owner-provided direction in this project conversation: **Mehraban (Binam Binshun
 - Keyboard: WASD / arrow keys, E / Space to interact, Shift to run, P to pause.
 - Touch controls remain available on supported mobile layouts.
 
-The current build includes direct hit-testing for story subjects, subtle V-shaped ground movement cues, mission-object ground shadows, distinct selection cues, contact shadows, and a cinematic dialogue layer. Local SVG assets add a connected neighborhood horizon with Milad Tower, a green STREET STARS graffiti mark, and cached pixel-art walking poses. The six chapters now cover the first meeting, ball chase, family welcome, shop incident, street conflict and aid, winter graffiti/police chase, and club invitation. Manual browser/device QA, profiling, and owner art approval remain pending.
+The current five-chapter build includes direct hit-testing for story subjects, ground-aligned pixel-art characters, contact shadows, mission-object cues, cached walking poses, and a cinematic dialogue layer. The family shop is named The Neighborhood Store (TNS); the lower-street children have a distinct fictional streetwear palette and silhouette. Manual browser/device QA, profiling, and owner visual approval remain pending.
