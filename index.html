@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.8.2</title>
+<title>S.S — Street Stars | Story Build 0.8.3</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -62,7 +62,8 @@ const scenes=[{name:'CHAPTER 01 · THE NEW NEIGHBOR',hint:'Click a person or the
 function say(t){toast=t;toastT=230;$('hint').textContent=t}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)sfx(540,.1)};
-function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){cancelAnimationFrame(rafId);draw();}else if(started){last=performance.now();rafId=requestAnimationFrame(loop);}}
+function releaseAudio(){if(audioCtx){const active=audioCtx;audioCtx=null;try{active.close();}catch(e){}}}
+function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();draw();}else if(started){last=performance.now();rafId=requestAnimationFrame(loop);}}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
@@ -140,6 +141,8 @@ function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
+// Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
+window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();if(cutscene)advanceCutscene();else action()});
@@ -149,9 +152,9 @@ function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(14,22,28,'+alpha+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}
 const spriteCache=new Map();
-const horizonArt=new Image(),graffitiArt=new Image();
-[horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
-horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';
+const horizonArt=new Image(),graffitiArt=new Image(),detailArt=new Image();
+[horizonArt,graffitiArt,detailArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
+horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';detailArt.src='./assets/ss-neighborhood-detail-layer.svg';
 function makePixelSprite(shirt,shorts,hair,skin,build,curl,gait=0){
  const key=[shirt,shorts,hair,skin,build,curl,gait].join('|');if(spriteCache.has(key))return spriteCache.get(key);
  const sc=document.createElement('canvas');sc.width=24;sc.height=36;const p=sc.getContext('2d');p.imageSmoothingEnabled=false;
@@ -179,6 +182,8 @@ function makePixelSprite(shirt,shorts,hair,skin,build,curl,gait=0){
  spriteCache.set(key,sc);return sc;
 }
 function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false,masked=false){
+ // Skip all sprite, shadow and label work for actors outside the active canvas viewport.
+ if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
  const moving=isPlayer&&(!!moveTarget||held('arrowright')||held('arrowleft')||held('arrowup')||held('arrowdown')||held('w')||held('a')||held('s')||held('d'));
  const gait=moving?(Math.floor(walkCycle/3)%2+1):0,bob=moving?Math.abs(Math.sin(walkCycle*.52))*1.4:Math.sin(frame*.12+x*.017)*.45;
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait);
@@ -192,7 +197,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(label&&label.indexOf('Lower-street')===0)text('LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function cyclist(x,y,shirt='#65a84d',label='',masked=false){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f','slim',true,masked)}
-function bike(x,y){groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
+function bike(x,y){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
 function draw(){
  if(!bgCacheValid||bgScene!==scene){
   ctx=bgCtx;
@@ -259,6 +264,8 @@ function draw(){
  for(const x of [145,493,846]){rect(x,101,4,19,'#594a42');rect(x-5,115,14,5,'#6a5548');ctx.fillStyle='#ffe3a1';ctx.beginPath();ctx.arc(x+2,123,4,0,Math.PI*2);ctx.fill();}
  // trees
  for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
+ // Reusable pixel-art street furniture and ground details are rasterized once into this scene cache.
+ if(detailArt.complete&&detailArt.naturalWidth)ctx.drawImage(detailArt,0,0,W,H);
  // Chapter-specific lighting and architecture are baked into the static scene cache.
  if(scene===4){
   const night=ctx.createLinearGradient(0,0,0,H);night.addColorStop(0,'rgba(22,35,62,.76)');night.addColorStop(1,'rgba(28,38,55,.52)');ctx.fillStyle=night;ctx.fillRect(0,0,W,H);
