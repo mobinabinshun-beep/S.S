@@ -120,20 +120,21 @@ $('start').onclick=()=>{$('overlay').classList.add('hide');started=true;last=per
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
-function person(x,y,shirt,shorts,hair,label,isPlayer=false){
- ctx.save();const bob=Math.sin(frame*.12+x*.017)*1.15;ctx.translate(x,y+bob);
- ctx.fillStyle='#22252b45';ctx.beginPath();ctx.ellipse(0,16,19,7,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#f1d9b6';ctx.fillRect(-10,13,9,4);ctx.fillRect(2,13,9,4);
- ctx.fillStyle=shorts;ctx.fillRect(-9,5,8,10);ctx.fillRect(2,5,8,10);
- ctx.strokeStyle='#8b563e';ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-5);ctx.lineTo(-14,5+Math.sin(frame*.1)*1.5);ctx.moveTo(9,-5);ctx.lineTo(14,5-Math.sin(frame*.1)*1.5);ctx.stroke();
- ctx.fillStyle=shirt;ctx.beginPath();ctx.roundRect(-11,-11,22,20,5);ctx.fill();ctx.fillStyle='#ffffff55';ctx.fillRect(-7,-8,3,11);
- ctx.fillStyle='#f0c39b';ctx.beginPath();ctx.arc(0,-22,11,0,Math.PI*2);ctx.fill();
- ctx.fillStyle=hair;ctx.beginPath();ctx.arc(0,-26,11,Math.PI,Math.PI*2);ctx.lineTo(11,-22);ctx.quadraticCurveTo(6,-26,2,-23);ctx.quadraticCurveTo(-3,-28,-8,-22);ctx.closePath();ctx.fill();
- ctx.fillStyle='#24232b';ctx.beginPath();ctx.arc(4,-22,1.35,0,7);ctx.fill();
- ctx.strokeStyle='#9e6049';ctx.lineWidth=1.2;ctx.beginPath();ctx.arc(3,-17,3,.2,1.8);ctx.stroke();
- if(isPlayer){ctx.strokeStyle='#e7f47c';ctx.lineWidth=2;ctx.beginPath();ctx.ellipse(0,-17,17,28,0,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e7f47c';ctx.beginPath();ctx.arc(0,-51,3,0,7);ctx.fill()}
- ctx.restore();if(label)text(label,x-24,y+34,11,'#29252a','900');
+function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false){
+ ctx.save();const bob=Math.sin(frame*.12+x*.017)*1.05;ctx.translate(Math.round(x),Math.round(y+bob));
+ // Ground contact shadow; no outline around character sprites.
+ ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(0,15,build==='stout'?22:18,5,0,0,Math.PI*2);ctx.fill();
+ ctx.fillStyle='#342d2a';ctx.fillRect(-9,11,7,5);ctx.fillRect(3,11,7,5);
+ ctx.fillStyle=shorts;ctx.fillRect(-9,3,8,10);ctx.fillRect(2,3,8,10);
+ ctx.strokeStyle=skin;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-6);ctx.lineTo(-13,4+Math.sin(frame*.1)*1.2);ctx.moveTo(9,-6);ctx.lineTo(13,4-Math.sin(frame*.1)*1.2);ctx.stroke();
+ ctx.fillStyle=shirt;ctx.beginPath();if(build==='stout')ctx.roundRect(-14,-13,28,21,7);else ctx.roundRect(-11,-12,22,21,5);ctx.fill();ctx.fillStyle='#ffffff35';ctx.fillRect(-7,-9,3,11);
+ ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-23,10.5,0,Math.PI*2);ctx.fill();ctx.fillStyle=hair;
+ if(curl){for(let a=0;a<Math.PI*2;a+=.62){ctx.beginPath();ctx.arc(Math.cos(a)*10,-27+Math.sin(a)*8,4.2,0,Math.PI*2);ctx.fill()}ctx.beginPath();ctx.arc(0,-27,10,Math.PI,Math.PI*2);ctx.fill()}
+ else{ctx.beginPath();ctx.arc(0,-27,10.5,Math.PI,Math.PI*2);ctx.lineTo(10,-22);ctx.quadraticCurveTo(5,-27,1,-24);ctx.quadraticCurveTo(-4,-29,-8,-22);ctx.closePath();ctx.fill()}
+ ctx.fillStyle='#201c1b';ctx.fillRect(-4,-23,2,2);ctx.fillRect(4,-23,2,2);ctx.strokeStyle='#6b3f32';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,-17);ctx.quadraticCurveTo(1,-15,4,-17);ctx.stroke();
+ ctx.restore();if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
+function cyclist(x,y,shirt='#65a84d',label=''){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f','slim',true)}
 function bike(x,y){ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
 function draw(){
  ctx.clearRect(0,0,W,H);
@@ -178,6 +179,12 @@ function draw(){
  for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#c5b7a3');
  for(let i=0;i<20;i++)rect(i*49,274,43,4,i%2?'#b49c7c':'#f1dfbf');
  for(const [fx,fy] of [[115,265],[540,267],[910,268]]){ctx.fillStyle='#6c8c58';ctx.fillRect(fx,fy-12,3,13);ctx.fillStyle='#f2d47c';ctx.beginPath();ctx.arc(fx+1,fy-13,4,0,7);ctx.fill()}
+ // Chapter-specific place dressing: corner, residential lane, family shop, playground, mural.
+ if(scene===0){rect(18,292,190,92,'#777e78');rect(18,292,190,7,'#eee0c7');for(let i=0;i<5;i++)rect(35+i*34,316,18,42,'#e9e1c9');text('STREET CORNER',42,407,12,'#f7e9c9')}
+ if(scene===1){rect(0,285,W,215,'#777d70');for(let x=45;x<940;x+=110){rect(x,300,72,5,'#b9b19a');rect(x+8,309,56,2,'#d5c9ad')}rect(365,290,230,130,'#a2a27a');text('NEIGHBORHOOD LANE',385,440,13,'#f8e9c9')}
+ if(scene===2){rect(330,120,190,165,'#9b6148');rect(343,140,164,92,'#d7b17a');rect(343,140,164,15,'#f0d7a4');for(let x=343;x<507;x+=20)rect(x,140,10,15,'#c36e55');rect(354,164,54,60,'#597b78');rect(421,164,75,60,'#765043');text('AMA’S FAMILY SHOP',350,255,11,'#fff0cf')}
+ if(scene===3){rect(0,292,W,208,'#8da36b');rect(65,320,830,150,'#b4a77d');rect(65,320,830,8,'#e8d9b5');for(let x=130;x<860;x+=150){ctx.fillStyle='#d9c99b';ctx.beginPath();ctx.arc(x,350,18,0,Math.PI*2);ctx.fill()}text('COMMUNITY PLAYGROUND',340,490,14,'#fff0d4')}
+ if(scene===4){rect(0,140,W,115,'#a78d72');rect(0,255,W,6,'#6c594d');rect(0,261,W,30,'#d4bd96');for(let x=35;x<930;x+=95){rect(x,160,72,78,'#bda58a');rect(x+5,166,62,66,'#c6ad90')}text('COMMUNITY ART WALL',340,220,15,'#fff0d4')}
  // wall, graffiti
  rect(0,145,W,64,'#b9a58b');rect(0,202,W,6,'#806c60');
  text('STREET',42,187,27,'#f4dfb9','1000');text('STARS',160,187,27,'#f07e68','1000');
@@ -192,25 +199,26 @@ function draw(){
  for(const x of [145,493,846]){rect(x,101,4,19,'#594a42');rect(x-5,115,14,5,'#6a5548');ctx.fillStyle='#ffe3a1';ctx.beginPath();ctx.arc(x+2,123,4,0,Math.PI*2);ctx.fill();}
  // trees
  for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
- if(scene===0){bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');}
+ if(scene===0){
+  // Kwame's three green-shirt cycling friends.
+  cyclist(630,345,'#4e9a48','');cyclist(735,382,'#68ad50','');cyclist(850,337,'#438a45','');
+  bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);
+ }
  if(scene===1){person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
- if(scene===2){person(ama.x,ama.y,'#e3a06b','#5b6d59','#30222b','Ama');rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')}
+ if(scene===2){
+  person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true);
+  person(400,310,'#765b9a','#51433e','#171414','Kwame’s mother',false,'#70422e','stout',true);
+  person(545,310,'#d1a34e','#55443c','#171414','Auntie',false,'#79472f','slim',true);
+  rect(460,245,65,35,'#c7a477');text('SNACK',466,267,11,'#4b382d')
+ }
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,'#e38b70','#536b82','#30232a','');}ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('GET THE BALL',755,400,12)}
- if(scene===4){rect(675,230,180,90,'#927b6a');text('YOUR WALL',710,255,15,'#f1e5c9');if(collected.tag){text('★',735,300,42,'#e9d15e')}person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');person(ama.x,ama.y,'#e3a06b','#5b6d59','#30222b','Ama')}
- person(player.x,player.y,'#e8b58c','#526b83','#32232b','Mohammad',true);
- // route visualization and glowing story objective marker
- if(moveTarget){
-  ctx.save();ctx.setLineDash([5,7]);ctx.strokeStyle='#fff0b0aa';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y+7);ctx.lineTo(moveTarget.x,moveTarget.y);ctx.stroke();ctx.setLineDash([]);
-  ctx.strokeStyle='#fff1a8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,12+Math.sin(frame*.16)*2,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle='#fff1a8';ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,3,0,7);ctx.fill();ctx.restore();
- }
- const mission=objectivePoint();
- if(mission){
-  const pulse=1+Math.sin(frame*.09)*.12;ctx.save();ctx.translate(mission.x,mission.y);ctx.scale(pulse,pulse);
-  ctx.strokeStyle='#e7f47c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.stroke();
-  ctx.fillStyle='#e7f47c';ctx.beginPath();ctx.moveTo(0,-35);ctx.lineTo(-6,-45);ctx.lineTo(6,-45);ctx.closePath();ctx.fill();ctx.restore();
-  if(near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
- }
+ if(scene===4){rect(675,230,180,90,'#927b6a');text('YOUR WALL',710,255,15,'#f1e5c9');if(collected.tag){text('★',735,300,42,'#e9d15e')}person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true)}
+ // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
+ person(player.x,player.y,'#54718a','#4b5260','#171719','Mohammad',true,'#bd805c','slim',false);
+ // Minimal ground shadow marker and a floating arrow; no dotted route or target rings.
+ const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:mission.y}:null);
+ if(marker){const pulse=Math.sin(frame*.08)*.5+.5;ctx.save();ctx.fillStyle='rgba(25,31,34,'+(.22+pulse*.08)+')';ctx.beginPath();ctx.ellipse(marker.x,marker.y+12,15+pulse*2,4,0,0,Math.PI*2);ctx.fill();ctx.translate(marker.x,marker.y-25-Math.sin(frame*.09)*3);ctx.fillStyle='#f3e7ad';ctx.beginPath();ctx.moveTo(0,8);ctx.lineTo(-7,-1);ctx.lineTo(-2,-1);ctx.lineTo(-2,-13);ctx.lineTo(2,-13);ctx.lineTo(2,-1);ctx.lineTo(7,-1);ctx.closePath();ctx.fill();ctx.fillStyle='#5e7042';ctx.fillRect(-1,-10,2,12);ctx.restore();}
+ if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  // top HUD and objective strip
  ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','TAKE A BREATHER','PLAY TOGETHER','MAKE YOUR MARK'][scene],32,43,14,'#e2f17a');text(['A new friend is waiting','The ball is around here','Find Ama and the snack','Get close to the ball','Find the mural'][scene],32,62,11,'#f7edda','600');
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
