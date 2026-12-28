@@ -1,6 +1,15 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132">
-<defs><linearGradient id="green" x2="0" y2="1"><stop stop-color="#d6ff8c"/><stop offset=".45" stop-color="#71df72"/><stop offset="1" stop-color="#188f63"/></linearGradient><filter id="glow"><feGaussianBlur stdDeviation="4" result="b"/><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
-<path d="M22 104Q45 84 62 100T105 98T147 104T190 95T236 104T282 96T328 102T374 94T420 102T493 91" fill="none" stroke="#1b5b43" stroke-width="9" stroke-linecap="round" opacity=".65"/>
-<text x="260" y="81" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-size="57" font-weight="900" letter-spacing="2" fill="url(#green)" stroke="#174e3c" stroke-width="5" paint-order="stroke" filter="url(#glow)">STREET STARS</text>
-<path d="M56 31l9 15 17 2-13 11 4 17-17-9-15 9 3-17-13-11 18-2zM454 24l7 13 15 2-11 10 3 15-14-8-13 8 3-15-11-10 15-2z" fill="#b9f078" stroke="#226b4b" stroke-width="3"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-label="Green G.S street graffiti">
+<defs>
+ <linearGradient id="spray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8ff9b"/><stop offset=".38" stop-color="#83ed79"/><stop offset=".78" stop-color="#35bd68"/><stop offset="1" stop-color="#16764e"/></linearGradient>
+ <filter id="softGlow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<path d="M22 104Q48 84 72 101T119 98T168 105T218 96T268 105T318 96T367 104T417 94T496 99" fill="none" stroke="#0d5037" stroke-width="10" stroke-linecap="round" opacity=".8"/>
+<path d="M62 30l8 14 17 2-13 12 4 17-16-9-16 9 3-17-13-12 18-2zM458 22l7 13 15 2-11 10 3 15-14-8-13 8 3-15-11-10 15-2z" fill="#b9f078" stroke="#164e38" stroke-width="3"/>
+<g filter="url(#softGlow)" stroke-linejoin="round" paint-order="stroke fill">
+ <text x="260" y="91" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-size="94" font-style="italic" font-weight="1000" letter-spacing="-7" fill="url(#spray)" stroke="#123f30" stroke-width="12">G.S</text>
+ <text x="260" y="91" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-size="94" font-style="italic" font-weight="1000" letter-spacing="-7" fill="none" stroke="#d7ff9a" stroke-width="2.5">G.S</text>
+</g>
+<path d="M173 94l-5 18m28-18l-3 15m149-17l5 18m-26-18l2 13" stroke="#35bd68" stroke-width="5" stroke-linecap="round"/>
+<path d="M104 116q12-10 24 0t24 0m242-2q12-10 24 0t24 0" fill="none" stroke="#8ded72" stroke-width="4" stroke-linecap="round"/>
+<circle cx="128" cy="43" r="3" fill="#9cf17a"/><circle cx="393" cy="34" r="3" fill="#9cf17a"/><circle cx="426" cy="80" r="2" fill="#9cf17a"/>
 </svg>
