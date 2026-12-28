@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="540" viewBox="0 0 960 540" shape-rendering="crispEdges">
+  <g opacity=".96">
+    <!-- Street lamps -->
+    <g>
+      <path d="M92 190h8v88h-8z" fill="#59483d"/><path d="M88 188h16v5H88z" fill="#342f31"/><path d="M85 183h22v7H85z" fill="#d2a96e"/><path d="M89 178h14v5H89z" fill="#ffe5a7"/><path d="M91 174h10v4H91z" fill="#fff3c9"/>
+      <path d="M866 190h8v88h-8z" fill="#59483d"/><path d="M862 188h16v5h-16z" fill="#342f31"/><path d="M859 183h22v7h-22z" fill="#d2a96e"/><path d="M863 178h14v5h-14z" fill="#ffe5a7"/><path d="M865 174h10v4h-10z" fill="#fff3c9"/>
+      <path d="M83 193h26v3H83zM857 193h26v3h-26z" fill="#a77c55"/>
+    </g>
+    <!-- Low flower boxes and leafy pixel clusters -->
+    <g>
+      <path d="M35 259h72v13H35z" fill="#76513e"/><path d="M39 255h64v7H39z" fill="#b77c52"/><path d="M42 252h10v7H42zM58 248h10v11H58zM76 251h10v8H76zM91 247h9v12h-9z" fill="#527b4c"/><path d="M47 246h5v5h-5zM64 242h5v6h-5zM82 246h5v5h-5zM95 241h5v7h-5z" fill="#8caf62"/><path d="M52 252h4v4h-4zM72 250h4v4h-4zM88 253h4v4h-4z" fill="#e6c477"/>
+      <path d="M850 259h75v13h-75z" fill="#76513e"/><path d="M854 255h67v7h-67z" fill="#b77c52"/><path d="M857 251h10v8h-10zM874 247h10v12h-10zM892 251h10v8h-10zM908 246h9v13h-9z" fill="#527b4c"/><path d="M861 245h5v6h-5zM879 242h5v6h-5zM897 246h5v5h-5zM912 241h5v7h-5z" fill="#8caf62"/><path d="M868 252h4v4h-4zM888 250h4v4h-4zM904 253h4v4h-4z" fill="#e6c477"/>
+    </g>
+    <!-- Sidewalk drain, manhole and curb cuts -->
+    <g>
+      <path d="M178 286h58v9h-58z" fill="#9b9686"/><path d="M182 288h50v5h-50z" fill="#4d5655"/><path d="M185 289h3v3h-3zM193 289h3v3h-3zM201 289h3v3h-3zM209 289h3v3h-3zM217 289h3v3h-3zM225 289h3v3h-3z" fill="#aeb0a1"/>
+      <ellipse cx="755" cy="456" rx="26" ry="9" fill="#454d4c"/><ellipse cx="755" cy="453" rx="22" ry="6" fill="#85877b"/><ellipse cx="755" cy="452" rx="17" ry="3" fill="#59615c"/><path d="M744 452h22M755 449v6" stroke="#a9a58f" stroke-width="2"/>
+      <path d="M28 492h78v4H28zM854 492h78v4h-78z" fill="#8d8a7c"/>
+    </g>
+    <!-- Bench, bollards and little street furniture -->
+    <g>
+      <path d="M270 391h78v7h-78z" fill="#8b5a3f"/><path d="M274 383h70v7h-70z" fill="#bd8657"/><path d="M278 378h62v5h-62z" fill="#d4a36a"/><path d="M279 398h5v21h-5zM334 398h5v21h-5z" fill="#51443a"/><path d="M275 418h13v3h-13zM330 418h13v3h-13z" fill="#51443a"/>
+      <path d="M388 286h8v25h-8zM414 286h8v25h-8zM440 286h8v25h-8z" fill="#76513e"/><path d="M386 282h12v5h-12zM412 282h12v5h-12zM438 282h12v5h-12z" fill="#d7b77f"/>
+      <path d="M584 286h8v25h-8zM610 286h8v25h-8zM636 286h8v25h-8z" fill="#76513e"/><path d="M582 282h12v5h-12zM608 282h12v5h-12zM634 282h12v5h-12z" fill="#d7b77f"/>
+    </g>
+    <!-- Small pavement paint, cracks and leaf clusters -->
+    <g opacity=".75">
+      <path d="M120 337h21v2h-21zM124 341h13v2h-13zM685 365h18v2h-18zM689 369h11v2h-11z" fill="#d9c8a9"/>
+      <path d="M310 454l7 3-4 3 8 3M520 474l-5 4 6 3-3 5M890 397l-6 4 5 4" fill="none" stroke="#4e5651" stroke-width="2"/>
+      <path d="M150 466h5v3h-5zM158 461h5v3h-5zM164 468h5v3h-5zM690 425h5v3h-5zM698 420h5v3h-5zM705 427h5v3h-5z" fill="#78915a"/>
+      <path d="M151 462h4v3h-4zM696 421h4v3h-4z" fill="#b6c37a"/>
+    </g>
+  </g>
+</svg>
