@@ -1,0 +1,40 @@
+# M-S.S — Mohammad Street Stars
+
+**Product ID:** NUGS-GAME-MSS-001  
+**Canonical game source:** [S.S / m-ss](https://github.com/mobinabinshun-beep/S.S/tree/main/m-ss)  
+**Playable route:** [https://mobinabinshun-beep.github.io/S.S/m-ss/](https://mobinabinshun-beep.github.io/S.S/m-ss/)  
+**Status:** FIRST PLAYABLE PROTOTYPE / OWNER-ART-REVIEW-PENDING / QA-NOT-RUN
+
+M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up experience. It is a separate game from the childhood S.S experience in the repository root. The two products share narrative continuity, not a shared executable or identical gameplay.
+
+## Current prototype
+
+- Title screen and start flow.
+- Keyboard and touch movement.
+- Lane/depth movement, jump and arcade attack.
+- Fictional street challengers with simple approach/attack behavior.
+- Health, score, level progression (1,000 points per level), and increasing challenge.
+- Pause, restart after defeat, optional synthesized sound effects.
+- Responsive canvas presentation and original procedural placeholder visuals.
+
+## Controls
+
+- Move: WASD or arrow keys.
+- Attack: Space / Enter or touch HIT.
+- Jump: J or touch JUMP.
+- Pause / resume: P or the on-screen button.
+- Sound: on-screen SOUND toggle.
+
+## Canonical source boundaries
+
+- **Game code and playable prototype:** this folder in \`mobinabinshun-beep/S.S\`.
+- **Runtime contract:** [NU-Motor-Reservoir / M-S.S runtime spec](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/products/M-S.S/GAME-RUNTIME-SPEC-fa.md).
+- **Character identity and asset contract:** [NU-Core-Reservoir / Character Master Reference](https://github.com/mobinabinshun-beep/NU-Core-Reservoir-NUGS/blob/main/products/M-S.S/CHARACTER-MASTER-REFERENCE-fa.md).
+- **Build tooling specifications:** [N.U_G_S_Tools](https://github.com/mobinabinshun-beep/N.U_G_S_Tools/blob/main/docs/MSS-BROWSER-GAME-FACTORY-TOOLCHAIN-fa.md).
+- **QA evidence:** [Manual Testing and Reporting Log](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log).
+
+The character visuals in this prototype are provisional procedural stand-ins. They are not approved final art and must be replaced or refined against the original owner-supplied reference after review. No external asset or dependency is required by this prototype.
+
+## Verification status
+
+The source has been committed and read back from \`main\`. This does not claim browser/device QA, deterministic replay, accessibility acceptance, performance profiling, Human QA, owner approval, or release approval. Test those explicitly before calling this a finished game.
