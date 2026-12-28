@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.1.0 · **Status:** Playable prototype / team evaluation  
+**Build:** 0.2.0 · **Status:** Playable prototype / visual and game-feel polish in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -12,7 +12,8 @@ Open `index.html` in a modern desktop or mobile browser. No install, build tools
 - **Move:** WASD or arrow keys
 - **Interact / action:** Space or E
 - **Sprint:** Shift
-- **Pause:** P
+- **Pause / resume:** P or the on-screen pause button
+- **Sound:** M or the on-screen sound toggle
 - **Touch:** on-screen directional and action buttons
 
 ## Prototype episode
@@ -39,6 +40,14 @@ The game treats the protagonists as very young children. The playable verbs emph
 This is a **vertical-slice prototype**, not a complete commercial game, finished art package, full adaptation, or final representation of all S.S canon. Character and location presentation is deliberately provisional. The source episode and approved N.U records remain authoritative. Any additions in this build are prototype inventions and must be reviewed before canon adoption.
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
+
+## Latest polish pass (0.2.0)
+
+- Refined the presentation frame, title panel, HUD, and responsive touch controls.
+- Added a warmer layered afternoon sky, sun and cloud shapes, richer street detailing, and more dimensional character rendering.
+- Added subtle character idle motion, chapter transition fades, and lightweight synthesized reward/transition tones.
+- Added visible sound and pause controls; keyboard shortcuts remain available.
+- All visuals and sound remain procedural/original. This is still a prototype: browser/device QA, full playtesting, and owner art review are pending.
 
 ## Team evaluation
 
