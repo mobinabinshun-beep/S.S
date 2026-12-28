@@ -211,9 +211,10 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Corrected TNS roles: Ama is Kwame's cousin and works at her aunt's store; Kwame's mother belongs in the home scene; the aunt's club suggestion belongs to the later age-six passage.
 - Corrected the upper-street confrontation and the first-aid sequence: Mohammad fetches the boys from the front steps, buys bandages/gauze/water while Kwame hides outside, and Ama dresses the injury; Kwame pays for the supplies and the pack.
 - The graffiti objective requires one mark in each of three separate wall sections. The art uses original abstract marks rather than inventing a canon slogan or lettering.
+- The alley rescue now has a playable objective: Mohammad must reach the three friends waiting on the front steps before the rescue/first-aid sequence continues.
 - Refined responsive HUD hierarchy, canvas framing, spacing, and mobile/tablet breakpoints.
 - V8 inline-script syntax validation passed after each code pass. This does not substitute for browser visual QA.
 - Remaining story gaps: playable age-four empty-lot / ball-and-bicycle conflict; playable police escape; separate age-six store-ad and fence/sandwich environments; real browser, touch, pause/resume and low-end-device QA remain open.
-- Latest source commit: `f51584caf7627ce98d197a2fab5a800242c93566` (preceded by `9e07d8bef2b67f1301102813e25ebe39e6a26384` and `2f4946498a60ed12fc299d38fe13c69c515144d8`).
+- Latest source commit: `e82a412a348ba70f90a3c44861e293ce21dcf96e` (preceded by `f51584caf7627ce98d197a2fab5a800242c93566`, `9e07d8bef2b67f1301102813e25ebe39e6a26384` and `2f4946498a60ed12fc299d38fe13c69c515144d8`).
 - Canonical roadmap, version 1.0.47: [Canon-first story and 0.8.6 implementation record](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
-- Canonical documentation commit: `f7d9565b00eb76e9ec44d4550c020abf819c0fc3`.
+- Canonical documentation commit: `3a198fdbaac7f83d1aca15df4968faf0f0d90ca0` (roadmap 1.0.48).
