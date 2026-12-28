@@ -115,7 +115,7 @@ function bindPointAndClick(){
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    const wallX=Math.max(90,Math.min(870,x)),section=wallX<350?0:wallX<640?1:2;
    if(graffitiMarks.some(mark=>mark.section===section)||graffitiAction){say('Choose an unpainted wall section after the current animation.');return;}
-   graffitiAction={x:wallX,y:Math.max(145,Math.min(260,y)),section,phase:0,elapsed:0,scale:0.78+Math.random()*.16};player.face=wallX>=player.x?1:-1;moveTarget=null;autoInteract=false;sfx(260,.16);say('Turning to the wall…');draw();return;
+   const performerIndex=graffitiMarks.length%3,performer=['Mohammad','Kwame','Ama'][performerIndex];graffitiAction={x:wallX,y:Math.max(145,Math.min(260,y)),section,phase:0,elapsed:0,scale:0.78+Math.random()*.16,performer};if(performer==='Mohammad')player.face=wallX>=player.x?1:-1;moveTarget=null;autoInteract=false;sfx(260,.16);say(performer+' turns to the wall…');draw();return;
   }
   const targets=interactiveTargets();
   let hit=null,best=Infinity;
@@ -150,6 +150,8 @@ function action(){
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();say('You found the ball. Kwame grins: “Wanna play?”');scheduleScene(()=>{if(scene===1)next(2)},1400);return}
  if(scene===2&&!homeInterior&&!collected.snack&&near(player,{x:390,y:310})){collected.snack=true;addStar();say('Ama: “You’re new around here, aren’t you? Welcome!”');beginCutscene(['Ama, Kwame’s cousin, is working at her aunt’s neighborhood store.','Ama notices Kwame slipping a pack into his shorts.','Ama: “Pay for it, or I’ll call the police!”','Kwame: “Run!” Mohammad follows him out of the store.','In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.'],()=>{if(scene===2)next(3)});return}
  if(scene===3&&!collected.goal&&near(player,{x:490,y:342},100)){collected.goal=true;addStar();say('The friends understand and run back with Mohammad.');beginCutscene(['Mohammad reaches the front steps. One of the boys steps in front of him, and the friend who used to argue with Kwame threatens the newcomer.','Mohammad explains: “Kwame got into a fight. Some kids from the upper street came over!”','Everyone gets up and runs back together. The upper-street children let Kwame go and flee.','Kwame’s nose is bleeding. He refuses to go home because his mother would worry.','Mohammad enters the store to buy bandages, gauze and water while Kwame hides outside behind the trash.','Ama finds them, cleans and wraps Kwame’s injuries, and tells him he needs a hospital.','Kwame pays Ama for the supplies and for the pack he took earlier.'],()=>{if(scene===3)next(4)});return}
+ if(scene===4&&selectedTarget?.name==='Ama'){beginCutscene(['Ama: “Keep your eyes on the street. I will watch the other side.”','Kwame: “One mark at a time. We do this together.”']);selectedTarget=null;return;}
+ if(scene===4&&selectedTarget?.name==='Kwame'){beginCutscene(['Kwame: “I will take the next section. Watch for the lights.”']);selectedTarget=null;return;}
  if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){collected.tag=true;graffitiMode=true;addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands out bandanas and opens a bag full of spray-paint cans.','The group heads to the clean walls in the lower-street neighborhood.','Choose three separate wall sections for the group’s graffiti.'],()=>say('SPRAY MODE · Paint one mark in each of the three wall sections.'));return}
  if(selectedTarget?.person){say('You greet '+selectedTarget.name+'.');sfx(520,.08);selectedTarget=null;return}
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
@@ -443,16 +445,16 @@ function updateSceneEffects(dt){
 }
 function drawGraffitiPerformer(){
  if(!graffitiAction)return;
- const a=graffitiAction,phase=a.phase,scan=Math.sin(frame*.17)*5,x=player.x,y=player.y;
- ctx.save();ctx.translate(Math.round(x),Math.round(y+2));ctx.scale(player.face<0?-1:1,1);
+ const a=graffitiAction,phase=a.phase,scan=Math.sin(frame*.17)*5,actor=a.performer,x=actor==='Mohammad'?player.x:actor==='Kwame'?kwame.x+70:ama.x,y=actor==='Mohammad'?player.y:actor==='Kwame'?kwame.y:ama.y,face=a.x>=x?1:-1;
+ ctx.save();ctx.translate(Math.round(x),Math.round(y+2));ctx.scale(face,1);
  // Back-facing Mohammad: the torso stays toward the wall while the head checks both sides.
  ctx.fillStyle='#171719';ctx.fillRect(-10,-52,20,7);ctx.fillRect(-11,-47,4,8);ctx.fillRect(7,-47,4,8);
- ctx.fillStyle='#bd805c';ctx.fillRect(-7,-47,14,12);ctx.fillStyle='#15181d';ctx.fillRect(-8,-51,16,5);
- ctx.fillStyle='#15181d';ctx.fillRect(-12,-34,24,35);ctx.fillStyle='#343b3c';ctx.fillRect(-10,-32,20,28);
+ ctx.save();ctx.translate(scan*.24,0);ctx.fillStyle=actor==='Ama'?'#86533a':'#bd805c';ctx.fillRect(-7,-47,14,12);ctx.fillStyle='#15181d';ctx.fillRect(-8,-51,16,5);ctx.restore();
+ ctx.fillStyle='#15181d';ctx.fillRect(-12,-34,24,35);ctx.fillStyle=actor==='Ama'?'#bd6d9c':actor==='Kwame'?'#287c43':'#343b3c';ctx.fillRect(-10,-32,20,28);
  ctx.fillStyle='#22272c';ctx.fillRect(-10,1,8,14);ctx.fillRect(2,1,8,14);
  const arm=phase===2?Math.sin(a.elapsed*.17)*.72:phase===3?Math.sin(a.elapsed*.22)*.16:-.22;
  ctx.save();ctx.translate(8,-27);ctx.rotate(arm);ctx.fillStyle='#bd805c';ctx.fillRect(0,-3,20,6);ctx.fillStyle='#8bda63';ctx.fillRect(16,-8,8,14);ctx.fillStyle='#e2eee0';ctx.fillRect(18,-10,4,3);ctx.restore();
- ctx.translate(0,scan*.2);ctx.restore();
+ ctx.restore();
  if(phase===2){for(let i=0;i<9;i++){const t=frame*.055+i*.83,px=x+player.face*(25+Math.sin(t)*13),py=y-38-Math.abs(Math.cos(t*1.1))*13;ctx.fillStyle='rgba(75,224,112,'+(0.10+0.07*Math.sin(t))+')';ctx.beginPath();ctx.arc(px,py,8+(i%3)*3,0,Math.PI*2);ctx.fill();}}
 }
 function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt)}
