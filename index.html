@@ -47,7 +47,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 (()=>{
 const c=document.getElementById('game');let ctx=c.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
-let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
+let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0,introFall=0;
 const sceneTimers=new Map();let sceneTimerId=0;function scheduleScene(fn,delay){const id=++sceneTimerId;sceneTimers.set(id,{fn,frames:Math.max(1,Math.ceil(delay/16.67))});return id}function clearSceneTimers(){sceneTimers.clear()}function tickSceneTimers(dt){for(const [id,timer] of sceneTimers){timer.frames-=dt;if(timer.frames<=0){sceneTimers.delete(id);timer.fn()}}}
 const player={x:170,y:365,r:13,speed:2.55,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
@@ -83,7 +83,7 @@ function objectivePoint(){
 function bindPointAndClick(){
  c.style.cursor='crosshair';
  c.addEventListener('pointerdown',e=>{
-  if(!started||paused)return;
+  if(!started||paused||introFall>0)return;
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
   if(y<82){say('Click the street, a person, or the glowing mission marker.');return}
   const target=objectivePoint();
@@ -100,6 +100,7 @@ function bindPointAndClick(){
 }
 bindPointAndClick();
 function action(){
+ if(introFall>0)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();say('Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”');scheduleScene(()=>{if(scene===0)next(1)},1500);return}
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();say('You found the ball. Kwame grins: “Wanna play?”');scheduleScene(()=>{if(scene===1)next(2)},1400);return}
@@ -120,7 +121,7 @@ window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;last=performance.now();rafId=requestAnimationFrame(loop)};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;introFall=72;say('A bicycle skids to a stop. Mohammad is shaken, but safe.');last=performance.now();rafId=requestAnimationFrame(loop)};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -153,8 +154,8 @@ function makePixelSprite(shirt,shorts,hair,skin,build,curl){
 function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false){
  const bob=Math.sin(frame*.12+x*.017)*.7,sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
- if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}
- ctx.drawImage(sprite,Math.round(x-18),Math.round(y-40+bob),36,54);ctx.restore();
+ if(isPlayer&&introFall>0){ctx.translate(Math.round(x),Math.round(y+3));ctx.rotate(-Math.PI/2);ctx.drawImage(sprite,-18,-27,36,54);}
+ else{if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}ctx.drawImage(sprite,Math.round(x-18),Math.round(y-40+bob),36,54);}ctx.restore();
  if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function cyclist(x,y,shirt='#65a84d',label=''){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f','slim',true)}
@@ -276,10 +277,11 @@ function draw(){
 function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
  if(!paused){
  tickSceneTimers(dt);
- let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);
+ if(introFall>0){introFall=Math.max(0,introFall-dt);if(introFall===0)say('Kwame: “Hey, are you okay? I’m Kwame.” Walk over and say hello.');}
+ let dx=introFall>0?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=introFall>0?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*(held('shift')?1.55:1)*dt;
  if(dx||dy){moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(245,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
- else if(moveTarget){
+ else if(moveTarget&&introFall<=0){
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
   if(dist<Math.max(5,speed+2)){
    player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
