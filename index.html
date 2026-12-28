@@ -62,7 +62,7 @@ const scenes=[
 function say(t){toast=t;toastT=230;$('hint').textContent=t}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)sfx(540,.1)};
-function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE'}
+function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){draw();}else if(started){last=performance.now();requestAnimationFrame(loop);}}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
@@ -82,7 +82,7 @@ function bindPointAndClick(){
  c.addEventListener('pointerdown',e=>{
   if(!started||paused)return;
   const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
-  if(y<225){say('Choose a place on the street or click the glowing mission marker.');return}
+  if(y<82){say('Click the street, a person, or the glowing mission marker.');return}
   const target=objectivePoint();
   if(target&&Math.hypot(x-target.x,y-target.y)<74){
    const dx=x-target.x,dy=y-target.y,mag=Math.hypot(dx,dy)||1;
@@ -110,6 +110,8 @@ function finish(){started=false;$('overlay').classList.remove('hide');$('overlay
 function down(e){keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')action();if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
+window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();action()});
@@ -214,7 +216,7 @@ function draw(){
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H);fade=Math.max(0,fade-.035)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
-function loop(t){if(!started)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
+function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
  if(!paused){
  let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);
  let speed=player.speed*(held('shift')?1.55:1)*dt;
@@ -227,7 +229,7 @@ function loop(t){if(!started)return;let dt=Math.min(2,(t-last)/16.67);last=t;fra
   }else{player.x+=vx/dist*speed;player.y+=vy/dist*speed;player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
  if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}}
- draw();requestAnimationFrame(loop)}
+ draw();if(started&&!paused)requestAnimationFrame(loop)}
 // initial illustration while title screen is open
 draw();
 })();
