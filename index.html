@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.8.3</title>
+<title>S.S — Street Stars | Story Build 0.8.4</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -152,9 +152,9 @@ function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(14,22,28,'+alpha+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}
 const spriteCache=new Map();
-const horizonArt=new Image(),graffitiArt=new Image(),detailArt=new Image();
-[horizonArt,graffitiArt,detailArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
-horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';detailArt.src='./assets/ss-neighborhood-detail-layer.svg';
+const horizonArt=new Image(),graffitiArt=new Image();
+[horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
+horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';
 function makePixelSprite(shirt,shorts,hair,skin,build,curl,gait=0){
  const key=[shirt,shorts,hair,skin,build,curl,gait].join('|');if(spriteCache.has(key))return spriteCache.get(key);
  const sc=document.createElement('canvas');sc.width=24;sc.height=36;const p=sc.getContext('2d');p.imageSmoothingEnabled=false;
@@ -202,79 +202,48 @@ function draw(){
  if(!bgCacheValid||bgScene!==scene){
   ctx=bgCtx;
   ctx.clearRect(0,0,W,H);
- // warm illustrated summer neighborhood
- const sky=ctx.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#f39c91');sky.addColorStop(.58,'#f2c59d');sky.addColorStop(1,'#e5b77f');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
- if(horizonArt.complete&&horizonArt.naturalWidth)ctx.drawImage(horizonArt,0,0,W,258);
- ctx.fillStyle='#fff0c966';ctx.beginPath();ctx.arc(810,82,53,0,7);ctx.fill();ctx.fillStyle='#fff1c9';ctx.beginPath();ctx.arc(810,82,27,0,7);ctx.fill();
- for(const [cx,cy,sc] of [[180,62,1],[470,104,.72],[680,48,.58]]){ctx.fillStyle='#fff4d077';ctx.beginPath();ctx.ellipse(cx,cy,35*sc,10*sc,0,0,7);ctx.ellipse(cx+22*sc,cy-5*sc,19*sc,12*sc,0,0,7);ctx.ellipse(cx-18*sc,cy-3*sc,18*sc,9*sc,0,0,7);ctx.fill()}
- // storybook neighborhood homes: tiled roofs, warm plaster, deep windows and doorways
- const homes=[
-  {x:-18,w:168,wall:'#d58b65',roof:'#704b49',door:'#785044',awning:'#e7bd72'},
-  {x:155,w:176,wall:'#e6b77c',roof:'#8c5949',door:'#557267',awning:'#f2e3bf'},
-  {x:337,w:160,wall:'#bd765c',roof:'#684b4c',door:'#d4a36f',awning:'#e5d18d'},
-  {x:503,w:184,wall:'#e0a875',roof:'#76504a',door:'#54736b',awning:'#f0d7a2'},
-  {x:694,w:150,wall:'#d18b68',roof:'#765044',door:'#745148',awning:'#e5c27e'},
-  {x:850,w:150,wall:'#e7bd88',roof:'#85564b',door:'#58746a',awning:'#e8d39b'}
- ];
- for(const h of homes){
-  rect(h.x+5,184,h.w,13,'#594b46');rect(h.x,83,h.w,103,h.wall);
-  ctx.fillStyle=h.roof;ctx.beginPath();ctx.moveTo(h.x-9,88);ctx.lineTo(h.x+h.w*.5,42);ctx.lineTo(h.x+h.w+9,88);ctx.closePath();ctx.fill();
-  rect(h.x+5,84,h.w-10,7,'#f1c18b');
-  for(let tx=h.x+9;tx<h.x+h.w-8;tx+=17)rect(tx,75+Math.abs(tx-h.x-h.w/2)*.24,12,3,'#ffffff28');
-  for(const wx of [h.x+20,h.x+h.w-53]){
-   rect(wx-4,105,39,47,'#76564b');rect(wx,109,31,38,'#5b8290');
-   rect(wx+3,112,10,12,'#b7d4ca');rect(wx+17,112,10,12,'#d7e2c2');
-   rect(wx+14,109,3,38,'#e6d0a8');rect(wx,127,31,3,'#e6d0a8');
-   rect(wx-5,149,41,5,'#f0d1a1');
-  }
-  rect(h.x+h.w/2-16,137,33,49,'#5c453e');rect(h.x+h.w/2-12,141,25,45,h.door);
-  rect(h.x+h.w/2+6,161,3,3,'#f6d57e');rect(h.x+h.w/2-20,184,41,5,'#6a5145');
-  rect(h.x+7,157,48,8,h.awning);
-  for(let ax=h.x+7;ax<h.x+55;ax+=12)rect(ax,157,5,8,'#fff1d2');
-  for(let yy=171;yy<182;yy+=7)for(let xx=h.x+7+(yy%2?7:0);xx<h.x+h.w-8;xx+=25)rect(xx,yy,13,2,'#754e4433');
+ // One coherent neighborhood language: no mixed-city landmarks or unrelated scene overlays.
+ if(horizonArt.complete&&horizonArt.naturalWidth)ctx.drawImage(horizonArt,0,0,W,250);
+ else {const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,'#eaa98d');sky.addColorStop(1,'#e8c69b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,250);}
+ const drawRoad=(top=292)=>{rect(0,top,W,H-top,'#555d5b');rect(0,top,W,5,'#d7c6a7');rect(0,top+7,W,2,'#73756c');rect(0,510,W,30,'#c6ad8c');for(let x=0;x<W;x+=64){rect(x,top+2,46,2,'#eee0c4');}for(let i=0;i<34;i++){const x=(i*173)%W,y=top+22+(i*61)%(H-top-55);rect(x,y,2+(i%3),1,'#ffffff18');}};
+ const drawHouse=(x,w,wall,roof,door)=>{rect(x,147,w,112,wall);ctx.fillStyle=roof;ctx.beginPath();ctx.moveTo(x-8,153);ctx.lineTo(x+w*.5,105);ctx.lineTo(x+w+8,153);ctx.closePath();ctx.fill();rect(x+8,154,w-16,5,'#f1d2a4');for(const wx of [x+18,x+w-53]){rect(wx-3,177,38,47,'#654e43');rect(wx,180,32,40,'#6f9290');rect(wx+14,180,3,40,'#e7d4b0');rect(wx,199,32,3,'#e7d4b0');rect(wx-4,222,40,5,'#e6c99c');}rect(x+w*.5-13,207,27,52,'#65483d');rect(x+w*.5-10,211,21,48,door);rect(x+w*.5+5,235,3,3,'#f4d57c');};
+ if(scene===0){
+  drawHouse(-10,205,'#d5a078','#76504a','#59766b');drawHouse(195,190,'#e3bd89','#88594b','#a66d50');drawHouse(385,205,'#c98568','#704b48','#5c786f');drawHouse(590,190,'#dfad7c','#80564a','#9a684f');drawHouse(780,195,'#d9b184','#795148','#58766a');
+  rect(0,258,W,35,'#cbb18c');rect(0,258,W,4,'#ead8b8');for(let x=0;x<W;x+=48){rect(x,265,44,2,'#b89d7c');rect(x+44,258,3,35,'#b89d7c');}
+  for(const [x,y] of [[85,253],[515,255],[895,254]]){rect(x-4,y-22,8,24,'#75533e');ctx.fillStyle='#64865a';ctx.beginPath();ctx.arc(x,y-30,20,0,Math.PI*2);ctx.fill();}
+  drawRoad(294);text('OUR STREET',34,318,10,'#e7d6b7','800');
+ } else if(scene===1){
+  rect(0,125,960,160,'#c58d6c');ctx.fillStyle='#a66f58';ctx.beginPath();ctx.moveTo(0,126);ctx.lineTo(300,170);ctx.lineTo(300,310);ctx.lineTo(0,350);ctx.closePath();ctx.fill();
+  ctx.fillStyle='#d5a57b';ctx.beginPath();ctx.moveTo(960,126);ctx.lineTo(660,170);ctx.lineTo(660,310);ctx.lineTo(960,350);ctx.closePath();ctx.fill();
+  for(let y=155;y<290;y+=28){rect(35,y,75,5,'#80574a');rect(850,y,75,5,'#80574a');}
+  for(const [x,y] of [[70,190],[165,218],[790,190],[890,218]]){rect(x,y,42,66,'#614a40');rect(x+5,y+5,32,55,'#78928a');rect(x+19,y+5,3,55,'#d7c5a5');}
+  ctx.fillStyle='#74756a';ctx.beginPath();ctx.moveTo(300,170);ctx.lineTo(660,170);ctx.lineTo(960,540);ctx.lineTo(0,540);ctx.closePath();ctx.fill();
+  ctx.strokeStyle='#d4c2a1';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(300,170);ctx.lineTo(0,540);ctx.moveTo(660,170);ctx.lineTo(960,540);ctx.stroke();
+  for(let i=0;i<12;i++){const y=205+i*27,half=30+i*18;rect(480-half,y,half*2,3,'#b5a58b');}
+ } else if(scene===2){
+  rect(0,130,W,160,'#c89a75');rect(190,105,580,185,'#d9b181');rect(202,118,556,12,'#8a5c4a');
+  rect(225,148,510,132,'#765348');rect(234,156,492,112,'#6d8b83');rect(234,156,492,17,'#f1d8ae');
+  for(let x=234;x<726;x+=41)rect(x,156,20,17,'#c77d5e');
+  rect(385,188,190,92,'#654b42');rect(393,196,174,84,'#8eaa9b');for(let x=410;x<555;x+=48)rect(x,200,4,77,'#e8d2a9');
+  rect(412,114,136,30,'#805346');text('NEIGHBORHOOD STORE',421,134,11,'#fff0cf','1000');
+  rect(0,280,W,18,'#c8ae8a');rect(0,280,W,4,'#ead8b8');drawRoad(300);
+  for(const x of [115,845]){rect(x,192,7,90,'#76543e');ctx.fillStyle='#5e8055';ctx.beginPath();ctx.arc(x+3,185,25,0,Math.PI*2);ctx.fill();}
+ } else if(scene===3){
+  drawHouse(-30,210,'#d5a078','#76504a','#59766b');drawHouse(180,190,'#dfb987','#82564b','#a66d50');drawHouse(370,220,'#c98568','#704b48','#5c786f');drawHouse(590,190,'#dfad7c','#80564a','#9a684f');drawHouse(780,210,'#d9b184','#795148','#58766a');
+  rect(0,258,W,35,'#cbb18c');rect(0,258,W,4,'#ead8b8');rect(42,300,876,178,'#78906a');rect(42,300,876,8,'#d9c39d');rect(52,308,856,160,'#9b9b70');
+  rect(52,308,856,5,'#d9c39d');for(let x=75;x<900;x+=42){rect(x,298,5,45,'#765c43');rect(x-3,295,11,5,'#c5a679');}
+  rect(90,385,780,7,'#c6b28c');rect(90,400,780,3,'#81765e');
+  for(const [x,y] of [[170,355],[790,355]]){groundShadow(x,y+20,36,6,.22);rect(x-32,y-8,64,7,'#8c5b40');rect(x-28,y-16,56,8,'#bd8759');rect(x-25,y,5,24,'#57463a');rect(x+20,y,5,24,'#57463a');}
+  drawRoad(488);
+ } else {
+  rect(0,115,W,165,'#9d8b78');rect(0,115,W,8,'#66574e');rect(0,272,W,9,'#68594e');
+  for(let y=132;y<268;y+=22){const offset=(Math.floor(y/22)%2)*35;for(let x=-35+offset;x<W;x+=70){rect(x,y,66,2,'#b7a58d');rect(x,y+2,2,17,'#88796a');}}
+  rect(0,281,W,16,'#c7ae8d');rect(0,281,W,4,'#e7d5b6');
+  for(const x of [115,480,845]){rect(x,80,7,202,'#55483f');rect(x-13,78,33,7,'#55483f');rect(x-8,65,23,14,'#80654c');ctx.fillStyle='#f8d78e';ctx.beginPath();ctx.arc(x+3,88,7,0,Math.PI*2);ctx.fill();}
+  drawRoad(297);
  }
- for(const x of [44,236,415,598,760,920]){rect(x,54,10,25,'#87574b');rect(x-2,52,14,4,'#674744');}
- // layered sidewalk, curb stones, asphalt and foreground paving
- rect(0,205,W,75,'#d8bd96');rect(0,280,W,260,'#686d68');rect(0,280,W,8,'#f3dfb9');rect(0,510,W,30,'#d7c19d');
- for(let x=0;x<W;x+=80){rect(x,211,2,63,'#b69c7b');rect(x+3,214,72,2,'#ead5b1');rect(x+4,269,70,2,'#b89f80');}
- for(let x=0;x<W;x+=48){rect(x,279,45,7,x%96?'#e8d6b8':'#f8e9ca');rect(x+44,281,4,4,'#b59b7a');}
- for(let i=0;i<46;i++){const x=(i*173)%W,y=300+(i*67)%195;rect(x,y,3+(i%4),1+(i%2),'#ffffff0d');}
- rect(0,497,W,3,'#4e5854');
- // A connected side street and alley mouth link the foreground asphalt to distant blocks.
- ctx.fillStyle='#77786e';ctx.beginPath();ctx.moveTo(420,278);ctx.lineTo(545,278);ctx.lineTo(645,500);ctx.lineTo(320,500);ctx.closePath();ctx.fill();ctx.strokeStyle='#d5c4a8';ctx.lineWidth=4;ctx.beginPath();ctx.moveTo(420,278);ctx.lineTo(320,500);ctx.moveTo(545,278);ctx.lineTo(645,500);ctx.stroke();
- for(let x=360;x<610;x+=38){ctx.fillStyle=x%2?'#b9a58b':'#d8c6a9';ctx.fillRect(x,315,18,3);}
- ctx.fillStyle='#ffffff0b';for(let i=0;i<12;i++){ctx.beginPath();ctx.ellipse(i*93+20,345+(i%3)*38,22,2,0,0,7);ctx.fill()}
- for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#c5b7a3');
- for(let i=0;i<20;i++)rect(i*49,274,43,4,i%2?'#b49c7c':'#f1dfbf');
- for(const [fx,fy] of [[115,265],[540,267],[910,268]]){ctx.fillStyle='#6c8c58';ctx.fillRect(fx,fy-12,3,13);ctx.fillStyle='#f2d47c';ctx.beginPath();ctx.arc(fx+1,fy-13,4,0,7);ctx.fill()}
- // Chapter-specific place dressing: corner, residential lane, family shop, playground, mural.
- if(scene===0){rect(18,292,190,92,'#777e78');rect(18,292,190,7,'#eee0c7');for(let i=0;i<5;i++)rect(35+i*34,316,18,42,'#e9e1c9');text('STREET CORNER',42,407,12,'#f7e9c9')}
- if(scene===1){rect(0,285,W,215,'#777d70');for(let x=45;x<940;x+=110){rect(x,300,72,5,'#b9b19a');rect(x+8,309,56,2,'#d5c9ad')}rect(365,290,230,130,'#a2a27a');text('NEIGHBORHOOD LANE',385,440,13,'#f8e9c9')}
- if(scene===2){rect(330,120,190,165,'#9b6148');rect(343,140,164,92,'#d7b17a');rect(343,140,164,15,'#f0d7a4');for(let x=343;x<507;x+=20)rect(x,140,10,15,'#c36e55');rect(354,164,54,60,'#597b78');rect(421,164,75,60,'#765043');text('THE NEIGHBORHOOD STORE',337,255,10,'#fff0cf')}
- if(scene===3){rect(0,292,W,208,'#8da36b');rect(65,320,830,150,'#b4a77d');rect(65,320,830,8,'#e8d9b5');for(let x=130;x<860;x+=150){ctx.fillStyle='#d9c99b';ctx.beginPath();ctx.arc(x,350,18,0,Math.PI*2);ctx.fill()}text('COMMUNITY PLAYGROUND',340,490,14,'#fff0d4')}
- if(scene===4){rect(0,140,W,115,'#a78d72');rect(0,255,W,6,'#6c594d');rect(0,261,W,30,'#d4bd96');for(let x=35;x<930;x+=95){rect(x,160,72,78,'#bda58a');rect(x+5,166,62,66,'#c6ad90')}text('COMMUNITY ART WALL',340,220,15,'#fff0d4')}
- // Continuous boundary wall; graffiti is rendered as its dedicated reusable SVG only in the winter mission.
- // side alley, low garden fence and a neighborhood shopfront
- rect(630,210,210,65,'#8eaa78');rect(650,225,12,52,'#d8c69f');rect(825,225,12,52,'#d8c69f');rect(680,260,150,8,'#d8c69f');
- for(let x=664;x<833;x+=18){rect(x,228,4,45,'#9b7959');rect(x-2,226,8,4,'#e5d1a7');}
- rect(662,221,174,5,'#d8c69f');
- for(const [x,y] of [[120,197],[320,197],[610,197],[865,197]]){rect(x-8,y,17,9,'#a85e49');rect(x-6,y-8,13,9,'#63865a');rect(x-2,y-13,5,7,'#e5cf77');}
- rect(355,118,116,18,'#f1d8a6');text('TNS',397,132,12,'#754d40','1000');
- rect(347,137,132,9,'#c36e55');for(let x=347;x<479;x+=22)rect(x,137,11,9,'#f1d5a0');
- for(const x of [145,493,846]){rect(x,101,4,19,'#594a42');rect(x-5,115,14,5,'#6a5548');ctx.fillStyle='#ffe3a1';ctx.beginPath();ctx.arc(x+2,123,4,0,Math.PI*2);ctx.fill();}
- // trees
- for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
- // Reusable pixel-art street furniture and ground details are rasterized once into this scene cache.
- if(detailArt.complete&&detailArt.naturalWidth)ctx.drawImage(detailArt,0,0,W,H);
- // Chapter-specific lighting and architecture are baked into the static scene cache.
- if(scene===4){
-  const night=ctx.createLinearGradient(0,0,0,H);night.addColorStop(0,'rgba(22,35,62,.76)');night.addColorStop(1,'rgba(28,38,55,.52)');ctx.fillStyle=night;ctx.fillRect(0,0,W,H);
-  ctx.fillStyle='#f8e6b2';ctx.beginPath();ctx.arc(830,76,23,0,Math.PI*2);ctx.fill();
-  for(const [sx,sy] of [[90,65],[210,42],[365,86],[610,48],[740,120],[910,35]]){ctx.fillStyle='#fff0c8';ctx.fillRect(sx,sy,3,3)}
-  for(const lx of [145,493,846]){ctx.fillStyle='#ffd98b';ctx.beginPath();ctx.arc(lx+2,123,12,0,Math.PI*2);ctx.fill();ctx.fillStyle='#fff0b0';ctx.beginPath();ctx.arc(lx+2,123,5,0,Math.PI*2);ctx.fill()}
- }
- // The G.S mural is static scene art: bake it into the background cache instead of redrawing it every frame.
- if(scene===4){if(graffitiArt.complete&&graffitiArt.naturalWidth)ctx.drawImage(graffitiArt,270,145,420,106);else text('G.S',390,205,42,'#70e17b');}
+ // Sparse pavement seams; the full-screen detail SVG is intentionally not composited on every chapter.
+ if(scene!==1){for(const x of [40,250,470,690,910])rect(x,510,42,2,'#d6c3a2');}
  // Finish the immutable scene layer once; dynamic actors and HUD stay on the live canvas.
  bgScene=scene;bgCacheValid=true;
  }
