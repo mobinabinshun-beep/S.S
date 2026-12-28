@@ -1,13 +1,13 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.8.1 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.8.2 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.41)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.42)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -50,7 +50,15 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.8.1)
+## Latest repair and polish pass (0.8.2)
+
+- Fixed the startup-breaking missing `bindPointAndClick()` function. The undefined function call previously threw during script initialization before the Start button handler and initial scene draw could be registered.
+- Restored pointer/touch hit-testing on the existing Canvas, screen-to-virtual-canvas coordinate mapping, click-to-walk approach positioning, automatic interaction on arrival, and click-to-advance cutscenes.
+- Corrected the HUD star denominator to five playable objectives.
+- Kept the existing Canvas renderer, background cache, sprite cache, and main game loop; no parallel input or rendering system was added.
+- V8 compile-only and source read-back checks passed. Live browser/device QA and performance profiling remain pending.
+
+## Previous polish pass (0.8.1)
 
 - Increased Mohammad's relative sprite scale and added gradual age progression across the story chapters.
 - Anchored the bottom of Mohammad's sprite to the ground baseline so his feet and contact shadow align; removed the visible floating gap while walking and idling.
