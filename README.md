@@ -162,3 +162,11 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Added story-time labels to the HUD (summer afternoon/evening, sunset-to-morning, daytime, winter night).
 - Preserved the existing Canvas renderer, one static background cache, cached character sprites, single RAF loop, and mainline main branch. No second renderer, runtime, repository, or asset pipeline was added.
 - V8 JavaScript compile-only and GitHub source write/read-back checks passed. Live browser playthrough, shoulder animation visual check, full story-state verification, mobile screenshots, performance profiling, and FPS/memory measurements remain pending. No claim of visual acceptance or measured performance improvement is made.
+
+
+### Environment continuity follow-up (0.8.5)
+
+- Split the family-home dinner into its own cached interior composition, then transition to the separate TNS storefront the following morning.
+- Replaced the generic fenced-lot background in the help sequence with a residential alley and the Grove Street front steps where the three green-shirt friends gather.
+- Added alternating red/blue police-light sweeps after the third player-placed graffiti mark.
+- Source syntax check passed. The hosted Pages URL could not be independently opened by the available browser checker during this pass; deployment visibility and real-device screenshots remain pending.
