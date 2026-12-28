@@ -38,3 +38,7 @@ The character visuals in this prototype are provisional procedural stand-ins. Th
 ## Verification status
 
 The source has been committed and read back from \`main\`. This does not claim browser/device QA, deterministic replay, accessibility acceptance, performance profiling, Human QA, owner approval, or release approval. Test those explicitly before calling this a finished game.
+
+## Strategic production reference
+
+Follow the canonical [M-S.S / S.S Strategic Operational Roadmap (v1.0.2)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) for phase order, render lifecycle, performance budgets, map/asset production, localization, and QA gates. This prototype remains provisional; do not treat procedural art or unverified performance as final acceptance.
