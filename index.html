@@ -124,19 +124,38 @@ $('start').onclick=()=>{$('overlay').classList.add('hide');started=true;last=per
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
+const spriteCache=new Map();
+function makePixelSprite(shirt,shorts,hair,skin,build,curl){
+ const key=[shirt,shorts,hair,skin,build,curl].join('|');if(spriteCache.has(key))return spriteCache.get(key);
+ const sc=document.createElement('canvas');sc.width=24;sc.height=36;const p=sc.getContext('2d');p.imageSmoothingEnabled=false;
+ const px=(x,y,w,h,col)=>{p.fillStyle=col;p.fillRect(x,y,w,h)};
+ const outline='#28252a',shade='#00000030',wide=build==='stout';
+ // Shoes, legs and shorts: hard-edged clusters keep the silhouette crisp at every scale.
+ px(4,32,7,3,outline);px(14,32,7,3,outline);px(3,34,8,2,'#443a35');px(14,34,8,2,'#443a35');
+ px(6,27,5,7,outline);px(14,27,5,7,outline);px(7,28,3,5,skin);px(15,28,3,5,skin);
+ px(4,24,16,6,outline);px(5,25,14,5,shorts);px(5,25,6,2,'#ffffff24');px(12,25,2,5,shade);
+ // Arms sit behind the torso.
+ px(2,17,4,9,outline);px(18,17,4,9,outline);px(3,18,2,7,skin);px(19,18,2,7,skin);
+ // Neck and torso.
+ px(wide?3:5,15,wide?18:14,12,outline);px(wide?4:6,16,wide?16:12,10,shirt);
+ px(7,17,3,7,'#ffffff2c');px(15,19,2,6,shade);px(10,15,4,2,skin);
+ // Ears and face.
+ px(4,7,3,5,outline);px(17,7,3,5,outline);px(5,7,2,4,skin);px(17,7,2,4,skin);
+ px(6,5,12,13,outline);px(7,6,10,11,skin);px(8,7,2,2,'#ffffff28');
+ px(9,12,2,2,'#211d1c');px(15,12,2,2,'#211d1c');px(12,15,2,1,'#754a3e');
+ // Hair cap and characteristic curls, drawn as deliberate pixel clusters.
+ if(curl){px(5,3,14,5,outline);px(6,2,3,4,hair);px(10,1,4,5,hair);px(15,2,4,4,hair);px(4,5,3,4,hair);px(18,5,3,4,hair);px(7,4,11,3,hair);px(7,7,3,2,shade)}
+ else{px(5,3,14,5,outline);px(6,2,12,4,hair);px(5,5,4,5,hair);px(9,4,4,3,hair);px(14,5,5,3,hair);px(7,7,3,2,shade)}
+ // Tiny cloth accents give each outfit a readable material highlight.
+ px(7,18,2,2,'#ffffff45');px(15,22,2,2,'#ffffff24');px(11,26,2,1,'#ffffff30');
+ spriteCache.set(key,sc);return sc;
+}
 function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false){
- ctx.save();const bob=Math.sin(frame*.12+x*.017)*1.05;ctx.translate(Math.round(x),Math.round(y+bob));
- // Ground contact shadow; no outline around character sprites.
- ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(0,15,build==='stout'?22:18,5,0,0,Math.PI*2);ctx.fill();
- ctx.fillStyle='#342d2a';ctx.fillRect(-9,11,7,5);ctx.fillRect(3,11,7,5);
- ctx.fillStyle=shorts;ctx.fillRect(-9,3,8,10);ctx.fillRect(2,3,8,10);
- ctx.strokeStyle=skin;ctx.lineWidth=5;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(-9,-6);ctx.lineTo(-13,4+Math.sin(frame*.1)*1.2);ctx.moveTo(9,-6);ctx.lineTo(13,4-Math.sin(frame*.1)*1.2);ctx.stroke();
- ctx.fillStyle=shirt;ctx.beginPath();if(build==='stout')ctx.roundRect(-14,-13,28,21,7);else ctx.roundRect(-11,-12,22,21,5);ctx.fill();ctx.fillStyle='#ffffff35';ctx.fillRect(-7,-9,3,11);
- ctx.fillStyle=skin;ctx.beginPath();ctx.arc(0,-23,10.5,0,Math.PI*2);ctx.fill();ctx.fillStyle=hair;
- if(curl){for(let a=0;a<Math.PI*2;a+=.62){ctx.beginPath();ctx.arc(Math.cos(a)*10,-27+Math.sin(a)*8,4.2,0,Math.PI*2);ctx.fill()}ctx.beginPath();ctx.arc(0,-27,10,Math.PI,Math.PI*2);ctx.fill()}
- else{ctx.beginPath();ctx.arc(0,-27,10.5,Math.PI,Math.PI*2);ctx.lineTo(10,-22);ctx.quadraticCurveTo(5,-27,1,-24);ctx.quadraticCurveTo(-4,-29,-8,-22);ctx.closePath();ctx.fill()}
- ctx.fillStyle='#201c1b';ctx.fillRect(-4,-23,2,2);ctx.fillRect(4,-23,2,2);ctx.strokeStyle='#6b3f32';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(-2,-17);ctx.quadraticCurveTo(1,-15,4,-17);ctx.stroke();
- ctx.restore();if(label)text(label,x-24,y+34,10,'#29252a','900');
+ const bob=Math.sin(frame*.12+x*.017)*.7,sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl);
+ ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
+ if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}
+ ctx.drawImage(sprite,Math.round(x-18),Math.round(y-40+bob),36,54);ctx.restore();
+ if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function cyclist(x,y,shirt='#65a84d',label=''){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f','slim',true)}
 function bike(x,y){ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
