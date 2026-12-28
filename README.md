@@ -7,7 +7,7 @@ A self-contained browser game prototype for the N.U team to experience the core 
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.53)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.54)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -220,11 +220,11 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Canonical documentation commit: `3a198fdbaac7f83d1aca15df4968faf0f0d90ca0` (roadmap 1.0.48).
 
 
-### 100% completion roadmap (canonical v1.0.53)
+### 100% completion roadmap (canonical v1.0.54)
 
 - Added the measurable definition of 100% acceptance, phase gates from baseline through release, story traceability for ages 3/4/5/6, technical/art/product acceptance criteria, prioritized backlog, and the mandatory one-change-at-a-time verification cycle.
 - This is an execution roadmap, not a claim that the game is complete. Browser/device QA, visual approval, performance profiling, full playthrough and live deployment remain unverified until evidence is recorded.
-- Canonical plan: [Strategic Operational Roadmap v1.0.53](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Canonical plan: [Strategic Operational Roadmap v1.0.54](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 
 
 ### S.S cinematic, cast and graffiti pass (0.8.7)
@@ -235,5 +235,5 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Added an animated graffiti state machine with turn/spray/look/reveal phases; Mohammad, Kwame and Ama take turns across the three wall marks. Police lights, car entrance and a basic player-controlled escape objective follow the third mark.
 - Strengthened the Milad Tower skyline silhouette and added low-cost ambient cloud/bird motion; shared idle/look/spray loop helpers introduced.
 - V8 syntax and source read-back passed. Real browser, mobile, visual, performance and deployment verification remain NOT RUN / NOT VERIFIED.
-- Canonical roadmap v1.0.53: [S.S calibration and production rules](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Canonical roadmap v1.0.54: [S.S calibration and production rules](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 - QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
