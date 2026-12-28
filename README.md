@@ -54,7 +54,7 @@ No third-party game assets, logos, music, or franchise-specific designs are used
 
 - Added a reusable, original pixel-art neighborhood detail layer with street lamps, planted boxes, sidewalk drainage, street furniture, bollards and pavement details; it is baked into the existing static background cache once per scene.
 - Added viewport culling for character and bicycle drawing so off-canvas actors skip sprite, shadow and label work.
-- Added page-teardown cleanup for the active animation frame, transient input state and Web Audio context; pause now also releases the audio context and clears held inputs.
+- Added page-teardown cleanup for the active animation frame, transient input state and Web Audio context; pagehide leaves the game visibly paused for safe BFCache restoration, and pause also releases audio and held inputs.
 - Preserved the existing Canvas renderer, background/sprite caches, point-and-click movement, keyboard/touch controls, five canonical story chapters and single mainline runtime.
 - GitHub source read-back passed. Live browser/device QA, visual inspection, performance profiling and memory measurements have not yet been run; no FPS or memory improvement is claimed.
 
