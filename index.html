@@ -138,10 +138,39 @@ function draw(){
  const sky=ctx.createLinearGradient(0,0,0,260);sky.addColorStop(0,'#f5d9a6');sky.addColorStop(.58,'#f2c98e');sky.addColorStop(1,'#e5b77f');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
  ctx.fillStyle='#fff0c966';ctx.beginPath();ctx.arc(810,82,53,0,7);ctx.fill();ctx.fillStyle='#fff1c9';ctx.beginPath();ctx.arc(810,82,27,0,7);ctx.fill();
  for(const [cx,cy,sc] of [[180,62,1],[470,104,.72],[680,48,.58]]){ctx.fillStyle='#fff4d077';ctx.beginPath();ctx.ellipse(cx,cy,35*sc,10*sc,0,0,7);ctx.ellipse(cx+22*sc,cy-5*sc,19*sc,12*sc,0,0,7);ctx.ellipse(cx-18*sc,cy-3*sc,18*sc,9*sc,0,0,7);ctx.fill()}
- // distant buildings
- for(let i=0;i<8;i++){let x=i*128-20;rect(x,70,105,125,['#c87555','#d99b68','#b96c57','#e0a76e'][i%4]);rect(x+13,91,23,35,'#66818a');rect(x+57,91,23,35,'#66818a');rect(x+5,58,95,13,'#6e5149')}
- // sidewalk, curb and sun-warmed asphalt
- rect(0,205,W,75,'#d9c39e');rect(0,280,W,260,'#77736d');rect(0,280,W,8,'#f0dfc0');rect(0,510,W,30,'#d8c29d');
+ // storybook neighborhood homes: tiled roofs, warm plaster, deep windows and doorways
+ const homes=[
+  {x:-18,w:168,wall:'#d58b65',roof:'#704b49',door:'#785044',awning:'#e7bd72'},
+  {x:155,w:176,wall:'#e6b77c',roof:'#8c5949',door:'#557267',awning:'#f2e3bf'},
+  {x:337,w:160,wall:'#bd765c',roof:'#684b4c',door:'#d4a36f',awning:'#e5d18d'},
+  {x:503,w:184,wall:'#e0a875',roof:'#76504a',door:'#54736b',awning:'#f0d7a2'},
+  {x:694,w:150,wall:'#d18b68',roof:'#765044',door:'#745148',awning:'#e5c27e'},
+  {x:850,w:150,wall:'#e7bd88',roof:'#85564b',door:'#58746a',awning:'#e8d39b'}
+ ];
+ for(const h of homes){
+  rect(h.x+5,184,h.w,13,'#594b46');rect(h.x,83,h.w,103,h.wall);
+  ctx.fillStyle=h.roof;ctx.beginPath();ctx.moveTo(h.x-9,88);ctx.lineTo(h.x+h.w*.5,42);ctx.lineTo(h.x+h.w+9,88);ctx.closePath();ctx.fill();
+  rect(h.x+5,84,h.w-10,7,'#f1c18b');
+  for(let tx=h.x+9;tx<h.x+h.w-8;tx+=17)rect(tx,75+Math.abs(tx-h.x-h.w/2)*.24,12,3,'#ffffff28');
+  for(const wx of [h.x+20,h.x+h.w-53]){
+   rect(wx-4,105,39,47,'#76564b');rect(wx,109,31,38,'#5b8290');
+   rect(wx+3,112,10,12,'#b7d4ca');rect(wx+17,112,10,12,'#d7e2c2');
+   rect(wx+14,109,3,38,'#e6d0a8');rect(wx,127,31,3,'#e6d0a8');
+   rect(wx-5,149,41,5,'#f0d1a1');
+  }
+  rect(h.x+h.w/2-16,137,33,49,'#5c453e');rect(h.x+h.w/2-12,141,25,45,h.door);
+  rect(h.x+h.w/2+6,161,3,3,'#f6d57e');rect(h.x+h.w/2-20,184,41,5,'#6a5145');
+  rect(h.x+7,157,48,8,h.awning);
+  for(let ax=h.x+7;ax<h.x+55;ax+=12)rect(ax,157,5,8,'#fff1d2');
+  for(let yy=171;yy<182;yy+=7)for(let xx=h.x+7+(yy%2?7:0);xx<h.x+h.w-8;xx+=25)rect(xx,yy,13,2,'#754e4433');
+ }
+ for(const x of [44,236,415,598,760,920]){rect(x,54,10,25,'#87574b');rect(x-2,52,14,4,'#674744');}
+ // layered sidewalk, curb stones, asphalt and foreground paving
+ rect(0,205,W,75,'#d8bd96');rect(0,280,W,260,'#686d68');rect(0,280,W,8,'#f3dfb9');rect(0,510,W,30,'#d7c19d');
+ for(let x=0;x<W;x+=80){rect(x,211,2,63,'#b69c7b');rect(x+3,214,72,2,'#ead5b1');rect(x+4,269,70,2,'#b89f80');}
+ for(let x=0;x<W;x+=48){rect(x,279,45,7,x%96?'#e8d6b8':'#f8e9ca');rect(x+44,281,4,4,'#b59b7a');}
+ for(let i=0;i<46;i++){const x=(i*173)%W,y=300+(i*67)%195;rect(x,y,3+(i%4),1+(i%2),'#ffffff0d');}
+ rect(0,497,W,3,'#4e5854');
  ctx.fillStyle='#ffffff0b';for(let i=0;i<12;i++){ctx.beginPath();ctx.ellipse(i*93+20,345+(i%3)*38,22,2,0,0,7);ctx.fill()}
  for(let i=0;i<9;i++)rect(i*125+20,410,62,5,'#c5b7a3');
  for(let i=0;i<20;i++)rect(i*49,274,43,4,i%2?'#b49c7c':'#f1dfbf');
@@ -150,9 +179,14 @@ function draw(){
  rect(0,145,W,64,'#b9a58b');rect(0,202,W,6,'#806c60');
  text('STREET',42,187,27,'#f4dfb9','1000');text('STARS',160,187,27,'#f07e68','1000');
  for(let i=0;i<5;i++){ctx.fillStyle=['#e87c68','#e6ce75','#7d9d89'][i%3];ctx.beginPath();ctx.arc(780+i*18,174+Math.sin(i)*8,8,0,7);ctx.fill()}
- // alley/playground accents
- rect(630,210,210,65,'#8eaa78');rect(650,225,12,52,'#d8c69f');rect(825,225,12,52,'#d8c69f');
- rect(680,260,150,8,'#d8c69f');
+ // side alley, low garden fence and a neighborhood shopfront
+ rect(630,210,210,65,'#8eaa78');rect(650,225,12,52,'#d8c69f');rect(825,225,12,52,'#d8c69f');rect(680,260,150,8,'#d8c69f');
+ for(let x=664;x<833;x+=18){rect(x,228,4,45,'#9b7959');rect(x-2,226,8,4,'#e5d1a7');}
+ rect(662,221,174,5,'#d8c69f');
+ for(const [x,y] of [[120,197],[320,197],[610,197],[865,197]]){rect(x-8,y,17,9,'#a85e49');rect(x-6,y-8,13,9,'#63865a');rect(x-2,y-13,5,7,'#e5cf77');}
+ rect(355,118,116,18,'#f1d8a6');text('AMA  ·  SHOP',363,131,10,'#754d40','1000');
+ rect(347,137,132,9,'#c36e55');for(let x=347;x<479;x+=22)rect(x,137,11,9,'#f1d5a0');
+ for(const x of [145,493,846]){rect(x,101,4,19,'#594a42');rect(x-5,115,14,5,'#6a5548');ctx.fillStyle='#ffe3a1';ctx.beginPath();ctx.arc(x+2,123,4,0,Math.PI*2);ctx.fill();}
  // trees
  for(const x of [70,570,890]){rect(x-4,185,9,85,'#745340');ctx.fillStyle='#63835a';ctx.beginPath();ctx.arc(x,174,34,0,7);ctx.fill()}
  if(scene===0){bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');}
@@ -161,9 +195,19 @@ function draw(){
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,'#e38b70','#536b82','#30232a','');}ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('GET THE BALL',755,400,12)}
  if(scene===4){rect(675,230,180,90,'#927b6a');text('YOUR WALL',710,255,15,'#f1e5c9');if(collected.tag){text('★',735,300,42,'#e9d15e')}person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#28232a','Kwame');person(ama.x,ama.y,'#e3a06b','#5b6d59','#30222b','Ama')}
  person(player.x,player.y,'#e8b58c','#526b83','#32232b','Mohammad',true);
- // prompts
- let target=scene===0?kwame:scene===1?ball:scene===2?ama:scene===3?{x:820,y:360}:scene===4?{x:730,y:270}:null;
- if(target&&near(player,target,75)){ctx.fillStyle='#20232dcc';ctx.beginPath();ctx.roundRect(player.x-42,player.y-70,84,28,8);ctx.fill();text('E  INTERACT',player.x-35,player.y-51,11,'#f4edda')}
+ // route visualization and glowing story objective marker
+ if(moveTarget){
+  ctx.save();ctx.setLineDash([5,7]);ctx.strokeStyle='#fff0b0aa';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(player.x,player.y+7);ctx.lineTo(moveTarget.x,moveTarget.y);ctx.stroke();ctx.setLineDash([]);
+  ctx.strokeStyle='#fff1a8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,12+Math.sin(frame*.16)*2,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#fff1a8';ctx.beginPath();ctx.arc(moveTarget.x,moveTarget.y,3,0,7);ctx.fill();ctx.restore();
+ }
+ const mission=objectivePoint();
+ if(mission){
+  const pulse=1+Math.sin(frame*.09)*.12;ctx.save();ctx.translate(mission.x,mission.y);ctx.scale(pulse,pulse);
+  ctx.strokeStyle='#e7f47c';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,22,0,Math.PI*2);ctx.stroke();
+  ctx.fillStyle='#e7f47c';ctx.beginPath();ctx.moveTo(0,-35);ctx.lineTo(-6,-45);ctx.lineTo(6,-45);ctx.closePath();ctx.fill();ctx.restore();
+  if(near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
+ }
  // top HUD and objective strip
  ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','TAKE A BREATHER','PLAY TOGETHER','MAKE YOUR MARK'][scene],32,43,14,'#e2f17a');text(['A new friend is waiting','The ball is around here','Find Ama and the snack','Get close to the ball','Find the mural'][scene],32,62,11,'#f7edda','600');
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700');toastT--}
