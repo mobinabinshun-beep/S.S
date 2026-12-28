@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 .small{font-size:12px;color:#b9bdc2}.hide{display:none!important}</style></head>
 <body>
 <div id="wrap">
- <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 8</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
+ <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 7</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
  <div id="below"><span id="hint">Click a destination to walk there · Click a mission marker to interact.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
@@ -67,7 +67,7 @@ $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOU
 function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){cancelAnimationFrame(rafId);draw();}else if(started){last=performance.now();rafId=requestAnimationFrame(loop);}}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
-function addStar(){stars=Math.min(8,stars+1);$('score').textContent='STARS '+stars+' / 8';sfx(760,.16)}
+function addStar(){stars=Math.min(7,stars+1);$('score').textContent='STARS '+stars+' / 7';sfx(760,.16)}
 function next(n){clearSceneTimers();scene=n;bgCacheValid=false;moveTarget=null;autoInteract=false;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2)}
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
