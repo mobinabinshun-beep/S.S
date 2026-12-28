@@ -41,12 +41,12 @@ The source has been committed and read back from \`main\`. This does not claim b
 
 
 
-### 100% completion roadmap (canonical v1.0.53)
+### 100% completion roadmap (canonical v1.0.54)
 
 - Added the measurable definition of 100% acceptance, phase gates from baseline through release, story traceability for ages 3/4/5/6, technical/art/product acceptance criteria, prioritized backlog, and the mandatory one-change-at-a-time verification cycle.
 - This is an execution roadmap, not a claim that the game is complete. Browser/device QA, visual approval, performance profiling, full playthrough and live deployment remain unverified until evidence is recorded.
-- Canonical plan: [Strategic Operational Roadmap v1.0.53](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Canonical plan: [Strategic Operational Roadmap v1.0.54](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 
 ## Strategic production reference
 
-Follow the canonical [M-S.S / S.S Strategic Operational Roadmap (v1.0.53)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) for phase order, render lifecycle, performance budgets, map/asset production, localization, and QA gates. This prototype remains provisional; do not treat procedural art or unverified performance as final acceptance.
+Follow the canonical [M-S.S / S.S Strategic Operational Roadmap (v1.0.54)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) for phase order, render lifecycle, performance budgets, map/asset production, localization, and QA gates. This prototype remains provisional; do not treat procedural art or unverified performance as final acceptance.
