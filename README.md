@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.4.0 · **Status:** Playable prototype / cached pixel-art character pass  
+**Build:** 0.5.0 · **Status:** Playable prototype / lifecycle-safe story transitions / cached pixel-art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -54,6 +54,14 @@ The game treats the protagonists as very young children. The playable verbs emph
 This is a **vertical-slice prototype**, not a complete commercial game, finished art package, full adaptation, or final representation of all S.S canon. Character and location presentation is deliberately provisional. The source episode and approved N.U records remain authoritative. Any additions in this build are prototype inventions and must be reviewed before canon adoption.
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
+
+## Latest polish pass (0.5.0)
+
+- Story transition timers now advance only inside the active game loop; pausing or hiding the page suspends them, preventing chapter changes while the player is away and avoiding background timer work.
+- Repositioned Ama into the actual family-shop frontage so the objective marker, character, and interaction target agree.
+- Added subtle, low-cost motion to the three green-shirt cyclists in the opening street scene.
+- Existing static map caching, cached pixel-art sprites, pause-on-hidden behavior, and click-to-walk mission interaction remain in place.
+- Browser/device QA and performance profiling are still pending.
 
 ## Latest polish pass (0.4.0)
 
