@@ -180,3 +180,14 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Particle motion and lifetime now scale with frame delta; scene-local spray effects are cleared when leaving the graffiti scene.
 - Kept the single Canvas renderer, existing caches, and one RAF loop. V8 syntax check passed; real-device profiling and visual verification remain pending.
 - Source commit: 0c0e956e3ef8d72ce3ddbb26460dc0328bee70a1.
+
+## Character wardrobe and neighborhood art direction
+
+- Mohammad: fitted green/navy tee with eight-pocket tactical cargos as the everyday look; winter black hoodie and plain black beanie (no pom-pom or dangling trim).
+- Kwame: white tank and blue denim for summer; green hoodie and green denim for winter. His open home wardrobe visibly stores both blue and green jeans.
+- Ama: playful separate look; winter cropped fabric jacket with hat, scarf, gloves and boots. Kwame’s mother and Auntie have distinct, stylish African-print/headwrap designs.
+- Kwame’s three green-shirt friends use differentiated streetwear silhouettes; lower-street children retain varied everyday outfits.
+- Losantus Lorestan combines a warm pastel Miami/Vice City atmosphere with local residential textures and a distant Tehran Milad Tower silhouette. Neighborhood graffiti details are baked into the existing static scene cache; the playable white-villa graffiti wall remains clear.
+- Source syntax check passed. Visual approval, real browser screenshots and low-end device profiling remain pending.
+- Canonical specification: [Documentation §26](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+
