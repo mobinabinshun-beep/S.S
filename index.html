@@ -67,7 +67,7 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){clearSceneTimers();scene=n;homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
+function next(n){clearSceneTimers();scene=n;homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;}player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
@@ -284,7 +284,7 @@ function draw(){
  if(scene===3){for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Lower-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}cyclist(430,342,'#4e9a48','',false);cyclist(490,342,'#68ad50','',false);cyclist(550,342,'#438a45','',false);groundShadow(820,374,17,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(820,360,14,0,7);ctx.fill();text('CALL THE FRIENDS',748,400,12)}
  if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.translate(mark.x,mark.y);ctx.scale(mark.scale,mark.scale);ctx.font='1000 36px system-ui';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#174d32';ctx.strokeText('G.S',-32,0);ctx.fillStyle='#38a957';ctx.fillText('G.S',-32,0);ctx.fillStyle='#a5ed8b';ctx.fillRect(-28,-26,5,4);ctx.fillRect(20,-19,4,4);ctx.restore();}
-   for(let i=sprayFx.length-1;i>=0;i--){const p=sprayFx[i];ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life<=0)sprayFx.splice(i,1);}
+   for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
    if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();}
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
@@ -305,7 +305,15 @@ function draw(){
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H);fade=Math.max(0,fade-.035)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
-function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
+function updateSceneEffects(dt){
+ // Simulation is independent from rendering: paused frames and extra draw calls never age particles.
+ if(scene!==4){if(sprayFx.length)sprayFx.length=0;return;}
+ for(let i=sprayFx.length-1;i>=0;i--){
+  const p=sprayFx[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;
+  if(p.life<=0)sprayFx.splice(i,1);
+ }
+}
+function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;updateSceneEffects(dt);
  if(!paused){
  tickSceneTimers(dt);
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
