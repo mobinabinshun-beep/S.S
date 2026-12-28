@@ -1,38 +1,27 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 260" role="img" aria-label="Street Stars neighborhood skyline blending Los Angeles low-rise streets, Tehran and Milad Tower, and Miami Art Deco silhouettes">
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="260" viewBox="0 0 960 260" shape-rendering="crispEdges" role="img" aria-label="A unified fictional neighborhood skyline with low-rise homes and distant hills">
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f8a98d"/><stop offset=".52" stop-color="#f6c39b"/><stop offset="1" stop-color="#f4d8ac"/></linearGradient>
- <linearGradient id="glass" x2="1" y2="1"><stop stop-color="#5a9eaa"/><stop offset=".55" stop-color="#7bc0bd"/><stop offset="1" stop-color="#f5d6a0"/></linearGradient>
- <linearGradient id="tower" x2="0" y2="1"><stop stop-color="#e7eee2"/><stop offset="1" stop-color="#8ba9a4"/></linearGradient>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#eaa58d"/><stop offset=".58" stop-color="#f0c49a"/><stop offset="1" stop-color="#e7cda5"/></linearGradient>
+ <linearGradient id="hill" x2="0" y2="1"><stop stop-color="#a98c78"/><stop offset="1" stop-color="#c19a7b"/></linearGradient>
 </defs>
 <rect width="960" height="260" fill="url(#sky)"/>
-<circle cx="790" cy="58" r="31" fill="#fff0bd" opacity=".8"/>
-<path d="M0 194h960v66H0z" fill="#b88772"/>
-<!-- distant Iranian foothills -->
-<path d="M0 170l68-33 42 17 70-48 54 41 59-24 67 38 64-25 67 34 58-19 60 30v45H0z" fill="#a88e80" opacity=".56"/>
-<!-- LA-inspired low rise and residential silhouettes -->
-<g fill="#c47f6e" stroke="#875e59" stroke-width="2">
-<path d="M0 176v-54h84v54zM90 176v-72h75v72zM172 176v-46h91v46zM276 176v-83h82v83zM370 176v-56h90v56z"/>
-<path d="M0 122l42-22 42 22M90 104l37-22 38 22M276 93l41-24 41 24" fill="#a96962"/>
+<circle cx="790" cy="58" r="29" fill="#fff0bd" opacity=".8"/>
+<path d="M0 180l70-38 64 20 83-56 67 43 70-29 65 34 72-37 75 37 63-24 74 31 68-25 89 35v69H0z" fill="url(#hill)" opacity=".62"/>
+<path d="M0 197h960v63H0z" fill="#b98c72"/>
+<g stroke="#806052" stroke-width="2">
+ <path d="M0 195v-49h94v49z" fill="#c98a70"/><path d="M8 147l39-25 39 25" fill="#895e51"/>
+ <path d="M105 195v-66h91v66z" fill="#dfb68a"/><path d="M99 132l51-31 52 31" fill="#80574d"/>
+ <path d="M208 195v-48h83v48z" fill="#c27f69"/><path d="M201 150l48-27 49 27" fill="#76534d"/>
+ <path d="M305 195v-72h100v72z" fill="#d9a77d"/><path d="M299 126l56-34 56 34" fill="#875b4e"/>
+ <path d="M420 195v-54h91v54z" fill="#c9856e"/><path d="M414 144l51-30 52 30" fill="#76524a"/>
+ <path d="M526 195v-68h98v68z" fill="#dfb88b"/><path d="M519 130l56-32 56 32" fill="#8a5c4d"/>
+ <path d="M640 195v-50h88v50z" fill="#c9856b"/><path d="M633 147l50-28 52 28" fill="#78544b"/>
+ <path d="M744 195v-70h104v70z" fill="#dfb48a"/><path d="M737 128l58-34 60 34" fill="#875a4d"/>
+ <path d="M864 195v-52h96v52z" fill="#c9856b"/><path d="M857 145l51-30 59 30" fill="#79544b"/>
 </g>
-<g fill="#f3d9a8"><path d="M15 139h14v19H15zM47 139h14v19H47zM107 119h13v20h-13zM138 119h13v20h-13zM294 112h15v19h-15zM327 112h15v19h-15zM389 137h14v18h-14zM423 137h14v18h-14z"/></g>
-<!-- Miami Art Deco hotel blocks -->
-<g stroke="#8a6e78" stroke-width="2">
-<path d="M500 176V93h77v83z" fill="#f1c5a5"/><path d="M493 96h91v-9h-91z" fill="#e7a5a0"/>
-<path d="M592 176V111h68v65z" fill="#8bb8b1"/><path d="M585 113h82v-8h-82z" fill="#e9c2a4"/>
-<path d="M674 176V82h86v94z" fill="#f0c4a4"/><path d="M667 84h100v-9H667z" fill="#d88f91"/>
+<g fill="#f3d9ac">
+ <path d="M17 158h15v21H17zM57 158h15v21H57zM119 145h16v24h-16zM163 145h16v24h-16zM222 158h14v20h-14zM262 158h14v20h-14zM321 139h17v24h-17zM370 139h17v24h-17zM438 155h16v23h-16zM479 155h16v23h-16zM542 142h17v24h-17zM590 142h17v24h-17zM655 156h16v21h-16zM698 156h16v21h-16zM761 140h17v24h-17zM812 140h17v24h-17zM880 154h16v22h-16zM924 154h16v22h-16z"/>
 </g>
-<g fill="#5b8990"><path d="M512 112h12v24h-12zM535 112h12v24h-12zM558 112h12v24h-12zM606 127h12v20h-12zM633 127h12v20h-12zM689 101h13v24h-13zM716 101h13v24h-13zM743 101h10v24h-10z"/></g>
-<!-- Milad Tower: unmistakable Tehran horizon landmark -->
-<g transform="translate(820 0)">
- <path d="M-5 184L-1 75 1 75 5 184z" fill="url(#tower)" stroke="#66858b" stroke-width="2"/>
- <path d="M-18 83Q0 66 18 83L15 91Q0 98-15 91z" fill="#e6eee0" stroke="#66858b" stroke-width="2"/>
- <path d="M-11 78L-8 66Q0 59 8 66L11 78z" fill="#d9e8dd" stroke="#66858b" stroke-width="2"/>
- <path d="M-7 65L-4 35 0 18 4 35 7 65z" fill="#e5eee4" stroke="#66858b" stroke-width="2"/>
- <path d="M-3 18L0 5 3 18z" fill="#f7ead0"/>
- <path d="M-21 94h42M-12 107h24" stroke="#d9e9df" stroke-width="3"/>
-</g>
-<!-- street trees and foreground rooftops -->
-<g fill="#557f68"><circle cx="70" cy="167" r="17"/><circle cx="240" cy="169" r="19"/><circle cx="470" cy="169" r="16"/><circle cx="900" cy="166" r="20"/></g>
-<g stroke="#755746" stroke-width="5"><path d="M70 178v35M240 180v33M470 179v34M900 179v34"/></g>
-<path d="M0 207H960" stroke="#f6dfbd" stroke-width="4" opacity=".8"/>
+<g fill="#557c61"><circle cx="76" cy="190" r="17"/><circle cx="282" cy="190" r="15"/><circle cx="505" cy="190" r="17"/><circle cx="731" cy="190" r="16"/><circle cx="930" cy="190" r="18"/></g>
+<g stroke="#765743" stroke-width="5"><path d="M76 190v37M282 190v37M505 190v37M731 190v37M930 190v37"/></g>
+<path d="M0 229H960" stroke="#f1d8b8" stroke-width="4" opacity=".8"/>
 </svg>
