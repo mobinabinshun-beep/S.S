@@ -191,3 +191,13 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Source syntax check passed. Visual approval, real browser screenshots and low-end device profiling remain pending.
 - Canonical specification: [Documentation §26](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 
+
+
+### Render/update timer separation (0.8.5)
+
+- HUD message lifetime and scene fade progression now advance in the main update loop, not inside draw.
+- Extra/manual redraws no longer shorten messages or advance scene transitions.
+- Single Canvas, single RAF loop and existing background cache retained; V8 syntax check passed.
+- Browser visual QA, pause/resume checks and low-end device profiling remain pending.
+- Source commit: 876c3715a0129019d3667bddd469b483deffcb61.
+- Canonical specification: [Documentation — render timer separation](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
