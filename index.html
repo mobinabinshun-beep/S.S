@@ -49,7 +49,7 @@ const c=document.getElementById('game');let ctx=c.getContext('2d');const mainCtx
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null;
-const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Three children from the lower street spot them and run after them.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to the family home in Grove Street.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.','Morning arrives. Mohammad visits TNS, Auntie’s family shop.','Auntie owns TNS; Ama is her daughter and Kwame’s cousin. Ama welcomes Mohammad at the counter.'],3:['After the shop incident, Kwame and Mohammad slip into a narrow, quiet alley between the houses.','Kwame shares chocolate and soda. Mohammad listens and learns what happened at the shop.','The lower-street children arrive and confront the boys. The argument turns into a brief, age-appropriate scuffle.','Kwame is hurt. Mohammad runs back toward the neighborhood to get help.','The three green-shirt friends are waiting on the front steps. Mohammad calls them and they hurry to Kwame.','The lower-street children scatter. The friends take Kwame to TNS for water, gauze, tape and bandages.','Kwame returns to Auntie and pays for the items taken from the shop that morning.'],4:['Later, the friends meet in the quiet alley beside TNS. Clean white villa walls line the lower street.','Kwame and Ama give the group green bandanas to cover their faces and spray cans for the wall.','The three friends demonstrate: short controlled bursts, green mist, and a clean, bold letter shape. Mohammad watches their hands and learns.']};
+const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Three children from the lower street spot them and run after them.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to the family home in Grove Street.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.'],3:['After the shop incident, Kwame and Mohammad slip into a narrow, quiet alley between the houses.','Kwame shares chocolate and soda. Mohammad listens and learns what happened at the shop.','The lower-street children arrive and confront the boys. The argument turns into a brief, age-appropriate scuffle.','Kwame is hurt. Mohammad runs back toward the neighborhood to get help.','The three green-shirt friends are waiting on the front steps. Mohammad calls them and they hurry to Kwame.','The lower-street children scatter. The friends take Kwame to TNS for water, gauze, tape and bandages.','Kwame returns to Auntie and pays for the items taken from the shop that morning.'],4:['Later, the friends meet in the quiet alley beside TNS. Clean white villa walls line the lower street.','Kwame and Ama give the group green bandanas to cover their faces and spray cans for the wall.','The three friends demonstrate: short controlled bursts, green mist, and a clean, bold letter shape. Mohammad watches their hands and learns.']};
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null};moveTarget=null;autoInteract=false;}
 function advanceCutscene(){if(!cutscene)return;cutscene.index++;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;if(done)done();}}
 const sceneTimers=new Map();let sceneTimerId=0;function scheduleScene(fn,delay){const id=++sceneTimerId;sceneTimers.set(id,{fn,frames:Math.max(1,Math.ceil(delay/16.67))});return id}function clearSceneTimers(){sceneTimers.clear()}function tickSceneTimers(dt){for(const [id,timer] of sceneTimers){timer.frames-=dt;if(timer.frames<=0){sceneTimers.delete(id);timer.fn()}}}
@@ -67,7 +67,7 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){clearSceneTimers();scene=n;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>say(scenes[n].hint));}
+function next(n){clearSceneTimers();scene=n;homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
 function objectivePoint(){
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
@@ -101,7 +101,7 @@ function bindPointAndClick(){
    graffitiMarks.push({x:Math.max(90,Math.min(870,x)),y:Math.max(145,Math.min(260,y)),scale:0.72+Math.random()*0.22});
    for(let i=0;i<12;i++)sprayFx.push({x:x+(Math.random()-.5)*24,y:y+(Math.random()-.5)*12,vx:(Math.random()-.5)*1.4,vy:-Math.random()*1.8-0.2,life:24+Math.random()*18});
    sfx(260,.16);say('Green paint blooms across the wall · '+graffitiMarks.length+'/3 marks.');
-   if(graffitiMarks.length>=3){graffitiMode=false;collected.tag=true;beginCutscene(['Three separate green designs now shine on the white wall. Mohammad has made his own mark.','A police siren cuts through the street. Red and blue lights sweep across the houses.','The friends scatter in three different directions through the alleys.','Later, they regroup in the quiet back courtyard of a friend’s house and agree to keep the night private.','Morning. Neighbors greet the children with warmth and respect. The neighborhood feels calm again.','Auntie meets Mohammad beside the garden fence, shares food, and tells him about a local club where he can learn and grow.','Ama joins them and asks Mohammad if he wants to go. He decides to try.','The next morning, Mohammad meets Auntie at TNS. They walk together through the streets to the club.','Auntie completes his registration. Mohammad receives his membership card. Chapter One: Childhood Origins.'],()=>finish());}
+   if(graffitiMarks.length>=3){graffitiMode=false;policeFlash=true;collected.tag=true;beginCutscene(['Three separate green designs now shine on the white wall. Mohammad has made his own mark.','A police siren cuts through the street. Red and blue lights sweep across the houses.','The friends scatter in three different directions through the alleys.','Later, they regroup in the quiet back courtyard of a friend’s house and agree to keep the night private.','Morning. Neighbors greet the children with warmth and respect. The neighborhood feels calm again.','Auntie meets Mohammad beside the garden fence, shares food, and tells him about a local club where he can learn and grow.','Ama joins them and asks Mohammad if he wants to go. He decides to try.','The next morning, Mohammad meets Auntie at TNS. They walk together through the streets to the club.','Auntie completes his registration. Mohammad receives his membership card. Chapter One: Childhood Origins.'],()=>finish());}
    draw();return;
   }
   const targets=interactiveTargets();
@@ -158,7 +158,7 @@ function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(14,22,28,'+alpha+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-let graffitiMode=false,graffitiMarks=[],sprayFx=[];
+let graffitiMode=false,graffitiMarks=[],sprayFx=[],homeInterior=false,policeFlash=false;
 const spriteCache=new Map();
 const horizonArt=new Image(),graffitiArt=new Image();
 [horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
@@ -231,20 +231,31 @@ function draw(){
   ctx.strokeStyle='#d4c2a1';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(300,170);ctx.lineTo(0,540);ctx.moveTo(660,170);ctx.lineTo(960,540);ctx.stroke();
   for(let i=0;i<12;i++){const y=205+i*27,half=30+i*18;rect(480-half,y,half*2,3,'#b5a58b');}
  } else if(scene===2){
-  rect(0,130,W,160,'#c89a75');rect(190,105,580,185,'#d9b181');rect(202,118,556,12,'#8a5c4a');
-  rect(225,148,510,132,'#765348');rect(234,156,492,112,'#6d8b83');rect(234,156,492,17,'#f1d8ae');
-  for(let x=234;x<726;x+=41)rect(x,156,20,17,'#c77d5e');
-  rect(385,188,190,92,'#654b42');rect(393,196,174,84,'#8eaa9b');for(let x=410;x<555;x+=48)rect(x,200,4,77,'#e8d2a9');
-  rect(412,114,136,30,'#805346');text('TNS',444,136,18,'#fff0cf','1000');text('AUNTIE · FAMILY STORE',405,149,7,'#f4dfc0','800');
-  rect(0,280,W,18,'#c8ae8a');rect(0,280,W,4,'#ead8b8');drawRoad(300);
-  for(const x of [115,845]){rect(x,192,7,90,'#76543e');ctx.fillStyle='#5e8055';ctx.beginPath();ctx.arc(x+3,185,25,0,Math.PI*2);ctx.fill();}
+  if(homeInterior){
+   rect(0,105,W,190,'#d9b995');rect(0,105,W,8,'#9b7156');rect(0,295,W,245,'#876a52');rect(0,295,W,8,'#d5b68f');
+   rect(55,145,185,112,'#6e8d89');rect(65,155,165,92,'#9fb8ae');rect(143,155,5,92,'#e9d8bd');rect(65,198,165,4,'#e9d8bd');
+   rect(290,155,380,145,'#b67e58');rect(304,169,352,118,'#e2c39a');rect(304,169,352,9,'#f4dfbd');
+   rect(350,265,260,18,'#704d3a');rect(370,283,14,34,'#5b4034');rect(576,283,14,34,'#5b4034');
+   for(const [x,y] of [[390,244],[470,244],[550,244]]){ctx.fillStyle='#f0e2c9';ctx.beginPath();ctx.ellipse(x,y,18,6,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#d58c59';ctx.beginPath();ctx.arc(x,y-2,5,0,Math.PI*2);ctx.fill();}
+   rect(740,145,150,115,'#b9845f');rect(752,157,126,91,'#dfbd91');rect(766,180,98,8,'#8d6048');
+   text('GROVE STREET HOME',330,135,12,'#fff0d6','900');text('WELCOME',407,205,15,'#744a36','1000');
+  } else {
+   rect(0,130,W,160,'#c89a75');rect(190,105,580,185,'#d9b181');rect(202,118,556,12,'#8a5c4a');
+   rect(225,148,510,132,'#765348');rect(234,156,492,112,'#6d8b83');rect(234,156,492,17,'#f1d8ae');
+   for(let x=234;x<726;x+=41)rect(x,156,20,17,'#c77d5e');
+   rect(385,188,190,92,'#654b42');rect(393,196,174,84,'#8eaa9b');for(let x=410;x<555;x+=48)rect(x,200,4,77,'#e8d2a9');
+   rect(412,114,136,30,'#805346');text('TNS',444,136,18,'#fff0cf','1000');text('AUNTIE · FAMILY STORE',405,149,7,'#f4dfc0','800');
+   rect(0,280,W,18,'#c8ae8a');rect(0,280,W,4,'#ead8b8');drawRoad(300);
+   for(const x of [115,845]){rect(x,192,7,90,'#76543e');ctx.fillStyle='#5e8055';ctx.beginPath();ctx.arc(x+3,185,25,0,Math.PI*2);ctx.fill();}
+  }
  } else if(scene===3){
-  drawHouse(-30,210,'#d5a078','#76504a','#59766b');drawHouse(180,190,'#dfb987','#82564b','#a66d50');drawHouse(370,220,'#c98568','#704b48','#5c786f');drawHouse(590,190,'#dfad7c','#80564a','#9a684f');drawHouse(780,210,'#d9b184','#795148','#58766a');
-  rect(0,258,W,35,'#cbb18c');rect(0,258,W,4,'#ead8b8');rect(42,300,876,178,'#78906a');rect(42,300,876,8,'#d9c39d');rect(52,308,856,160,'#9b9b70');
-  rect(52,308,856,5,'#d9c39d');for(let x=75;x<900;x+=42){rect(x,298,5,45,'#765c43');rect(x-3,295,11,5,'#c5a679');}
-  rect(90,385,780,7,'#c6b28c');rect(90,400,780,3,'#81765e');
-  for(const [x,y] of [[170,355],[790,355]]){groundShadow(x,y+20,36,6,.22);rect(x-32,y-8,64,7,'#8c5b40');rect(x-28,y-16,56,8,'#bd8759');rect(x-25,y,5,24,'#57463a');rect(x+20,y,5,24,'#57463a');}
-  drawRoad(488);
+  // Quiet residential alley and the front steps where the green-shirt friends wait.
+  rect(0,118,W,168,'#d9c5a8');drawHouse(-25,245,'#e2c29b','#76534b','#59766b');drawHouse(740,245,'#d9b28a','#80594b','#9a684f');
+  rect(0,270,W,24,'#c9b18f');rect(0,270,W,4,'#f0dfc2');
+  rect(330,170,300,120,'#e8ddca');rect(350,190,260,100,'#d5c6ae');rect(410,210,140,80,'#695244');rect(420,220,120,70,'#9a795d');
+  rect(370,290,220,12,'#82664f');rect(388,302,184,8,'#a98766');rect(400,310,160,20,'#745a46');rect(415,330,130,12,'#c5a17b');
+  rect(0,340,W,200,'#77746b');rect(0,340,W,5,'#d9c7a8');for(let x=0;x<W;x+=72)rect(x,370,42,2,'#aaa08d');
+  text('GROVE STREET · FRONT STEPS',344,158,10,'#665343','900');
  } else {
    // Lower-street villa lane: clean white plaster, restrained stone trim, gates and readable wall planes.
    rect(0,105,W,180,'#f1eee4');rect(0,105,W,9,'#d4cfc2');rect(0,274,W,12,'#b9b3a5');
@@ -274,6 +285,7 @@ function draw(){
  if(scene===4){cyclist(340,355,'#4e9a48','',true);cyclist(430,390,'#68ad50','',true);cyclist(520,345,'#438a45','',true);person(kwame.x+70,kwame.y,'#f1e9d8','#4b7190','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#d58dba','#596b82','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.translate(mark.x,mark.y);ctx.scale(mark.scale,mark.scale);ctx.font='1000 36px system-ui';ctx.lineJoin='round';ctx.lineWidth=7;ctx.strokeStyle='#174d32';ctx.strokeText('G.S',-32,0);ctx.fillStyle='#38a957';ctx.fillText('G.S',-32,0);ctx.fillStyle='#a5ed8b';ctx.fillRect(-28,-26,5,4);ctx.fillRect(20,-19,4,4);ctx.restore();}
    for(let i=sprayFx.length-1;i>=0;i--){const p=sprayFx[i];ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);p.x+=p.vx;p.y+=p.vy;p.life--;if(p.life<=0)sprayFx.splice(i,1);}
+   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.16;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();}
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
