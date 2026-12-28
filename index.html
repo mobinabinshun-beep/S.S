@@ -29,7 +29,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
- <div id="below"><span id="hint">Find Kwame. Press E near people and objects.</span><span>WASD / ARROWS · SPACE / E · SHIFT · P</span></div>
+ <div id="below"><span id="hint">Click a destination to walk there · Click a mission marker to interact.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
 <div id="controls">
  <div class="pad"><button class="touch" id="up">▲</button><button class="touch" id="left">◀</button><button class="touch" id="down">▼</button><button class="touch" id="right">▶</button></div>
@@ -41,19 +41,19 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <p>It is a hot summer afternoon. Three-year-old Mohammad has just tumbled into the path of a bicycle. Kwame stops. The neighborhood is waiting.</p>
  <p class="small">A short, playable team demo inspired by the opening of S.S: Childhood Origins. This prototype focuses on discovery, play, and friendship.</p>
  <button class="btn" id="start">START THE AFTERNOON →</button>
- <p class="small">Move with WASD / arrows. Press E or Space to interact. On touchscreens, use the controls at the bottom.</p>
+ <p class="small">Click the street to walk. Click a glowing mission marker to walk up and interact. WASD / arrows and E still work; touch controls remain available.</p>
  </div></div>
 <script>
 (()=>{
 const c=document.getElementById('game'),ctx=c.getContext('2d'),W=960,H=540;
 const $=id=>document.getElementById(id);
-let scene=0,started=false,paused=false,stars=0,toast='Find Kwame. Press E near him.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null;
+let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0;
 const player={x:170,y:365,r:13,speed:2.55,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
 let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
 const scenes=[
- {name:'CHAPTER 01 · THE NEW NEIGHBOR',hint:'Find Kwame. Press E near him.'},
+ {name:'CHAPTER 01 · THE NEW NEIGHBOR',hint:'Click the glowing marker to meet Kwame.'},
  {name:'CHAPTER 02 · THE BALL',hint:'Find the ball, then play together.'},
  {name:'CHAPTER 03 · THE ALLEY',hint:'Explore the alley and share a snack.'},
  {name:'CHAPTER 04 · OUR PLAYGROUND',hint:'Work together. Get the ball back!'},
@@ -67,6 +67,35 @@ $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
 function next(n){scene=n;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2)}
+function objectivePoint(){
+ if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
+ if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
+ if(scene===2&&!collected.snack)return {x:ama.x,y:ama.y-12,label:'VISIT AMA',kind:'person'};
+ if(scene===2&&collected.snack)return {x:490,y:250,label:'SNACK BREAK',kind:'place'};
+ if(scene===3)return {x:820,y:360,label:'PLAY TOGETHER',kind:'object'};
+ if(scene===4&&!collected.tag)return {x:730,y:270,label:'MAKE YOUR MARK',kind:'place'};
+ if(scene===4&&collected.tag)return {x:470,y:420,label:'FINISH THE AFTERNOON',kind:'place'};
+ return null;
+}
+function bindPointAndClick(){
+ c.style.cursor='crosshair';
+ c.addEventListener('pointerdown',e=>{
+  if(!started||paused)return;
+  const r=c.getBoundingClientRect(),x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;
+  if(y<225){say('Choose a place on the street or click the glowing mission marker.');return}
+  const target=objectivePoint();
+  if(target&&Math.hypot(x-target.x,y-target.y)<74){
+   const dx=x-target.x,dy=y-target.y,mag=Math.hypot(dx,dy)||1;
+   moveTarget={x:target.x-dx/mag*35,y:target.y-dy/mag*35};
+   autoInteract=true;
+  }else{
+   moveTarget={x:Math.max(28,Math.min(W-28,x)),y:Math.max(245,Math.min(490,y))};
+   autoInteract=false;
+  }
+  sfx(420,.055);
+ });
+}
+bindPointAndClick();
 function action(){
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();say('Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”');setTimeout(()=>{if(scene===0)next(1)},1500);return}
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();say('You found the ball. Kwame grins: “Wanna play?”');setTimeout(()=>{if(scene===1)next(2)},1400);return}
@@ -142,7 +171,17 @@ function draw(){
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
 function loop(t){if(!started)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;
- if(!paused){let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);let mag=Math.hypot(dx,dy)||1;let speed=player.speed*(held('shift')?1.55:1)*dt;player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(245,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);
+ if(!paused){
+ let dx=(held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0),dy=(held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0);
+ let speed=player.speed*(held('shift')?1.55:1)*dt;
+ if(dx||dy){moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(245,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
+ else if(moveTarget){
+  const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
+  if(dist<Math.max(5,speed+2)){
+   player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
+   if(doAction)action();
+  }else{player.x+=vx/dist*speed;player.y+=vy/dist*speed;player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
+ }
  if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}}
  draw();requestAnimationFrame(loop)}
 // initial illustration while title screen is open
