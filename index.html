@@ -27,7 +27,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 .small{font-size:12px;color:#b9bdc2}.hide{display:none!important}</style></head>
 <body>
 <div id="wrap">
- <div id="top"><div class="brand">S.S / STREET STARS</div><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button></div></div>
+ <div id="top"><div class="brand">S.S / STREET STARS</div><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
  <canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas>
  <div id="below"><span id="hint">Find Kwame. Press E near people and objects.</span><span>WASD / ARROWS · SPACE / E · SHIFT · P</span></div>
 </div>
@@ -62,6 +62,8 @@ const scenes=[
 function say(t){toast=t;toastT=230;$('hint').textContent=t}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)sfx(540,.1)};
+function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE'}
+$('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
 function next(n){scene=n;player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2)}
@@ -76,7 +78,7 @@ function action(){
  say('Not quite close enough. Explore the street and look around.');
 }
 function finish(){started=false;$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">END OF PLAYABLE EPISODE</div><h1>OUR<br>STREET.</h1><p>You met a new friend, explored the neighborhood, shared a snack, worked together, and left your mark.</p><p><b>That is the beginning of a Street Star.</b></p><p class="small">Team question: did exploring and playing add something beyond simply reading the story?</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
-function down(e){keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')action();if(e.key.toLowerCase()==='p')paused=!paused;if(e.key.toLowerCase()==='m')$('sound').click()}
+function down(e){keys[e.key.toLowerCase()]=true;if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e')action();if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
