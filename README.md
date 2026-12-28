@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.3.0 · **Status:** Playable prototype / visual and game-feel polish in progress  
+**Build:** 0.4.0 · **Status:** Playable prototype / cached pixel-art character pass  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -55,7 +55,13 @@ This is a **vertical-slice prototype**, not a complete commercial game, finished
 
 No third-party game assets, logos, music, or franchise-specific designs are used. The prototype uses original procedural visuals and simple synthesized sound effects.
 
-## Latest polish pass (0.2.0)
+## Latest polish pass (0.4.0)
+
+- Replaced repeatedly rasterized vector people with crisp, cached pixel-art character sprites; each unique outfit/skin/hair combination is rasterized once and reused.
+- Kept nearest-neighbor scaling for sharp pixel edges and retained the existing static-scene background cache; the title, pause, and hidden-page lifecycle still avoid a continuous background loop.
+- Browser/device QA and performance profiling have not yet been run; this is a playable visual iteration, not final approved character art.
+
+## Previous polish pass (0.2.0)
 
 - Refined the presentation frame, title panel, HUD, and responsive touch controls.
 - Added a warmer layered afternoon sky, sun and cloud shapes, richer street detailing, and more dimensional character rendering.
