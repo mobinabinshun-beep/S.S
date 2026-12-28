@@ -131,9 +131,9 @@ function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(14,22,28,'+alpha+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}
 const spriteCache=new Map();
-const horizonArt=new Image(),arrowArt=new Image(),graffitiArt=new Image();
-[horizonArt,arrowArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
-horizonArt.src='./assets/ss-neighborhood-horizon.svg';arrowArt.src='./assets/ss-interaction-arrow.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';
+const horizonArt=new Image(),graffitiArt=new Image();
+[horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
+horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';
 function makePixelSprite(shirt,shorts,hair,skin,build,curl,gait=0){
  const key=[shirt,shorts,hair,skin,build,curl,gait].join('|');if(spriteCache.has(key))return spriteCache.get(key);
  const sc=document.createElement('canvas');sc.width=24;sc.height=36;const p=sc.getContext('2d');p.imageSmoothingEnabled=false;
