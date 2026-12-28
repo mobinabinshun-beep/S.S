@@ -65,8 +65,9 @@ const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his b
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null,elapsed:0,shown:0};moveTarget=null;autoInteract=false;}
 function advanceCutscene(){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'';if(cutscene.shown<line.length){cutscene.shown=line.length;cutscene.elapsed=0;return;}cutscene.index++;cutscene.elapsed=0;cutscene.shown=0;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;cinemaCtx.clearRect(0,0,W,H);if(done)done();}}
 function updateCutscene(dt){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'';cutscene.elapsed+=dt*16.67;cutscene.shown=Math.min(line.length,cutscene.shown+dt*.62);if(cutscene.shown>=line.length&&cutscene.elapsed>Math.max(1450,line.length*34+850))advanceCutscene();}
-function drawCutscene(){cinemaCtx.clearRect(0,0,W,H);if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'',speaker=(line.match(/^(Mohammad|Kwame|Ama|Auntie|Mother):/i)||[])[1]||'STREET STARS',emotion=/!/.test(line)?'😮':/\?/.test(line)?'🤔':/hurt|bleeding|worry/i.test(line)?'😟':/laugh|play|welcome/i.test(line)?'😊':'🙂';cinemaCtx.save();cinemaCtx.fillStyle='rgba(10,15,21,.93)';cinemaCtx.beginPath();cinemaCtx.roundRect(34,374,892,142,18);cinemaCtx.fill();cinemaCtx.strokeStyle='#d9ef9a';cinemaCtx.lineWidth=2;cinemaCtx.stroke();cinemaCtx.fillStyle='#d8ef93';cinemaCtx.font='900 13px system-ui';cinemaCtx.fillText(speaker.toUpperCase()+' · STORY CINEMATIC',58,402);cinemaCtx.font='30px system-ui';cinemaCtx.fillText(emotion,58,453);cinemaCtx.fillStyle='#fff4dc';cinemaCtx.font='700 18px system-ui';cinemaCtx.fillText(line.slice(0,Math.floor(cutscene.shown)),108,447,790);cinemaCtx.fillStyle='#b9c9b0';cinemaCtx.font='600 11px system-ui';cinemaCtx.fillText('AUTO PLAY · CLICK / SPACE TO FINISH LINE OR SKIP',58,492);cinemaCtx.restore();}
+function drawCutscene(){if(!cutscene)return;cinemaCtx.clearRect(0,0,W,H);const line=cutscene.lines[cutscene.index]||'',speaker=(line.match(/^(Mohammad|Kwame|Ama|Auntie|Mother):/i)||[])[1]||'STREET STARS',emotion=/!/.test(line)?'😮':/\?/.test(line)?'🤔':/hurt|bleeding|worry/i.test(line)?'😟':/laugh|play|welcome/i.test(line)?'😊':'🙂';cinemaCtx.save();cinemaCtx.fillStyle='rgba(10,15,21,.93)';cinemaCtx.beginPath();cinemaCtx.roundRect(34,374,892,142,18);cinemaCtx.fill();cinemaCtx.strokeStyle='#d9ef9a';cinemaCtx.lineWidth=2;cinemaCtx.stroke();cinemaCtx.fillStyle='#d8ef93';cinemaCtx.font='900 13px system-ui';cinemaCtx.fillText(speaker.toUpperCase()+' · STORY CINEMATIC',58,402);cinemaCtx.font='30px system-ui';cinemaCtx.fillText(emotion,58,453);cinemaCtx.fillStyle='#fff4dc';cinemaCtx.font='700 18px system-ui';cinemaCtx.fillText(line.slice(0,Math.floor(cutscene.shown)),108,447,790);cinemaCtx.fillStyle='#b9c9b0';cinemaCtx.font='600 11px system-ui';cinemaCtx.fillText('AUTO PLAY · CLICK / SPACE TO FINISH LINE OR SKIP',58,492);cinemaCtx.restore();}
 const sceneTimers=new Map();let sceneTimerId=0;function scheduleScene(fn,delay){const id=++sceneTimerId;sceneTimers.set(id,{fn,frames:Math.max(1,Math.ceil(delay/16.67))});return id}function clearSceneTimers(){sceneTimers.clear()}function tickSceneTimers(dt){for(const [id,timer] of sceneTimers){timer.frames-=dt;if(timer.frames<=0){sceneTimers.delete(id);timer.fn()}}}
+const animationLoops=Object.freeze({idle:(tick,x)=>Math.sin(tick*.12+x*.017)*.45,look:(tick,phase=0)=>Math.sin(tick*.17+phase)*5,spray:(tick,phase=0)=>Math.sin(tick*.17+phase)*.72});
 const player={x:170,y:365,r:13,speed:3.65,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
@@ -289,7 +290,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  // Skip all sprite, shadow and label work for actors outside the active canvas viewport.
  if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
  const moving=isPlayer&&(!!moveTarget||held('arrowright')||held('arrowleft')||held('arrowup')||held('arrowdown')||held('w')||held('a')||held('s')||held('d'));
- const gait=moving?(Math.floor(walkCycle/3)%2+1):0,bob=moving?Math.abs(Math.sin(walkCycle*.52))*1.4:Math.sin(frame*.12+x*.017)*.45;
+ const gait=moving?(Math.floor(walkCycle/3)%2+1):0,bob=moving?Math.abs(Math.sin(walkCycle*.52))*1.4:animationLoops.idle(frame,x);
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait,wardrobe);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
  if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const sw=isPlayer?36*childScale:36,sh=isPlayer?54*childScale:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);ctx.restore();
@@ -384,6 +385,9 @@ function draw(){
  bgScene=scene;bgCacheValid=true;
  }
  ctx=mainCtx;ctx.imageSmoothingEnabled=false;ctx.clearRect(0,0,W,H);ctx.drawImage(bgCanvas,0,0);
+ // Lightweight ambient motion: slow cloud drift and distant birds add life without rebuilding the cached neighborhood.
+ const cloudX=(frame*.12)%1120-80;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#fff4dc';for(let i=0;i<3;i++){const cx=(cloudX+i*360)%1120-80,cy=66+(i%2)*24;ctx.beginPath();ctx.ellipse(cx,cy,34,8,0,0,Math.PI*2);ctx.ellipse(cx+18,cy-5,20,9,0,0,Math.PI*2);ctx.fill();}ctx.restore();
+ ctx.save();ctx.strokeStyle='#5e5650';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const bx=(frame*.8+i*92)%1040-40,by=94+(i%2)*23,w=4+Math.sin(frame*.2+i)*2;ctx.beginPath();ctx.moveTo(bx-w,by);ctx.quadraticCurveTo(bx,by-w,bx+w,by);ctx.stroke();}ctx.restore();
  if(scene===0){
   // Passing bicycle riders are not the recurring Grove friend trio and wear varied street clothes.
   const riderShirts=['#b85d43','#496f9a','#d2a24e'];for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)cyclist(rider.x,rider.y,riderShirts[i],'');}
@@ -446,14 +450,14 @@ function updateSceneEffects(dt){
 }
 function drawGraffitiPerformer(){
  if(!graffitiAction)return;
- const a=graffitiAction,phase=a.phase,scan=Math.sin(frame*.17)*5,actor=a.performer,x=actor==='Mohammad'?player.x:actor==='Kwame'?kwame.x+70:ama.x,y=actor==='Mohammad'?player.y:actor==='Kwame'?kwame.y:ama.y,face=a.x>=x?1:-1;
+ const a=graffitiAction,phase=a.phase,scan=animationLoops.look(frame),actor=a.performer,x=actor==='Mohammad'?player.x:actor==='Kwame'?kwame.x+70:ama.x,y=actor==='Mohammad'?player.y:actor==='Kwame'?kwame.y:ama.y,face=a.x>=x?1:-1;
  ctx.save();ctx.translate(Math.round(x),Math.round(y+2));ctx.scale(face,1);
  // Back-facing Mohammad: the torso stays toward the wall while the head checks both sides.
  ctx.fillStyle='#171719';ctx.fillRect(-10,-52,20,7);ctx.fillRect(-11,-47,4,8);ctx.fillRect(7,-47,4,8);
  ctx.save();ctx.translate(scan*.24,0);ctx.fillStyle=actor==='Ama'?'#86533a':'#bd805c';ctx.fillRect(-7,-47,14,12);ctx.fillStyle='#15181d';ctx.fillRect(-8,-51,16,5);ctx.restore();
  ctx.fillStyle='#15181d';ctx.fillRect(-12,-34,24,35);ctx.fillStyle=actor==='Ama'?'#bd6d9c':actor==='Kwame'?'#287c43':'#343b3c';ctx.fillRect(-10,-32,20,28);
  ctx.fillStyle='#22272c';ctx.fillRect(-10,1,8,14);ctx.fillRect(2,1,8,14);
- const arm=phase===2?Math.sin(a.elapsed*.17)*.72:phase===3?Math.sin(a.elapsed*.22)*.16:-.22;
+ const arm=phase===2?animationLoops.spray(frame):phase===3?animationLoops.look(frame,.6)*.03:-.22;
  ctx.save();ctx.translate(8,-27);ctx.rotate(arm);ctx.fillStyle='#bd805c';ctx.fillRect(0,-3,20,6);ctx.fillStyle='#8bda63';ctx.fillRect(16,-8,8,14);ctx.fillStyle='#e2eee0';ctx.fillRect(18,-10,4,3);ctx.restore();
  ctx.restore();
  if(phase===2){for(let i=0;i<9;i++){const t=frame*.055+i*.83,px=x+player.face*(25+Math.sin(t)*13),py=y-38-Math.abs(Math.cos(t*1.1))*13;ctx.fillStyle='rgba(75,224,112,'+(0.10+0.07*Math.sin(t))+')';ctx.beginPath();ctx.arc(px,py,8+(i%3)*3,0,Math.PI*2);ctx.fill();}}
