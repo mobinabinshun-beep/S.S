@@ -96,7 +96,7 @@ function bindPointAndClick(){
   const hit=interactiveTargets().find(t=>Math.hypot(x-t.x,y-t.y)<t.radius);
   const target=hit||objectivePoint();
   if(target&&Math.hypot(x-target.x,y-target.y)<(hit?hit.radius:74)){
-   const dx=x-target.x,dy=y-target.y,mag=Math.hypot(dx,dy)||1;
+   const dx=target.x-player.x,dy=target.y-player.y,mag=Math.hypot(dx,dy)||1;
    moveTarget={x:target.x-dx/mag*(hit?Math.max(18,hit.radius*.45):35),y:target.y-dy/mag*(hit?Math.max(18,hit.radius*.45):35)};
    autoInteract=true;selectedTarget=target;
   }else{moveTarget={x:Math.max(28,Math.min(W-28,x)),y:Math.max(245,Math.min(490,y))};autoInteract=false;selectedTarget=null;}
