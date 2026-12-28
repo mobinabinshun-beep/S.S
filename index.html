@@ -60,7 +60,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 const c=document.getElementById('game'),cinema=document.getElementById('cinema');let ctx=c.getContext('2d'),cinemaCtx=cinema.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
-let cutscene=null,graffitiAction=null;
+let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0;
 const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Several children rush toward them, shouting, and the boys run through alleys and gardens.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to the family home in Grove Street.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.'],3:['In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.','Mohammad asks why Kwame steals. Kwame says the streets have their own lessons.','A few children from the upper street approach and challenge the boys. Kwame stands up for Mohammad.','Kwame is hurt in the scuffle and tells Mohammad to run and get the others.'],4:['Time passes. It is a winter night, and Mohammad is five. Kwame calls him outside his window.','Mohammad finds Kwame and his cousin Ama in the quiet alley beside the neighborhood.','Kwame hands out bandanas and opens a bag of spray-paint cans. The group sets out toward the clean walls of the lower-street neighborhood.']};
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null,elapsed:0,shown:0};moveTarget=null;autoInteract=false;}
 function advanceCutscene(){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'';if(cutscene.shown<line.length){cutscene.shown=line.length;cutscene.elapsed=0;return;}cutscene.index++;cutscene.elapsed=0;cutscene.shown=0;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;cinemaCtx.clearRect(0,0,W,H);if(done)done();}}
@@ -81,8 +81,9 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){clearSceneTimers();scene=n;homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;}player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
+function next(n){clearSceneTimers();scene=n;homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=130;player.y=380;fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=false;bgCacheValid=false;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');}else say(scenes[n].hint);});}
 function objectivePoint(){
+ if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
  if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
  if(scene===2&&!collected.snack)return {x:390,y:310,label:'MEET AMA AT TNS',kind:'person'};
@@ -403,7 +404,7 @@ function draw(){
  if(scene===4){person(340,355,'#b85d43','#354d43','#201c1b','Graffiti friend 1',false,'#87563f','slim',true,true);person(520,345,'#d2a24e','#46556b','#211a19','Graffiti friend 2',false,'#966044','stout',false,true);person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(mark.x,mark.y);ctx.scale(mark.scale,mark.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=7;ctx.strokeStyle='#174d32';ctx.fillStyle='#38a957';ctx.beginPath();if(mark.section===0){for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rad=k%2?13:34;const px=Math.cos(a)*rad,py=Math.sin(a)*rad;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();ctx.stroke();}else if(mark.section===1){ctx.moveTo(-30,-18);ctx.lineTo(0,-31);ctx.lineTo(28,-12);ctx.lineTo(12,2);ctx.lineTo(32,18);ctx.lineTo(-2,29);ctx.lineTo(-26,12);ctx.closePath();ctx.fill();ctx.stroke();}else{ctx.beginPath();ctx.moveTo(-30,20);ctx.quadraticCurveTo(-40,-28,4,-28);ctx.quadraticCurveTo(35,-27,24,2);ctx.quadraticCurveTo(15,24,-8,12);ctx.quadraticCurveTo(-22,2,-4,-10);ctx.stroke();ctx.beginPath();ctx.moveTo(20,-27);ctx.lineTo(34,-35);ctx.lineTo(31,-16);ctx.closePath();ctx.fill();}ctx.fillStyle='#a5ed8b';ctx.fillRect(-28,-26,5,4);ctx.fillRect(20,-19,4,4);ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
-   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=720+(1-policeArrival)*245;ctx.fillStyle='#242a32';ctx.fillRect(px,358,214,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.restore();}}
+   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?Math.min(720,player.x+105):720+(1-policeArrival)*245;ctx.fillStyle='#242a32';ctx.fillRect(px,358,214,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.restore();}}
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
@@ -415,7 +416,7 @@ function draw(){
  // The player direction cue is painted into the ground shadow, never floated above the sprite.
  const moveAngle=player.face>=0?1:-1;groundV(player.x+moveAngle*10,player.y+19,moveTarget?0.28:0.14,0.72);
  if(selectedTarget){groundShadow(selectedTarget.x,selectedTarget.y+15,22,6,.22);groundV(selectedTarget.x,selectedTarget.y+12,0.34,1.05);}
- if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
+ if(policeChase){ctx.fillStyle='#20232ddd';ctx.fillRect(18,84,260,32);text('POLICE CHASE · REACH THE ALLEY',30,105,12,'#ffb8a8','900');}if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  if(cutscene){ctx.fillStyle='rgba(255,244,220,.08)';ctx.fillRect(0,0,W,H);}
  // top HUD and objective strip
  ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','VISIT AUNTIE AT TNS','GET HELP FOR KWAME','PAINT 3 WALL SECTIONS'][scene],32,43,14,'#e2f17a');text(graffitiMode?'SPRAY MODE · '+graffitiMarks.length+'/3 WALL SECTIONS':['SUMMER · AGE 3','SUMMER · AGE 3 · AFTERNOON','SUNSET → NEXT DAY','DAYTIME · ALLEY & TNS','WINTER · NIGHT · AGE 5'][scene],32,62,11,'#f7edda','600');
@@ -435,7 +436,7 @@ function updateSceneEffects(dt){
     const a=graffitiAction;graffitiMarks.push({x:a.x,y:a.y,section:a.section,scale:a.scale,reveal:0});graffitiAction=null;
     for(let i=0;i<26;i++)sprayFx.push({x:a.x+(Math.random()-.5)*54,y:a.y+(Math.random()-.5)*28,vx:(Math.random()-.5)*.8,vy:-Math.random()*1.0-.12,life:48+Math.random()*26});
     say('The paint settles · '+graffitiMarks.length+'/3 marks.');
-    if(graffitiMarks.length>=3){graffitiMode=false;policeFlash=true;policeArrival=0;collected.tag=true;beginCutscene(['Three separate green marks emerge as the dust slowly clears.','A siren cuts through the winter night. Red and blue lights sweep across the street.','The nose of a police car enters the street. The children turn and run.','The next day, police come to the house. Mohammad’s parents say he was asleep in his room all night.','The friends talk about the night. The children who joined the outing are proud of their work.','TIME JUMP · AGE SIX · SUMMER. Kwame and Mohammad visit his aunt’s store.','Kwame’s aunt points out an advertisement for a neighborhood club.','Later, beside the fence, Ama joins the boys while they share sandwiches and talks with them about the club.','The next day, Kwame’s aunt takes the boys to register. Chapter One: Childhood Origins.'],()=>finish());}
+    if(graffitiMarks.length>=3){graffitiMode=false;policeFlash=true;policeArrival=0;collected.tag=true;beginCutscene(['Three separate green marks emerge as the dust slowly clears.','A siren cuts through the winter night. Red and blue lights sweep across the street.','The nose of a police car enters the street. The children spot it.'],()=>{policeChase=true;policeChaseTime=0;say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});}
    }
   }
  }
@@ -460,7 +461,7 @@ function drawGraffitiPerformer(){
 function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt)}
 function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;updateSceneEffects(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
- tickSceneTimers(dt);
+ tickSceneTimers(dt);if(policeChase)policeChaseTime+=dt;
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=cutscene?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=cutscene?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*(held('shift')?1.45:1)*dt;
@@ -473,7 +474,7 @@ function loop(t){if(!started||paused)return;let dt=Math.min(2,(t-last)/16.67);la
   }else{player.x+=vx/dist*speed;player.y+=vy/dist*speed;player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
  if(scene===0&&cutscene&&cutscene.index>=3){for(const rider of openingRiders)rider.x+=rider.speed*dt;}
- if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}}
+ if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}if(policeChase&&player.x<86){policeChase=false;beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and praise the work.','TIME JUMP · AGE SIX · SUMMER. Kwame and Mohammad visit his aunt’s store.','Kwame’s aunt shows them an advertisement for a neighborhood club.','Later, Ama joins the boys beside the fence. They share sandwiches and talk about the club.','The next day, Kwame’s aunt takes the boys to register. Chapter One: Childhood Origins.'],()=>finish());}}
  draw();drawCutscene();if(started&&!paused)rafId=requestAnimationFrame(loop)}
 // initial illustration while title screen is open
 draw();
