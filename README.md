@@ -50,7 +50,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Scene transitions and episode completion now dispose transient movement targets, NPC graffiti actions, spray particles, police actors/chase state and audio references. Companion detail drawing is culled before cap/glasses/gesture work when outside the viewport. Ambient cloud/bird animation is disabled on low-power and reduced-motion tiers; the static cached neighborhood remains visible. The profiling snapshot reports device tier, ambient-layer policy and viewport activity. No parallel loop, renderer or repository was introduced.
 
-Source read-back is complete. Browser/mobile playthrough, JavaScript compile check, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
+Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile playthrough, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
 
 ## Canonical production references
 
