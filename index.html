@@ -672,7 +672,7 @@ function updatePoliceArrest(dt){
 function updateSceneEffects(dt){
  if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=810){homeBrother.phase=1;homeBrother.x=810;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
  if(scene!==4){sprayFx.length=0;graffitiAction=null;graffitiNpcActions.length=0;policeArrival=0;graffitiNpcQueue.length=0;return;}
- if(!graffitiMode&&!collected.tag&&graffitiMarks.filter(mark=>mark.performer==='Mohammad').length===3&&graffitiNpcQueue.length){
+ if(graffitiMode&&!collected.tag&&graffitiNpcQueue.length){
   for(const performer of ['Kwame','Ama']){
    if(graffitiNpcActions.some(action=>action.performer===performer))continue;
    const slotIndex=graffitiNpcQueue.findIndex(slot=>slot.owner===performer);
