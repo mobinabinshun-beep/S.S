@@ -199,7 +199,7 @@ window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);raf
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The argumentative rider gestures wildly and complains. The strong leader gives a firm nod and leads the others onward. They trade a quick joke as they ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The argumentative rider gestures wildly and complains. The strong leader gives a firm nod and leads the others onward. They trade a quick joke as they ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;applyDamage(6,'minor bicycle fall');say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -492,6 +492,28 @@ function draw(){
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700')}
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
+ drawPhysiologyHUD();
+}
+function drawPhysiologyHUD(){
+ const x=674,y=16,w=268,h=112,stress=physiology.stress,risk=physiology.criticalRisk;
+ ctx.save();
+ const tunnel=clamp((stress-42)/58,0,.66);
+ if(tunnel>.01){ctx.fillStyle='rgba(5,8,13,'+(tunnel*.48)+')';ctx.fillRect(0,0,66,H);ctx.fillRect(W-66,0,66,H);ctx.fillRect(66,0,W-132,20);ctx.fillRect(66,H-26,W-132,26);}
+ ctx.fillStyle='#111923e8';ctx.beginPath();ctx.roundRect(x,y,w,h,13);ctx.fill();ctx.strokeStyle='#ffffff2a';ctx.lineWidth=1;ctx.stroke();
+ const pulse=1+physiology.beatPulse*.13;
+ ctx.save();ctx.translate(x+28,y+30);ctx.scale(pulse,pulse);ctx.beginPath();ctx.moveTo(0,17);ctx.bezierCurveTo(-31,-2,-17,-20,0,-8);ctx.bezierCurveTo(17,-20,31,-2,0,17);ctx.closePath();ctx.fillStyle=physiology.heartRate>145?'#ef5a5a':'#d94c59';ctx.fill();ctx.strokeStyle='#ffb3b0';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
+ text('HEART',x+53,y+17,9,'#bfcbd0','900');text(Math.round(physiology.heartRate)+' BPM',x+53,y+36,17,'#fff0df','1000');
+ const ecgX=x+142,ecgY=y+29,ecgW=111,phase=physiology.beatClock/(60000/Math.max(1,physiology.heartRate));
+ ctx.strokeStyle='#68e0a0';ctx.lineWidth=1.6;ctx.beginPath();
+ for(let i=0;i<=100;i++){const p=i/100,cycle=(p*2.15+phase)%1;let v=0;if(cycle>.38&&cycle<.43)v=-5;if(cycle>=.43&&cycle<.47)v=13;if(cycle>=.47&&cycle<.52)v=-10;if(cycle>=.52&&cycle<.59)v=2;const px=ecgX+p*ecgW,py=ecgY+v;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
+ ctx.stroke();text('LIVE RHYTHM',ecgX+13,y+48,8,'#93b7a9','800');
+ const bx=x+15,by=y+65,bw=w-30,bh=9;ctx.fillStyle='#28313a';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle='#65a879';ctx.fillRect(bx,by,bw*.667,bh);ctx.fillStyle='#f0b34e';ctx.fillRect(bx+bw*.667,by,bw*.333,bh);ctx.fillStyle='#ed4b50';ctx.fillRect(bx+bw*.667,by,bw*.333*Math.max(0,(stress-66.7)/33.3),bh);ctx.strokeStyle='#f7f1dc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx+bw*.667,by-3);ctx.lineTo(bx+bw*.667,by+bh+3);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(bx+bw*stress/100-1,by-3,2,bh+6);
+ text('STRAIN '+Math.round(stress)+'%',bx,y+89,9,stress>=66.7?'#ff8b82':'#d6e7c9','900');
+ text('ADRENALINE '+Math.round(physiology.adrenaline)+'%',bx+94,y+89,9,'#f1d58a','900');
+ text('DAMAGE '+Math.round(physiology.damage)+'%',bx+194,y+89,9,physiology.damage>0?'#ffb2a1':'#cbd2d5','900');
+ if(risk>0)text('CARDIAC RISK '+Math.round(risk)+'% · TOLERANCE '+Math.round(physiology.riskTolerance)+'% · ±'+Math.round(physiology.riskFluctuation)+'%',bx,y+104,8,'#ff7777','900');
+ else text('ENDURANCE ZONE 0–66%  ·  CRITICAL ZONE 67–100%',bx,y+104,8,'#c6d0c8','800');
+ ctx.restore();
 }
 let policeArrival=0;
 function beginPoliceArrestCheck(){
