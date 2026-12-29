@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.14 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.15 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -48,7 +48,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## Rendering and performance boundary
 
-The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Scene transitions and episode completion dispose transient movement targets, NPC graffiti actions, spray particles, police actors/chase state and audio references. The demand scheduler now also keeps RAF alive until the home-interior sibling choreography and each graffiti mark's reveal animation have actually completed; otherwise idle scenes still release RAF and audio. Companion detail drawing is culled before cap/glasses/gesture work when outside the viewport. Ambient cloud/bird animation is disabled on low-power and reduced-motion tiers; the static cached neighborhood remains visible. The profiling snapshot reports device tier, ambient-layer policy and viewport activity. No parallel loop, renderer or repository was introduced.
+The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Scene transitions and episode completion dispose transient movement targets, NPC graffiti actions, spray particles, police actors/chase state and audio references. The demand scheduler now also keeps RAF alive until the home-interior sibling choreography and each graffiti mark's reveal animation have actually completed; otherwise idle scenes still release RAF and audio. Episode completion additionally suspends the vitals-panel CSS animations, clears held input state and closes the audio/RAF lifecycle. Companion detail drawing is culled before cap/glasses/gesture work when outside the viewport. Ambient cloud/bird animation is disabled on low-power and reduced-motion tiers; the static cached neighborhood remains visible. The profiling snapshot reports device tier, ambient-layer policy and viewport activity. No parallel loop, renderer or repository was introduced.
 
 Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile playthrough, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
 
