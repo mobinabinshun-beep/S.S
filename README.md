@@ -23,7 +23,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
 - Age 6: the aunt's club invitation, Ama's follow-up and registration remain canonical and are deferred to a later episode—not removed from the story.
 
-The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The game uses “rival street” there rather than silently choosing one side. The age-four source explicitly says Lower Street.
+The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
 ## Graffiti mission (build 0.10.10)
 
