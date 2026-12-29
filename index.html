@@ -61,7 +61,7 @@ const c=document.getElementById('game'),cinema=document.getElementById('cinema')
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
-let policeArrest=null,policeOfficer=null,policeAvoided=new Set();
+let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0;
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
@@ -122,7 +122,7 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){scene=n;if(n===1){ballChase=false;ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}];}if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}];}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=n===2?470:130;player.y=n===2?260:380;if(n===2)homeBrother={x:-90,y:360,active:true,phase:0};fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=true;player.x=470;player.y=260;bgCacheValid=false;say('Move around the room. Speak with Kwame’s mother when you are ready.');}else say(scenes[n].hint);});}
+function next(n){scene=n;if(n!==4){policeCatchCooldown=0;policeArrest=null;policeOfficer=null;}if(n===1){ballChase=false;ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}];}if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}];}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=n===2?470:130;player.y=n===2?260:380;if(n===2)homeBrother={x:-90,y:360,active:true,phase:0};fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=true;player.x=470;player.y=260;bgCacheValid=false;say('Move around the room. Speak with Kwame’s mother when you are ready.');}else say(scenes[n].hint);});}
 function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
   if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
@@ -216,7 +216,7 @@ window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);raf
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The middle rider grumbles, “If you argue any louder, the bells will need earplugs!” The strong leader nods, “Then pedal faster.” The quiet rider replies, “At least the bike listens.” All three laugh and ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;applyDamage(6,'minor bicycle fall');say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The middle rider grumbles, “If you argue any louder, the bells will need earplugs!” The strong leader nods, “Then pedal faster.” The quiet rider replies, “At least the bike listens.” The three green riders laugh and ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=0;physiology.criticalSeconds=0;physiology.criticalRisk=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -549,12 +549,16 @@ function beginPoliceArrestCheck(){
  policeAvoided=new Set();policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
 }
 function failForCardiacEvent(){
- physiology.dead=true;started=false;policeChase=false;policeArrest=null;policeOfficer=null;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
- $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CRITICAL OVERLOAD · MISSION FAILED</div><h1>HEART<br>FAILURE.</h1><p>The danger continued after the final warning. The character suffered a fatal cardiac event.</p><p class="small">Damage and bleeding did not cause this outcome; the critical stress threshold did.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
+ // A critical-stress threshold triggers a recoverable breathing pause, never death or a forced mission end.
+ physiology.dead=false;physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=52;physiology.adrenaline=18;physiology.heartRate=112;
+ say('CATCH YOUR BREATH · The chase slows for a moment. Keep moving when ready.');sfx(330,.18);
 }
 function failForCarCapture(){
- started=false;policeChase=false;policeArrest=null;policeOfficer=null;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
- $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE · MISSION FAILED</div><h1>TOO CLOSE<br>TO THE CAR.</h1><p>Mohammad reached the police vehicle. The escape failed.</p><p class="small">The officer was trying to arrest the whole group. Keep moving, help your friends break free, and escape through the alley.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
+ // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
+ player.x=620;player.y=390;player.face=-1;moveTarget=null;autoInteract=false;selectedTarget=null;
+ policeArrest=null;policeOfficer={x:850,y:390};policeCatchCooldown=105;
+ physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);
+ say('THE ROAD IS BLOCKED · Turn back and take the alley.');sfx(260,.16);
 }
 function updatePoliceArrest(dt){
  if(!policeArrest||!policeOfficer||!policeChase)return;
@@ -647,7 +651,7 @@ function loop(t){if(!started||paused)return;const profileStart=profileEnabled?pe
  if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);graffitiFriends.forEach(a=>a.x=Math.max(-120,a.x-a.speed*dt));}
- if(policeChase&&player.x>=690){failForCarCapture();return;}
+ policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){failForCarCapture();}
  if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and reflect on what happened.','TIME JUMP · AGE SIX · SUMMER. Mohammad and Kwame visit his aunt’s store.','They notice an advertisement for a neighborhood club.','Ama offers to register with them. Mohammad decides he wants to join.','The decision to register closes the Childhood Origins chapter and opens the next stage of Mohammad’s story.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||physiology.heartRate>76||physiology.adrenaline>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
