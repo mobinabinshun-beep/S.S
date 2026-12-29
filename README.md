@@ -46,7 +46,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - The 3+3+3 layout is a gameplay adaptation; the source story does not specify a count of nine.
 - G.S uses an original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
-## Stress, IRPD and impact feedback (build 0.10.17)
+## Stress, IRPD and impact feedback (build 0.10.18)
 
 - Stress engine 1.3.0 uses prioritized modes (idle/running/combat/pursuit), immediate escalation and an 18-frame release debounce; bounded exponential smoothing remains delta-time based.
 - Stress zones use hysteresis (danger exits below 63.7; escape exits below 30.4) so the HUD does not flicker at 33.4/66.7 while the stress value remains free to cross zones within 0..100.
