@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.9.5 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
+**Build:** 0.9.6 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -299,3 +299,11 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Bounded the existing pixel-sprite cache to 96 entries with oldest-entry eviction. The existing Canvas renderer, one RAF loop, static background cache, visibility-aware pause, reduced-motion and adaptive draw cadence remain the only rendering path.
 - Removed the damage-based movement-speed penalty from the player update path; no incoming damage is currently triggered by the playable slice.
 - Build/version metadata is 0.9.5. JavaScript inline-script compile-only and GitHub read-back checks passed. Live browser playthrough, mobile/touch visual QA, real-device FPS/frame-time, heap/memory and low-end hardware measurements remain NOT RUN / NOT VERIFIED. No measured performance gain is claimed.
+
+
+## Viewport-aware render suspension — build 0.9.6
+
+- Added visibility ownership to the existing game-stage lifecycle: when the game stage leaves the viewport, the single RAF loop is cancelled and update/draw work stops; it wakes automatically when the stage returns.
+- Offscreen suspension clears held input, closes the active Web Audio context, and freezes the heart/ECG CSS animations. The static scene cache and bounded sprite cache are retained for fast, state-safe re-entry.
+- Hidden-tab pause, page teardown cleanup, reduced-motion, adaptive draw cadence, actor viewport culling, and the existing single Canvas renderer remain intact. No second renderer, loop, scene manager, or cache was introduced.
+- V8 inline-script compile-only validation and GitHub source read-back passed. Live browser/scroll/BFCache QA, device profiling, FPS/frame-time, heap/memory and low-end hardware measurements remain NOT RUN / NOT VERIFIED. No measured performance gain is claimed.
