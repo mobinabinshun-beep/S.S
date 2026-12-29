@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.9.6 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
+**Build:** 0.9.7 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -307,3 +307,14 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Offscreen suspension clears held input, closes the active Web Audio context, and freezes the heart/ECG CSS animations. The static scene cache and bounded sprite cache are retained for fast, state-safe re-entry.
 - Hidden-tab pause, page teardown cleanup, reduced-motion, adaptive draw cadence, actor viewport culling, and the existing single Canvas renderer remain intact. No second renderer, loop, scene manager, or cache was introduced.
 - V8 inline-script compile-only validation and GitHub source read-back passed. Live browser/scroll/BFCache QA, device profiling, FPS/frame-time, heap/memory and low-end hardware measurements remain NOT RUN / NOT VERIFIED. No measured performance gain is claimed.
+
+
+## Childhood continuity, seated character staging and physiology HUD — build 0.9.7
+
+- Removed the unsupported age-six neighborhood-club registration branch from the childhood-origin ending. The chapter now closes with the friends reuniting on the front steps outside Kwame's mother's home.
+- Re-staged the three local friends in scene 3 as seated pixel-art characters on the front steps, with small idle breathing motion; their separate identities and clothing palettes remain distinct.
+- Rebuilt the oversized heart overlay as a compact, integrated heart/ECG monitor with BPM, a visible adrenaline meter, speed tier and a three-zone tension strip (RESIST / ESCAPE / DANGER).
+- Replaced the misleading cardiac-risk/death-probability display with a clearly labeled game simulation. Adrenaline tiers provide 1× below 25%, 2× from 25%, and 3× from 50%; combined sprint speed is capped at 3×.
+- The final tension zone triggers a recoverable breathing pause during the police chase, never a death or mission-failed state. The meter is a gameplay abstraction, not a medical reading, blood concentration or real-world cardiac-risk estimate.
+- Kept the single Canvas renderer, one demand-driven RAF loop, existing caches, viewport suspension and low-power cadence. The resting physiology baseline no longer forces a perpetual RAF loop; the loop can settle back to idle after the display values recover.
+- V8 inline-script compile-only and GitHub source read-back passed. Live browser playthrough, screenshot review, mobile QA and real-device frame-time/heap profiling remain pending.
