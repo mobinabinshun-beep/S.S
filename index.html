@@ -159,7 +159,7 @@ function bindPointAndClick(){
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    const wallX=Math.max(90,Math.min(870,x)),section=wallX<350?0:wallX<640?1:2;
    if(graffitiMarks.some(mark=>mark.section===section)||graffitiAction){say('Choose an unpainted wall section after the current animation.');return;}
-   const performerIndex=graffitiMarks.length%3,performer=['Mohammad','Kwame','Ama'][performerIndex];graffitiAction={x:wallX,y:Math.max(145,Math.min(260,y)),section,phase:0,elapsed:0,scale:0.78+Math.random()*.16,performer};if(performer==='Mohammad')player.face=wallX>=player.x?1:-1;moveTarget=null;autoInteract=false;sfx(260,.16);say(performer+' turns to the wall…');draw();return;
+   const performerIndex=graffitiMarks.length%3,performer=['Mohammad','Kwame','Ama'][performerIndex],wallY=Math.max(145,Math.min(260,y));const actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x,actorY=performer==='Mohammad'?player.y:performer==='Kwame'?kwame.y:ama.y,face=wallX>=actorX?1:-1;graffitiAction={x:wallX,y:wallY,section,phase:0,elapsed:0,scale:0.78+Math.random()*.16,performer,face,standX:Math.max(36,Math.min(W-36,wallX-face*44)),standY:Math.max(285,Math.min(365,wallY+100))};moveTarget=null;autoInteract=false;sfx(260,.16);say(performer+' walks to the wall…');wakeLoop();draw();return;
   }
   const targets=interactiveTargets();
   let hit=null,best=Infinity;
@@ -491,7 +491,7 @@ function draw(){
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
- if(graffitiAction)drawGraffitiPerformer();else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);
+ person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer();
  // Subtle ground-only cues: a soft mission shadow and a small V-shaped movement shadow.
  const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:Math.max(285,Math.min(490,mission.y))}:null);
  const groundV=(x,y,alpha=0.24,scale=1)=>{ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#20262b';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-6*scale,y-2*scale);ctx.lineTo(x,y+3*scale);ctx.lineTo(x+6*scale,y-2*scale);ctx.stroke();ctx.restore();};
@@ -567,15 +567,25 @@ function updatePoliceArrest(dt){
 function updateSceneEffects(dt){
  if(scene!==4){sprayFx.length=0;graffitiAction=null;policeArrival=0;return;}
  if(graffitiAction){
-  graffitiAction.elapsed+=dt;
-  const phaseFrames=[30,24,88,42,66];
-  if(graffitiAction.elapsed>=phaseFrames[graffitiAction.phase]){
-   graffitiAction.elapsed=0;graffitiAction.phase++;
-   if(graffitiAction.phase>=5){
-    const a=graffitiAction;graffitiMarks.push({x:a.x,y:a.y,section:a.section,scale:a.scale,reveal:0});graffitiAction=null;
-    for(let i=0;i<26;i++)sprayFx.push({x:a.x+(Math.random()-.5)*54,y:a.y+(Math.random()-.5)*28,vx:(Math.random()-.5)*.8,vy:-Math.random()*1.0-.12,life:48+Math.random()*26});
-    say('The paint settles · '+graffitiMarks.length+'/3 marks.');
-    if(graffitiMarks.length>=3){graffitiMode=false;policeFlash=true;policeArrival=0;collected.tag=true;beginCutscene(['Three separate green marks emerge as the dust slowly clears.','A siren cuts through the winter night. Red and blue lights sweep across the street.','The nose of a police car enters the street. The children spot it.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});}
+  const a=graffitiAction;
+  const actor=a.performer==='Mohammad'?player:a.performer==='Kwame'?kwame:ama;
+  const actorOffset=a.performer==='Kwame'?70:0;
+  if(a.phase===0){
+   const dx=a.standX-(actor.x+actorOffset),dy=a.standY-actor.y,d=Math.hypot(dx,dy)||1,step=2.8*dt;
+   if(d<=step+1){actor.x=a.standX-actorOffset;actor.y=a.standY;a.phase=1;a.elapsed=0;}
+   else{actor.x+=dx/d*step;actor.y+=dy/d*step;}
+   if(a.performer==='Mohammad')player.face=a.face;
+  }else{
+   a.elapsed+=dt;
+   const phaseFrames=[0,24,88,42,30];
+   if(a.elapsed>=phaseFrames[a.phase]){
+    a.elapsed=0;a.phase++;
+    if(a.phase>=5){
+     const done=a;graffitiMarks.push({x:done.x,y:done.y,section:done.section,scale:done.scale,reveal:0});graffitiAction=null;
+     for(let i=0;i<26;i++)sprayFx.push({x:done.x+(Math.random()-.5)*54,y:done.y+(Math.random()-.5)*28,vx:(Math.random()-.5)*.8,vy:-Math.random()*1.0-.12,life:48+Math.random()*26});
+     say('The paint settles · '+graffitiMarks.length+'/3 marks.');
+     if(graffitiMarks.length>=3){graffitiMode=false;policeFlash=true;policeArrival=0;collected.tag=true;beginCutscene(['Three separate green marks emerge as the dust slowly clears.','A siren cuts through the winter night. Red and blue lights sweep across the street.','The nose of a police car enters the street. The children spot it.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});}
+    }
    }
   }
  }
@@ -585,17 +595,17 @@ function updateSceneEffects(dt){
 }
 function drawGraffitiPerformer(){
  if(!graffitiAction)return;
- const a=graffitiAction,phase=a.phase,scan=animationLoops.look(frame),actor=a.performer,x=actor==='Mohammad'?player.x:actor==='Kwame'?kwame.x+70:ama.x,y=actor==='Mohammad'?player.y:actor==='Kwame'?kwame.y:ama.y,face=a.x>=x?1:-1;
+ const a=graffitiAction,actor=a.performer,x=actor==='Mohammad'?player.x:actor==='Kwame'?kwame.x+70:ama.x,y=actor==='Mohammad'?player.y:actor==='Kwame'?kwame.y:ama.y;
+ const face=a.face||1;
  ctx.save();ctx.translate(Math.round(x),Math.round(y+2));ctx.scale(face,1);
- // Back-facing Mohammad: the torso stays toward the wall while the head checks both sides.
- ctx.fillStyle='#171719';ctx.fillRect(-10,-52,20,7);ctx.fillRect(-11,-47,4,8);ctx.fillRect(7,-47,4,8);
- ctx.save();ctx.translate(scan*.24,0);ctx.fillStyle=actor==='Ama'?'#86533a':'#bd805c';ctx.fillRect(-7,-47,14,12);ctx.fillStyle='#15181d';ctx.fillRect(-8,-51,16,5);ctx.restore();
- ctx.fillStyle='#15181d';ctx.fillRect(-12,-34,24,35);ctx.fillStyle=actor==='Ama'?'#bd6d9c':actor==='Kwame'?'#287c43':'#343b3c';ctx.fillRect(-10,-32,20,28);
- ctx.fillStyle='#22272c';ctx.fillRect(-10,1,8,14);ctx.fillRect(2,1,8,14);
- const arm=phase===2?animationLoops.spray(frame):phase===3?animationLoops.look(frame,.6)*.03:-.22;
- ctx.save();ctx.translate(8,-27);ctx.rotate(arm);ctx.fillStyle='#bd805c';ctx.fillRect(0,-3,20,6);ctx.fillStyle='#8bda63';ctx.fillRect(16,-8,8,14);ctx.fillStyle='#e2eee0';ctx.fillRect(18,-10,4,3);ctx.restore();
- ctx.restore();
- if(phase===2){for(let i=0;i<9;i++){const t=frame*.055+i*.83,px=x+player.face*(25+Math.sin(t)*13),py=y-38-Math.abs(Math.cos(t*1.1))*13;ctx.fillStyle='rgba(75,224,112,'+(0.10+0.07*Math.sin(t))+')';ctx.beginPath();ctx.arc(px,py,8+(i%3)*3,0,Math.PI*2);ctx.fill();}}
+ const sprayPhase=a.phase===2;
+ ctx.fillStyle='#bd805c';ctx.fillRect(7,-29,13,5);
+ ctx.save();ctx.translate(18,-27);ctx.rotate(sprayPhase?animationLoops.spray(frame)*.35:-.12);
+ ctx.fillStyle='#8bda63';ctx.fillRect(0,-7,8,15);ctx.fillStyle='#e2eee0';ctx.fillRect(2,-10,4,3);ctx.fillStyle='#29352d';ctx.fillRect(1,7,6,2);
+ ctx.restore();ctx.restore();
+ if(sprayPhase){
+  for(let i=0;i<7;i++){const t=frame*.055+i*.83,px=x+face*(27+Math.sin(t)*8),py=y-38-Math.abs(Math.cos(t*1.1))*10;ctx.fillStyle='rgba(75,224,112,'+(0.10+0.07*Math.sin(t))+')';ctx.beginPath();ctx.arc(px,py,3+(i%3)*1.5,0,Math.PI*2);ctx.fill();}
+ }
 }
 function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt)}
 function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion){
