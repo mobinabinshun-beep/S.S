@@ -7,7 +7,7 @@ A self-contained browser game prototype for the N.U team to experience the core 
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.59)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.60)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -262,3 +262,12 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Latest source commit: `80e842f233b40b4fbc5e6ba9a0fcc67ad0181585`; `index.html` blob: `cbe8f5ecbfd340213b584c82baf0122444fee8b9`.
 - Canonical roadmap v1.0.56: [Strategic Operational Roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 - QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
+
+
+### Opt-in render profiling (diagnostic only)
+
+- Open the playable page with `?profile=1` appended to its URL to enable the diagnostic sampler; normal play leaves profiling disabled.
+- Read `window.__SS_RENDER_STATS__` in the browser developer console. It exposes a rolling window of up to 180 samples: uncapped RAF interval, update duration, draw duration, whether a draw occurred, render cadence, active-motion state, background-cache validity, sprite-cache entries and active spray-particle count.
+- Example: `https://mobinabinshun-beep.github.io/S.S/?profile=1`
+- This is measurement instrumentation, not a performance-pass claim. Browser/device baseline, median/p95 analysis, memory profiling and QA remain NOT RUN until a real session is recorded.
+- Source instrumentation commit: `c27d9d82cc45262df744c7051f3701a5e5a833d9`; frame-interval accuracy follow-up: `dcd1d3e65b2bcd443a78dd7477e9004662d06cd6`.
