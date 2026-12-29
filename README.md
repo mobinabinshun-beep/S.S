@@ -7,7 +7,7 @@ A self-contained browser game prototype for the N.U team to experience the core 
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.87)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.88)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -327,3 +327,8 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - The heart HUD is a compact integrated heart/ECG monitor with simulated BPM, adrenaline, 1×/2×/3× speed tiers, and RESIST / ESCAPE / DANGER tension zones.
 - The danger meter is a gameplay tension model only; it does not calculate real cardiac risk or cause character death. High tension causes a recoverable breathing pause.
 - V8 compile-only validation passed. Browser/device QA and performance measurements remain pending.
+
+
+## NPC and graffiti development specification
+
+The new [NPC & Graffiti Execution Specification v1.0.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md) defines the two NPC classes, autonomous companion behavior, player-only Mohammad controls, midnight graffiti mission, police pursuit/recovery, rescue logic, debug panels and acceptance checklist. These are planned requirements; implementation and playtesting are pending.
