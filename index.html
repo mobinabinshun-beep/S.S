@@ -201,13 +201,13 @@ function updatePhysiology(dt){
  panel.style.setProperty('--stress-glow-alpha',(0.035+stress01*.22+pulse*.11).toFixed(3));
  panel.style.borderColor='rgba(255, '+Math.round(115-stress01*75)+', '+Math.round(125-stress01*80)+', '+(0.28+stress01*.62).toFixed(2)+')';
  panel.setAttribute('aria-label','Game simulation. '+Math.round(physiology.heartRate)+' beats per minute. '+Math.round(stress)+' percent stress. Zone '+physiology.stressZone+'.');
- panel.classList.toggle('low-power',lowPowerMode||reducedMotion);
  $('bpm-value').textContent=Math.round(physiology.heartRate);
  $('adrenaline-value').textContent=Math.round(adrenaline)+'%';
  $('speed-value').textContent=boost+'×';
  $('adrenaline-fill').style.width=adrenaline+'%';
  $('tension-marker').style.left=stress+'%';
  panel.className='zone-'+physiology.stressZone+' boost-'+boost;
+ panel.classList.toggle('low-power',lowPowerMode||reducedMotion);
  if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>100)sfx(58,.045);
 
 }
