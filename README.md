@@ -1,13 +1,13 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.9.0 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
+**Build:** 0.9.1 · **Status:** Story-driven playable slice / direct object interaction / cached pixel-art + reusable SVG art  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
 
 ## Strategic development reference
 
-The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.63)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
+The canonical, versioned development plan, rendering/performance gates, source audit, art direction, story/map roadmap, localization plan, and phase checklists are maintained in [Documentation — MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 (v1.0.65)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md). Follow that document before making cross-product changes. S.S childhood and M-S.S adult remain separate executable experiences; M-S.S code belongs in `m-ss/`.
 
 ## Play
 
@@ -273,9 +273,17 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Source instrumentation commit: `c27d9d82cc45262df744c7051f3701a5e5a833d9`; frame-interval accuracy follow-up: `dcd1d3e65b2bcd443a78dd7477e9004662d06cd6`.
 
 
-## Demand-driven rendering pass (0.9.0)
+## Demand-driven rendering pass (0.9.1)
 
 - The existing Canvas renderer now releases its animation-frame callback when the scene is fully idle; it wakes on pointer, keyboard, touch, story, and timed UI activity.
 - Active gameplay retains the existing adaptive draw cadence, background/sprite caches, and reduced-motion behavior. No second renderer or scene loop was introduced.
 - The final chapter transition clears the RAF handle. Opt-in profiling now reports whether a frame is currently scheduled.
 - Source read-back verified. Browser/device QA, real frame-time comparison, memory profiling, and live deployment verification remain pending; no FPS or battery improvement is claimed without measurements.
+
+## Police encounter — build 0.9.1
+
+- The age-five winter-night chase uses a stylized black-and-white LAPD-inspired patrol car; an officer exits and approaches an independently selected active participant.
+- Mohammad and each active NPC receive an independent 22% arrest roll. If Mohammad is caught, the chapter immediately ends in mission failure.
+- If Kwame, Ama, or an active graffiti friend is caught, tap the on-screen action area or press Space/E five times during the escort to break free before reaching the car.
+- This is a fictional, non-graphic game mechanic; the car styling references the LAPD's documented black-and-white patrol livery.
+- Browser, touch-device, and performance verification remain pending; source readback alone is not a playtest.
