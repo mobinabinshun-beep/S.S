@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.0</title>
+<title>S.S — Street Stars | Story Build 0.10.1</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -109,8 +109,8 @@ const player={x:170,y:365,r:13,speed:3.65,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let homeBrother={x:-90,y:360,active:false,phase:0};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
-let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}],spark=[];
-let openingRiders=[{x:850,y:337,speed:4.2},{x:735,y:382,speed:3.8},{x:630,y:345,speed:3.2}];
+let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
+let openingRiders=[{x:910,y:330,speed:4.4},{x:850,y:337,speed:4.2},{x:735,y:382,speed:3.8},{x:630,y:345,speed:3.2}];
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
@@ -197,7 +197,7 @@ function interactiveTargets(){
  if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(555,310,'Kwame',46);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Upper-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[430,342],[490,342],[550,342]].forEach((p,i)=>personTarget(p[0],p[1],'Local friend '+(i+1),44));}
- if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});graffitiFriends.forEach((p,i)=>personTarget(p.x,p.y,'Graffiti friend '+(i+1),42));personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
+ if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
  return list;
 }
 function bindPointAndClick(){
@@ -271,7 +271,7 @@ window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);raf
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A summer afternoon. Mohammad is three and wanders to the end of the street.','Bicycle bells ring. One rider speeds past; Mohammad stumbles backward into another approaching cyclist and falls.','Kwame brakes hard. His gold chain catches the sunlight. He asks Mohammad if he is okay.','One of the four riders farther ahead calls Kwame an idiot for being left behind. Kwame answers that he cares. Another rider says the two are always fighting; the fourth says it is the same old story and tells Kwame goodbye.','The riders leave. Kwame stays with Mohammad, introduces himself, and welcomes the newcomer to the neighborhood.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2},{x:910,y:330,speed:4.4}];walkCycle=0;beginCutscene(['A summer afternoon. Mohammad is three and wanders to the end of the street.','Bicycle bells ring. One rider speeds past; Mohammad stumbles backward into another approaching cyclist and falls.','Kwame brakes hard. His gold chain catches the sunlight. He asks Mohammad if he is okay.','One of the four riders farther ahead calls Kwame an idiot for being left behind. Kwame answers that he cares. Another rider says the two are always fighting; the fourth says it is the same old story and tells Kwame goodbye.','The riders leave. Kwame stays with Mohammad, introduces himself, and welcomes the newcomer to the neighborhood.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -286,7 +286,8 @@ const spriteCache=new Map();
 const greenCyclistProfiles=[
  {id:'green_leader',label:'Green leader',role:'older brother of Kwame',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
  {id:'green_arguer',label:'Green rider',role:'same-age argumentative friend',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
- {id:'green_calm',label:'Quiet green rider',role:'same-age friend of the older brother',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
+ {id:'green_calm',label:'Quiet green rider',role:'same-age friend of the older brother',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'},
+ {id:'green_fourth',label:'Fourth rider',role:'unidentified member of the four riders ahead; identity and appearance provisional',build:'slim',shirt:'#348b50',cap:'black',glasses:'none',motion:'idle',mood:'calm'}
 ];
 const horizonArt=new Image(),graffitiArt=new Image();
 [horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused&&viewportActive&&!document.hidden)draw();});
@@ -467,12 +468,11 @@ function draw(){
  else {const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,'#eaa98d');sky.addColorStop(1,'#e8c69b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,250);}
  const drawRoad=(top=292)=>{rect(0,top,W,H-top,'#555d5b');rect(0,top,W,5,'#d7c6a7');rect(0,top+7,W,2,'#73756c');rect(0,510,W,30,'#c6ad8c');for(let x=0;x<W;x+=64){rect(x,top+2,46,2,'#eee0c4');}for(let i=0;i<34;i++){const x=(i*173)%W,y=top+22+(i*61)%(H-top-55);rect(x,y,2+(i%3),1,'#ffffff18');}};
  const drawCityHorizon=()=>{
-  // Losantus, Lorestan: warm Tehran foothills, soft pastel haze and a recognizable Milad Tower silhouette.
+  // The source story does not name a city; keep the distant neighborhood skyline geographically neutral.
   const skyline=['#9c8f89','#a89a91','#8f8b86','#b2a094','#8e8d87'];
   for(let i=0;i<18;i++){const x=i*58-12,h=24+(i*37)%58,w=34+(i*13)%28;rect(x,224-h,w,h,skyline[i%skyline.length]);rect(x+5,230-h,w-10,3,'#d5b9a5');for(let wy=0;wy<Math.floor(h/13);wy++)rect(x+7,230-h+wy*13,3,4,'#e9c99d');}
-  // Milad Tower: shaft, observation pod, crown and needle.
-  // A stronger Milad Tower silhouette above the low-rise roofs.
-  rect(756,74,10,150,'#657477');rect(750,91,22,11,'#7d8988');rect(746,103,30,15,'#89918b');rect(751,119,20,8,'#6c7776');rect(753,84,16,7,'#9aa096');rect(759,42,4,42,'#657477');rect(760,13,2,29,'#657477');rect(747,222,34,4,'#a18d82');rect(746,99,30,3,'#d5e0d1');rect(752,110,18,3,'#e4d9c3');
+  // Neutral distant apartment silhouette; no unverified city landmark.
+  rect(756,154,38,70,'#87918d');rect(762,162,5,7,'#d8c6a8');rect(774,162,5,7,'#d8c6a8');rect(762,177,5,7,'#d8c6a8');rect(774,177,5,7,'#d8c6a8');rect(762,192,5,7,'#d8c6a8');rect(774,192,5,7,'#d8c6a8');rect(751,224,48,4,'#a18d82');
   const palm=(x,y,h)=>{ctx.save();ctx.strokeStyle='#705d4c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-7,y-h*.55,x,y-h);ctx.stroke();ctx.fillStyle='#47745a';for(let k=0;k<6;k++){const a=-Math.PI*.9+k*Math.PI*.32;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*h*.18,y-h+Math.sin(a)*h*.1, h*.23,4,a,0,Math.PI*2);ctx.fill();}ctx.restore();};
   palm(78,245,65);palm(914,245,78);
  };
@@ -483,8 +483,7 @@ function draw(){
   rect(0,258,W,35,'#cbb18c');rect(0,258,W,4,'#ead8b8');for(let x=0;x<W;x+=48){rect(x,265,44,2,'#b89d7c');rect(x+44,258,3,35,'#b89d7c');}
   for(const [x,y] of [[85,253],[515,255],[895,254]]){rect(x-4,y-22,8,24,'#75533e');ctx.fillStyle='#64865a';ctx.beginPath();ctx.arc(x,y-30,20,0,Math.PI*2);ctx.fill();}
   drawRoad(294);
-  // Weathered neighborhood tags, stickers and curb scuffs are baked into the static scene cache.
-  ctx.save();ctx.globalAlpha=.72;ctx.font='1000 18px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#563d4a';ctx.strokeText('S.S 24',34,246);ctx.fillStyle='#d26c56';ctx.fillText('S.S 24',34,246);ctx.font='900 11px system-ui';ctx.fillStyle='#397a58';ctx.fillText('N.U · CREW',725,245);ctx.restore();
+  // Static neighborhood wear is retained without introducing unverified story brands or tags.
   text('OUR STREET',34,318,10,'#e7d6b7','800');
  } else if(scene===1){
   rect(0,125,960,160,'#c58d6c');ctx.fillStyle='#a66f58';ctx.beginPath();ctx.moveTo(0,126);ctx.lineTo(300,170);ctx.lineTo(300,310);ctx.lineTo(0,350);ctx.closePath();ctx.fill();
@@ -526,8 +525,7 @@ function draw(){
   drawHouse(320,320,'#e8ddca','#77534b','#9a795d');rect(444,160,72,13,'#6f5141');text('KWAME’S HOME',447,170,8,'#f2dfbd','900');
   rect(370,290,220,12,'#82664f');rect(388,302,184,8,'#a98766');rect(400,310,160,20,'#745a46');rect(415,330,130,12,'#c5a17b');
   rect(0,340,W,200,'#77746b');rect(0,340,W,5,'#d9c7a8');for(let x=0;x<W;x+=72)rect(x,370,42,2,'#aaa08d');
-  // Small layered tags on the alley side wall: local history, not a full-screen effect.
-  ctx.save();ctx.font='1000 19px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#375a47';ctx.strokeText('G.S',72,212);ctx.fillStyle='#68a65f';ctx.fillText('G.S',72,212);ctx.font='900 9px system-ui';ctx.fillStyle='#a65d50';ctx.fillText('NO. 08',120,228);ctx.restore();
+  // No graffiti is present in the daytime alley before the age-five winter event.
  } else {
    // Lower-street villa lane: clean white plaster, restrained stone trim, gates and readable wall planes.
    rect(0,105,W,180,'#f1eee4');rect(0,105,W,9,'#d4cfc2');rect(0,274,W,12,'#b9b3a5');
@@ -700,7 +698,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.0',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.1',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
@@ -722,7 +720,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);}
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
- if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends gather on the front steps outside Kwame’s mother’s home.','They talk through what happened, look out for one another and head home safely.','The Childhood Origins chapter closes with the friends together in their neighborhood.'],()=>finish());}}
+ if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends gather on the front steps outside Kwame’s mother’s home.','They talk through what happened, look out for one another and head home safely.','The Childhood Origins chapter closes with the friends together in their neighborhood.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>1.5||physiology.adrenaline>1||physiology.stress>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
