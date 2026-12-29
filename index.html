@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.9.7</title>
+<title>S.S — Street Stars | Story Build 0.9.8</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -214,7 +214,7 @@ function bindPointAndClick(){
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    const wallX=Math.max(90,Math.min(870,x)),section=wallX<350?0:wallX<640?1:2;
    if(graffitiMarks.some(mark=>mark.section===section)||graffitiAction){say('Choose an unpainted wall section after the current animation.');return;}
-   const performerIndex=graffitiMarks.length%3,performer=['Mohammad','Kwame','Ama'][performerIndex],wallY=Math.max(145,Math.min(260,y));const actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x,actorY=performer==='Mohammad'?player.y:performer==='Kwame'?kwame.y:ama.y,face=wallX>=actorX?1:-1;graffitiAction={x:wallX,y:wallY,section,phase:0,elapsed:0,scale:0.78+Math.random()*.16,performer,face,standX:Math.max(36,Math.min(W-36,wallX-face*44)),standY:Math.max(285,Math.min(365,wallY+100))};moveTarget=null;autoInteract=false;sfx(260,.16);say(performer+' walks to the wall…');wakeLoop();draw();return;
+   const performer='Mohammad',wallY=Math.max(145,Math.min(260,y)),face=wallX>=player.x?1:-1;graffitiAction={x:wallX,y:wallY,section,phase:0,elapsed:0,scale:0.78+Math.random()*0.16,performer,face,standX:Math.max(36,Math.min(W-36,wallX-face*44)),standY:Math.max(285,Math.min(365,wallY+100))};moveTarget=null;autoInteract=false;sfx(260,.16);say('Mohammad walks to the wall…');wakeLoop();draw();return;
   }
   const targets=interactiveTargets();
   let hit=null,best=Infinity;
@@ -712,7 +712,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.9.7',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.9.8',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
