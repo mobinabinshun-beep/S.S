@@ -470,14 +470,14 @@ function drawGraffitiPerformer(){
  if(phase===2){for(let i=0;i<9;i++){const t=frame*.055+i*.83,px=x+player.face*(25+Math.sin(t)*13),py=y-38-Math.abs(Math.cos(t*1.1))*13;ctx.fillStyle='rgba(75,224,112,'+(0.10+0.07*Math.sin(t))+')';ctx.beginPath();ctx.arc(px,py,8+(i%3)*3,0,Math.PI*2);ctx.fill();}}
 }
 function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt)}
-function recordRenderProfile(t,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion){
+function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion){
  if(!profileEnabled)return;
  profileFrameCount++;if(didDraw)profileDrawCount++;
- const sample={timeMs:Math.round(t),deltaMs:+(dt*16.67).toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
+ const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
  window.__SS_RENDER_STATS__={build:'0.8.9',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,sampleWindow:profileSamples.length,samples:profileSamples};
 }
-function loop(t){if(!started||paused)return;const profileStart=profileEnabled?performance.now():0;let dt=Math.min(2,(t-last)/16.67);last=t;frame++;updateSceneEffects(dt);updateVisualTimers(dt);updateCutscene(dt);
+function loop(t){if(!started||paused)return;const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
@@ -497,7 +497,7 @@ function loop(t){if(!started||paused)return;const profileStart=profileEnabled?pe
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(70,ama.x-1.8*dt);graffitiFriends.forEach(a=>a.x=Math.max(55,a.x-a.speed*dt));}if(policeChase&&player.x<86){policeChase=false;policeFlash=false;beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and reflect on what happened.','TIME JUMP · AGE SIX · SUMMER. Mohammad and Kwame visit his aunt’s store.','They notice an advertisement for a neighborhood club.','Ama offers to register with them. Mohammad decides he wants to join.','The decision to register closes the Childhood Origins chapter and opens the next stage of Mohammad’s story.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||ballChase);
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
-  const updateMs=profileEnabled?performance.now()-profileStart:0;let didDraw=false,drawMs=0;if(!lastRender||t-lastRender>=renderInterval){const drawStart=profileEnabled?performance.now():0;draw();drawCutscene();lastRender=t;didDraw=true;if(profileEnabled)drawMs=performance.now()-drawStart;}recordRenderProfile(t,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion);
+  const updateMs=profileEnabled?performance.now()-profileStart:0;let didDraw=false,drawMs=0;if(!lastRender||t-lastRender>=renderInterval){const drawStart=profileEnabled?performance.now():0;draw();drawCutscene();lastRender=t;didDraw=true;if(profileEnabled)drawMs=performance.now()-drawStart;}recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion);
   if(started&&!paused)rafId=requestAnimationFrame(loop)}
 // initial illustration while title screen is open
 draw();
