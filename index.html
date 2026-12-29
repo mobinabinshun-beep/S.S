@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.9.1</title>
+<title>S.S — Street Stars | Story Build 0.9.2</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -387,7 +387,7 @@ function draw(){
  else {const sky=ctx.createLinearGradient(0,0,0,250);sky.addColorStop(0,'#eaa98d');sky.addColorStop(1,'#e8c69b');ctx.fillStyle=sky;ctx.fillRect(0,0,W,250);}
  const drawRoad=(top=292)=>{rect(0,top,W,H-top,'#555d5b');rect(0,top,W,5,'#d7c6a7');rect(0,top+7,W,2,'#73756c');rect(0,510,W,30,'#c6ad8c');for(let x=0;x<W;x+=64){rect(x,top+2,46,2,'#eee0c4');}for(let i=0;i<34;i++){const x=(i*173)%W,y=top+22+(i*61)%(H-top-55);rect(x,y,2+(i%3),1,'#ffffff18');}};
  const drawCityHorizon=()=>{
-  // Losantus, Lorestan: warm Tehran foothills, Miami pastel haze and a recognizable Milad Tower silhouette.
+  // Losantus, Lorestan: warm Tehran foothills, soft pastel haze and a recognizable Milad Tower silhouette.
   const skyline=['#9c8f89','#a89a91','#8f8b86','#b2a094','#8e8d87'];
   for(let i=0;i<18;i++){const x=i*58-12,h=24+(i*37)%58,w=34+(i*13)%28;rect(x,224-h,w,h,skyline[i%skyline.length]);rect(x+5,230-h,w-10,3,'#d5b9a5');for(let wy=0;wy<Math.floor(h/13);wy++)rect(x+7,230-h+wy*13,3,4,'#e9c99d');}
   // Milad Tower: shaft, observation pod, crown and needle.
@@ -404,7 +404,7 @@ function draw(){
   for(const [x,y] of [[85,253],[515,255],[895,254]]){rect(x-4,y-22,8,24,'#75533e');ctx.fillStyle='#64865a';ctx.beginPath();ctx.arc(x,y-30,20,0,Math.PI*2);ctx.fill();}
   drawRoad(294);
   // Weathered neighborhood tags, stickers and curb scuffs are baked into the static scene cache.
-  ctx.save();ctx.globalAlpha=.72;ctx.font='1000 18px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#563d4a';ctx.strokeText('GROVE 24',34,246);ctx.fillStyle='#d26c56';ctx.fillText('GROVE 24',34,246);ctx.font='900 11px system-ui';ctx.fillStyle='#397a58';ctx.fillText('LS · CREW',725,245);ctx.restore();
+  ctx.save();ctx.globalAlpha=.72;ctx.font='1000 18px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#563d4a';ctx.strokeText('S.S 24',34,246);ctx.fillStyle='#d26c56';ctx.fillText('S.S 24',34,246);ctx.font='900 11px system-ui';ctx.fillStyle='#397a58';ctx.fillText('N.U · CREW',725,245);ctx.restore();
   text('OUR STREET',34,318,10,'#e7d6b7','800');
  } else if(scene===1){
   rect(0,125,960,160,'#c58d6c');ctx.fillStyle='#a66f58';ctx.beginPath();ctx.moveTo(0,126);ctx.lineTo(300,170);ctx.lineTo(300,310);ctx.lineTo(0,350);ctx.closePath();ctx.fill();
@@ -601,7 +601,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.9.1',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.9.2',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused)return;const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
