@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.10 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.11 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -22,10 +22,22 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Age 4: the empty-lot playground, ball/bicycle conflict and group response are currently compressed into cutscene material; a dedicated playable episode is still required.
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
 - Age 6: the aunt's club invitation, Ama's follow-up and registration remain canonical and are deferred to a later episode—not removed from the story.
+ 
+## Kwame's four-person cycling crew (build 0.10.11)
+
+- The opening crew is exactly four people: **Kwame + three green-clad friends**. It is not Kwame plus four additional riders.
+- The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps: green leader, green arguer and quiet green rider.
+- Their silhouettes, green wardrobe, headwear/eyewear and body language are identity cues so players can recognize them as Kwame's helpers across stages.
+- These are companion/supporting NPCs; Mohammad remains player-controlled.
+
+## Creator-signature skyline easter egg
+
+The Milad Tower silhouette is an intentional Iranian-creator visual joke/easter egg within the street-culture and street-style language. It is designed to evoke nostalgia, déjà vu and the pleasure of discovering a familiar visual reference. It is **not** a claim that the story takes place in Tehran; the story's geographic setting remains unnamed.
+
 
 The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.10)
+## Graffiti mission (build 0.10.11)
 
 - Nine fixed, clear-plaster wall locations: three assigned to Mohammad, three to Kwame, and three to Ama.
 - Mohammad's three marks require direct player input.
