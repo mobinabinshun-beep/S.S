@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.9.4 · **Status:** Story-driven playable slice / direct object interaction / bounded pixel-art cache / recoverable chase and stress systems / custom G.S vector graffiti  
+**Build:** 0.9.5 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -280,16 +280,16 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - The final chapter transition clears the RAF handle. Opt-in profiling now reports whether a frame is currently scheduled.
 - Source read-back verified. Browser/device QA, real frame-time comparison, memory profiling, and live deployment verification remain pending; no FPS or battery improvement is claimed without measurements.
 
-## Police encounter — previous build 0.9.3 (superseded by 0.9.4)
+## Police encounter — previous build 0.9.3 (superseded by 0.9.5)
 
 - The age-five winter-night chase uses a stylized black-and-white LAPD-inspired patrol car; an officer exits and approaches an independently selected active participant.
-- Mohammad and each active NPC receive an independent 25% arrest roll. Previous 0.9.3 behavior could end the chapter if Mohammad was caught; this was superseded in 0.9.4 by a recoverable boundary setback with no mission-failed screen.
+- Mohammad and each active NPC receive an independent 25% arrest roll. Previous 0.9.3 behavior could end the chapter if Mohammad was caught; this was superseded in 0.9.5 by a recoverable boundary setback with no mission-failed screen.
 - If Kwame, Ama, or an active graffiti friend is caught, tap the on-screen action area or press Space/E five times during the escort to break free before reaching the car.
 - This is a fictional, non-graphic game mechanic; the car styling references the LAPD's documented black-and-white patrol livery.
 - Browser, touch-device, and performance verification remain pending; source readback alone is not a playtest.
 
 
-## Current playable update — build 0.9.4
+## Current playable update — build 0.9.5
 
 - Removed the automatic bicycle-fall damage applied when the opening scene starts. Mohammad begins the playable story without forced damage.
 - Replaced the critical-stress fatal game-over path with a short recoverable breathing pause; the stress threshold no longer kills the character or ends the chapter.
@@ -298,4 +298,4 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Replaced the placeholder G.S wall marks with a custom path-based green Wildstyle vector asset and wired the asset into the three in-world graffiti placements. The requested Diploma Regular typeface file/license has not been verified; the artwork is custom vector lettering, not a claim that the font is embedded.
 - Bounded the existing pixel-sprite cache to 96 entries with oldest-entry eviction. The existing Canvas renderer, one RAF loop, static background cache, visibility-aware pause, reduced-motion and adaptive draw cadence remain the only rendering path.
 - Removed the damage-based movement-speed penalty from the player update path; no incoming damage is currently triggered by the playable slice.
-- Build/version metadata is 0.9.4. JavaScript inline-script compile-only and GitHub read-back checks passed. Live browser playthrough, mobile/touch visual QA, real-device FPS/frame-time, heap/memory and low-end hardware measurements remain NOT RUN / NOT VERIFIED. No measured performance gain is claimed.
+- Build/version metadata is 0.9.5. JavaScript inline-script compile-only and GitHub read-back checks passed. Live browser playthrough, mobile/touch visual QA, real-device FPS/frame-time, heap/memory and low-end hardware measurements remain NOT RUN / NOT VERIFIED. No measured performance gain is claimed.
