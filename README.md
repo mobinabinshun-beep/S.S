@@ -62,16 +62,16 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Excitement/arousal, stress, adrenaline load and heart rate are dimensions/outputs of one engine; adrenaline is not a second engine.
 - Extend the existing StressEngine state and vitals HUD. Blind replacement, a second engine/HUD/renderer/RAF, or rewriting without audit is prohibited by [NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001-fa.md).
 
-## Stress monitor visual contract (specification 1.0.2)
+## Stress monitor visual contract (specification 1.0.3)
 
 - The current `StressEngine 1.3.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
 - The next visual pass is specified in [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md): four synchronized layers (anatomical heart, square translucent black frame with red beat pulse, BPM, top ECG trace) plus the lower loading bar.
 - The red frame glow scales from faint edge-only RESIST through stronger ESCAPE to high-coverage DANGER; pulse remains synchronized to the existing beat state.
 - S.S remains `STORY_NON_FATAL` under the existing childhood no-fail contract. The generic engine may support `FATAL_CRITICAL` for a product that explicitly approves it; it is not enabled for S.S by this documentation.
-- **Status:** visual prototype integrated in build 0.10.18. The existing StressEngine 1.3.0 and single HUD/RAF are reused; the panel now has a compact square dark frame, stress/beat-driven red glow, original inline vector heart with four beat-clock phases, BPM and beat-clock-driven ECG trace and the existing three-zone stress/adrenaline bars.
+- **Status:** visual prototype integrated in build 0.10.18. The existing StressEngine 1.3.0 and single HUD/RAF are reused; the monitor has a responsive dock outside the game frame, stress/beat-driven red glow, original inline vector heart with four beat-clock phases, BPM, beat-clock-driven ECG trace and the existing three-zone stress/adrenaline bars.
 - The frame glow reads normalized stress and beatPulse from the existing engine; heart phase and ECG dash offset read the same beatClock. No new timer, RAF, canvas, external asset or runtime was added. Existing 33.4/66.7 zone thresholds and hysteresis remain unchanged.
-- Low-power and reduced-motion tiers suppress the heart/ECG animation; mobile uses a compact panel layout. The visual heart is a procedural placeholder, not the final medically reviewed/anatomically approved art asset; asset provenance/license review remains open.
-- **QA:** GitHub source read-back is complete. Browser/device visual QA, playtest, accessibility review and frame-time/heap benchmark remain pending; do not treat this prototype as owner-approved final art.
+- The monitor now lives in a dedicated dock outside the game Canvas, so it cannot cover characters, clickable targets or the active scene. Desktop uses a horizontal dock; phone portrait uses a compact multi-row dock; short landscape uses a reduced-height dock with reserved space for touch controls. The game frame stays 16:9 and respects safe-area insets. Pinch zoom is not disabled. Low-power and reduced-motion tiers suppress the heart/ECG animation. The visual heart is a procedural placeholder, not the final medically reviewed/anatomically approved art asset; asset provenance/license review remains open.
+- **QA:** GitHub source read-back and V8 compile-only checks are complete; no duplicate DOM IDs or missing referenced IDs. Browser/device visual QA, playtest, accessibility review and frame-time/heap benchmark remain pending; do not treat this prototype as owner-approved final art.
 
 ## Rendering and performance boundary
 
@@ -83,7 +83,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 ## Canonical production references
 
-- [Strategic Operational Roadmap — v1.0.134](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
+- [Strategic Operational Roadmap — v1.0.135](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
 - [NPC & Graffiti Execution Specification — v1.2.11](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.7.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
