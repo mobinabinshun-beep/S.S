@@ -350,7 +350,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const gait=moving?(Math.floor(walkCycle/3)%2+1):0,bob=moving?Math.abs(Math.sin(walkCycle*.52))*1.4:animationLoops.idle(frame,x);
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait,wardrobe);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
- if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const sw=isPlayer?36*childScale:36,sh=isPlayer?54*childScale:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);ctx.restore();
+ if(isPlayer&&player.face<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36,sh=isPlayer?54*childScale:adultBrother?64:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);ctx.restore();
  if(masked){ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#258b45';ctx.fillRect(Math.round(x-12),Math.round(y-23),24,8);ctx.fillStyle='#67d56a';ctx.fillRect(Math.round(x-10),Math.round(y-22),8,2);ctx.fillStyle='#155b38';ctx.fillRect(Math.round(x-12),Math.round(y-16),24,2);ctx.fillRect(Math.round(x+10),Math.round(y-22),5,3);ctx.restore();}
  if(label&&label.indexOf('Lower-street')===0){const crewIndex=Number(label.slice(-1))||1;const band=['#a53f4b','#d0a34c','#426b9b'][(crewIndex-1)%3];ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle=crewIndex===2?'#202a3a':'#26202a';ctx.fillRect(Math.round(x-12),Math.round(y-41),24,6);ctx.fillRect(Math.round(x-8),Math.round(y-45),17,6);ctx.fillStyle=band;ctx.fillRect(Math.round(x+1),Math.round(y-35),13,3);ctx.fillRect(Math.round(x-8),Math.round(y-9),17,4);ctx.fillRect(Math.round(x+6),Math.round(y-5),4,7);ctx.strokeStyle='#d9b66d';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-5,y-17);ctx.lineTo(x+4,y-10);ctx.lineTo(x+8,y-17);ctx.stroke();ctx.fillStyle='#e7e0d1';ctx.fillRect(Math.round(x-12),Math.round(y+10),8,2);ctx.fillRect(Math.round(x+5),Math.round(y+10),8,2);ctx.restore();}
  if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);if(scene===4){ctx.fillStyle='#d95748';ctx.fillRect(x+4,y-8,8,7);ctx.fillStyle='#fff0d0';ctx.font='900 6px system-ui';ctx.fillText('88',x+5,y-3);}ctx.restore();}
@@ -577,7 +577,7 @@ function updatePoliceArrest(dt){
  }
 }
 function updateSceneEffects(dt){
- if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=735){homeBrother.phase=1;homeBrother.x=735;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
+ if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=810){homeBrother.phase=1;homeBrother.x=810;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
  if(scene!==4){sprayFx.length=0;graffitiAction=null;policeArrival=0;return;}
  if(graffitiAction){
   const a=graffitiAction;
