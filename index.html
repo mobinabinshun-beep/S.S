@@ -10,7 +10,7 @@
 #top{width:min(100%,1120px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.08em}
 .product-link{color:#d8e9ff;text-decoration:none;border:1px solid #ffffff24;background:#ffffff0b;padding:8px 11px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;white-space:nowrap}.product-link:hover{background:#ffffff1a;color:#e4f477}.brand{font-weight:1000;letter-spacing:.19em;color:var(--lime);font-size:15px;text-shadow:0 0 24px #d8f36a44}
 #chapter,#score{padding:9px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;backdrop-filter:blur(12px)}#score{color:#f7e7a4;font-weight:900}.sound{border:1px solid #ffffff24;background:#ffffff0b;color:#e8e1d3;border-radius:999px;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}.sound:hover{background:#ffffff18}
-#game-stage{position:relative;width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;overflow:hidden;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e}#game,#cinema{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#cinema{pointer-events:none}
+#game-stage{position:relative;width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;overflow:hidden;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e} #game,#cinema{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#cinema{pointer-events:none}#vitals-heart{position:absolute;left:71.4%;top:2.4%;width:3.6%;height:8%;z-index:2;pointer-events:none;overflow:visible;transform-origin:50% 50%;animation:heart-beat .833s ease-in-out infinite}#vitals-heart path{fill:#e24d5b;stroke:#ffb5ad;stroke-width:1.4;filter:drop-shadow(0 0 5px #ff536a88)}@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}38%{transform:scale(1.08)}52%{transform:scale(1)} }
 #below{width:min(100%,1120px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}#hint{color:var(--ink);font-weight:750;letter-spacing:.01em}
 #controls{display:none;position:fixed;inset:auto 0 12px;justify-content:space-between;padding:0 18px;pointer-events:none;z-index:4}
 .pad,.actions{display:grid;gap:7px;pointer-events:auto}.pad{grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px}.actions{grid-template-columns:58px 58px;align-items:end}
@@ -40,7 +40,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 <body>
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
- <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas></div>
+ <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas><svg id="vitals-heart" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54 7.5 30.5C-7 16 4 0 18 5c6 2 10 7 14 12 4-5 8-10 14-12 14-5 25 11 10.5 25.5Z"/></svg></div>
  <div id="below"><span id="hint">Click a person or object to walk to it and interact · Click the street to move.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
 <div id="controls">
@@ -91,7 +91,7 @@ function updatePhysiology(dt){
  else{physiology.criticalSeconds=0;physiology.criticalRisk=0;const enduranceTarget=combat?clamp(38+physiology.adrenaline*.28,0,66.6):running?24:0;physiology.stress+=(enduranceTarget-physiology.stress)*Math.min(1,.035*dt);}
  physiology.riskTolerance=100-physiology.criticalRisk;physiology.riskFluctuation=physiology.criticalRisk*.5;
  const hrTarget=clamp(72+physiology.adrenaline*.62+Math.max(0,physiology.stress-66.7)*1.12+(running?8:0),72,190);
- physiology.heartRate+=(hrTarget-physiology.heartRate)*Math.min(1,.035*dt);
+ physiology.heartRate+=(hrTarget-physiology.heartRate)*Math.min(1,.035*dt);$('vitals-heart').style.animationDuration=(60/Math.max(1,physiology.heartRate))+'s';
  physiology.beatPulse=Math.max(0,physiology.beatPulse-dt*.12);physiology.beatClock+=seconds*1000;
  const beatMs=60000/Math.max(1,physiology.heartRate);
  if(physiology.beatClock>=beatMs){physiology.beatClock%=beatMs;physiology.beatPulse=1;if(soundOn&&physiology.heartRate>88)sfx(58,.055);}
