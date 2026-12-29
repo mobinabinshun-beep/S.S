@@ -49,4 +49,4 @@ The source has been committed and read back from \`main\`. This does not claim b
 
 ## Strategic production reference
 
-Follow the canonical [M-S.S / S.S Strategic Operational Roadmap (v1.0.82)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) for phase order, render lifecycle, performance budgets, map/asset production, localization, and QA gates. This prototype remains provisional; do not treat procedural art or unverified performance as final acceptance.
+Follow the canonical [M-S.S / S.S Strategic Operational Roadmap (v1.0.83)](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) for phase order, render lifecycle, performance budgets, map/asset production, localization, and QA gates. This prototype remains provisional; do not treat procedural art or unverified performance as final acceptance.
