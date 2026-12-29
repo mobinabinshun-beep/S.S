@@ -373,7 +373,7 @@ function bindPointAndClick(){
    const slot=graffitiFreeSlot('Mohammad',wall.id);
    if(!slot){say('Your mark on this wall is already complete. Choose another wall.');return;}
    const action=makeGraffitiAction(slot,'Mohammad');
-   if(graffitiMarks.some(m=>m.wallId===wall.id&&Math.abs(m.x-action.x)<64&&Math.abs(m.y-action.y)<38)){say('That wall area is already painted. Choose another wall.');return;}
+   if(graffitiMarks.some(m=>m.wallId===wall.id&&Math.abs(m.x-action.x)<64&&Math.abs(m.y-action.y)<24)){say('That wall area is already painted. Choose another wall.');return;}
    graffitiAction=action;moveTarget=null;autoInteract=false;sfx(260,.16);say('Mohammad heads to the selected wall…');wakeLoop();draw();return;
   }
   const targets=interactiveTargets();
@@ -870,7 +870,7 @@ function updateSceneEffects(dt){
  if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=810){homeBrother.phase=1;homeBrother.x=810;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
  if(scene!==4){sprayFx.length=0;graffitiAction=null;graffitiNpcActions.length=0;policeArrival=0;graffitiNpcQueue.length=0;return;}
  // Each artist owns one cell on each wall. One reservation per wall guarantees three-way parallel tagging without overlap.
- if((graffitiMode||graffitiMarks.length>0)&&!collected.tag){
+ if(!cutscene&&(graffitiMode||graffitiMarks.length>0)&&!collected.tag){
   for(const performer of ['Kwame','Ama']){
    if(graffitiNpcActions.some(a=>a.performer===performer))continue;
    const nextAction=chooseNpcGraffitiAction(performer);
@@ -890,7 +890,7 @@ function updateSceneEffects(dt){
   if(a.elapsed<phaseFrames[a.phase])return false;
   a.elapsed=0;a.phase++;
   if(a.phase<5)return false;
-  const overlaps=graffitiMarks.some(m=>m.wallId===a.wallId&&Math.abs(m.x-a.x)<64&&Math.abs(m.y-a.y)<38);
+  const overlaps=graffitiMarks.some(m=>m.wallId===a.wallId&&Math.abs(m.x-a.x)<64&&Math.abs(m.y-a.y)<24);
   if(!overlaps)graffitiMarks.push({slotId:a.slotId,wallId:a.wallId,performer:a.performer,x:a.x,y:a.y,section:a.section,scale:a.scale,reveal:0});
   for(let i=0;i<14;i++)sprayFx.push({x:a.x+(graffitiRandom()-.5)*30,y:a.y+(graffitiRandom()-.5)*18,vx:(graffitiRandom()-.5)*.55,vy:-graffitiRandom()*.65-.08,life:30+graffitiRandom()*18});
   if(sprayFx.length>72)sprayFx.splice(0,sprayFx.length-72);
