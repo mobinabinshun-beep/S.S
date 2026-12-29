@@ -61,7 +61,7 @@ const c=document.getElementById('game'),cinema=document.getElementById('cinema')
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
-let policeArrest=null,policeOfficer=null;
+let policeArrest=null,policeOfficer=null,policeAvoided=new Set();
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
@@ -188,7 +188,7 @@ function bindPointAndClick(){
 }
 bindPointAndClick();
 function action(){
- if(policeArrest&&policeArrest.phase==='escort'){policeArrest.taps++;sfx(880,.045);say('Help '+policeArrest.name+' break free · '+Math.max(0,5-policeArrest.taps)+' taps left!');if(policeArrest.taps>=5){const escaped=policeArrest.name;policeArrest.phase='cooldown';policeArrest.cooldown=60;policeArrest.taps=0;policeOfficer.x=Math.min(900,policeOfficer.x+35);say(escaped+' breaks free. The officer regroups for one second.');}return;}
+ if(policeArrest&&policeArrest.phase==='escort'){policeArrest.taps++;sfx(880,.045);say('Help '+policeArrest.name+' break free · '+Math.max(0,5-policeArrest.taps)+' taps left!');if(policeArrest.taps>=5){const escaped=policeArrest.name;policeAvoided.add(escaped);policeArrest.phase='cooldown';policeArrest.cooldown=60;policeArrest.taps=0;policeOfficer.x=Math.min(900,policeOfficer.x+35);say(escaped+' breaks free. The officer regroups for one second.');}return;}
  if(cutscene)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();beginCutscene(['Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”'],()=>{if(scene===0)next(1)});return}
@@ -532,9 +532,9 @@ function drawPhysiologyHUD(){
 }
 let policeArrival=0;
 function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama},...graffitiFriends.map((ref,i)=>({name:'Friend '+(i+1),ref}))].filter(t=>t.ref&&t.ref.x>40&&t.ref.x<940);}
-function selectPoliceTarget(){const candidates=policeTargets();if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
+function selectPoliceTarget(){const candidates=policeTargets().filter(t=>!policeAvoided.has(t.name));if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
 function beginPoliceArrestCheck(){
- policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
+ policeAvoided=new Set();policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
 }
 function failForCardiacEvent(){
  physiology.dead=true;started=false;policeChase=false;policeArrest=null;policeOfficer=null;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
