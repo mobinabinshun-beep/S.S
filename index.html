@@ -155,7 +155,7 @@ function bindPointAndClick(){
   const x=(e.clientX-bounds.left)*W/bounds.width;
   const y=(e.clientY-bounds.top)*H/bounds.height;
   if(cutscene){advanceCutscene();drawCutscene();return;}
-  if(policeArrest&&policeArrest.target!=='Mohammad'&&policeArrest.phase==='escort'){action();draw();return;}
+  if(policeArrest&&policeArrest.phase==='escort'){action();draw();return;}
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    const wallX=Math.max(90,Math.min(870,x)),section=wallX<350?0:wallX<640?1:2;
    if(graffitiMarks.some(mark=>mark.section===section)||graffitiAction){say('Choose an unpainted wall section after the current animation.');return;}
@@ -188,7 +188,7 @@ function bindPointAndClick(){
 }
 bindPointAndClick();
 function action(){
- if(policeArrest&&policeArrest.target==='Kwame'&&policeArrest.phase==='escort'){policeArrest.taps++;sfx(880,.045);say('Help Kwame break free · '+Math.max(0,5-policeArrest.taps)+' taps left!');if(policeArrest.taps>=5){policeArrest.phase='cooldown';policeArrest.cooldown=60;policeArrest.taps=0;policeOfficer.x=Math.min(900,policeOfficer.x+35);say('Kwame slips free. The officer regroups for one second.');}return;}
+ if(policeArrest&&policeArrest.phase==='escort'){policeArrest.taps++;sfx(880,.045);say('Help '+policeArrest.name+' break free · '+Math.max(0,5-policeArrest.taps)+' taps left!');if(policeArrest.taps>=5){const escaped=policeArrest.name;policeArrest.phase='cooldown';policeArrest.cooldown=60;policeArrest.taps=0;policeOfficer.x=Math.min(900,policeOfficer.x+35);say(escaped+' breaks free. The officer regroups for one second.');}return;}
  if(cutscene)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();beginCutscene(['Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”'],()=>{if(scene===0)next(1)});return}
@@ -203,7 +203,7 @@ function action(){
  say('Not quite close enough. Explore the street and look around.');
 }
 function finish(){started=false;cancelAnimationFrame(rafId);rafId=0;cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE COMPLETE · CHILDHOOD ORIGINS</div><h1>STREET<br>STARS.</h1><p>From the summer of age three to the spring of age four, Mohammad and Kwame build a friendship, face trouble in their neighborhood, and learn to look after one another.</p><p>At age five, Mohammad, Kwame and Ama paint the winter-night walls and escape through the alley. At age six, Mohammad decides to join the neighborhood club after seeing its advertisement with Kwame and Ama.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
-function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.target!=='Mohammad'&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
+function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
@@ -487,7 +487,7 @@ function draw(){
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
    if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?720:720+(1-policeArrival)*245;ctx.fillStyle='#171d25';ctx.fillRect(px,358,214,53);ctx.fillStyle='#f1eee4';ctx.fillRect(px+18,358,76,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.fillStyle='#17212a';ctx.font='900 8px system-ui';ctx.fillText('POLICE',px+37,400);ctx.strokeStyle='#c4a24e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px+55,375,7,0,Math.PI*2);ctx.stroke();ctx.restore();}}
    if(policeOfficer){ctx.save();ctx.translate(Math.round(policeOfficer.x),Math.round(policeOfficer.y));ctx.fillStyle='#172638';ctx.fillRect(-9,-36,18,29);ctx.fillStyle='#bd896b';ctx.fillRect(-7,-48,14,13);ctx.fillStyle='#101820';ctx.fillRect(-8,-52,16,5);ctx.fillStyle='#172638';ctx.fillRect(-8,-8,6,14);ctx.fillRect(2,-8,6,14);ctx.fillStyle='#d9e3eb';ctx.fillRect(-12,-34,3,7);ctx.fillRect(9,-34,3,7);ctx.restore();}
-   if(policeArrest&&policeArrest.phase==='escort'&&policeArrest.target!=='Mohammad'){const t=policeArrest.ref,tx=t.x+(scene===4?70:0);ctx.save();ctx.fillStyle='#fff9e9';ctx.strokeStyle='#4b4a48';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(tx-24,t.y-83,50,27,11);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(tx-10,t.y-53,4,0,Math.PI*2);ctx.arc(tx-2,t.y-48,2.5,0,Math.PI*2);ctx.fill();ctx.font='19px system-ui';ctx.fillText('😵‍💫',tx-18,t.y-63);ctx.restore();ctx.save();ctx.strokeStyle='#d5b08b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(policeOfficer.x-5,policeOfficer.y-27);ctx.lineTo(tx+5,t.y-42);ctx.stroke();ctx.fillStyle='#d5b08b';ctx.beginPath();ctx.arc(tx+5,t.y-42,3,0,Math.PI*2);ctx.fill();ctx.restore();ctx.save();ctx.fillStyle='#101722dd';ctx.beginPath();ctx.roundRect(280,420,400,44,12);ctx.fill();ctx.fillStyle='#fff0d4';ctx.font='900 14px system-ui';ctx.fillText('TAP ACTION / SPACE  ·  '+policeArrest.taps+'/5 TO ESCAPE',305,448);ctx.restore();}
+   if(policeArrest&&policeArrest.phase==='escort'){const t=policeArrest.ref,tx=t.x+(scene===4?70:0);ctx.save();ctx.fillStyle='#fff9e9';ctx.strokeStyle='#4b4a48';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(tx-24,t.y-83,50,27,11);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(tx-10,t.y-53,4,0,Math.PI*2);ctx.arc(tx-2,t.y-48,2.5,0,Math.PI*2);ctx.fill();ctx.font='19px system-ui';ctx.fillText('😵‍💫',tx-18,t.y-63);ctx.restore();ctx.save();ctx.strokeStyle='#d5b08b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(policeOfficer.x-5,policeOfficer.y-27);ctx.lineTo(tx+5,t.y-42);ctx.stroke();ctx.fillStyle='#d5b08b';ctx.beginPath();ctx.arc(tx+5,t.y-42,3,0,Math.PI*2);ctx.fill();ctx.restore();ctx.save();ctx.fillStyle='#101722dd';ctx.beginPath();ctx.roundRect(280,420,400,44,12);ctx.fill();ctx.fillStyle='#fff0d4';ctx.font='900 14px system-ui';ctx.fillText('TAP ACTION / SPACE  ·  '+policeArrest.taps+'/5 TO ESCAPE',305,448);ctx.restore();}
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
@@ -531,10 +531,10 @@ function drawPhysiologyHUD(){
  ctx.restore();
 }
 let policeArrival=0;
+function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama},...graffitiFriends.map((ref,i)=>({name:'Friend '+(i+1),ref}))].filter(t=>t.ref&&t.ref.x>40&&t.ref.x<940);}
+function selectPoliceTarget(){const candidates=policeTargets();if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
 function beginPoliceArrestCheck(){
- // The officer pursues Kwame only. Mohammad, Ama and the other friends remain free to flee.
- policeArrest={target:'Kwame',ref:kwame,phase:'approach',taps:0,cooldown:0};
- policeOfficer={x:900,y:390};sfx(510,.32);say('A police officer runs after Kwame. Everyone else can escape.');
+ policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
 }
 function failForCardiacEvent(){
  physiology.dead=true;started=false;policeChase=false;policeArrest=null;policeOfficer=null;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
@@ -542,25 +542,26 @@ function failForCardiacEvent(){
 }
 function failForCarCapture(){
  started=false;policeChase=false;policeArrest=null;policeOfficer=null;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
- $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE · MISSION FAILED</div><h1>TOO CLOSE<br>TO THE CAR.</h1><p>Mohammad reached the police vehicle. The escape failed.</p><p class="small">The officer was pursuing Kwame; Mohammad was not being arrested. Keep away from the vehicle and escape through the alley.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
+ $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE · MISSION FAILED</div><h1>TOO CLOSE<br>TO THE CAR.</h1><p>Mohammad reached the police vehicle. The escape failed.</p><p class="small">The officer was trying to arrest the whole group. Keep moving, help your friends break free, and escape through the alley.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
 }
 function updatePoliceArrest(dt){
  if(!policeArrest||!policeOfficer||!policeChase)return;
  if(policeArrest.phase==='cooldown'){
   policeArrest.cooldown=Math.max(0,policeArrest.cooldown-dt);
-  if(policeArrest.cooldown<=0){kwame.x=650;kwame.y=360;policeOfficer.x=900;policeArrest.phase='approach';say('Kwame slips away from the car. The officer tries again.');}
+  if(policeArrest.cooldown<=0){policeOfficer.x=900;policeOfficer.y=390;selectPoliceTarget();if(policeArrest)say('The officer continues trying to arrest the others.');}
   return;
  }
- const target=kwame,carX=720,carY=385,renderOffset=scene===4?70:0;
+ const target=policeArrest.ref,carX=720,carY=385,renderOffset=scene===4&&target!==player?70:0;
+ if(!target){policeArrest.phase='cooldown';policeArrest.cooldown=60;return;}
  if(policeArrest.phase==='approach'){
   const dx=target.x+renderOffset-policeOfficer.x,dy=target.y-policeOfficer.y,d=Math.hypot(dx,dy)||1;
   policeOfficer.x+=dx/d*3.25*dt;policeOfficer.y+=dy/d*1.45*dt;
-  if(d<28){policeArrest.phase='escort';policeArrest.taps=0;sfx(360,.12);say('The officer catches Kwame. Tap ACTION to help him break free!');}
+  if(d<28){policeArrest.phase='escort';policeArrest.taps=0;sfx(360,.12);say('The officer catches '+policeArrest.name+'. Tap ACTION to break free!');}
  }else if(policeArrest.phase==='escort'){
   const dx=carX-policeOfficer.x,dy=carY-policeOfficer.y,d=Math.hypot(dx,dy)||1;
   policeOfficer.x+=dx/d*2.15*dt;policeOfficer.y+=dy/d*1.0*dt;
-  target.x=policeOfficer.x-12-renderOffset;target.y=policeOfficer.y+3;
-  if(d<24){say('Kwame is put into the car, then slips out during the confusion.');policeArrest.phase='cooldown';policeArrest.cooldown=60;target.x=carX+25;}
+  if(target===player){target.x=policeOfficer.x-12;target.y=policeOfficer.y+3;}else{target.x=policeOfficer.x-12-renderOffset;target.y=policeOfficer.y+3;}
+  if(d<24){if(target===player){failForCarCapture();return;}say(policeArrest.name+' is taken to the police car. The officer turns for another person.');target.x=-120;policeArrest.phase='cooldown';policeArrest.cooldown=60;}
  }
 }
 function updateSceneEffects(dt){
