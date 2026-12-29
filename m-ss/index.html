@@ -28,10 +28,10 @@ p{color:#d8e0e9;line-height:1.55}.primary{border:0;border-radius:12px;padding:14
 <body><main class="shell">
 <header class="bar"><div class="logo">N.U GAME STUDIO <span style="color:#fff">/</span> M-S.S</div><div class="meta"><span class="pill" id="status">TITLE SCREEN</span><span class="pill" id="score">SCORE 000000</span><span class="pill" id="level">LEVEL 01</span><span class="pill" id="health">HEALTH ♥♥♥</span><button class="quiet" id="pause">Ⅱ PAUSE</button><button class="quiet" id="sound">♫ SOUND ON</button></div></header>
 <section class="stage"><canvas id="game" width="960" height="540" aria-label="M-S.S arcade beat em up game"></canvas>
-<div class="overlay" id="overlay"><div class="panel"><div class="kicker">A NEW ARCADE JOURNEY</div><h1>MOHAMMAD<br>STREET STARS</h1><p>A side-scrolling arcade adventure. Move through the city, face fictional street challengers and keep pushing forward.</p><p><strong>Move</strong> WASD / arrows · <strong>Attack</strong> Space / Enter · <strong>Jump</strong> J · <strong>Pause</strong> P</p><button class="primary" id="start">START THE JOURNEY</button><div class="note">Prototype 0.1 · Original procedural pixel-style art · Character appearance is provisional pending owner art review.</div></div></div>
+<div class="overlay" id="overlay"><div class="panel"><div class="kicker">A NEW ARCADE JOURNEY</div><h1>MOHAMMAD<br>STREET STARS</h1><p>A side-scrolling arcade adventure. Move through the city, face fictional street challengers and keep pushing forward.</p><p><strong>Move</strong> WASD / arrows · <strong>Attack</strong> Space / Enter · <strong>Jump</strong> J · <strong>Pause</strong> P</p><button class="primary" id="start">START THE JOURNEY</button><div class="note">Prototype 0.2 · Adult Mohammad character-blockout aligned to Character Master Reference · Character appearance is provisional pending owner art review.</div></div></div>
 <div id="touch"><div class="pad"><button class="tbtn" id="up">▲</button><button class="tbtn" id="left">◀</button><button class="tbtn" id="down">▼</button><button class="tbtn" id="right">▶</button></div><div class="acts"><button class="tbtn" id="jump">JUMP</button><button class="tbtn" id="attack">HIT</button></div></div>
 </section>
-<footer class="footer"><span id="hint">A city of stories is waiting.</span><span>Prototype build · <strong>Keyboard + touch</strong></span></footer>
+<footer class="footer"><span id="hint">A city of stories is waiting.</span><span>Prototype 0.2 · <strong>Keyboard + touch</strong></span></footer>
 </main>
 <script>
 (()=>{
@@ -64,13 +64,38 @@ rect(0,320,W,220,'#2a303a');rect(0,315,W,9,'#d4b28b');rect(0,430,W,110,'#343941'
 for(let i=0;i<18;i++){let x=((i*82-camera*.8)%1100+1100)%1100-70;rect(x,326,60,3,'#7c7270');}
 for(let i=0;i<10;i++){let x=((i*120-camera)%1200+1200)%1200-90;rect(x,476,62,4,'#59616a');}
 for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14,52,'#172a30');rect(x-9,260,32,12,'#56745c');}}
-function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){ctx.save();ctx.translate(Math.round(x),Math.round(y+jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.5;
-rect(-17,11,34,7,'#11172277');rect(-10,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(2,-3+bob,8,18,enemy?'#4b536b':'#171c27');rect(-13,13,11,5,'#11151d');rect(2,13,12,5,'#11151d');
-rect(-12,-27+bob,24,28,enemy?'#8a5360':'#151b27');rect(-15,-24+bob,5,21,enemy?'#8a5360':'#151b27');rect(10,-24+bob,5,21,enemy?'#8a5360':'#151b27');
-if(!enemy){rect(-14,-18,4,5,'#c3484f');rect(10,-6,5,4,'#4eaa7a');rect(-4,-25,8,3,'#b8c6d6');}
-rect(-9,-47+bob,18,19,'#9b624c');rect(-11,-51+bob,22,10,enemy?'#242c3b':'#171a22');rect(-8,-34+bob,16,5,'#29212a');
-rect(3,-43+bob,2,2,'#f8e6c8');if(attackFrame>0){rect(10,-25+bob,22,7,'#bd8e68');rect(25,-28+bob,10,11,'#e4b58d')}else{rect(10,-23+bob,6,17,'#9b624c');rect(-15,-23+bob,6,17,'#9b624c')}
-ctx.restore()}
+function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y+jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.25;
+ rect(-20,12,40,8,'#11172277');
+ if(enemy){
+  rect(-11,-3+bob,9,18,'#4b536b');rect(3,-3+bob,9,18,'#4b536b');rect(-14,13,12,6,'#11151d');rect(2,13,14,6,'#11151d');
+  rect(-13,-27+bob,26,29,'#8a5360');rect(-16,-24+bob,6,21,'#8a5360');rect(11,-24+bob,6,21,'#8a5360');rect(-9,-47+bob,18,19,'#9b624c');rect(-12,-51+bob,24,10,'#242c3b');rect(-8,-34+bob,16,5,'#29212a');rect(3,-43+bob,2,2,'#f8e6c8');
+ }else{
+  // Adult Mohammad: separate hoodie, scarf, face, quiff, beard and accessory layers.
+  const hoodie='#171b22',hoodShade='#303741',pants='#252a31',skin='#9b624c',beard='#211d1b',scarf='#65717b';
+  // Loose cargo trousers and heavy boots.
+  rect(-12,-5+bob,10,21,pants);rect(2,-5+bob,11,21,pants);rect(-13,8+bob,12,4,'#3b4148');rect(2,8+bob,12,4,'#3b4148');
+  rect(-16,14,15,7,'#11151b');rect(1,14,17,7,'#11151b');rect(-16,14,15,2,'#59616a');rect(1,14,17,2,'#59616a');
+  rect(-12,1+bob,4,5,'#343a42');rect(7,1+bob,4,5,'#343a42');
+  // Hoodie silhouette, hood and undershirt remain separate pixel clusters.
+  rect(-15,-31+bob,30,31,hoodShade);rect(-12,-29+bob,24,27,hoodie);rect(-17,-27+bob,7,23,hoodie);rect(10,-27+bob,7,23,hoodie);
+  rect(-6,-28+bob,12,5,'#353d47');rect(-4,-27+bob,8,3,'#d0c6b1');rect(-1,-26+bob,2,8,'#b99b62');
+  // Separate scarf loop and two short tails; exact canonical scarf color remains provisional.
+  rect(-9,-33+bob,18,5,scarf);rect(-8,-30+bob,5,13,'#505b66');rect(3,-30+bob,5,10,'#77838d');rect(-7,-19+bob,3,3,'#87929b');
+  // Arms, dark gloves, red left armband and green right wristband.
+  rect(-19,-26+bob,6,20,hoodie);rect(13,-26+bob,6,20,hoodie);rect(-19,-17+bob,6,4,'#c3484f');rect(13,-10+bob,6,4,'#4eaa7a');
+  rect(-20,-6+bob,8,5,'#11151b');rect(12,-6+bob,8,5,'#11151b');rect(-19,-7+bob,6,2,'#41474e');rect(13,-7+bob,6,2,'#41474e');
+  // Neck, face, full beard and moustache.
+  rect(-4,-40+bob,8,8,skin);rect(-10,-49+bob,20,17,skin);rect(-12,-45+bob,3,7,'#754a3e');rect(9,-45+bob,3,7,'#754a3e');
+  rect(-9,-38+bob,18,7,beard);rect(-7,-35+bob,14,5,'#302722');rect(-7,-39+bob,5,3,beard);rect(2,-39+bob,5,3,beard);rect(-4,-40+bob,8,2,'#171514');
+  rect(-6,-46+bob,3,2,'#211d1c');rect(3,-46+bob,3,2,'#211d1c');rect(-1,-43+bob,2,3,'#754a3e');
+  // Quiff silhouette: short faded sides and swept raised top.
+  rect(-11,-52+bob,22,5,'#151719');rect(-9,-56+bob,18,5,'#17191b');rect(-5,-60+bob,15,5,'#202326');rect(2,-62+bob,11,4,'#292d31');rect(8,-59+bob,5,3,'#34383b');rect(-12,-49+bob,3,7,'#24272a');rect(9,-49+bob,3,7,'#24272a');
+  // Small chain and pendant sit above the shirt, independent of the scarf.
+  rect(-5,-31+bob,10,2,'#c7a45e');rect(-1,-29+bob,3,5,'#e1c277');rect(0,-28+bob,2,3,'#fff0bd');
+  if(attackFrame>0){rect(14,-25+bob,21,7,'#bd8e68');rect(32,-28+bob,10,11,'#e4b58d');rect(38,-29+bob,4,3,'#11151b');}
+ }
+ ctx.restore()}
 function draw(){ctx.clearRect(0,0,W,H);city();const sorted=[...enemies.filter(e=>e.hp>0).map(e=>({...e,enemy:true})),{...player,enemy:false}].sort((a,b)=>a.y-b.y);for(const a of sorted)drawHero(a.x,a.y,a.face,a.enemy?0:player.attack, a.enemy?0:player.jump,a.enemy);
 for(const p of particles){ctx.globalAlpha=clamp(p.life/22,0,1);rect(p.x,p.y,4,4,p.color)}ctx.globalAlpha=1;
 if(state==='paused'){rect(0,0,W,H,'#0b1429aa');ctx.fillStyle='#fff';ctx.font='900 30px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',480,260)}
