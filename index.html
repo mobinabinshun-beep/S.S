@@ -28,7 +28,7 @@ html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}
 #tension-marker{position:absolute;left:0;top:-3px;width:3px;height:13px;border:1px solid #fff;background:#fff;box-shadow:0 0 5px #fff;transform:translateX(-1px)}
 .zone-labels{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.08em;font-weight:900;color:#cbd4d2;margin:3px 1px 0}
 .vitals-foot{font-size:6px;letter-spacing:.11em;text-align:right;color:#8da39d;margin-top:3px}
-#vitals-panel.zone-escape #vitals-heart path{fill:#e2a94f;stroke:#ffe0a2}
+#vitals-panel.zone-escape #vitals-heart .heart-body{fill:#e2a94f;stroke:#ffe0a2}
 #vitals-panel.zone-danger{border-color:#ff6b6b99;box-shadow:0 0 12px #f34d4d33,0 7px 22px #0008,inset 0 1px #ffffff18}
 #vitals-panel.zone-danger #vitals-heart .heart-body{fill:#ff4e58;stroke:#ffd0c9}
 #vitals-panel.boost-2 .adrenaline-track:after,#vitals-panel.boost-3 .adrenaline-track:after{content:"";position:absolute;right:2px;top:-2px;border-left:5px solid #fff0a8;border-top:4px solid transparent;border-bottom:4px solid transparent;filter:drop-shadow(0 0 3px #ffcc70);animation:adrenaline-flash .45s ease-in-out infinite alternate}
@@ -60,7 +60,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 @media(max-width:420px){.product-link{padding:7px 8px;font-size:9px}#chapter,#score{padding:7px 9px;font-size:9px}.sound{padding:7px 8px;font-size:9px}#game-stage{max-height:calc(100vh - 222px)}}
 
 /* NUGS Stress Monitor visual contract · S.S implementation 0.10.18 */
-#vitals-panel{width:min(232px,56%);aspect-ratio:1/1;min-height:0;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:13px;background:linear-gradient(145deg,rgba(5,9,13,.94),rgba(17,19,25,.86));box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18,0 0 var(--stress-glow-blur,4px) rgba(255,45,65,var(--stress-glow-alpha,.04));transition:border-color .16s ease,box-shadow .16s ease}
+#vitals-panel{width:min(190px,48%);aspect-ratio:1/1;min-height:0;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:13px;background:linear-gradient(145deg,rgba(5,9,13,.94),rgba(17,19,25,.86));box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18,0 0 var(--stress-glow-blur,4px) rgba(255,45,65,var(--stress-glow-alpha,.04));transition:border-color .16s ease,box-shadow .16s ease}
 .vitals-head{height:25px;flex:0 0 25px;display:block}
 #vitals-ecg{height:25px;display:block}
 #vitals-ecg path{stroke:#91efc0;stroke-width:2.2;stroke-dasharray:34 66;animation:ecg-flow var(--beat-duration,.64s) linear infinite;filter:drop-shadow(0 0 3px #68e0a088)}
@@ -85,7 +85,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 #vitals-panel.low-power #vitals-heart,#vitals-panel.low-power #vitals-ecg path{animation:none!important}
 #vitals-panel.low-power #vitals-heart{transform:scale(1)}
 @media(prefers-reduced-motion:reduce){#vitals-heart,#vitals-ecg path{animation:none!important;transition:none!important}}
-@media(max-width:520px){#vitals-panel{width:min(184px,54%);padding:7px 8px 6px;gap:2px}.vitals-heart-wrap{min-height:48px}#vitals-heart{width:62px;height:62px}.vitals-head,#vitals-ecg{height:19px}.vitals-head{flex-basis:19px}.vitals-bpm{font-size:17px}.vitals-adrenaline{font-size:7px}.zone-labels{font-size:6px}.vitals-foot{font-size:5px}}
+@media(max-width:520px){#vitals-panel{width:min(164px,52%);height:120px;aspect-ratio:auto;padding:6px 7px 5px;gap:1px}.vitals-heart-wrap{height:36px;min-height:36px}.vitals-head,#vitals-ecg{height:15px}.vitals-head{flex-basis:15px}#vitals-heart{width:38px;height:38px}.vitals-bpm{font-size:16px}.vitals-adrenaline{font-size:6px}.adrenaline-track{height:3px;margin-bottom:1px}.tension-track,.tension-zone{height:6px}.zone-labels{font-size:5px;margin-top:1px}.vitals-foot{font-size:4.5px}}
 </style></head>
 <body>
 <div id="wrap">
