@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.3 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.4 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -25,7 +25,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 The source text contains an upper/lower-street inconsistency in one age-three exchange. The game uses “rival street” there rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.3)
+## Graffiti mission (build 0.10.4)
 
 - Nine fixed, clear-plaster wall locations: three assigned to Mohammad, three to Kwame, and three to Ama.
 - Mohammad's three marks require direct player input.
