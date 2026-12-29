@@ -40,6 +40,7 @@ M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up. It is separate
 - The update uses a capped frame delta rather than the runtime spec's fixed-timestep simulation.
 - Deterministic replay, save namespace, contextual Select/Confirm, full animation state hierarchy, audio controls beyond mute, asset provenance validation and browser/device QA remain open.
 - No FPS/frame-time/heap measurements or owner art acceptance are claimed.
+- UI/HUD/dialogue are English-only hard-coded strings; approved locale catalog, RTL/LTR and translated text QA are not implemented.
 
 ## Verification
 
