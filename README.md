@@ -60,4 +60,5 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Browser/device QA: PENDING.
 - Human playtest and owner approval: PENDING.
 - Performance measurements on low-end hardware: NOT MEASURED.
+- Localization: English strings are hard-coded; no approved locale catalog, RTL/LTR layout, or translated cutscenes yet.
 - Age-four playable episode, age-six episode, final character sheets and Diploma Regular font verification: OPEN.
