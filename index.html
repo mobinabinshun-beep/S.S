@@ -4,7 +4,8 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
 <title>S.S — Street Stars | Story Build 0.9.5</title>
-<style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
+<style>
+html.ss-render-suspended #vitals-heart,html.ss-render-suspended #vitals-ecg{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
 #top{width:min(100%,1120px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.08em}
@@ -59,7 +60,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 (()=>{
 const c=document.getElementById('game'),cinema=document.getElementById('cinema');let ctx=c.getContext('2d'),cinemaCtx=cinema.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
-let scene=0,started=false,paused=false,stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
+let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
 let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0;
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
@@ -117,8 +118,19 @@ function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioCont
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)sfx(540,.1)};
 function releaseAudio(){if(audioCtx){const active=audioCtx;audioCtx=null;try{active.close();}catch(e){}}}
 // Demand-driven frame lifecycle: an idle scene draws once and releases its RAF callback.
-function wakeLoop(){if(started&&!paused&&!rafId){last=performance.now();rafId=requestAnimationFrame(loop);}}
-function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';if(paused){if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();draw();}else if(started)wakeLoop();}
+// The active game viewport owns the only live frame loop. Offscreen scenes retain their cached state but do no update, draw, or audio work.
+const gameViewportObserver=typeof IntersectionObserver!=='undefined'?new IntersectionObserver(entries=>{
+ const entry=entries[entries.length-1],visible=!!entry&&entry.isIntersecting&&entry.intersectionRatio>=0.02;
+ if(visible===viewportActive)return;
+ viewportActive=visible;
+ document.documentElement.classList.toggle('ss-render-suspended',!viewportActive||document.hidden||paused);
+ if(!viewportActive){if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();last=0;lastRender=0;}
+ else if(started&&!paused&&!document.hidden)wakeLoop();
+},{rootMargin:'64px',threshold:[0,0.02,0.15]}):null;
+if(gameViewportObserver)gameViewportObserver.observe($('game-stage'));
+document.documentElement.classList.toggle('ss-render-suspended',!viewportActive||document.hidden||paused);
+function wakeLoop(){if(started&&!paused&&viewportActive&&!document.hidden&&!rafId){last=performance.now();rafId=requestAnimationFrame(loop);}}
+function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME':'Ⅱ PAUSE';document.documentElement.classList.toggle('ss-render-suspended',paused||!viewportActive||document.hidden);if(paused){if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();if(viewportActive&&!document.hidden)draw();}else if(started)wakeLoop();}
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
@@ -212,7 +224,7 @@ window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 // Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
-window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}releaseAudio();});
+window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
@@ -230,7 +242,7 @@ const greenCyclistProfiles=[
  {id:'green_calm',label:'Quiet green rider',role:'same-age friend of the older brother',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
 ];
 const horizonArt=new Image(),graffitiArt=new Image();
-[horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
+[horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused&&viewportActive&&!document.hidden)draw();});
 horizonArt.src='./assets/ss-neighborhood-horizon.svg';graffitiArt.src='./assets/ss-graffiti-street-stars.svg';
 function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='street'){
  const key=[shirt,pants,hair,skin,build,curl,gait,wardrobe].join('|');if(spriteCache.has(key))return spriteCache.get(key);
@@ -672,7 +684,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
  window.__SS_RENDER_STATS__={build:'0.9.5',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
-function loop(t){if(!started||paused)return;const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
+function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
