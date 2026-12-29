@@ -82,7 +82,6 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 ## Canonical production references
 
 - [Strategic Operational Roadmap — v1.0.129](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
-- [Strategic Operational Roadmap — v1.0.123](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md)
 - [NPC & Graffiti Execution Specification — v1.2.11](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.7.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
