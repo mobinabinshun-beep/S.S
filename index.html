@@ -3,15 +3,36 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.9.5</title>
+<title>S.S — Street Stars | Story Build 0.9.7</title>
 <style>
-html.ss-render-suspended #vitals-heart,html.ss-render-suspended #vitals-ecg{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
+html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
 #top{width:min(100%,1120px);display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:11px;color:var(--muted);letter-spacing:.08em}
 .product-link{color:#d8e9ff;text-decoration:none;border:1px solid #ffffff24;background:#ffffff0b;padding:8px 11px;border-radius:999px;font-size:10px;font-weight:900;letter-spacing:.08em;white-space:nowrap}.product-link:hover{background:#ffffff1a;color:#e4f477}.brand{font-weight:1000;letter-spacing:.19em;color:var(--lime);font-size:15px;text-shadow:0 0 24px #d8f36a44}
 #chapter,#score{padding:9px 13px;border:1px solid #ffffff20;background:#ffffff0b;border-radius:999px;backdrop-filter:blur(12px)}#score{color:#f7e7a4;font-weight:900}.sound{border:1px solid #ffffff24;background:#ffffff0b;color:#e8e1d3;border-radius:999px;padding:8px 11px;font-size:10px;font-weight:900;letter-spacing:.08em;cursor:pointer}.sound:hover{background:#ffffff18}
-#game-stage{position:relative;width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;overflow:hidden;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e} #game,#cinema{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#cinema{pointer-events:none}#vitals-heart{position:absolute;left:71.4%;top:2.4%;width:3.6%;height:8%;z-index:2;pointer-events:none;overflow:visible;transform-origin:50% 50%;animation:heart-beat .833s ease-in-out infinite}#vitals-heart path{fill:#e24d5b;stroke:#ffb5ad;stroke-width:1.4;filter:drop-shadow(0 0 5px #ff536a88)}#vitals-ecg{position:absolute;left:84.6%;top:4.5%;width:11.4%;height:5.8%;z-index:2;pointer-events:none;overflow:visible}#vitals-ecg path{fill:none;stroke:#68e0a0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32 68;animation:ecg-flow .833s linear infinite}@keyframes ecg-flow{to{stroke-dashoffset:-100}}@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.13)}24%{transform:scale(1)}38%{transform:scale(1.08)}52%{transform:scale(1)} }
+#game-stage{position:relative;width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;overflow:hidden;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e} #game,#cinema{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#cinema{pointer-events:none}#vitals-panel{position:absolute;right:12px;top:12px;width:min(244px,58%);padding:8px 10px 7px;z-index:3;pointer-events:none;border:1px solid #d5e7db55;border-radius:12px;background:linear-gradient(145deg,#101c25ed,#1a242ce8 65%,#30232aeb);box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(5px);color:#f5f2e9;font-family:system-ui,sans-serif}
+.vitals-head{display:flex;align-items:center;gap:8px;height:27px}
+#vitals-heart{width:29px;height:27px;flex:0 0 29px;overflow:visible;transform-origin:50% 50%;animation:heart-beat var(--beat-duration,.65s) ease-in-out infinite}
+#vitals-heart path{fill:#d94e61;stroke:#ffc0bd;stroke-width:1.7;filter:drop-shadow(0 0 5px #ff536a88)}
+#vitals-ecg{width:100%;height:27px;overflow:visible}
+#vitals-ecg path{fill:none;stroke:#7be4b0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32 68;animation:ecg-flow var(--beat-duration,.65s) linear infinite;filter:drop-shadow(0 0 3px #68e0a088)}
+.vitals-readouts{display:flex;align-items:baseline;justify-content:space-between;margin:1px 0 4px 38px;gap:7px;white-space:nowrap}
+.vitals-bpm{font-size:18px;font-weight:950;letter-spacing:-.04em;color:#fff4e8}.vitals-bpm small{font-size:8px;letter-spacing:.08em;color:#a8c6bb;margin-left:2px}
+.vitals-adrenaline{font-size:9px;font-weight:850;letter-spacing:.07em;color:#f3d48b}.vitals-adrenaline strong{font-size:12px;color:#fff4d2;margin-left:3px}
+#speed-value{font-size:9px;font-weight:950;color:#c5f28c;border:1px solid #c5f28c55;border-radius:4px;padding:1px 3px;margin-left:3px}
+.adrenaline-track{height:4px;margin:0 1px 5px;background:#34404a;border-radius:8px;overflow:hidden;position:relative}
+#adrenaline-fill{display:block;width:0;height:100%;border-radius:8px;background:linear-gradient(90deg,#79d5a0 0%,#f1cb63 55%,#ff755f 100%);box-shadow:0 0 8px #f4bc6b88;transition:width .12s linear}
+.tension-track{height:7px;display:flex;position:relative;border-radius:5px;overflow:visible;background:#2c3540;margin:0 1px}
+.tension-zone{height:7px;flex:1}.tension-zone:first-child{background:#5ca77a;border-radius:5px 0 0 5px}.tension-zone:nth-child(2){background:#d6a64c}.tension-zone:nth-child(3){background:#cf5a5b;border-radius:0 5px 5px 0}
+#tension-marker{position:absolute;left:0;top:-3px;width:3px;height:13px;border:1px solid #fff;background:#fff;box-shadow:0 0 5px #fff;transform:translateX(-1px)}
+.zone-labels{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.08em;font-weight:900;color:#cbd4d2;margin:3px 1px 0}
+.vitals-foot{font-size:6px;letter-spacing:.11em;text-align:right;color:#8da39d;margin-top:3px}
+#vitals-panel.zone-escape #vitals-heart path{fill:#e2a94f;stroke:#ffe0a2}
+#vitals-panel.zone-danger{border-color:#ff6b6b99;box-shadow:0 0 12px #f34d4d33,0 7px 22px #0008,inset 0 1px #ffffff18}
+#vitals-panel.zone-danger #vitals-heart path{fill:#ff4e58;stroke:#ffd0c9}
+#vitals-panel.boost-2 .adrenaline-track:after,#vitals-panel.boost-3 .adrenaline-track:after{content:"";position:absolute;right:2px;top:-2px;border-left:5px solid #fff0a8;border-top:4px solid transparent;border-bottom:4px solid transparent;filter:drop-shadow(0 0 3px #ffcc70)}
+@keyframes ecg-flow{to{stroke-dashoffset:-100}}@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}38%{transform:scale(1.07)}52%{transform:scale(1)}}
 #below{width:min(100%,1120px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}#hint{color:var(--ink);font-weight:750;letter-spacing:.01em}
 #controls{display:none;position:fixed;inset:auto 0 12px;justify-content:space-between;padding:0 18px;pointer-events:none;z-index:4}
 .pad,.actions{display:grid;gap:7px;pointer-events:auto}.pad{grid-template-columns:48px 48px 48px;grid-template-rows:48px 48px}.actions{grid-template-columns:58px 58px;align-items:end}
@@ -41,7 +62,17 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 <body>
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
- <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas><svg id="vitals-heart" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54 7.5 30.5C-7 16 4 0 18 5c6 2 10 7 14 12 4-5 8-10 14-12 14-5 25 11 10.5 25.5Z"/></svg><svg id="vitals-ecg" viewBox="0 0 120 34" aria-hidden="true"><path d="M0 18H20L27 17 33 18 39 5 45 30 51 13 57 18H120"/></svg></div>
+ <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas><div id="vitals-panel" class="zone-resist boost-1" aria-label="Game physiology simulation">
+ <div class="vitals-head">
+  <svg id="vitals-heart" viewBox="0 0 64 58" aria-hidden="true"><path d="M32 54 7.5 30.5C-7 16 4 0 18 5c6 2 10 7 14 12 4-5 8-10 14-12 14-5 25 11 10.5 25.5Z"/></svg>
+  <svg id="vitals-ecg" viewBox="0 0 160 34" aria-hidden="true"><path d="M0 18H24L31 17 38 18 46 5 53 29 61 12 68 18H86L93 17 100 18 108 5 115 29 123 12 130 18H160"/></svg>
+ </div>
+ <div class="vitals-readouts"><div class="vitals-bpm"><span id="bpm-value">94</span><small>BPM · SIM</small></div><div class="vitals-adrenaline">ADRENALINE <strong id="adrenaline-value">0%</strong><span id="speed-value">1×</span></div></div>
+ <div class="adrenaline-track"><span id="adrenaline-fill"></span></div>
+ <div class="tension-track"><span class="tension-zone"></span><span class="tension-zone"></span><span class="tension-zone"></span><i id="tension-marker"></i></div>
+ <div class="zone-labels"><span>RESIST</span><span>ESCAPE</span><span>DANGER</span></div>
+ <div class="vitals-foot">GAME SIMULATION · NOT MEDICAL DATA</div>
+</div></div>
  <div id="below"><span id="hint">Click a person or object to walk to it and interact · Click the street to move.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
 </div>
 <div id="controls">
@@ -52,7 +83,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <div class="kicker">N.U · INTERACTIVE STORY PROTOTYPE</div><h1>STREET<br>STARS</h1>
  <p><b>One neighborhood. One new friend. A thousand little adventures.</b></p>
  <p>It is a hot summer afternoon. Three-year-old Mohammad has just tumbled into the path of a bicycle. Kwame stops. The neighborhood is waiting.</p>
- <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, TNS, the green crew, the wall-painting night and club registration.</p>
+ <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, family visits, the friends on the front steps and the winter wall-painting night.</p>
  <button class="btn" id="start">START THE AFTERNOON →</button>
  <p class="small">Click a person or object directly to approach and interact. Click the street to move. Advance story scenes with click, E or Space. WASD / arrows and touch controls remain available.</p>
  </div></div>
@@ -84,34 +115,43 @@ const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=Object.freeze({
- version:'1.0.0',enduranceCeiling:66.6,criticalFloor:66.7,criticalDurationSeconds:12,
- createState(){return {adrenaline:0,heartRate:72,damage:0,stress:0,criticalSeconds:0,criticalRisk:0,riskTolerance:100,riskFluctuation:0,beatClock:0,beatPulse:0,dead:false};},
+ version:'1.1.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
+ createState(){return {adrenaline:0,heartRate:94,damage:0,stress:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1};},
  applyDamage(state,amount){state.damage=clamp(state.damage+Math.max(0,amount),0,100);return state.damage;},
  update(state,dt,context={}){
   const seconds=dt/60,combat=!!context.combat,running=!!context.running,critical=!!context.critical;
-  const adrenalineTarget=critical?86:combat?62:running?34:0;
-  state.adrenaline+=(adrenalineTarget-state.adrenaline)*Math.min(1,.045*dt);
-  if(critical){state.criticalSeconds+=seconds;state.criticalRisk=clamp(state.criticalSeconds/this.criticalDurationSeconds*100,0,100);state.stress=this.criticalFloor+state.criticalRisk*.333;}
-  else{state.criticalSeconds=0;state.criticalRisk=0;const enduranceTarget=combat?clamp(38+state.adrenaline*.28,0,this.enduranceCeiling):running?24:0;state.stress+=(enduranceTarget-state.stress)*Math.min(1,.035*dt);}
-  state.riskTolerance=100-state.criticalRisk;state.riskFluctuation=state.criticalRisk*.5;
-  const hrTarget=clamp(72+state.adrenaline*.62+Math.max(0,state.stress-this.criticalFloor)*1.12+(running?8:0),72,190);
+  const adrenalineTarget=critical?72:combat?38:running?28:0;
+  state.adrenaline+=(adrenalineTarget-state.adrenaline)*Math.min(1,(adrenalineTarget>state.adrenaline?.075:.035)*dt);
+  state.adrenaline=clamp(state.adrenaline,0,100);
+  state.speedMultiplier=state.adrenaline>=50?3:state.adrenaline>=25?2:1;
+  if(critical){state.criticalSeconds+=seconds;const tensionTarget=clamp(34+state.criticalSeconds*2.8,34,100);state.stress+=(tensionTarget-state.stress)*Math.min(1,.09*dt);}
+  else{state.criticalSeconds=0;const tensionTarget=combat?38:running?22:0;state.stress+=(tensionTarget-state.stress)*Math.min(1,.045*dt);}
+  state.stress=clamp(state.stress,0,100);
+  const hrTarget=clamp(94+state.adrenaline*.65+state.stress*.2+(running?8:0),90,178);
   state.heartRate+=(hrTarget-state.heartRate)*Math.min(1,.035*dt);
   state.beatPulse=Math.max(0,state.beatPulse-dt*.12);state.beatClock+=seconds*1000;
-  const beatMs=60000/Math.max(1,state.heartRate);
-  if(state.beatClock>=beatMs){state.beatClock%=beatMs;state.beatPulse=1;}
+  const beatMs=60000/Math.max(1,state.heartRate);if(state.beatClock>=beatMs){state.beatClock%=beatMs;state.beatPulse=1;}
   return state;
  }
 });
 const physiology=StressEngine.createState();
-window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({enduranceMax:StressEngine.enduranceCeiling,criticalStart:StressEngine.criticalFloor,criticalDurationSeconds:StressEngine.criticalDurationSeconds})});
+window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])})});
 function applyDamage(amount,source='impact'){StressEngine.applyDamage(physiology,amount);say('Impact · '+source+' · damage '+Math.round(physiology.damage)+'%');}
 function updatePhysiology(dt){
  const running=!!(held('shift')&&(held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')));
  const combat=(!cutscene&&scene===3&&!collected.goal)||ballChase;
  StressEngine.update(physiology,dt,{combat,running,critical:policeChase});
- $('vitals-heart').style.animationDuration=(60/Math.max(1,physiology.heartRate))+'s';$('vitals-ecg').style.animationDuration=(60/Math.max(1,physiology.heartRate))+'s';$('vitals-heart').style.filter='grayscale('+clamp((physiology.stress-70)/30,0,1)+')';
- if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>88)sfx(58,.055);
- if(policeChase&&physiology.criticalRisk>=100&&!physiology.dead)recoverCriticalStress();
+ const panel=$('vitals-panel'),adrenaline=physiology.adrenaline,stress=physiology.stress,boost=physiology.speedMultiplier;
+ $('vitals-heart').style.setProperty('--beat-duration',(60/Math.max(1,physiology.heartRate))+'s');
+ $('vitals-ecg').style.setProperty('--beat-duration',(60/Math.max(1,physiology.heartRate))+'s');
+ $('bpm-value').textContent=Math.round(physiology.heartRate);
+ $('adrenaline-value').textContent=Math.round(adrenaline)+'%';
+ $('speed-value').textContent=boost+'×';
+ $('adrenaline-fill').style.width=adrenaline+'%';
+ $('tension-marker').style.left=stress+'%';
+ panel.className=(stress>=66.7?'zone-danger':stress>=33.4?'zone-escape':'zone-resist')+' boost-'+boost;
+ if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>100)sfx(58,.045);
+ if(policeChase&&physiology.stress>=99.5&&!physiology.dead)recoverCriticalStress();
 }
 function say(t){toast=t;toastT=230;$('hint').textContent=t;wakeLoop()}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=18000-Math.max(0,physiology.stress-35)*145;filter.Q.value=.45;o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
@@ -218,7 +258,7 @@ function action(){
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
  say('Not quite close enough. Explore the street and look around.');
 }
-function finish(){started=false;cancelAnimationFrame(rafId);rafId=0;cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE COMPLETE · CHILDHOOD ORIGINS</div><h1>STREET<br>STARS.</h1><p>From the summer of age three to the spring of age four, Mohammad and Kwame build a friendship, face trouble in their neighborhood, and learn to look after one another.</p><p>At age five, Mohammad, Kwame and Ama paint the winter-night walls and escape through the alley. At age six, Mohammad decides to join the neighborhood club after seeing its advertisement with Kwame and Ama.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
+function finish(){started=false;cancelAnimationFrame(rafId);rafId=0;cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE COMPLETE · CHILDHOOD ORIGINS</div><h1>STREET<br>STARS.</h1><p>From the summer of age three to the spring of age four, Mohammad and Kwame build a friendship, face trouble in their neighborhood, and learn to look after one another.</p><p>At age five, Mohammad, Kwame and Ama paint the winter-night walls, escape through the alley, and reunite with their friends on the front steps outside Kwame’s mother’s home.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
@@ -229,7 +269,7 @@ window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);raf
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The middle rider grumbles, “If you argue any louder, the bells will need earplugs!” The strong leader nods, “Then pedal faster.” The quiet rider replies, “At least the bike listens.” The three green riders laugh and ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=0;physiology.criticalSeconds=0;physiology.criticalRisk=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider accidentally clips Mohammad’s path with his rear wheel. He slows, lowers his head and tells Kwame quietly, “See you later.” The middle rider grumbles, “If you argue any louder, the bells will need earplugs!” The strong leader nods, “Then pedal faster.” The quiet rider replies, “At least the bike listens.” The three green riders laugh and ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=0;physiology.criticalSeconds=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -400,6 +440,18 @@ function drawGreenFriend(profile,x,y,withBike=false){
 }
 function cyclist(x,y,shirt='#65a84d',label='',masked=false,build='slim'){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f',build,true,masked)}
 function bike(x,y){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke()}
+function seatedFriend(x,y,shirt,shorts,hair,skin,label,index=0){
+ const bob=Math.sin(frame*.045+index*1.7)*.8,yy=y+bob;
+ groundShadow(x,y+5,18,4,.22);
+ rect(x-8,yy-34,16,13,skin);rect(x-9,yy-38,18,8,hair);rect(x-10,yy-33,3,7,hair);rect(x+7,yy-33,3,7,hair);
+ rect(x-4,yy-28,2,2,'#241b19');rect(x+3,yy-28,2,2,'#241b19');rect(x-2,yy-23,5,2,'#7c493d');
+ rect(x-9,yy-21,18,14,shirt);rect(x-12,yy-19,4,11,shirt);rect(x+8,yy-19,4,11,shirt);
+ rect(x-12,yy-10,5,7,skin);rect(x+7,yy-10,5,7,skin);
+ rect(x-11,yy-7,11,5,shorts);rect(x+1,yy-7,11,5,shorts);
+ rect(x-15,yy-3,13,5,shorts);rect(x+2,yy-3,13,5,shorts);
+ rect(x-16,yy+1,12,4,'#342b29');rect(x+4,yy+1,12,4,'#342b29');
+ rect(x-8,yy-20,16,2,'#ffffff25');rect(x-3,yy-18,2,5,'#ffffff20');
+}
 function draw(){
  if(!bgCacheValid||bgScene!==scene){
   ctx=bgCtx;
@@ -545,7 +597,7 @@ function draw(){
   person(545,310,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   rect(460,245,65,35,'#c7a477');text('TNS',475,267,11,'#4b382d')
  }
- if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Upper-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}person(430,342,'#4e9a48','#3c5a50','#201c1b','Local friend 1',false,'#87563f','slim',true);person(490,342,'#d1a05b','#46556b','#211a19','Local friend 2',false,'#70452f','stout',false);person(550,342,'#438a45','#344d42','#171719','Local friend 3',false,'#966044','slim',true);text('FRONT STEPS',438,400,12)}
+ if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Upper-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}seatedFriend(430,350,'#4e9a48','#3c5a50','#201c1b','#87563f','Local friend 1',0);seatedFriend(490,350,'#d1a05b','#46556b','#211a19','#70452f','Local friend 2',1);seatedFriend(550,350,'#438a45','#344d42','#171719','#966044','Local friend 3',2);text('KWAME’S FRONT STEPS',414,402,11)}
  if(scene===4){person(graffitiFriends[0].x,graffitiFriends[0].y,'#b85d43','#354d43','#201c1b','Graffiti friend 1',false,'#87563f','slim',true,true);person(graffitiFriends[1].x,graffitiFriends[1].y,'#d2a24e','#46556b','#211a19','Graffiti friend 2',false,'#966044','stout',false,true);person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.025);ctx.scale(mark.scale*.72,mark.scale*.72);if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-110,-28,220,56);}else{text('G.S',-42,12,30,'#38a957','italic 1000');}ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
@@ -572,28 +624,6 @@ function draw(){
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700')}
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
- drawPhysiologyHUD();
-}
-function drawPhysiologyHUD(){
- const x=674,y=16,w=268,h=112,stress=physiology.stress,risk=physiology.criticalRisk;
- ctx.save();
- const tunnel=clamp((stress-42)/58,0,.66);
- if(tunnel>.01){ctx.fillStyle='rgba(5,8,13,'+(tunnel*.48)+')';ctx.fillRect(0,0,66,H);ctx.fillRect(W-66,0,66,H);ctx.fillRect(66,0,W-132,20);ctx.fillRect(66,H-26,W-132,26);}
- ctx.fillStyle='#111923e8';ctx.beginPath();ctx.roundRect(x,y,w,h,13);ctx.fill();ctx.strokeStyle='#ffffff2a';ctx.lineWidth=1;ctx.stroke();
- const pulse=1+physiology.beatPulse*.13;
- ctx.save();ctx.translate(x+28,y+30);ctx.scale(pulse,pulse);ctx.beginPath();ctx.moveTo(0,17);ctx.bezierCurveTo(-31,-2,-17,-20,0,-8);ctx.bezierCurveTo(17,-20,31,-2,0,17);ctx.closePath();ctx.fillStyle=physiology.heartRate>145?'#ef5a5a':'#d94c59';ctx.fill();ctx.strokeStyle='#ffb3b0';ctx.lineWidth=1.5;ctx.stroke();ctx.restore();
- text('HEART',x+53,y+17,9,'#bfcbd0','900');text(Math.round(physiology.heartRate)+' BPM',x+53,y+36,17,'#fff0df','1000');
- const ecgX=x+142,ecgY=y+29,ecgW=111,phase=physiology.beatClock/(60000/Math.max(1,physiology.heartRate));
- ctx.strokeStyle='#68e0a0';ctx.lineWidth=1.6;ctx.beginPath();
- for(let i=0;i<=100;i++){const p=i/100,cycle=(p*2.15+phase)%1;let v=0;if(cycle>.38&&cycle<.43)v=-5;if(cycle>=.43&&cycle<.47)v=13;if(cycle>=.47&&cycle<.52)v=-10;if(cycle>=.52&&cycle<.59)v=2;const px=ecgX+p*ecgW,py=ecgY+v;if(i===0)ctx.moveTo(px,py);else ctx.lineTo(px,py);}
- ctx.stroke();text('LIVE RHYTHM',ecgX+13,y+48,8,'#93b7a9','800');
- const bx=x+15,by=y+65,bw=w-30,bh=9;ctx.fillStyle='#28313a';ctx.fillRect(bx,by,bw,bh);ctx.fillStyle='#65a879';ctx.fillRect(bx,by,bw*.667,bh);ctx.fillStyle='#f0b34e';ctx.fillRect(bx+bw*.667,by,bw*.333,bh);ctx.fillStyle='#ed4b50';ctx.fillRect(bx+bw*.667,by,bw*.333*Math.max(0,(stress-66.7)/33.3),bh);ctx.strokeStyle='#f7f1dc';ctx.lineWidth=1;ctx.beginPath();ctx.moveTo(bx+bw*.667,by-3);ctx.lineTo(bx+bw*.667,by+bh+3);ctx.stroke();ctx.fillStyle='#fff';ctx.fillRect(bx+bw*stress/100-1,by-3,2,bh+6);
- text('STRAIN '+Math.round(stress)+'%',bx,y+89,9,stress>=66.7?'#ff8b82':'#d6e7c9','900');
- text('ADRENALINE '+Math.round(physiology.adrenaline)+'%',bx+94,y+89,9,'#f1d58a','900');
- text('DAMAGE '+Math.round(physiology.damage)+'%',bx+194,y+89,9,physiology.damage>0?'#ffb2a1':'#cbd2d5','900');
- if(risk>0)text('CARDIAC RISK '+Math.round(risk)+'% · TOLERANCE '+Math.round(physiology.riskTolerance)+'% · ±'+Math.round(physiology.riskFluctuation)+'%',bx,y+104,8,'#ff7777','900');
- else text('ENDURANCE ZONE 0–66%  ·  CRITICAL ZONE 67–100%',bx,y+104,8,'#c6d0c8','800');
- ctx.restore();
 }
 let policeArrival=0;
 function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama},...graffitiFriends.map((ref,i)=>({name:'Friend '+(i+1),ref}))].filter(t=>t.ref&&t.ref.x>40&&t.ref.x<940);}
@@ -603,7 +633,7 @@ function beginPoliceArrestCheck(){
 }
 function recoverCriticalStress(){
  // A critical-stress threshold triggers a recoverable breathing pause, never death or a forced mission end.
- physiology.dead=false;physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=52;physiology.adrenaline=18;physiology.heartRate=112;
+ physiology.dead=false;physiology.criticalSeconds=0;physiology.stress=42;physiology.adrenaline=20;physiology.heartRate=116;
  say('CATCH YOUR BREATH · The chase slows for a moment. Keep moving when ready.');sfx(330,.18);
 }
 function recoverFromPoliceBoundary(){
@@ -691,7 +721,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  updatePhysiology(dt);if(!started)return;
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=cutscene?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=cutscene?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
- let speed=player.speed*(held('shift')?1.45:1)*dt;
+ let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
  if(dx||dy){moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
  else if(moveTarget){
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
@@ -705,7 +735,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);graffitiFriends.forEach(a=>a.x=Math.max(-120,a.x-a.speed*dt));}
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
- if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends talk about the night and reflect on what happened.','TIME JUMP · AGE SIX · SUMMER. Mohammad and Kwame visit his aunt’s store.','They notice an advertisement for a neighborhood club.','Ama offers to register with them. Mohammad decides he wants to join.','The decision to register closes the Childhood Origins chapter and opens the next stage of Mohammad’s story.'],()=>finish());}}
+ if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends gather on the front steps outside Kwame’s mother’s home.','They talk through what happened, look out for one another and head home safely.','The Childhood Origins chapter closes with the friends together in their neighborhood.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||physiology.heartRate>76||physiology.adrenaline>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
