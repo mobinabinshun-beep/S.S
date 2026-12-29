@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.15 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.16 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -45,6 +45,14 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Police dispatch occurs only after all nine planned marks are complete.
 - The 3+3+3 layout is a gameplay adaptation; the source story does not specify a count of nine.
 - G.S uses an original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
+
+## Stress, IRPD and impact feedback (build 0.10.16)
+
+- Stress targets are state-based and bounded: idle 0, running 24, combat 42, police pursuit 84. Exponential dt smoothing avoids frame-rate-dependent overshoot; the old elapsed-time ramp and repeated stress reset were removed.
+- During police pursuit, a thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure.
+- Alley conflict feedback uses short sprite hit-shake, pixel sparks and stylized ketchup-red droplets. Effects are scene-local, short-lived and disposed at scene transitions; no realistic gore.
+- Stress engine simulation with mixed dt steps (0, 0.5, 1, 2) stayed within 0..100, converged to 84 during pursuit and returned to 0 after pursuit. V8 inline-script compile-only: PASS.
+- Browser/mobile QA, actual frame-time/FPS/heap profiling and visual acceptance remain pending.
 
 ## Rendering and performance boundary
 
