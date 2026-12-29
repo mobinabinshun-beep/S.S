@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.3</title>
+<title>S.S — Street Stars | Story Build 0.10.4</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -601,7 +601,7 @@ function draw(){
   person(545,310,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   rect(460,245,65,35,'#c7a477');text('TNS',475,267,11,'#4b382d')
  }
- if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Upper-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}seatedFriend(410,350,'#4e9a48','#3c5a50','#201c1b','#87563f','Local friend 1',0);seatedFriend(460,350,'#d1a05b','#46556b','#211a19','#70452f','Local friend 2',1);seatedFriend(510,350,'#438a45','#344d42','#171719','#966044','Local friend 3',2);seatedFriend(560,350,'#3b9652','#344d42','#171719','#754a36','Local friend 4',3);text('KWAME’S FRONT STEPS',414,402,11)}
+ if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Rival-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}seatedFriend(410,350,'#4e9a48','#3c5a50','#201c1b','#87563f','Local friend 1',0);seatedFriend(460,350,'#d1a05b','#46556b','#211a19','#70452f','Local friend 2',1);seatedFriend(510,350,'#438a45','#344d42','#171719','#966044','Local friend 3',2);seatedFriend(560,350,'#3b9652','#344d42','#171719','#754a36','Local friend 4',3);text('KWAME’S FRONT STEPS',414,402,11)}
  if(scene===4){person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.025);ctx.scale(mark.scale*.72,mark.scale*.72);if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-110,-28,220,56);}else{text('G.S',-42,12,30,'#38a957','italic 1000');}ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
@@ -699,7 +699,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.3',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.4',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
