@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.12 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.13 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -48,9 +48,9 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## Rendering and performance boundary
 
-The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Hidden/offscreen/pause lifecycle handling and actor viewport culling are retained. At the idle boundary, vitals CSS animation is suspended and the Web Audio context is closed; the next valid interaction wakes the same loop and audio is recreated only when needed. The nine graffiti locations use the same scene and renderer; no parallel loop, renderer, or repository was introduced.
+The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Scene transitions and episode completion now dispose transient movement targets, NPC graffiti actions, spray particles, police actors/chase state and audio references. Companion detail drawing is culled before cap/glasses/gesture work when outside the viewport. Ambient cloud/bird animation is disabled on low-power and reduced-motion tiers; the static cached neighborhood remains visible. The profiling snapshot reports device tier, ambient-layer policy and viewport activity. No parallel loop, renderer or repository was introduced.
 
-V8 inline-script compile-only checks passed after the latest source update. Browser/mobile playthrough, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
+Source read-back is complete. Browser/mobile playthrough, JavaScript compile check, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
 
 ## Canonical production references
 
