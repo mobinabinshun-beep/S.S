@@ -517,12 +517,12 @@ function draw(){
   // Quiet residential alley and the front steps where the green-shirt friends wait.
   rect(0,118,W,168,'#d9c5a8');drawHouse(-25,245,'#e2c29b','#76534b','#59766b');drawHouse(740,245,'#d9b28a','#80594b','#9a684f');
   rect(0,270,W,24,'#c9b18f');rect(0,270,W,4,'#f0dfc2');
-  rect(330,170,300,120,'#e8ddca');rect(350,190,260,100,'#d5c6ae');rect(410,210,140,80,'#695244');rect(420,220,120,70,'#9a795d');
+  drawHouse(320,320,'#e8ddca','#77534b','#9a795d');rect(444,160,72,13,'#6f5141');text('KWAME’S HOME',447,170,8,'#f2dfbd','900');
   rect(370,290,220,12,'#82664f');rect(388,302,184,8,'#a98766');rect(400,310,160,20,'#745a46');rect(415,330,130,12,'#c5a17b');
   rect(0,340,W,200,'#77746b');rect(0,340,W,5,'#d9c7a8');for(let x=0;x<W;x+=72)rect(x,370,42,2,'#aaa08d');
   // Small layered tags on the alley side wall: local history, not a full-screen effect.
   ctx.save();ctx.font='1000 19px system-ui';ctx.lineWidth=3;ctx.strokeStyle='#375a47';ctx.strokeText('G.S',72,212);ctx.fillStyle='#68a65f';ctx.fillText('G.S',72,212);ctx.font='900 9px system-ui';ctx.fillStyle='#a65d50';ctx.fillText('NO. 08',120,228);ctx.restore();
-  text('NEIGHBORHOOD · FRONT STEPS',344,158,10,'#665343','900');
+  text('FAMILY HOME · FRONT STEPS',350,185,9,'#665343','900');
  } else {
    // Lower-street villa lane: clean white plaster, restrained stone trim, gates and readable wall planes.
    rect(0,105,W,180,'#f1eee4');rect(0,105,W,9,'#d4cfc2');rect(0,274,W,12,'#b9b3a5');
@@ -561,7 +561,7 @@ function draw(){
    // Front-step details: potted plants, a bicycle rack and warm doorway lighting.
    for(const [x,y] of [[350,275],[608,275],[690,276]]){rect(x,y,18,8,'#9a6b50');rect(x+3,y-9,12,10,'#4e7650');rect(x+6,y-13,5,6,'#83a96b');}
    rect(392,288,176,3,'#b9a17f');for(let x=402;x<560;x+=22){rect(x,292,3,18,'#8b765f');}
-   rect(408,214,8,18,'#f0d39a');rect(410,216,4,14,'#fff0c1');
+   rect(448,214,8,18,'#f0d39a');rect(450,216,4,14,'#fff0c1');
   }
   if(scene===4){
    // Villa lane: stone garden borders, hedge pixels and a clear street-facing path.
