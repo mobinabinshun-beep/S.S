@@ -93,7 +93,7 @@ const c=document.getElementById('game'),cinema=document.getElementById('cinema')
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
-let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,criticalRecoveryUsed=false;
+let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0;
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
@@ -117,8 +117,8 @@ const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=Object.freeze({
- version:'1.1.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
- createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1,criticalRecoveryUsed:false};},
+ version:'1.2.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
+ createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1};},
  applyDamage(state,amount){state.damage=clamp(state.damage+Math.max(0,amount),0,100);return state.damage;},
  update(state,dt,context={}){
   const step=clamp(Number(dt)||0,0,2),seconds=step/60,combat=!!context.combat,running=!!context.running,critical=!!context.critical;
@@ -157,7 +157,7 @@ function updatePhysiology(dt){
  $('tension-marker').style.left=stress+'%';
  panel.className=(stress>=66.7?'zone-danger':stress>=33.4?'zone-escape':'zone-resist')+' boost-'+boost;
  if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>100)sfx(58,.045);
- if(policeChase&&physiology.stress>=92&&!physiology.dead&&!physiology.criticalRecoveryUsed)recoverCriticalStress();
+
 }
 function say(t){toast=t;toastT=230;$('hint').textContent=t;wakeLoop()}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=18000-Math.max(0,physiology.stress-35)*145;filter.Q.value=.45;o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
@@ -649,12 +649,7 @@ let policeArrival=0;
 function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama}].filter(t=>t.ref&&t.ref.x>40&&t.ref.x<940);}
 function selectPoliceTarget(){const candidates=policeTargets().filter(t=>!policeAvoided.has(t.name));if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
 function beginPoliceArrestCheck(){
- policeAvoided=new Set();physiology.criticalRecoveryUsed=false;policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
-}
-function recoverCriticalStress(){
- // One stable recovery beat per police pursuit prevents a repeating 42→100 stress sawtooth.
- if(physiology.criticalRecoveryUsed)return;physiology.criticalRecoveryUsed=true;physiology.dead=false;physiology.criticalSeconds=0;physiology.stress=64;physiology.adrenaline=28;physiology.heartRate=116;
- say('CATCH YOUR BREATH · The chase slows for a moment. Keep moving when ready.');sfx(330,.18);
+ policeAvoided=new Set();policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
 }
 function recoverFromPoliceBoundary(){
  // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
