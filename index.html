@@ -107,7 +107,7 @@ function interactiveTargets(){
  const personTarget=(x,y,label,radius=42)=>list.push({x,y,radius,label,person:true,name:label});
  if(scene===0){personTarget(kwame.x,kwame.y-12,'Kwame',54);openingRiders.forEach((r,i)=>personTarget(r.x,r.y-2,greenFriends[i].label,38));}
  if(scene===1&&!ballChase){personTarget(kwame.x,kwame.y-12,'Kwame',48);ballChasers.forEach((r,i)=>personTarget(r.x,r.y,'Chaser '+(i+1),38));list.push({x:ball.x,y:ball.y,radius:42,label:'Ball',object:true});}
- if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(350,330,'Sweet',42);personTarget(560,330,'Ryder',42);personTarget(660,330,'Smoke',42);personTarget(805,300,'Older brother',48);}
+ if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(350,330,'Sweet',42);personTarget(560,330,'Ryder',42);personTarget(660,330,'Smoke',42);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Upper-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[430,342],[490,342],[550,342]].forEach((p,i)=>personTarget(p[0],p[1],'Grove friend '+(i+1),44));}
  if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});graffitiFriends.forEach((p,i)=>personTarget(p.x,p.y,'Graffiti friend '+(i+1),42));personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
@@ -441,7 +441,7 @@ function draw(){
  if(scene===2&&homeInterior){
   person(460,310,'#8050a0','#503c52','#171414','Kwame’s mother',false,'#70422e','stout',true);
   drawGreenFriend(greenFriends[0],350,330,false);drawGreenFriend(greenFriends[1],560,330,false);drawGreenFriend(greenFriends[2],660,330,false);
-  person(805,300,'#343c49','#4d3e3a','#171414','Older brother',false,'#75472f','stout',true);
+  
   rect(460,245,65,35,'#c7a477');text('FAMILY TABLE',445,267,10,'#4b382d');
  }else if(scene===2){
   person(390,310,'#bd6d9c','#343a4b','#21191b','Ama · cousin',false,'#86533a','slim',true);
