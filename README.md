@@ -283,7 +283,7 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 ## Police encounter — build 0.9.1
 
 - The age-five winter-night chase uses a stylized black-and-white LAPD-inspired patrol car; an officer exits and approaches an independently selected active participant.
-- Mohammad and each active NPC receive an independent 22% arrest roll. If Mohammad is caught, the chapter immediately ends in mission failure.
+- Mohammad and each active NPC receive an independent 25% arrest roll. If Mohammad is caught, the chapter immediately ends in mission failure.
 - If Kwame, Ama, or an active graffiti friend is caught, tap the on-screen action area or press Space/E five times during the escort to break free before reaching the car.
 - This is a fictional, non-graphic game mechanic; the car styling references the LAPD's documented black-and-white patrol livery.
 - Browser, touch-device, and performance verification remain pending; source readback alone is not a playtest.
