@@ -66,7 +66,7 @@ let policeArrest=null,policeOfficer=null,arrestRolls=[];
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
  const reducedMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
-const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Several children rush toward them, shouting, and the boys run through alleys and gardens.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to the family home in Grove Street.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.'],3:['In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.','Mohammad asks why Kwame steals. Kwame says the streets have their own lessons.','A few children from the upper street approach and challenge the boys. Kwame stands up for Mohammad.','Kwame is hurt in the scuffle and tells Mohammad to run and get the others.'],4:['Time passes. It is a winter night, and Mohammad is five. Kwame calls him outside his window.','Mohammad finds Kwame and his cousin Ama in the quiet alley beside the neighborhood.','Kwame hands out bandanas and opens a bag of spray-paint cans. The group sets out toward the clean walls of the lower-street neighborhood.']};
+const chapterCutscenes={1:['Later that afternoon, Kwame returns alone with his ball.','Mohammad and Kwame decide to play together.','Several children rush toward them, shouting, and the boys run through alleys and gardens.','The boys sprint through the neighborhood paths and escape the chase.','They catch their breath, laugh, and continue playing until the light softens.'],2:['At sunset, Kwame brings Mohammad to his family home.','Kwame’s mother welcomes Mohammad and speaks with him.','Inside, the family shares a generous table of snacks and food.','The children eat, talk, and settle down for the night.'],3:['In the quiet alley, Kwame shares colorful candies and cold soda with Mohammad.','Mohammad asks why Kwame steals. Kwame says the streets have their own lessons.','A few children from the upper street approach and challenge the boys. Kwame stands up for Mohammad.','Kwame is hurt in the scuffle and tells Mohammad to run and get the others.'],4:['Time passes. It is a winter night, and Mohammad is five. Kwame calls him outside his window.','Mohammad finds Kwame and his cousin Ama in the quiet alley beside the neighborhood.','Kwame hands out bandanas and opens a bag of spray-paint cans. The group sets out toward the clean walls of the lower-street neighborhood.']};
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null,elapsed:0,shown:0};cinemaDirty=true;moveTarget=null;autoInteract=false;wakeLoop();}
 function advanceCutscene(){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'';if(cutscene.shown<line.length){cutscene.shown=line.length;cutscene.elapsed=0;cinemaDirty=true;return;}cutscene.index++;cutscene.elapsed=0;cutscene.shown=0;cinemaDirty=true;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;cinemaCtx.clearRect(0,0,W,H);cinemaDirty=false;if(done)done();}}
 function updateCutscene(dt){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'',before=Math.floor(cutscene.shown);cutscene.elapsed+=dt*16.67;cutscene.shown=Math.min(line.length,cutscene.shown+dt*.62);if(Math.floor(cutscene.shown)!==before)cinemaDirty=true;if(cutscene.shown>=line.length&&cutscene.elapsed>Math.max(1450,line.length*34+850))advanceCutscene();}
@@ -77,7 +77,7 @@ const player={x:170,y:365,r:13,speed:3.65,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
 let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],graffitiFriends=[{x:340,y:355,speed:2.45},{x:520,y:345,speed:2.2}],spark=[];
-let openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];
+let openingRiders=[{x:850,y:337,speed:4.2},{x:735,y:382,speed:3.8},{x:630,y:345,speed:3.2}];
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 function say(t){toast=t;toastT=230;$('hint').textContent=t;wakeLoop()}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain();o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
@@ -105,9 +105,9 @@ let selectedTarget=null;
 function interactiveTargets(){
  const list=[];
  const personTarget=(x,y,label,radius=42)=>list.push({x,y,radius,label,person:true,name:label});
- if(scene===0){personTarget(kwame.x,kwame.y-12,'Kwame',54);openingRiders.forEach((r,i)=>personTarget(r.x,r.y-2,greenFriends[i].label,38));}
+ if(scene===0){personTarget(kwame.x,kwame.y-12,'Kwame',54);openingRiders.forEach((r,i)=>personTarget(r.x,r.y-2,greenCyclistProfiles[i].label,38));}
  if(scene===1&&!ballChase){personTarget(kwame.x,kwame.y-12,'Kwame',48);ballChasers.forEach((r,i)=>personTarget(r.x,r.y,'Chaser '+(i+1),38));list.push({x:ball.x,y:ball.y,radius:42,label:'Ball',object:true});}
- if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(350,330,'Sweet',42);personTarget(560,330,'Ryder',42);personTarget(660,330,'Smoke',42);}
+ if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(350,330,'Green leader',42);personTarget(560,330,'Green rider',42);personTarget(660,330,'Quiet green rider',42);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Upper-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[430,342],[490,342],[550,342]].forEach((p,i)=>personTarget(p[0],p[1],'Grove friend '+(i+1),44));}
  if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});graffitiFriends.forEach((p,i)=>personTarget(p.x,p.y,'Graffiti friend '+(i+1),42));personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
@@ -181,7 +181,7 @@ window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);raf
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','Kwame: “You okay?” Ryder complains, “You ride like a shopping cart!” Sweet nods, “And you argue like one.” Smoke adds quietly, “At least the cart has brakes.” All three laugh, then ride ahead.','Kwame stays beside Mohammad. A new friendship begins.'],()=>say('Kwame is waiting. Click him to talk.'));last=performance.now();wakeLoop()};
+$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['A hot summer afternoon. Mohammad, three years old, wanders to the end of the street.','Bicycle bells ring. Mohammad stumbles and lands on the pavement beside a bicycle.','Kwame brakes hard. His gold chain flashes in the sun.','The nearest rider lowers his head and says quietly, “Watch where you are going. See you later.” The argumentative rider gestures wildly and complains. The strong leader gives a firm nod and leads the others onward. They all trade a quick joke as they ride away.','Kwame stays beside Mohammad. A new friendship begins.'],()=>say('Kwame is waiting. Click him to talk.'));last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -189,10 +189,10 @@ function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(1
 let graffitiMode=false,graffitiMarks=[],sprayFx=[],homeInterior=false,policeFlash=false;
 const spriteCache=new Map();
 // Stable green-friend identities; appearance and body language persist when bicycles are absent.
-const greenFriends=[
- {id:'sweet',label:'Sweet',role:'Kwame’s older brother',build:'strong',shirt:'#278b49',cap:'green',glasses:'clear',motion:'nod',mood:'authoritative'},
- {id:'ryder',label:'Ryder',role:'Kwame’s same-age argumentative friend',build:'stout',shirt:'#237b43',cap:'black',glasses:'dark',motion:'gesture',mood:'angry'},
- {id:'smoke',label:'Smoke',role:'older-brother’s same-age friend',build:'slim',shirt:'#3b9652',cap:'round-black',glasses:'none',motion:'head-down',mood:'calm'}
+const greenCyclistProfiles=[
+ {id:'green_leader',label:'Green leader',role:'older brother of Kwame',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
+ {id:'green_arguer',label:'Green rider',role:'same-age argumentative friend',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
+ {id:'green_calm',label:'Quiet green rider',role:'same-age friend of the older brother',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
 ];
 const horizonArt=new Image(),graffitiArt=new Image();
 [horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused)draw();});
@@ -319,7 +319,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function drawGreenFriend(profile,x,y,withBike=false){
- const nod=profile.motion==='nod'?Math.sin(frame*.095)*1.35:0;
+ const nod=profile.motion==='emphatic-nod'?Math.sin(frame*.095)*1.35:0;
  const headDown=profile.motion==='head-down'?2.2:0;
  if(withBike)bike(x,y+3);
  person(x,y-2+nod+headDown,profile.shirt,'#354d43','#201c1b',profile.label,false,'#75472f',profile.build,true,false);
@@ -334,7 +334,7 @@ function drawGreenFriend(profile,x,y,withBike=false){
   ctx.lineWidth=1.7;ctx.strokeStyle=profile.glasses==='dark'?'#111317':'#d9e3df';ctx.fillStyle=profile.glasses==='dark'?'#20272b':'#ffffff35';
   for(const gx of [hx-6,hx+4]){ctx.fillRect(gx,hy-1,5,3);ctx.strokeRect(gx,hy-1,5,3);}ctx.beginPath();ctx.moveTo(hx-1,hy);ctx.lineTo(hx+4,hy);ctx.stroke();
  }
- if(profile.motion==='gesture'){
+ if(profile.motion==='full-body-gesture'){
   const swing=Math.sin(frame*.22)*4;ctx.strokeStyle='#75472f';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(hx-8,y-15);ctx.lineTo(hx-18,y-24+swing);ctx.moveTo(hx+8,y-15);ctx.lineTo(hx+18,y-25-swing);ctx.stroke();
   ctx.strokeStyle='#25252a';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(hx-6,hy+5);ctx.lineTo(hx-1,hy+3);ctx.moveTo(hx+2,hy+3);ctx.lineTo(hx+7,hy+5);ctx.stroke();
  }else if(profile.motion==='head-down'){
@@ -434,13 +434,13 @@ function draw(){
  }
  if(scene===0){
   // Passing bicycle riders are not the recurring Grove friend trio and wear varied street clothes.
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenFriends[i],rider.x,rider.y,true);}
+  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true);}
   bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
  }
  if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<ballChasers.length;i++){const r=ballChasers[i];person(r.x,r.y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2&&homeInterior){
   person(460,310,'#8050a0','#503c52','#171414','Kwame’s mother',false,'#70422e','stout',true);
-  drawGreenFriend(greenFriends[0],350,330,false);drawGreenFriend(greenFriends[1],560,330,false);drawGreenFriend(greenFriends[2],660,330,false);
+  drawGreenFriend(greenCyclistProfiles[0],350,330,false);drawGreenFriend(greenCyclistProfiles[1],560,330,false);drawGreenFriend(greenCyclistProfiles[2],660,330,false);
   
   rect(460,245,65,35,'#c7a477');text('FAMILY TABLE',445,267,10,'#4b382d');
  }else if(scene===2){
@@ -452,7 +452,7 @@ function draw(){
  if(scene===4){person(graffitiFriends[0].x,graffitiFriends[0].y,'#b85d43','#354d43','#201c1b','Graffiti friend 1',false,'#87563f','slim',true,true);person(graffitiFriends[1].x,graffitiFriends[1].y,'#d2a24e','#46556b','#211a19','Graffiti friend 2',false,'#966044','stout',false,true);person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(mark.x,mark.y);ctx.scale(mark.scale,mark.scale);ctx.lineJoin='round';ctx.lineCap='round';ctx.lineWidth=7;ctx.strokeStyle='#174d32';ctx.fillStyle='#38a957';ctx.beginPath();if(mark.section===0){for(let k=0;k<10;k++){const a=-Math.PI/2+k*Math.PI/5,rad=k%2?13:34;const px=Math.cos(a)*rad,py=Math.sin(a)*rad;k?ctx.lineTo(px,py):ctx.moveTo(px,py);}ctx.closePath();ctx.fill();ctx.stroke();}else if(mark.section===1){ctx.moveTo(-30,-18);ctx.lineTo(0,-31);ctx.lineTo(28,-12);ctx.lineTo(12,2);ctx.lineTo(32,18);ctx.lineTo(-2,29);ctx.lineTo(-26,12);ctx.closePath();ctx.fill();ctx.stroke();}else{ctx.beginPath();ctx.moveTo(-30,20);ctx.quadraticCurveTo(-40,-28,4,-28);ctx.quadraticCurveTo(35,-27,24,2);ctx.quadraticCurveTo(15,24,-8,12);ctx.quadraticCurveTo(-22,2,-4,-10);ctx.stroke();ctx.beginPath();ctx.moveTo(20,-27);ctx.lineTo(34,-35);ctx.lineTo(31,-16);ctx.closePath();ctx.fill();}ctx.fillStyle='#a5ed8b';ctx.fillRect(-28,-26,5,4);ctx.fillRect(20,-19,4,4);ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
-   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?Math.min(720,player.x+105):720+(1-policeArrival)*245;ctx.fillStyle='#171d25';ctx.fillRect(px,358,214,53);ctx.fillStyle='#f1eee4';ctx.fillRect(px+18,358,76,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.fillStyle='#17212a';ctx.font='900 8px system-ui';ctx.fillText('LAPD',px+37,400);ctx.strokeStyle='#c4a24e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px+55,375,7,0,Math.PI*2);ctx.stroke();ctx.restore();}}
+   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?Math.min(720,player.x+105):720+(1-policeArrival)*245;ctx.fillStyle='#171d25';ctx.fillRect(px,358,214,53);ctx.fillStyle='#f1eee4';ctx.fillRect(px+18,358,76,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.fillStyle='#17212a';ctx.font='900 8px system-ui';ctx.fillText('POLICE',px+37,400);ctx.strokeStyle='#c4a24e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px+55,375,7,0,Math.PI*2);ctx.stroke();ctx.restore();}}
    if(policeOfficer){ctx.save();ctx.translate(Math.round(policeOfficer.x),Math.round(policeOfficer.y));ctx.fillStyle='#172638';ctx.fillRect(-9,-36,18,29);ctx.fillStyle='#bd896b';ctx.fillRect(-7,-48,14,13);ctx.fillStyle='#101820';ctx.fillRect(-8,-52,16,5);ctx.fillStyle='#172638';ctx.fillRect(-8,-8,6,14);ctx.fillRect(2,-8,6,14);ctx.fillStyle='#d9e3eb';ctx.fillRect(-12,-34,3,7);ctx.fillRect(9,-34,3,7);ctx.restore();}
    if(policeArrest&&policeArrest.phase==='escort'&&policeArrest.target!=='Mohammad'){const t=policeArrest.ref;ctx.save();ctx.fillStyle='#fff9e9';ctx.strokeStyle='#4b4a48';ctx.lineWidth=1.5;ctx.beginPath();ctx.roundRect(t.x-24,t.y-83,50,27,11);ctx.fill();ctx.stroke();ctx.beginPath();ctx.arc(t.x-10,t.y-53,4,0,Math.PI*2);ctx.arc(t.x-2,t.y-48,2.5,0,Math.PI*2);ctx.fill();ctx.font='19px system-ui';ctx.fillText('😵‍💫',t.x-18,t.y-63);ctx.restore();ctx.save();ctx.strokeStyle='#d5b08b';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(policeOfficer.x-5,policeOfficer.y-27);ctx.lineTo(t.x+5,t.y-42);ctx.stroke();ctx.fillStyle='#d5b08b';ctx.beginPath();ctx.arc(t.x+5,t.y-42,3,0,Math.PI*2);ctx.fill();ctx.restore();ctx.save();ctx.fillStyle='#101722dd';ctx.beginPath();ctx.roundRect(280,420,400,44,12);ctx.fill();ctx.fillStyle='#fff0d4';ctx.font='900 14px system-ui';ctx.fillText('TAP ACTION / SPACE  ·  '+policeArrest.taps+'/5 TO ESCAPE',305,448);ctx.restore();}
   }
@@ -486,11 +486,11 @@ function beginPoliceArrestCheck(){
  const target=rolls[0].roll<0.25?rolls[0]:caught[Math.floor(Math.random()*caught.length)];
  policeArrest={target:target.name,ref:target.ref,phase:'approach',taps:0};
  policeOfficer={x:Math.min(900,player.x+310),y:390};sfx(510,.32);
- say('LAPD OFFICER ON FOOT · '+target.name+' IS BEING APPROACHED!');
+ say('POLICE OFFICER ON FOOT · '+target.name+' IS BEING APPROACHED!');
 }
 function failForMohammadArrest(){
  policeArrest=null;policeOfficer=null;policeChase=false;policeFlash=false;started=false;if(rafId)cancelAnimationFrame(rafId);rafId=0;releaseAudio();cinemaCtx.clearRect(0,0,W,H);
- $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE · MISSION FAILED</div><h1>CAUGHT<br>BY THE LAPD.</h1><p>Mohammad is taken into custody. The Childhood Origins chapter ends here.</p><p class="small">The other children are safe. Try the chapter again and choose a different escape route.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
+ $('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">CHAPTER ONE · MISSION FAILED</div><h1>CAUGHT<br>BY THE POLICE.</h1><p>Mohammad is taken into custody. The Childhood Origins chapter ends here.</p><p class="small">The other children are safe. Try the chapter again and choose a different escape route.</p><button class="btn" onclick="location.reload()">RETRY CHAPTER ↻</button></div>';
 }
 function updatePoliceArrest(dt){
  if(!policeArrest||!policeOfficer)return;
