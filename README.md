@@ -1,6 +1,6 @@
 # S.S — Street Stars: Playable Episode Prototype
 
-**Build:** 0.9.8 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
+**Build:** 0.9.9 · **Status:** Story-driven playable slice / cached pixel-art neighborhood pass / bounded render cost / direct object interaction / custom G.S vector graffiti  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 A self-contained browser game prototype for the N.U team to experience the core promise of S.S: friendship, neighborhood exploration, playful trouble, cooperation, and growing up together.
@@ -32,7 +32,7 @@ Both experiences share the character's narrative continuity, but keep separate g
 
 ## Prototype episode
 
-This five-chapter playable slice follows the childhood-origin sequence from the first bicycle encounter through the winter G.S wall-painting scene. The unsupported neighborhood-club branch has been removed. Story beats are presented in short, click/keyboard-advanceable cutscenes between direct movement and interaction missions.
+This five-chapter playable slice follows the childhood-origin sequence from the first bicycle encounter through the winter G.S wall-painting scene. The current playable slice ends at the winter age-five wall-painting scene; the canonical age-six neighborhood-club event remains a planned continuation, not a deleted story beat. Story beats are presented in short, click/keyboard-advanceable cutscenes between direct movement and interaction missions.
 
 The game treats the protagonists as very young children. The playable verbs emphasize movement, curiosity, cooperation, play, and evasion—not adult-style fighting. Later story beats involving training or more serious conflict are intentionally not represented as combat in this first build.
 
@@ -85,7 +85,7 @@ No third-party game assets, logos, music, or franchise-specific designs are used
 
 - Made visible people and key objects clickable, with walk-to interaction and non-blocking free-roam movement.
 - Added neighborhood children to the alley scene and person/object inspection interactions.
-- Removed the unsupported neighborhood-club chapter; the playable childhood slice ends at the canonical winter wall scene.
+- Clarified that this playable slice ends at age five; the age-six neighborhood-club event remains canonical and is deferred to a later episode.
 - Replaced the wall lettering with original green G.S graffiti art, baked into the static scene cache, and added green face-covering bandanas to the three riders.
 - Kept the existing click-to-walk, keyboard/touch controls, background cache and pixel-art sprite cache.
 - Added two cached pixel-art gait poses so Mohammad visibly walks when moving.
