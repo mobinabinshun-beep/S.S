@@ -56,7 +56,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Stress simulation: sustained pursuit converged to 84/danger; an 8-frame input drop did not downgrade the mode/zone; recovery returned to 0/resist; alternating sprint input stayed bounded. V8 inline-script compile-only: PASS.
 - Browser/mobile QA, actual frame-time/FPS/heap profiling and visual acceptance remain pending.
 
-## Rendering and performance boundary
+## Stress monitor visual contract (specification 1.0.0)\n\n- The current `StressEngine 1.3.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.\n- The next visual pass is specified in [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md): four synchronized layers (anatomical heart, square translucent black frame with red beat pulse, BPM, top ECG trace) plus the lower loading bar.\n- The red frame glow scales from faint edge-only RESIST through stronger ESCAPE to high-coverage DANGER; pulse remains synchronized to the existing beat state.\n- S.S remains `STORY_NON_FATAL` under the existing childhood no-fail contract. The generic engine may support `FATAL_CRITICAL` for a product that explicitly approves it; it is not enabled for S.S by this documentation.\n- **Status:** specification recorded; visual implementation, art asset/license, browser QA and performance benchmark are still pending. No code change is claimed.\n\n## Rendering and performance boundary
 
 The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Scene transitions and episode completion dispose transient movement targets, NPC graffiti actions, spray particles, police actors/chase state and audio references. The demand scheduler now also keeps RAF alive until the home-interior sibling choreography and each graffiti mark's reveal animation have actually completed; otherwise idle scenes still release RAF and audio. Episode completion additionally suspends the vitals-panel CSS animations, clears held input state and closes the audio/RAF lifecycle. Companion detail drawing is culled before cap/glasses/gesture work when outside the viewport. Ambient cloud/bird animation is disabled on low-power and reduced-motion tiers; the static cached neighborhood remains visible. The profiling snapshot reports device tier, ambient-layer policy and viewport activity. No parallel loop, renderer or repository was introduced.
 
@@ -64,7 +64,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 ## Canonical production references
 
-- [Strategic Operational Roadmap — v1.0.120](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md)
+- [Strategic Operational Roadmap — v1.0.122](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md)
 - [NPC & Graffiti Execution Specification — v1.2.11](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.6.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
