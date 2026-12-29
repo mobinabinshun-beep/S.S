@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.18 · **Status:** Childhood playable slice / stress HUD visual prototype integrated  
+**Build:** 0.10.19 · **Status:** Three-wall concurrent graffiti / sticker reveal integrated  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -37,20 +37,21 @@ The Milad Tower silhouette is an intentional Iranian-creator visual joke/easter 
 
 The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.12)
+## Graffiti mission (build 0.10.19)
 
-- Nine fixed, clear-plaster wall locations: three assigned to Mohammad, three to Kwame, and three to Ama.
-- Mohammad's three marks require direct player input.
-- Kwame and Ama complete their own marks sequentially through the existing scene update path.
-- Police dispatch occurs only after all nine planned marks are complete.
-- The 3+3+3 layout is a gameplay adaptation; the source story does not specify a count of nine.
-- G.S uses an original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
+- Three physical villa walls each contain three separated decal cells; each wall is reserved by at most one active artist at a time.
+- Mohammad chooses any available wall by clicking it; his decal placement is randomized within his free cell and always requires direct player input.
+- Kwame and Ama independently select unreserved walls and paint concurrently with Mohammad and each other; they never claim the player's active wall or the same wall as one another.
+- Finished cells remain occupied. A final overlap guard prevents painting over an existing decal; each completed G.S mark is revealed as a small die-cut sticker on the plaster.
+- The existing 3+3+3 / 9-mark gameplay adaptation and police dispatch gate remain: IRPD pursuit begins only after all nine marks are complete.
+- Wall reservations, bounded spray particles, the cached background, one Canvas and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
+- G.S uses the original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
 ## Stress, IRPD and impact feedback (build 0.10.18)
 
 - Stress engine 1.3.0 uses prioritized modes (idle/running/combat/pursuit), immediate escalation and an 18-frame release debounce; bounded exponential smoothing remains delta-time based.
 - Stress zones use hysteresis (danger exits below 63.7; escape exits below 30.4) so the HUD does not flicker at 33.4/66.7 while the stress value remains free to cross zones within 0..100.
-- During police pursuit, the thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure.
+- During police pursuit, the thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure. Police dispatch remains gated on the completed three-wall, nine-sticker team mission.
 - Police dispatch is gated on all nine team graffiti marks: Mohammad 3/3, Kwame 3/3 and Ama 3/3. Completing Mohammad's three marks closes player tagging but does not cancel NPC work.
 - Alley impact now records bounded rival damage and adds short hit flash/shake, pixel sparks and stylized ketchup-red droplets. Effects are capped at 48 and disposed at scene transitions; no realistic gore or player game-over.
 - Stress simulation: sustained pursuit converged to 84/danger; an 8-frame input drop did not downgrade the mode/zone; recovery returned to 0/resist; alternating sprint input stayed bounded. V8 inline-script compile-only: PASS.
@@ -83,8 +84,8 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 ## Canonical production references
 
-- [Strategic Operational Roadmap — v1.0.135](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
-- [NPC & Graffiti Execution Specification — v1.2.11](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
+- [Strategic Operational Roadmap — v1.0.136](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
+- [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.7.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
 - [N.U Visual Engine Book](https://medium.com/@The.World.of.Niroo.TWoN.N.C/n-u-visual-engine-book-5b909ece70a6)
