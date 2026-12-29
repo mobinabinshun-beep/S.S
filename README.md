@@ -220,7 +220,7 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Canonical documentation commit: `3a198fdbaac7f83d1aca15df4968faf0f0d90ca0` (roadmap 1.0.48).
 
 
-### 100% completion roadmap (canonical v1.0.54)
+### Historical completion-roadmap milestone (recorded against v1.0.54)
 
 - Added the measurable definition of 100% acceptance, phase gates from baseline through release, story traceability for ages 3/4/5/6, technical/art/product acceptance criteria, prioritized backlog, and the mandatory one-change-at-a-time verification cycle.
 - This is an execution roadmap, not a claim that the game is complete. Browser/device QA, visual approval, performance profiling, full playthrough and live deployment remain unverified until evidence is recorded.
@@ -235,7 +235,7 @@ The current five-chapter build includes direct hit-testing for story subjects, g
 - Added an animated graffiti state machine with turn/spray/look/reveal phases; Mohammad, Kwame and Ama take turns across the three wall marks. Police lights, car entrance and a basic player-controlled escape objective follow the third mark.
 - Strengthened the Milad Tower skyline silhouette and added low-cost ambient cloud/bird motion; shared idle/look/spray loop helpers introduced.
 - V8 syntax and source read-back passed. Real browser, mobile, visual, performance and deployment verification remain NOT RUN / NOT VERIFIED.
-- Canonical roadmap v1.0.54: [S.S calibration and production rules](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
+- Historical milestone reference (originally recorded as v1.0.54); the current canonical roadmap is [v1.0.59 — S.S calibration and production rules](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md).
 - QA tracking: [Manual Testing issue #42](https://github.com/mobinabinshun-beep/Manual-Testing-and-Reporting-Log/issues/42).
 
 
