@@ -38,6 +38,12 @@ M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up. It is separate
 - Scarf color is unspecified in the Character Master and remains provisional.
 - The specified title turntable, blue ring, camera transition and cinematic intro are not yet implemented.
 - The update uses a capped frame delta rather than the runtime spec's fixed-timestep simulation.
+- Runtime progression is not yet a continuous forward-moving world/camera; horizontal player movement and background parallax do not satisfy the forward-progression contract.
+- Difficulty currently scales continuously with level; the specified bounded difficulty step every 10 levels is not implemented.
+- The specified maximum three-scene backtrack rule, scene/chunk progression and checkpoint model are not implemented.
+- Enemy contact and attack checks use simple distance/coordinate thresholds; configurable, independently tested collision/hitbox contracts are not present.
+- The full character animation/state hierarchy (including damage/recovery, rest and sleep priorities) is not implemented; the current character remains a procedural blockout.
+- The adult M-S.S narrative beats/source are not linked to this prototype. S.S childhood is a narrative prequel, not a substitute for an adult-game story bible; narrative fidelity for M-S.S is therefore not yet scoreable.
 - Deterministic replay, save namespace, contextual Select/Confirm, full animation state hierarchy, audio controls beyond mute, asset provenance validation and browser/device QA remain open.
 - No FPS/frame-time/heap measurements or owner art acceptance are claimed.
 - UI/HUD/dialogue are English-only hard-coded strings; approved locale catalog, RTL/LTR and translated text QA are not implemented.
