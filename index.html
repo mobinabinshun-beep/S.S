@@ -105,7 +105,7 @@ window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:
 function applyDamage(amount,source='impact'){StressEngine.applyDamage(physiology,amount);say('Impact · '+source+' · damage '+Math.round(physiology.damage)+'%');}
 function updatePhysiology(dt){
  const running=!!(held('shift')&&(held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')));
- const combat=(!cutscene&&scene===3)||ballChase;
+ const combat=(!cutscene&&scene===3&&!collected.goal)||ballChase;
  StressEngine.update(physiology,dt,{combat,running,critical:policeChase});
  $('vitals-heart').style.animationDuration=(60/Math.max(1,physiology.heartRate))+'s';$('vitals-ecg').style.animationDuration=(60/Math.max(1,physiology.heartRate))+'s';$('vitals-heart').style.filter='grayscale('+clamp((physiology.stress-70)/30,0,1)+')';
  if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>88)sfx(58,.055);
