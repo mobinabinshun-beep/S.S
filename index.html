@@ -667,7 +667,7 @@ function recoverFromPoliceBoundary(){
  // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
  player.x=620;player.y=390;player.face=-1;moveTarget=null;autoInteract=false;selectedTarget=null;
  policeArrest=null;policeOfficer={x:850,y:390};policeCatchCooldown=105;
- physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);
+ physiology.criticalSeconds=0;
  say('THE ROAD IS BLOCKED · Turn back and take the alley.');sfx(260,.16);
 }
 function updatePoliceArrest(dt){
@@ -780,7 +780,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);}
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
- if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['We cut into the narrow alley and lost sight of the police car.','We were supposed to say we had been home all night. The next day, police came to our house. My parents told them I had been asleep in my room all night.','All the kids were talking about what we had done, and we kept laughing about how much fun it had been.','Kwame’s friends told us we had done something awesome. The friend who had once wanted to fight me finally stopped giving me a hard time.','We stayed together on the front steps, still laughing about that night.'],()=>finish());}}
+ if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;physiology.criticalSeconds=0;beginCutscene(['We cut into the narrow alley and lost sight of the police car.','We were supposed to say we had been home all night. The next day, police came to our house. My parents told them I had been asleep in my room all night.','All the kids were talking about what we had done, and we kept laughing about how much fun it had been.','Kwame’s friends told us we had done something awesome. The friend who had once wanted to fight me finally stopped giving me a hard time.','We stayed together on the front steps, still laughing about that night.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||(scene===2&&homeInterior&&homeBrother.active)||graffitiAction||graffitiNpcActions.length||graffitiMarks.some(mark=>(mark.reveal||0)<1)||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>1.5||physiology.adrenaline>1||physiology.stress>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
