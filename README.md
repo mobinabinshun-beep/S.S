@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.16 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.17 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -46,12 +46,14 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - The 3+3+3 layout is a gameplay adaptation; the source story does not specify a count of nine.
 - G.S uses an original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
-## Stress, IRPD and impact feedback (build 0.10.16)
+## Stress, IRPD and impact feedback (build 0.10.17)
 
-- Stress targets are state-based and bounded: idle 0, running 24, combat 42, police pursuit 84. Exponential dt smoothing avoids frame-rate-dependent overshoot; the old elapsed-time ramp and repeated stress reset were removed.
-- During police pursuit, a thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure.
-- Alley conflict feedback uses short sprite hit-shake, pixel sparks and stylized ketchup-red droplets. Effects are scene-local, short-lived and disposed at scene transitions; no realistic gore.
-- Stress engine simulation with mixed dt steps (0, 0.5, 1, 2) stayed within 0..100, converged to 84 during pursuit and returned to 0 after pursuit. V8 inline-script compile-only: PASS.
+- Stress engine 1.3.0 uses prioritized modes (idle/running/combat/pursuit), immediate escalation and an 18-frame release debounce; bounded exponential smoothing remains delta-time based.
+- Stress zones use hysteresis (danger exits below 63.7; escape exits below 30.4) so the HUD does not flicker at 33.4/66.7 while the stress value remains free to cross zones within 0..100.
+- During police pursuit, the thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure.
+- Police dispatch is gated on all nine team graffiti marks: Mohammad 3/3, Kwame 3/3 and Ama 3/3. Completing Mohammad's three marks closes player tagging but does not cancel NPC work.
+- Alley impact now records bounded rival damage and adds short hit flash/shake, pixel sparks and stylized ketchup-red droplets. Effects are capped at 48 and disposed at scene transitions; no realistic gore or player game-over.
+- Stress simulation: sustained pursuit converged to 84/danger; an 8-frame input drop did not downgrade the mode/zone; recovery returned to 0/resist; alternating sprint input stayed bounded. V8 inline-script compile-only: PASS.
 - Browser/mobile QA, actual frame-time/FPS/heap profiling and visual acceptance remain pending.
 
 ## Rendering and performance boundary
