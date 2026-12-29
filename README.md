@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.11 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.12 · **Status:** Childhood playable slice / story reconciliation in progress  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -23,7 +23,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
 - Age 6: the aunt's club invitation, Ama's follow-up and registration remain canonical and are deferred to a later episode—not removed from the story.
  
-## Kwame's four-person cycling crew (build 0.10.11)
+## Kwame's four-person cycling crew (build 0.10.12)
 
 - The opening crew is exactly four people: **Kwame + three green-clad friends**. It is not Kwame plus four additional riders.
 - The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps: green leader, green arguer and quiet green rider.
@@ -37,7 +37,7 @@ The Milad Tower silhouette is an intentional Iranian-creator visual joke/easter 
 
 The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.11)
+## Graffiti mission (build 0.10.12)
 
 - Nine fixed, clear-plaster wall locations: three assigned to Mohammad, three to Kwame, and three to Ama.
 - Mohammad's three marks require direct player input.
@@ -48,7 +48,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## Rendering and performance boundary
 
-The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Hidden/offscreen/pause lifecycle handling and actor viewport culling are retained. The nine graffiti locations use the same scene and renderer; no parallel loop, renderer, or repository was introduced.
+The game retains one Canvas renderer, one demand-driven RAF loop, the existing static background cache and bounded sprite cache. Hidden/offscreen/pause lifecycle handling and actor viewport culling are retained. At the idle boundary, vitals CSS animation is suspended and the Web Audio context is closed; the next valid interaction wakes the same loop and audio is recreated only when needed. The nine graffiti locations use the same scene and renderer; no parallel loop, renderer, or repository was introduced.
 
 V8 inline-script compile-only checks passed after the latest source update. Browser/mobile playthrough, frame-time, FPS and heap measurements have not been run; no measured performance improvement or final visual acceptance is claimed.
 
