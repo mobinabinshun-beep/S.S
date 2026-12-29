@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.1</title>
+<title>S.S — Street Stars | Story Build 0.10.2</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -196,7 +196,7 @@ function interactiveTargets(){
  if(scene===1&&!ballChase){personTarget(kwame.x,kwame.y-12,'Kwame',48);ballChasers.forEach((r,i)=>personTarget(r.x,r.y,'Chaser '+(i+1),38));list.push({x:ball.x,y:ball.y,radius:42,label:'Ball',object:true});}
  if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(555,310,'Kwame',46);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
- if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Upper-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[430,342],[490,342],[550,342]].forEach((p,i)=>personTarget(p[0],p[1],'Local friend '+(i+1),44));}
+ if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Rival-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[410,342],[460,342],[510,342],[560,342]].forEach((p,i)=>personTarget(p[0],p[1],'Local friend '+(i+1),44));}
  if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
  return list;
 }
@@ -402,7 +402,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  else if(label&&label.indexOf('Ama')===0)wardrobe=scene===4?'ama-winter':'ama';
  else if(label==='Kwame’s mother')wardrobe='mother';
  else if(label==='Auntie')wardrobe='auntie';
- else if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Chaser')===0))wardrobe='lower';
+ else if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))wardrobe='lower';
  else if(scene===3||scene===4)wardrobe='rider';
  // Skip all sprite, shadow and label work for actors outside the active canvas viewport.
  if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
@@ -416,7 +416,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);if(scene===4){ctx.fillStyle='#d95748';ctx.fillRect(x+4,y-8,8,7);ctx.fillStyle='#fff0d0';ctx.font='900 6px system-ui';ctx.fillText('88',x+5,y-3);}ctx.restore();}
  if(label&&label.indexOf('Ama')===0){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x-13,y-25,3,0,Math.PI*2);ctx.arc(x+13,y-25,3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e7c56e';ctx.fillRect(x+6,y-38,3,3);ctx.restore();}
  if(scene===4&&!isPlayer){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
- if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
+ if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Rival-street')===0?'RIVAL STREET':label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
 function drawGreenFriend(profile,x,y,withBike=false){
  const nod=profile.motion==='emphatic-nod'?Math.sin(frame*.095)*1.35:0;
@@ -523,7 +523,7 @@ function draw(){
   rect(0,118,W,168,'#d9c5a8');drawHouse(-25,245,'#e2c29b','#76534b','#59766b');drawHouse(740,245,'#d9b28a','#80594b','#9a684f');
   rect(0,270,W,24,'#c9b18f');rect(0,270,W,4,'#f0dfc2');
   drawHouse(320,320,'#e8ddca','#77534b','#9a795d');rect(444,160,72,13,'#6f5141');text('KWAME’S HOME',447,170,8,'#f2dfbd','900');
-  rect(370,290,220,12,'#82664f');rect(388,302,184,8,'#a98766');rect(400,310,160,20,'#745a46');rect(415,330,130,12,'#c5a17b');
+  rect(370,290,290,12,'#82664f');rect(388,302,254,8,'#a98766');rect(400,310,230,20,'#745a46');rect(415,330,200,12,'#c5a17b');
   rect(0,340,W,200,'#77746b');rect(0,340,W,5,'#d9c7a8');for(let x=0;x<W;x+=72)rect(x,370,42,2,'#aaa08d');
   // No graffiti is present in the daytime alley before the age-five winter event.
  } else {
@@ -592,6 +592,7 @@ function draw(){
  if(scene===2&&homeInterior){
   person(460,310,'#8050a0','#503c52','#171414','Kwame’s mother',false,'#70422e','stout',true);
   person(555,310,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  seatedFriend(350,286,'#4e9a48','#3c5a50','#201c1b','#87563f','Cyclist guest 1',0);seatedFriend(420,286,'#3b9652','#344d42','#171719','#754a36','Cyclist guest 2',1);seatedFriend(565,286,'#438a45','#344d42','#171719','#966044','Cyclist guest 3',2);seatedFriend(635,286,'#278b49','#354d43','#201c1b','#70452f','Cyclist guest 4',3);
   if(homeBrother.active)person(homeBrother.x,homeBrother.y,'#4b514c','#303633','#171719','Kwame’s older brother',false,'#70452f','strong',false);
   
   rect(460,245,65,35,'#c7a477');text('FAMILY TABLE',445,267,10,'#4b382d');
@@ -600,7 +601,7 @@ function draw(){
   person(545,310,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   rect(460,245,65,35,'#c7a477');text('TNS',475,267,11,'#4b382d')
  }
- if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Upper-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}seatedFriend(430,350,'#4e9a48','#3c5a50','#201c1b','#87563f','Local friend 1',0);seatedFriend(490,350,'#d1a05b','#46556b','#211a19','#70452f','Local friend 2',1);seatedFriend(550,350,'#438a45','#344d42','#171719','#966044','Local friend 3',2);text('KWAME’S FRONT STEPS',414,402,11)}
+ if(scene===3){person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){person(runners[i].x,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Upper-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}seatedFriend(410,350,'#4e9a48','#3c5a50','#201c1b','#87563f','Local friend 1',0);seatedFriend(460,350,'#d1a05b','#46556b','#211a19','#70452f','Local friend 2',1);seatedFriend(510,350,'#438a45','#344d42','#171719','#966044','Local friend 3',2);seatedFriend(560,350,'#3b9652','#344d42','#171719','#754a36','Local friend 4',3);text('KWAME’S FRONT STEPS',414,402,11)}
  if(scene===4){person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.025);ctx.scale(mark.scale*.72,mark.scale*.72);if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-110,-28,220,56);}else{text('G.S',-42,12,30,'#38a957','italic 1000');}ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
@@ -698,7 +699,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.1',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.2',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
