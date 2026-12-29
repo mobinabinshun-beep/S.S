@@ -1,15 +1,16 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-label="Green G.S street graffiti">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 132" role="img" aria-label="G.S custom Wildstyle green street lettering">
 <defs>
- <linearGradient id="spray" x1="0" y1="0" x2="0" y2="1"><stop stop-color="#d8ff9b"/><stop offset=".38" stop-color="#83ed79"/><stop offset=".78" stop-color="#35bd68"/><stop offset="1" stop-color="#16764e"/></linearGradient>
- <filter id="softGlow" x="-30%" y="-40%" width="160%" height="180%"><feGaussianBlur stdDeviation="3.2" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+ <linearGradient id="face" x1="0" y1="0" x2="0.15" y2="1"><stop stop-color="#e4ffad"/><stop offset=".34" stop-color="#9cf17b"/><stop offset=".72" stop-color="#43c875"/><stop offset="1" stop-color="#168653"/></linearGradient>
+ <linearGradient id="edge" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#d8ff9b"/><stop offset="1" stop-color="#237d50"/></linearGradient>
 </defs>
-<path d="M22 104Q48 84 72 101T119 98T168 105T218 96T268 105T318 96T367 104T417 94T496 99" fill="none" stroke="#0d5037" stroke-width="10" stroke-linecap="round" opacity=".8"/>
-<path d="M62 30l8 14 17 2-13 12 4 17-16-9-16 9 3-17-13-12 18-2zM458 22l7 13 15 2-11 10 3 15-14-8-13 8 3-15-11-10 15-2z" fill="#b9f078" stroke="#164e38" stroke-width="3"/>
-<g filter="url(#softGlow)" stroke-linejoin="round" paint-order="stroke fill">
- <text x="260" y="91" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-size="94" font-style="italic" font-weight="1000" letter-spacing="-7" fill="url(#spray)" stroke="#123f30" stroke-width="12">G.S</text>
- <text x="260" y="91" text-anchor="middle" font-family="Impact, Haettenschweiler, 'Arial Black', sans-serif" font-size="94" font-style="italic" font-weight="1000" letter-spacing="-7" fill="none" stroke="#d7ff9a" stroke-width="2.5">G.S</text>
-</g>
-<path d="M173 94l-5 18m28-18l-3 15m149-17l5 18m-26-18l2 13" stroke="#35bd68" stroke-width="5" stroke-linecap="round"/>
-<path d="M104 116q12-10 24 0t24 0m242-2q12-10 24 0t24 0" fill="none" stroke="#8ded72" stroke-width="4" stroke-linecap="round"/>
-<circle cx="128" cy="43" r="3" fill="#9cf17a"/><circle cx="393" cy="34" r="3" fill="#9cf17a"/><circle cx="426" cy="80" r="2" fill="#9cf17a"/>
+<path d="M25 102L52 86 42 70 61 24 83 11 163 16 195 45 172 64 145 43 94 39 76 60 82 88 112 99 131 82 111 75 132 55 185 66 172 110 120 128 59 116Z" transform="translate(5 5)" fill="#102f29" stroke="#102f29" stroke-width="17" stroke-linejoin="round"/>
+<path d="M25 102L52 86 42 70 61 24 83 11 163 16 195 45 172 64 145 43 94 39 76 60 82 88 112 99 131 82 111 75 132 55 185 66 172 110 120 128 59 116Z" fill="url(#face)" stroke="#123f30" stroke-width="12" stroke-linejoin="round"/>
+<path d="M72 64L91 47 128 48 151 66 133 81 113 68 98 72 97 86 113 91 132 80 148 95 118 111 76 99 57 78Z" fill="#163f31"/>
+<path d="M218 33L250 10 332 16 365 44 338 66 309 44 269 42 253 54 316 69 347 91 323 118 239 128 199 103 225 80 253 96 298 97 312 86 246 75 214 60Z" transform="translate(5 5)" fill="#102f29" stroke="#102f29" stroke-width="17" stroke-linejoin="round"/>
+<path d="M218 33L250 10 332 16 365 44 338 66 309 44 269 42 253 54 316 69 347 91 323 118 239 128 199 103 225 80 253 96 298 97 312 86 246 75 214 60Z" fill="url(#face)" stroke="#123f30" stroke-width="12" stroke-linejoin="round"/>
+<path d="M55 18L31 2 41 34 15 50 48 48M171 19L193 3 184 35 210 45 178 53M361 22L392 5 378 38 411 51 372 56M224 103L204 128 248 116M333 105L354 130 360 96" fill="none" stroke="#1b754d" stroke-width="9" stroke-linecap="square" stroke-linejoin="miter"/>
+<path d="M70 25L83 15M145 26L160 32M255 24L269 16M322 28L339 35" stroke="#f0ffd0" stroke-width="5" stroke-linecap="square"/>
+<path d="M17 112Q68 92 116 119T213 113M310 119Q367 91 416 113T507 104" fill="none" stroke="#4acb79" stroke-width="5" stroke-linecap="round"/>
+<path d="M12 69L18 76 27 72 21 84 11 83M420 20L426 29 437 25 430 38 419 35M460 85L467 92 478 87 470 100 459 97" fill="#caff91" stroke="#174c35" stroke-width="3" stroke-linejoin="round"/>
+<circle cx="15" cy="27" r="3" fill="#a5ef79"/><circle cx="442" cy="58" r="3" fill="#a5ef79"/><circle cx="494" cy="36" r="2.5" fill="#a5ef79"/>
 </svg>
