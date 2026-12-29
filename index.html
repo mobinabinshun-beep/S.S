@@ -430,7 +430,7 @@ function draw(){
  // Subtle ground-only cues: a soft mission shadow and a small V-shaped movement shadow.
  const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:Math.max(285,Math.min(490,mission.y))}:null);
  const groundV=(x,y,alpha=0.24,scale=1)=>{ctx.save();ctx.globalAlpha=alpha;ctx.strokeStyle='#20262b';ctx.lineWidth=2.2;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(x-6*scale,y-2*scale);ctx.lineTo(x,y+3*scale);ctx.lineTo(x+6*scale,y-2*scale);ctx.stroke();ctx.restore();};
- if(marker){const pulse=Math.sin(frame*.08)*.5+.5;groundShadow(marker.x,marker.y+15,18+pulse*2,5,.3);groundV(marker.x,marker.y+12,selectedTarget?0.34:0.22,0.9);}
+ if(marker){const pulse=Math.sin(frame*.08)*.5+.5;groundShadow(marker.x,marker.y+15,18+pulse*2,5,.3);groundV(marker.x,marker.y+12,selectedTarget?0.34:0.25,0.9);}
  // The player direction cue is painted into the ground shadow, never floated above the sprite.
  const moveAngle=player.face>=0?1:-1;groundV(player.x+moveAngle*10,player.y+19,moveTarget?0.28:0.14,0.72);
  if(selectedTarget){groundShadow(selectedTarget.x,selectedTarget.y+15,22,6,.22);groundV(selectedTarget.x,selectedTarget.y+12,0.34,1.05);}
@@ -446,12 +446,12 @@ function draw(){
 let policeArrival=0;
 function beginPoliceArrestCheck(){
  const active=[{name:'Kwame',ref:kwame},{name:'Ama',ref:ama},...graffitiFriends.map((ref,i)=>({name:'Graffiti friend '+(i+1),ref}))];
- // Each active participant, including Mohammad, receives an independent 22% arrest roll.
+ // Each active participant, including Mohammad, receives an independent 25% arrest roll.
  const rolls=[{name:'Mohammad',ref:player},...active].map(x=>({...x,roll:Math.random()}));
- arrestRolls=rolls.map(x=>({name:x.name,chance:0.22,success:x.roll<0.22}));
- const caught=rolls.filter(x=>x.roll<0.22);
+ arrestRolls=rolls.map(x=>({name:x.name,chance:0.25,success:x.roll<0.25}));
+ const caught=rolls.filter(x=>x.roll<0.25);
  if(!caught.length){say('The officer jumps out — everyone is still moving!');return;}
- const target=rolls[0].roll<0.22?rolls[0]:caught[Math.floor(Math.random()*caught.length)];
+ const target=rolls[0].roll<0.25?rolls[0]:caught[Math.floor(Math.random()*caught.length)];
  policeArrest={target:target.name,ref:target.ref,phase:'approach',taps:0};
  policeOfficer={x:Math.min(900,player.x+310),y:390};sfx(510,.32);
  say('LAPD OFFICER ON FOOT · '+target.name+' IS BEING APPROACHED!');
