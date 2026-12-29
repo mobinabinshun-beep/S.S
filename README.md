@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.17 · **Status:** Childhood playable slice / story reconciliation in progress  
+**Build:** 0.10.18 · **Status:** Childhood playable slice / stress HUD visual prototype integrated  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -68,7 +68,10 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - The next visual pass is specified in [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md): four synchronized layers (anatomical heart, square translucent black frame with red beat pulse, BPM, top ECG trace) plus the lower loading bar.
 - The red frame glow scales from faint edge-only RESIST through stronger ESCAPE to high-coverage DANGER; pulse remains synchronized to the existing beat state.
 - S.S remains `STORY_NON_FATAL` under the existing childhood no-fail contract. The generic engine may support `FATAL_CRITICAL` for a product that explicitly approves it; it is not enabled for S.S by this documentation.
-- **Status:** specification recorded; visual implementation, art asset/license, browser QA and performance benchmark are still pending. No code change is claimed.
+- **Status:** visual prototype integrated in build 0.10.18. The existing StressEngine 1.3.0 and single HUD/RAF are reused; the panel now has a compact square dark frame, stress/beat-driven red glow, original inline vector heart with four beat phases, BPM, animated ECG trace and the existing three-zone stress/adrenaline bars.
+- The frame glow reads normalized stress and beatPulse from the existing engine; no new timer, RAF, canvas, external asset or runtime was added. Existing 33.4/66.7 zone thresholds and hysteresis remain unchanged.
+- Low-power and reduced-motion tiers suppress the heart/ECG animation; mobile uses a compact panel layout. The visual heart is a procedural placeholder, not the final medically reviewed/anatomically approved art asset; asset provenance/license review remains open.
+- **QA:** GitHub source read-back is complete. Browser/device visual QA, playtest, accessibility review and frame-time/heap benchmark remain pending; do not treat this prototype as owner-approved final art.
 
 ## Rendering and performance boundary
 
