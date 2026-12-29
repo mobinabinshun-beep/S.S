@@ -116,6 +116,7 @@ function bindPointAndClick(){
  c.addEventListener('pointerdown',e=>{
   if(e.button!==undefined&&e.button!==0)return;
   if(!started||paused)return;
+  wakeLoop();
   const bounds=c.getBoundingClientRect();
   if(!bounds.width||!bounds.height)return;
   const x=(e.clientX-bounds.left)*W/bounds.width;
