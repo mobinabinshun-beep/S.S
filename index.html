@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.9.4</title>
+<title>S.S — Street Stars | Story Build 0.9.5</title>
 <style>:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
 #wrap{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:clamp(8px,2vw,20px);gap:12px}
@@ -465,6 +465,46 @@ function draw(){
    rect(0,235,W,42,'#f8f6ef');for(let x=0;x<W;x+=120){rect(x,235,3,42,'#e2ded4');rect(x+4,239,108,2,'#fff');}
    rect(0,280,W,18,'#c8ae8a');rect(0,280,W,4,'#fffdf5');drawRoad(300);
  }
+ // Hand-authored pixel-art neighborhood pass. Baked into the scene cache once; never animated per frame.
+ // Restrained geometry keeps the play lane readable and the draw cost bounded.
+ const drawStreetFinish=()=>{
+  if(scene===0||scene===3||scene===4){
+   // Layered curb, sidewalk joints and tactile road-edge highlights.
+   rect(0,286,W,3,'#f1dfbd');rect(0,289,W,2,'#9b8268');rect(0,292,W,3,'#4d5552');
+   for(let x=14;x<W;x+=96){rect(x,260,2,27,'#b79d7d');rect(x+4,264,78,2,'#ddc9a7');rect(x+4,281,78,1,'#b79e7e');}
+   // Pixel flower beds and low shrubs, deliberately placed outside the main walking lane.
+   const beds=scene===0?[[122,251],[322,251],[690,252],[884,251]]:scene===3?[[52,264],[265,264],[680,264],[900,264]]:[[92,270],[322,270],[650,270],[862,270]];
+   for(let i=0;i<beds.length;i++){
+    const [x,y]=beds[i];rect(x-17,y,38,7,'#8a6c4e');rect(x-14,y-3,32,4,'#52764e');
+    for(let k=0;k<5;k++){const px=x-11+k*7,py=y-7-(k%2)*3;rect(px,py,4,4,['#d18b70','#e6c77e','#8eae72'][k%3]);rect(px+1,py-2,2,2,'#f3d9a1');}
+   }
+   // Storm drains and small asphalt patches are static, low-contrast navigation texture.
+   for(const x of [188,468,748]){rect(x,306,34,8,'#424b49');rect(x+2,308,30,1,'#a5a08b');for(let k=0;k<6;k++)rect(x+4+k*5,310,2,2,'#69716a');}
+   for(let i=0;i<18;i++){const x=(i*149+37)%W,y=322+(i*43)%196;rect(x,y,2+(i%3),1,i%2?'#74756b':'#9a9180');}
+   // Painted wayfinding marks and a few carefully spaced curb stones.
+   rect(24,299,28,2,'#e2c99e');rect(908,299,28,2,'#e2c99e');
+   for(let x=0;x<W;x+=160){rect(x,514,74,3,'#d7c2a0');rect(x+76,514,3,3,'#9c8870');}
+  }
+  if(scene===0){
+   // Front-yard details: gates, mailboxes and warm window glow make each home distinct.
+   for(const [x,col] of [[34,'#536c60'],[238,'#775849'],[432,'#536c60'],[630,'#765448'],[824,'#536c60']]){
+    rect(x,238,30,18,col);rect(x+3,241,24,12,'#b58a62');rect(x+14,241,2,12,'#e0c49b');rect(x+10,232,10,7,'#8b654c');
+   }
+   rect(585,166,22,12,'#e8c58a');rect(588,169,16,6,'#fff0bd');rect(595,169,2,6,'#9c7050');
+  }
+  if(scene===3){
+   // Front-step details: potted plants, a bicycle rack and warm doorway lighting.
+   for(const [x,y] of [[350,275],[608,275],[690,276]]){rect(x,y,18,8,'#9a6b50');rect(x+3,y-9,12,10,'#4e7650');rect(x+6,y-13,5,6,'#83a96b');}
+   rect(392,288,176,3,'#b9a17f');for(let x=402;x<560;x+=22){rect(x,292,3,18,'#8b765f');}
+   rect(408,214,8,18,'#f0d39a');rect(410,216,4,14,'#fff0c1');
+  }
+  if(scene===4){
+   // Villa lane: stone garden borders, hedge pixels and a clear street-facing path.
+   for(const [x,w] of [[48,190],[380,190],[705,190]]){rect(x,270,w,5,'#b7b2a5');rect(x+4,265,w-8,5,'#6f8b68');for(let k=0;k<Math.floor(w/14);k++){rect(x+8+k*14,260-(k%3),7,7,k%2?'#78966d':'#5f805f');}}
+   rect(460,302,40,4,'#e5d7bd');rect(468,309,24,3,'#c7b89d');
+  }
+ };
+ drawStreetFinish();
  // Sparse pavement seams; the full-screen detail SVG is intentionally not composited on every chapter.
  if(scene!==1){for(const x of [40,250,470,690,910])rect(x,510,42,2,'#d6c3a2');}
  // Finish the immutable scene layer once; dynamic actors and HUD stay on the live canvas.
@@ -630,7 +670,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.9.4',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.9.5',scene,lowPowerMode,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused)return;const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
