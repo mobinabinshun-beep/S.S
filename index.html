@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.16</title>
+<title>S.S — Street Stars | Story Build 0.10.17</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -110,29 +110,39 @@ const player={x:170,y:365,r:13,speed:3.65,face:1};
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let homeBrother={x:-90,y:360,active:false,phase:0};
 let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
-let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
+let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];\nconst rivalDamage=[0,0,0];
 let impactFx=[],kwameHitTimer=0,rivalHitTimers=[0,0,0];
 let openingRiders=[{x:850,y:337,speed:4.2},{x:735,y:382,speed:3.8},{x:630,y:345,speed:3.2}];
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=Object.freeze({
- version:'1.2.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
- createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1};},
+ version:'1.3.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
+ createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,stressZone:'resist',mode:0,modeCandidate:0,modeHold:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1};},
  applyDamage(state,amount){state.damage=clamp(state.damage+Math.max(0,amount),0,100);return state.damage;},
  update(state,dt,context={}){
   const step=clamp(Number(dt)||0,0,2),seconds=step/60,combat=!!context.combat,running=!!context.running,critical=!!context.critical;
-  const adrenalineTarget=critical?72:combat?38:running?28:1;
+  const desiredMode=critical?3:combat?2:running?1:0;
+  if(desiredMode>=state.mode){state.mode=desiredMode;state.modeCandidate=desiredMode;state.modeHold=0;}
+  else if(desiredMode!==state.modeCandidate){state.modeCandidate=desiredMode;state.modeHold=0;}
+  else{state.modeHold+=step;if(state.modeHold>=18){state.mode=desiredMode;state.modeHold=0;}}
+  const mode=state.mode,adrenalineTarget=[1,28,42,72][mode];
   const adrenalineRate=adrenalineTarget>state.adrenaline?.075:.035;
   state.adrenaline+=(adrenalineTarget-state.adrenaline)*(1-Math.exp(-adrenalineRate*step));
   state.adrenaline=clamp(state.adrenaline,0,100);
   state.speedMultiplier=state.adrenaline>=50?3:state.adrenaline>=25?2:1;
-  const tensionTarget=critical?84:combat?42:running?24:0;
-  if(critical)state.criticalSeconds+=seconds;else state.criticalSeconds=0;
-  const stressRate=critical?.065:.045;
-  state.stress+=(tensionTarget-state.stress)*(1-Math.exp(-stressRate*step));
-  state.stress=clamp(state.stress,0,100);
-  const hrTarget=clamp(94+state.adrenaline*.65+state.stress*.2+(running?8:0),90,178);
+  const tensionTarget=[0,24,42,84][mode];
+  if(mode===3)state.criticalSeconds+=seconds;else state.criticalSeconds=0;
+  const stressRate=tensionTarget>state.stress?.055:.028;
+  state.stress=clamp(state.stress+(tensionTarget-state.stress)*(1-Math.exp(-stressRate*step)),0,100);
+  if(state.stressZone==='danger'){
+   if(state.stress<63.7)state.stressZone=state.stress<30.4?'resist':'escape';
+  }else if(state.stressZone==='escape'){
+   if(state.stress>=66.7)state.stressZone='danger';
+   else if(state.stress<30.4)state.stressZone='resist';
+  }else if(state.stress>=66.7)state.stressZone='danger';
+  else if(state.stress>=33.4)state.stressZone='escape';
+  const hrTarget=clamp(94+state.adrenaline*.65+state.stress*.2+(mode===1?8:0),90,178);
   state.heartRate+=(hrTarget-state.heartRate)*(1-Math.exp(-.035*step));
   state.beatPulse=Math.max(0,state.beatPulse-step*.12);state.beatClock+=seconds*1000;
   const beatMs=60000/Math.max(1,state.heartRate);if(state.beatClock>=beatMs){state.beatClock%=beatMs;state.beatPulse=1;}
@@ -142,7 +152,7 @@ const StressEngine=Object.freeze({
 const physiology=StressEngine.createState();
 window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])})});
 function applyDamage(amount,source='impact'){StressEngine.applyDamage(physiology,amount);say('Impact · '+source+' · damage '+Math.round(physiology.damage)+'%');}
-function spawnImpactFx(x,y){for(let i=0;i<9;i++){const angle=(Math.PI*2*i)/9,life=13+(i%4)*3;impactFx.push({x,y,vx:Math.cos(angle)*(1.2+(i%3)*.35),vy:Math.sin(angle)*(1.1+(i%2)*.4)-.35,life,maxLife:life,kind:'spark'});}for(let i=0;i<5;i++){const life=20+i*2;impactFx.push({x:x+(i-2)*2,y:y-2,vx:(i-2)*.34,vy:-.8-i*.12,life,maxLife:life,kind:'ketchup'});}}
+function spawnImpactFx(x,y){for(let i=0;i<9;i++){const angle=(Math.PI*2*i)/9,life=13+(i%4)*3;impactFx.push({x,y,vx:Math.cos(angle)*(1.2+(i%3)*.35),vy:Math.sin(angle)*(1.1+(i%2)*.4)-.35,life,maxLife:life,kind:'spark'});}for(let i=0;i<5;i++){const life=20+i*2;impactFx.push({x:x+(i-2)*2,y:y-2,vx:(i-2)*.34,vy:-.8-i*.12,life,maxLife:life,kind:'ketchup'});}if(impactFx.length>48)impactFx.splice(0,impactFx.length-48);}\nfunction applyRivalDamage(index,amount,x,y){if(index<0||index>=rivalDamage.length)return 0;rivalDamage[index]=clamp(rivalDamage[index]+Math.max(0,amount),0,100);rivalHitTimers[index]=20;spawnImpactFx(x,y);return rivalDamage[index];}
 function updatePhysiology(dt){
  const running=!!(held('shift')&&(held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')));
  const combat=(!cutscene&&scene===3&&!collected.goal)||ballChase;
@@ -155,7 +165,7 @@ function updatePhysiology(dt){
  $('speed-value').textContent=boost+'×';
  $('adrenaline-fill').style.width=adrenaline+'%';
  $('tension-marker').style.left=stress+'%';
- panel.className=(stress>=66.7?'zone-danger':stress>=33.4?'zone-escape':'zone-resist')+' boost-'+boost;
+ panel.className='zone-'+physiology.stressZone+' boost-'+boost;
  if(physiology.beatPulse>=.99&&soundOn&&physiology.heartRate>100)sfx(58,.045);
 
 }
@@ -258,7 +268,7 @@ function action(){
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();beginCutscene(['Mohammad finds the ball.','Kwame: “Wanna play?”','Several children rush toward them, shouting.','Kwame: “We gotta run for now!”'],()=>{if(scene===1){ballChase=true;ballChasers=[{x:72,y:350},{x:96,y:390},{x:116,y:320}];say('CHASE · Run right through the alley and gardens!');}});return}
  if(scene===2&&homeInterior&&selectedTarget?.name==='Kwame’s mother'){beginCutscene(['The family visit comes to an end.','The next morning, Mohammad and Kwame go to Auntie’s store.'],()=>{homeInterior=false;homeBrother.active=false;bgCacheValid=false;player.x=130;player.y=380;selectedTarget=null;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');});selectedTarget=null;return;}
  if(scene===2&&!homeInterior&&!collected.snack&&near(player,{x:390,y:310})){collected.snack=true;addStar();say('Ama: “You’re new around here, aren’t you? Welcome!”');beginCutscene(['At the neighborhood store, I met Ama, Kwame’s cousin, who worked for her aunt.','I bought two of everything so Kwame could have some too. Ama welcomed me and warned me not to get mixed up in trouble.','As we left, Ama called Kwame back about the money he had put in his pocket.','Ama: “Pay for it, or I’ll call the police!”','Kwame: “Run!” I picked up my bags and ran after him.','In the quiet alley, Kwame shared colorful candies and two cold bottles of soda with me.'],()=>{if(scene===2)next(3)});return}
- if(scene===3&&!collected.goal&&near(player,{x:490,y:342},100)){kwameInjury.damage=32;kwameInjury.bleeding=true;kwameHitTimer=24;rivalHitTimers[0]=18;spawnImpactFx(kwame.x+4,kwame.y-39);spawnImpactFx(runners[0].x,runners[0].y-38);collected.goal=true;addStar();say('The friends understand and run back with Mohammad.');beginCutscene(['I reached the front steps. One of the boys stepped in front of me, and the friend who used to argue with Kwame threatened the newcomer.','I told them: “Kwame got into a fight. Some kids from the lower street came over!”','Everyone got up and ran back with me. The children let Kwame go and fled.','Kwame’s nose was bleeding. He refused to go home because his mother would worry.','I went into the store to buy bandages, gauze and water while Kwame hid outside behind the trash.','Ama found us, cleaned and wrapped Kwame’s injuries, and told him he needed a hospital.','Kwame paid Ama for the supplies and for the pack he had taken earlier.','Later, we turned an empty lot into our playground, making our own games and rules. We had a ball, our bicycles, and Ama joined us.','When we were four, children from the lower street took our ball and tried to take our bicycles. They passed the ball around while I chased it.','Ama shouted about the bikes. Kwame fought the bicycle thieves while I tried to recover the ball. The fight spread; I was knocked down and kicked, and Kwame fell on the other side.','We regrouped and chased the children back toward their parents. Their parents called us uncivilized; we understood the insult in their tone and laughed.','After that, they kept tearing our balls and puncturing our bicycle tires.'],()=>{if(scene===3)next(4)});return}
+ if(scene===3&&!collected.goal&&near(player,{x:490,y:342},100)){kwameInjury.damage=32;kwameInjury.bleeding=true;kwameHitTimer=24;rivalHitTimers[0]=18;spawnImpactFx(kwame.x+4,kwame.y-39);applyRivalDamage(0,18,runners[0].x,runners[0].y-38);collected.goal=true;addStar();say('The friends understand and run back with Mohammad.');beginCutscene(['I reached the front steps. One of the boys stepped in front of me, and the friend who used to argue with Kwame threatened the newcomer.','I told them: “Kwame got into a fight. Some kids from the lower street came over!”','Everyone got up and ran back with me. The children let Kwame go and fled.','Kwame’s nose was bleeding. He refused to go home because his mother would worry.','I went into the store to buy bandages, gauze and water while Kwame hid outside behind the trash.','Ama found us, cleaned and wrapped Kwame’s injuries, and told him he needed a hospital.','Kwame paid Ama for the supplies and for the pack he had taken earlier.','Later, we turned an empty lot into our playground, making our own games and rules. We had a ball, our bicycles, and Ama joined us.','When we were four, children from the lower street took our ball and tried to take our bicycles. They passed the ball around while I chased it.','Ama shouted about the bikes. Kwame fought the bicycle thieves while I tried to recover the ball. The fight spread; I was knocked down and kicked, and Kwame fell on the other side.','We regrouped and chased the children back toward their parents. Their parents called us uncivilized; we understood the insult in their tone and laughed.','After that, they kept tearing our balls and puncturing our bicycle tires.'],()=>{if(scene===3)next(4)});return}
  if(scene===4&&selectedTarget?.name==='Ama'){beginCutscene(['Ama: “Keep your eyes on the street. I will watch the other side.”','Kwame: “One mark at a time. We do this together.”']);selectedTarget=null;return;}
  if(scene===4&&selectedTarget?.name==='Kwame'){beginCutscene(['Kwame: “I will take the next section. Watch for the lights.”']);selectedTarget=null;return;}
  if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){graffitiMode=true;graffitiMarks.length=0;graffitiNpcQueue=[graffitiSlots.find(x=>x.id==='k1'),graffitiSlots.find(x=>x.id==='a1'),graffitiSlots.find(x=>x.id==='k2'),graffitiSlots.find(x=>x.id==='a2'),graffitiSlots.find(x=>x.id==='k3'),graffitiSlots.find(x=>x.id==='a3')];addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands bandanas to the three friends and opens a bag full of spray-paint cans.','The three of them head toward the clean neighborhood walls.','Mohammad will paint three locations by direct player input. Kwame and Ama will each paint three of their own locations.'],()=>say('SPRAY MODE · Paint Mohammad’s three wall locations; then watch Kwame and Ama finish the group work.'));return}
@@ -294,7 +304,7 @@ const spriteCache=new Map();
 // Release transient actor/effect references at every scene boundary; persistent story state remains owned by the episode.
 function disposeSceneTransientWork(){
  moveTarget=null;autoInteract=false;selectedTarget=null;graffitiAction=null;
- graffitiNpcActions.length=0;graffitiNpcQueue.length=0;sprayFx.length=0;impactFx.length=0;kwameHitTimer=0;rivalHitTimers.fill(0);
+ graffitiNpcActions.length=0;graffitiNpcQueue.length=0;sprayFx.length=0;impactFx.length=0;kwameHitTimer=0;rivalHitTimers.fill(0);rivalDamage.fill(0);
  policeArrest=null;policeOfficer=null;policeFlash=false;policeArrival=0;policeChase=false;policeChaseTime=0;policeCatchCooldown=0;
 }
 // Stable green-friend identities; appearance and body language persist when bicycles are absent.
@@ -617,7 +627,7 @@ function draw(){
   person(545,310,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   rect(460,245,65,35,'#c7a477');text('TNS',475,267,11,'#4b382d')
  }
- if(scene===3){const kwameShake=kwameHitTimer>0?Math.sin(frame*1.8)*Math.min(3,kwameHitTimer*.16):0;person(kwame.x+kwameShake,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){const hitShake=rivalHitTimers[i]>0?Math.sin(frame*2.2+i)*Math.min(3,rivalHitTimers[i]*.18):0;person(runners[i].x+hitShake,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Rival-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}for(const p of impactFx){ctx.globalAlpha=clamp(p.life/p.maxLife,0,1);if(p.kind==='spark'){ctx.fillStyle='#ffe18a';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#fff7d6';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y)+1,1,1);}else{ctx.fillStyle='#c94d54';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#ef8a78';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y),1,1);}}ctx.globalAlpha=1;drawGreenFriend(greenCyclistProfiles[0],410,350,false);drawGreenFriend(greenCyclistProfiles[1],485,350,false);drawGreenFriend(greenCyclistProfiles[2],560,350,false);text('KWAME’S FRONT STEPS',414,402,11)}
+ if(scene===3){const kwameShake=kwameHitTimer>0?Math.sin(frame*1.8)*Math.min(3,kwameHitTimer*.16):0;person(kwame.x+kwameShake,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){const hitShake=rivalHitTimers[i]>0?Math.sin(frame*2.2+i)*Math.min(3,rivalHitTimers[i]*.18):0;person(runners[i].x+hitShake,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Rival-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);if(rivalHitTimers[i]>0){ctx.fillStyle='#ffb3a0';ctx.fillRect(Math.round(runners[i].x-5),Math.round(runners[i].y-42),3,2);ctx.fillRect(Math.round(runners[i].x+3),Math.round(runners[i].y-35),2,2);}}for(const p of impactFx){ctx.globalAlpha=clamp(p.life/p.maxLife,0,1);if(p.kind==='spark'){ctx.fillStyle='#ffe18a';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#fff7d6';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y)+1,1,1);}else{ctx.fillStyle='#c94d54';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#ef8a78';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y),1,1);}}ctx.globalAlpha=1;drawGreenFriend(greenCyclistProfiles[0],410,350,false);drawGreenFriend(greenCyclistProfiles[1],485,350,false);drawGreenFriend(greenCyclistProfiles[2],560,350,false);text('KWAME’S FRONT STEPS',414,402,11)}
  if(scene===4){person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.025);ctx.scale(mark.scale*.72,mark.scale*.72);if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-110,-28,220,56);}else{text('G.S',-42,12,30,'#38a957','italic 1000');}ctx.restore();}
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
@@ -681,7 +691,7 @@ function updatePoliceArrest(dt){
 function updateSceneEffects(dt){
  if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=810){homeBrother.phase=1;homeBrother.x=810;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
  if(scene!==4){sprayFx.length=0;graffitiAction=null;graffitiNpcActions.length=0;policeArrival=0;graffitiNpcQueue.length=0;return;}
- if(graffitiMode&&!collected.tag&&graffitiNpcQueue.length){
+ if(!collected.tag&&graffitiNpcQueue.length){
   for(const performer of ['Kwame','Ama']){
    if(graffitiNpcActions.some(action=>action.performer===performer))continue;
    const slotIndex=graffitiNpcQueue.findIndex(slot=>slot.owner===performer);
@@ -708,10 +718,15 @@ function updateSceneEffects(dt){
   const ownCount=graffitiMarks.filter(mark=>mark.performer===a.performer).length;
   say(a.performer+' · '+ownCount+'/3 wall marks · team '+graffitiMarks.length+'/9');
   if(a.performer==='Mohammad'&&ownCount===3&&!collected.tag){
-   graffitiMode=false;policeFlash=true;policeArrival=0;graffitiNpcQueue.length=0;graffitiNpcActions.length=0;graffitiAction=null;collected.tag=true;
-   beginCutscene(['Mohammad has completed his third graffiti. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
-  }else if(a.performer==='Mohammad'&&ownCount===3){
-   graffitiMode=false;say('Mohammad 3/3 · Kwame and Ama are finishing their own wall marks.');
+   graffitiMode=false;say('Mohammad 3/3 · Kwame and Ama are finishing their wall marks.');
+  }
+  const teamCounts={Mohammad:0,Kwame:0,Ama:0};
+  for(const mark of graffitiMarks)if(Object.prototype.hasOwnProperty.call(teamCounts,mark.performer))teamCounts[mark.performer]++;
+  const teamComplete=teamCounts.Mohammad>=3&&teamCounts.Kwame>=3&&teamCounts.Ama>=3&&graffitiMarks.length>=9;
+  if(teamComplete&&!collected.tag){
+   collected.tag=true;graffitiMode=false;graffitiNpcQueue.length=0;graffitiNpcActions.length=0;graffitiAction=null;
+   policeFlash=true;policeArrival=0;
+   beginCutscene(['Mohammad, Kwame and Ama have completed all nine wall marks. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
   }
   return true;
  };
@@ -741,7 +756,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.16',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.17',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
