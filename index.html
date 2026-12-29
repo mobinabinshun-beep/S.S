@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.18</title>
+<title>S.S — Street Stars | Story Build 0.10.19</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -366,11 +366,15 @@ function bindPointAndClick(){
   if(cutscene){advanceCutscene();drawCutscene();return;}
   if(policeArrest&&policeArrest.phase==='escort'){action();draw();return;}
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
-   const available=graffitiSlots.filter(slot=>slot.owner==='Mohammad'&&!graffitiMarks.some(mark=>mark.slotId===slot.id)&&!(graffitiAction&&graffitiAction.slotId===slot.id));
-   available.sort((a,b)=>Math.hypot(a.x-x,a.y-y)-Math.hypot(b.x-x,b.y-y));const slot=available[0];
-   if(!slot||Math.hypot(slot.x-x,slot.y-y)>128){say('Choose one of Mohammad’s three marked wall locations.');return;}
-   if(graffitiAction){say('Finish the current wall action first.');return;}
-   const face=slot.x>=player.x?1:-1;graffitiAction={x:slot.x,y:slot.y,section:slot.section,slotId:slot.id,phase:0,elapsed:0,scale:.82,performer:'Mohammad',face,standX:Math.max(36,Math.min(W-36,slot.x-face*44)),standY:Math.max(285,Math.min(365,slot.y+100))};moveTarget=null;autoInteract=false;sfx(260,.16);say('Mohammad walks to his wall location…');wakeLoop();draw();return;
+   if(graffitiAction){say('Finish Mohammad’s current wall first.');return;}
+   const wall=graffitiWallAt(x,y);
+   if(!wall){say('Choose one of the three clear villa walls.');return;}
+   if(graffitiWallReserved(wall.id)){say('That wall is occupied. Choose another clear wall.');return;}
+   const slot=graffitiFreeSlot('Mohammad',wall.id);
+   if(!slot){say('Your mark on this wall is already complete. Choose another wall.');return;}
+   const action=makeGraffitiAction(slot,'Mohammad');
+   if(graffitiMarks.some(m=>m.wallId===wall.id&&Math.abs(m.x-action.x)<62&&Math.abs(m.y-action.y)<22)){say('That wall area is already painted. Choose another wall.');return;}
+   graffitiAction=action;moveTarget=null;autoInteract=false;sfx(260,.16);say('Mohammad heads to the selected wall…');wakeLoop();draw();return;
   }
   const targets=interactiveTargets();
   let hit=null,best=Infinity;
@@ -409,10 +413,10 @@ function action(){
  if(scene===3&&!collected.goal&&near(player,{x:490,y:342},100)){kwameInjury.damage=32;kwameInjury.bleeding=true;kwameHitTimer=24;rivalHitTimers[0]=18;spawnImpactFx(kwame.x+4,kwame.y-39);applyRivalDamage(0,18,runners[0].x,runners[0].y-38);collected.goal=true;addStar();say('The friends understand and run back with Mohammad.');beginCutscene(['I reached the front steps. One of the boys stepped in front of me, and the friend who used to argue with Kwame threatened the newcomer.','I told them: “Kwame got into a fight. Some kids from the lower street came over!”','Everyone got up and ran back with me. The children let Kwame go and fled.','Kwame’s nose was bleeding. He refused to go home because his mother would worry.','I went into the store to buy bandages, gauze and water while Kwame hid outside behind the trash.','Ama found us, cleaned and wrapped Kwame’s injuries, and told him he needed a hospital.','Kwame paid Ama for the supplies and for the pack he had taken earlier.','Later, we turned an empty lot into our playground, making our own games and rules. We had a ball, our bicycles, and Ama joined us.','When we were four, children from the lower street took our ball and tried to take our bicycles. They passed the ball around while I chased it.','Ama shouted about the bikes. Kwame fought the bicycle thieves while I tried to recover the ball. The fight spread; I was knocked down and kicked, and Kwame fell on the other side.','We regrouped and chased the children back toward their parents. Their parents called us uncivilized; we understood the insult in their tone and laughed.','After that, they kept tearing our balls and puncturing our bicycle tires.'],()=>{if(scene===3)next(4)});return}
  if(scene===4&&selectedTarget?.name==='Ama'){beginCutscene(['Ama: “Keep your eyes on the street. I will watch the other side.”','Kwame: “One mark at a time. We do this together.”']);selectedTarget=null;return;}
  if(scene===4&&selectedTarget?.name==='Kwame'){beginCutscene(['Kwame: “I will take the next section. Watch for the lights.”']);selectedTarget=null;return;}
- if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){graffitiMode=true;graffitiMarks.length=0;graffitiNpcQueue=[graffitiSlots.find(x=>x.id==='k1'),graffitiSlots.find(x=>x.id==='a1'),graffitiSlots.find(x=>x.id==='k2'),graffitiSlots.find(x=>x.id==='a2'),graffitiSlots.find(x=>x.id==='k3'),graffitiSlots.find(x=>x.id==='a3')];addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands bandanas to the three friends and opens a bag full of spray-paint cans.','The three of them head toward the clean neighborhood walls.','Mohammad will paint three locations by direct player input. Kwame and Ama will each paint three of their own locations.'],()=>say('SPRAY MODE · Paint Mohammad’s three wall locations; then watch Kwame and Ama finish the group work.'));return}
+ if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){graffitiMode=true;graffitiMarks.length=0;graffitiNpcQueue.length=0;graffitiRng=0x53534753;addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands bandanas to the three friends and opens a bag full of spray-paint cans.','The three of them head toward the clean neighborhood walls.','Mohammad will paint three locations by direct player input. Kwame and Ama will each paint three of their own locations.'],()=>say('SPRAY MODE · Paint Mohammad’s three wall locations; then watch Kwame and Ama finish the group work.'));return}
  if(scene===4&&selectedTarget?.name==='Ama'){beginCutscene(['Ama: “Keep your eyes on the street. I will watch the other side.”','Kwame: “One mark at a time. We do this together.”']);selectedTarget=null;return;}
  if(scene===4&&selectedTarget?.name==='Kwame'){beginCutscene(['Kwame: “I will take the next section. Watch for the lights.”']);selectedTarget=null;return;}
- if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){graffitiMode=true;graffitiMarks.length=0;graffitiNpcQueue=[graffitiSlots.find(x=>x.id==='k1'),graffitiSlots.find(x=>x.id==='a1'),graffitiSlots.find(x=>x.id==='k2'),graffitiSlots.find(x=>x.id==='a2'),graffitiSlots.find(x=>x.id==='k3'),graffitiSlots.find(x=>x.id==='a3')];addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands bandanas to the three friends and opens a bag full of spray-paint cans.','The three of them head toward the clean neighborhood walls.','Mohammad will paint three locations by direct player input. Kwame and Ama will each paint three of their own locations.'],()=>say('SPRAY MODE · Paint Mohammad’s three wall locations; then watch Kwame and Ama finish the group work.'));return}
+ if(scene===4&&!collected.tag&&near(player,{x:480,y:200},110)){graffitiMode=true;graffitiMarks.length=0;graffitiNpcQueue.length=0;graffitiRng=0x53534753;addStar();beginCutscene(['Kwame has called Mohammad out on a winter night. Ama is with him in the quiet alley.','Kwame hands bandanas to the three friends and opens a bag full of spray-paint cans.','The three of them head toward the clean neighborhood walls.','Mohammad will paint three locations by direct player input. Kwame and Ama will each paint three of their own locations.'],()=>say('SPRAY MODE · Paint Mohammad’s three wall locations; then watch Kwame and Ama finish the group work.'));return}
  if(selectedTarget?.person){say('You greet '+selectedTarget.name+'.');sfx(520,.08);selectedTarget=null;return}
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
  say('Not quite close enough. Explore the street and look around.');
@@ -434,10 +438,38 @@ function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
 function groundShadow(x,y,rx=18,ry=5,alpha=.25){ctx.save();ctx.fillStyle='rgba(14,22,28,'+alpha+')';ctx.beginPath();ctx.ellipse(x,y,rx,ry,0,0,Math.PI*2);ctx.fill();ctx.restore();}
 let graffitiMode=false,graffitiMarks=[],sprayFx=[],homeInterior=false,policeFlash=false,graffitiNpcQueue=[];
-const graffitiSlots=[
- {id:'m1',owner:'Mohammad',x:110,y:140,section:0},{id:'m2',owner:'Mohammad',x:445,y:140,section:1},{id:'m3',owner:'Mohammad',x:770,y:140,section:2},
- {id:'k1',owner:'Kwame',x:140,y:236,section:0},{id:'a1',owner:'Ama',x:110,y:236,section:0},{id:'k2',owner:'Kwame',x:470,y:236,section:1},{id:'a2',owner:'Ama',x:445,y:236,section:1},{id:'k3',owner:'Kwame',x:790,y:236,section:2},{id:'a3',owner:'Ama',x:770,y:236,section:2}
+// Three physical wall planes; each has three separated decal cells (one per artist).
+// An action reserves its whole wall until its reveal completes; occupied cells never get reused.
+const graffitiWalls=[
+ {id:0,left:35,right:265,top:124,bottom:270},
+ {id:1,left:365,right:590,top:124,bottom:270},
+ {id:2,left:690,right:925,top:124,bottom:270}
 ];
+const graffitiSlots=[
+ {id:'m1',owner:'Mohammad',wallId:0,x:78,y:184,section:0},{id:'k1',owner:'Kwame',wallId:0,x:150,y:184,section:0},{id:'a1',owner:'Ama',wallId:0,x:222,y:184,section:0},
+ {id:'m2',owner:'Mohammad',wallId:1,x:408,y:184,section:1},{id:'k2',owner:'Kwame',wallId:1,x:480,y:184,section:1},{id:'a2',owner:'Ama',wallId:1,x:552,y:184,section:1},
+ {id:'m3',owner:'Mohammad',wallId:2,x:732,y:184,section:2},{id:'k3',owner:'Kwame',wallId:2,x:808,y:184,section:2},{id:'a3',owner:'Ama',wallId:2,x:884,y:184,section:2}
+];
+let graffitiRng=0x53534753;
+function graffitiRandom(){graffitiRng=(Math.imul(graffitiRng,1664525)+1013904223)>>>0;return graffitiRng/4294967296;}
+function graffitiWallAt(x,y){return graffitiWalls.find(w=>x>=w.left&&x<=w.right&&y>=w.top&&y<=w.bottom)||null;}
+function graffitiSlotUsed(slotId){return graffitiMarks.some(m=>m.slotId===slotId)||graffitiAction?.slotId===slotId||graffitiNpcActions.some(a=>a.slotId===slotId);}
+function graffitiWallReserved(wallId){return graffitiAction?.wallId===wallId||graffitiNpcActions.some(a=>a.wallId===wallId);}
+function graffitiFreeSlot(owner,wallId){return graffitiSlots.find(s=>s.owner===owner&&s.wallId===wallId&&!graffitiSlotUsed(s.id))||null;}
+function makeGraffitiAction(slot,performer){
+ const jitterX=(graffitiRandom()-.5)*8,jitterY=(graffitiRandom()-.5)*20;
+ const x=slot.x+jitterX,y=slot.y+jitterY,actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x;
+ const face=x>=actorX?1:-1,actorOffset=performer==='Kwame'?70:0;
+ return {x,y,section:slot.section,slotId:slot.id,wallId:slot.wallId,phase:0,elapsed:0,scale:.9+graffitiRandom()*.18,performer,face,standX:Math.max(36,Math.min(W-36,x-face*42))-actorOffset,standY:Math.max(292,Math.min(365,y+112))};
+}
+function chooseNpcGraffitiAction(performer){
+ const actorX=performer==='Kwame'?kwame.x+70:ama.x;
+ const candidates=graffitiWalls.filter(w=>!graffitiWallReserved(w.id)&&graffitiFreeSlot(performer,w.id));
+ candidates.sort((a,b)=>Math.abs((a.left+a.right)/2-actorX)-Math.abs((b.left+b.right)/2-actorX));
+ if(!candidates.length)return null;
+ const nearest=candidates[0],slot=graffitiFreeSlot(performer,nearest.id);
+ return slot?makeGraffitiAction(slot,performer):null;
+}
 const spriteCache=new Map();
 // Release transient actor/effect references at every scene boundary; persistent story state remains owned by the episode.
 function disposeSceneTransientWork(){
@@ -767,7 +799,15 @@ function draw(){
  }
  if(scene===3){const kwameShake=kwameHitTimer>0?Math.sin(frame*1.8)*Math.min(3,kwameHitTimer*.16):0;person(kwame.x+kwameShake,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);if(kwameInjury.bleeding){ctx.fillStyle='#b84b4b';ctx.fillRect(kwame.x+5,kwame.y-37,3,2);ctx.fillRect(kwame.x+8,kwame.y-34,2,2);}for(let i=0;i<3;i++){const hitShake=rivalHitTimers[i]>0?Math.sin(frame*2.2+i)*Math.min(3,rivalHitTimers[i]*.18):0;person(runners[i].x+hitShake,runners[i].y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Rival-street '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);if(rivalHitTimers[i]>0){ctx.fillStyle='#ffb3a0';ctx.fillRect(Math.round(runners[i].x-5),Math.round(runners[i].y-42),3,2);ctx.fillRect(Math.round(runners[i].x+3),Math.round(runners[i].y-35),2,2);}}for(const p of impactFx){ctx.globalAlpha=clamp(p.life/p.maxLife,0,1);if(p.kind==='spark'){ctx.fillStyle='#ffe18a';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#fff7d6';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y)+1,1,1);}else{ctx.fillStyle='#c94d54';ctx.fillRect(Math.round(p.x),Math.round(p.y),3,3);ctx.fillStyle='#ef8a78';ctx.fillRect(Math.round(p.x)+1,Math.round(p.y),1,1);}}ctx.globalAlpha=1;drawGreenFriend(greenCyclistProfiles[0],410,350,false);drawGreenFriend(greenCyclistProfiles[1],485,350,false);drawGreenFriend(greenCyclistProfiles[2],560,350,false);text('KWAME’S FRONT STEPS',414,402,11)}
  if(scene===4){person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
-   for(const mark of graffitiMarks){ctx.save();ctx.globalAlpha=mark.reveal===undefined?1:mark.reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.025);ctx.scale(mark.scale*.72,mark.scale*.72);if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-110,-28,220,56);}else{text('G.S',-42,12,30,'#38a957','italic 1000');}ctx.restore();}
+   for(const mark of graffitiMarks){
+    const reveal=mark.reveal===undefined?1:mark.reveal;
+    ctx.save();ctx.globalAlpha=reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.018);ctx.scale(mark.scale,mark.scale);
+    // Finished work becomes a small die-cut sticker on the plaster, with a restrained shadow and clean edge.
+    ctx.shadowColor='#17201b99';ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.fillStyle='#f7f0dc';ctx.strokeStyle='#27362d';ctx.lineWidth=2;
+    ctx.beginPath();ctx.roundRect(-37,-13,74,26,4);ctx.fill();ctx.stroke();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
+    if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-34,-9,68,17);}else{text('G.S',-20,6,16,'#38a957','italic 1000');}
+    ctx.restore();
+   }
    for(const p of sprayFx){ctx.fillStyle='rgba(87,211,113,'+Math.max(0,p.life/42)+')';ctx.fillRect(p.x,p.y,2,2);}
    if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?720:720+(1-policeArrival)*245;ctx.fillStyle='#171d25';ctx.fillRect(px,358,214,53);ctx.fillStyle='#f1eee4';ctx.fillRect(px+18,358,76,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.fillStyle='#17212a';ctx.font='900 8px system-ui';ctx.fillText('POLICE',px+37,400);ctx.strokeStyle='#c4a24e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px+55,375,7,0,Math.PI*2);ctx.stroke();ctx.restore();}}
    if(policeOfficer){ctx.save();ctx.translate(Math.round(policeOfficer.x),Math.round(policeOfficer.y));ctx.fillStyle='#172638';ctx.fillRect(-9,-36,18,29);ctx.fillStyle='#bd896b';ctx.fillRect(-7,-48,14,13);ctx.fillStyle='#101820';ctx.fillRect(-8,-52,16,5);ctx.fillStyle='#172638';ctx.fillRect(-8,-8,6,14);ctx.fillRect(2,-8,6,14);ctx.fillStyle='#d9e3eb';ctx.fillRect(-12,-34,3,7);ctx.fillRect(9,-34,3,7);ctx.restore();}
@@ -788,7 +828,7 @@ function draw(){
   if(policeChase){ctx.fillStyle='#20232ddd';ctx.fillRect(18,84,260,32);text('POLICE CHASE · REACH THE ALLEY',30,105,12,'#ffb8a8','900');const pd=policeOfficer&&policeArrest?Math.hypot(policeArrest.ref.x-policeOfficer.x,policeArrest.ref.y-policeOfficer.y):360;const pressure=policeArrest?.phase==='escort'?1:clamp(1-pd/420,.08,.96);ctx.fillStyle='#101b1a';ctx.fillRect(18,120,182,5);ctx.fillStyle='#65d69a';ctx.fillRect(18,120,182*pressure,3);text('IRPD · PURSUIT',18,137,8,'#9ee7b5','900');}if(mission&&near(player,mission,76)){ctx.fillStyle='#20232ddd';ctx.beginPath();ctx.roundRect(player.x-48,player.y-73,96,28,8);ctx.fill();text('CLICK / E',player.x-34,player.y-54,11,'#f4edda');}
  if(cutscene){ctx.fillStyle='rgba(255,244,220,.08)';ctx.fillRect(0,0,W,H);}
  // top HUD and objective strip
- ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','VISIT AUNTIE AT TNS','GET HELP FOR KWAME','PAINT 9 WALL SLOTS'][scene],32,43,14,'#e2f17a');const mohammedTags=graffitiMarks.filter(mark=>mark.performer==='Mohammad').length;text(graffitiMode?'MOHAMMAD · '+mohammedTags+'/3':scene===4&&!collected.tag?'TEAM TAGS · '+graffitiMarks.length+'/9':['SUMMER · AGE 3','SUMMER · AGE 3 · AFTERNOON','SUNSET → NEXT DAY','DAYTIME · ALLEY & TNS','WINTER · NIGHT · AGE 5'][scene],32,62,11,'#f7edda','600');
+ ctx.fillStyle='#171a22dd';ctx.fillRect(18,18,300,58);text(['MEET KWAME','FIND THE BALL','VISIT AUNTIE AT TNS','GET HELP FOR KWAME','PAINT 9 WALL SLOTS'][scene],32,43,14,'#e2f17a');const mohammedTags=graffitiMarks.filter(mark=>mark.performer==='Mohammad').length;text(graffitiMode?'MOHAMMAD · '+mohammedTags+'/3 · CLICK ANY WALL':scene===4&&!collected.tag?'TEAM TAGS · '+graffitiMarks.length+'/9':['SUMMER · AGE 3','SUMMER · AGE 3 · AFTERNOON','SUNSET → NEXT DAY','DAYTIME · ALLEY & TNS','WINTER · NIGHT · AGE 5'][scene],32,62,11,'#f7edda','600');
  if(toastT>0){ctx.fillStyle='#171a22dd';ctx.beginPath();ctx.roundRect(250,470,460,48,12);ctx.fill();text(toast,270,500,15,'#fff0d5','700')}
  if(fade>0){ctx.fillStyle='rgba(20,23,30,'+(fade*.42)+')';ctx.fillRect(0,0,W,H)}
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
@@ -829,19 +869,18 @@ function updatePoliceArrest(dt){
 function updateSceneEffects(dt){
  if(scene===2&&homeInterior&&homeBrother.active){if(homeBrother.phase===0){homeBrother.x+=2.35*dt;if(homeBrother.x>=810){homeBrother.phase=1;homeBrother.x=810;}}else{homeBrother.y-=1.85*dt;if(homeBrother.y<=190){homeBrother.active=false;homeBrother.phase=2;}}}
  if(scene!==4){sprayFx.length=0;graffitiAction=null;graffitiNpcActions.length=0;policeArrival=0;graffitiNpcQueue.length=0;return;}
- if(!collected.tag&&graffitiNpcQueue.length){
+ // Each artist owns one cell on each wall. One reservation per wall guarantees three-way parallel tagging without overlap.
+ if(!collected.tag){
   for(const performer of ['Kwame','Ama']){
-   if(graffitiNpcActions.some(action=>action.performer===performer))continue;
-   const slotIndex=graffitiNpcQueue.findIndex(slot=>slot.owner===performer);
-   if(slotIndex<0)continue;
-   const [slot]=graffitiNpcQueue.splice(slotIndex,1),actorX=performer==='Kwame'?kwame.x+70:ama.x,face=slot.x>=actorX?1:-1;
-   graffitiNpcActions.push({x:slot.x,y:slot.y,section:slot.section,slotId:slot.id,phase:0,elapsed:0,scale:.82,performer,face,standX:Math.max(36,Math.min(W-36,slot.x-face*44)),standY:Math.max(285,Math.min(365,slot.y+100))});
+   if(graffitiNpcActions.some(a=>a.performer===performer))continue;
+   const nextAction=chooseNpcGraffitiAction(performer);
+   if(nextAction)graffitiNpcActions.push(nextAction);
   }
  }
  const advanceGraffitiAction=(a)=>{
   const actor=a.performer==='Mohammad'?player:a.performer==='Kwame'?kwame:ama,actorOffset=a.performer==='Kwame'?70:0;
   if(a.phase===0){
-   const dx=a.standX-(actor.x+actorOffset),dy=a.standY-actor.y,d=Math.hypot(dx,dy)||1,step=2.8*dt;
+   const dx=a.standX-(actor.x+actorOffset),dy=a.standY-actor.y,d=Math.hypot(dx,dy)||1,step=(a.performer==='Mohammad'?3.0:2.65)*dt;
    if(d<=step+1){actor.x=a.standX-actorOffset;actor.y=a.standY;a.phase=1;a.elapsed=0;}
    else{actor.x+=dx/d*step;actor.y+=dy/d*step;}
    if(a.performer==='Mohammad')player.face=a.face;
@@ -851,16 +890,16 @@ function updateSceneEffects(dt){
   if(a.elapsed<phaseFrames[a.phase])return false;
   a.elapsed=0;a.phase++;
   if(a.phase<5)return false;
-  graffitiMarks.push({slotId:a.slotId,performer:a.performer,x:a.x,y:a.y,section:a.section,scale:a.scale,reveal:0});
-  for(let i=0;i<18;i++)sprayFx.push({x:a.x+(Math.random()-.5)*42,y:a.y+(Math.random()-.5)*22,vx:(Math.random()-.5)*.65,vy:-Math.random()*.8-.1,life:38+Math.random()*20});
+  const overlaps=graffitiMarks.some(m=>m.wallId===a.wallId&&Math.abs(m.x-a.x)<62&&Math.abs(m.y-a.y)<22);
+  if(!overlaps)graffitiMarks.push({slotId:a.slotId,wallId:a.wallId,performer:a.performer,x:a.x,y:a.y,section:a.section,scale:a.scale,reveal:0});
+  for(let i=0;i<14;i++)sprayFx.push({x:a.x+(graffitiRandom()-.5)*30,y:a.y+(graffitiRandom()-.5)*18,vx:(graffitiRandom()-.5)*.55,vy:-graffitiRandom()*.65-.08,life:30+graffitiRandom()*18});
+  if(sprayFx.length>72)sprayFx.splice(0,sprayFx.length-72);
   const ownCount=graffitiMarks.filter(mark=>mark.performer===a.performer).length;
   say(a.performer+' · '+ownCount+'/3 wall marks · team '+graffitiMarks.length+'/9');
-  if(a.performer==='Mohammad'&&ownCount===3&&!collected.tag){
-   graffitiMode=false;say('Mohammad 3/3 · Kwame and Ama are finishing their wall marks.');
-  }
+  if(a.performer==='Mohammad'&&ownCount===3&&!collected.tag){graffitiMode=false;say('Mohammad 3/3 · Kwame and Ama are finishing their own walls.');}
   const teamCounts={Mohammad:0,Kwame:0,Ama:0};
   for(const mark of graffitiMarks)if(Object.prototype.hasOwnProperty.call(teamCounts,mark.performer))teamCounts[mark.performer]++;
-  const teamComplete=teamCounts.Mohammad>=3&&teamCounts.Kwame>=3&&teamCounts.Ama>=3&&graffitiMarks.length>=9;
+  const teamComplete=teamCounts.Mohammad===3&&teamCounts.Kwame===3&&teamCounts.Ama===3&&graffitiMarks.length===9;
   if(teamComplete&&!collected.tag){
    collected.tag=true;graffitiMode=false;graffitiNpcQueue.length=0;graffitiNpcActions.length=0;graffitiAction=null;
    policeFlash=true;policeArrival=0;
@@ -894,7 +933,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.18',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.19',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
