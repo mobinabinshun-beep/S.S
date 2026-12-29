@@ -640,7 +640,7 @@ function recoverFromPoliceBoundary(){
  // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
  player.x=620;player.y=390;player.face=-1;moveTarget=null;autoInteract=false;selectedTarget=null;
  policeArrest=null;policeOfficer={x:850,y:390};policeCatchCooldown=105;
- physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);
+ physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);
  say('THE ROAD IS BLOCKED · Turn back and take the alley.');sfx(260,.16);
 }
 function updatePoliceArrest(dt){
@@ -735,7 +735,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
  if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);graffitiFriends.forEach(a=>a.x=Math.max(-120,a.x-a.speed*dt));}
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
- if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.criticalRisk=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends gather on the front steps outside Kwame’s mother’s home.','They talk through what happened, look out for one another and head home safely.','The Childhood Origins chapter closes with the friends together in their neighborhood.'],()=>finish());}}
+ if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;graffitiFriends.forEach(a=>a.x=-120);physiology.criticalSeconds=0;physiology.stress=Math.min(58,physiology.stress);beginCutscene(['The children cut into the narrow alley and lose sight of the police car.','The next day, police visit Mohammad’s home. His parents calmly say he slept all night.','Later, the friends gather on the front steps outside Kwame’s mother’s home.','They talk through what happened, look out for one another and head home safely.','The Childhood Origins chapter closes with the friends together in their neighborhood.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||graffitiAction||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||physiology.heartRate>76||physiology.adrenaline>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
