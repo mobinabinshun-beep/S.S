@@ -1,0 +1,65 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Adrenaline Heart · 120-frame rotation study</title>
+<style>
+:root{color-scheme:dark;background:#000}
+*{box-sizing:border-box}
+html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden}
+body{display:grid;place-items:center}
+#stage{width:min(88vmin,720px);aspect-ratio:1;display:grid;place-items:center;perspective:900px;isolation:isolate}
+#heart{width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;image-rendering:pixelated;filter:drop-shadow(0 0 12px #b90035aa);will-change:transform,filter}
+#heart::selection{background:transparent}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Animated pixel-vector heart">
+<img id="heart" src="../../assets/adrenaline-heart-pixel-red.svg" alt="">
+</main>
+<script>
+(()=> {
+"use strict";
+const FPS=30, FRAME_COUNT=120, BEATS_PER_SECOND=4;
+const MODES={
+  idle:{orbitSeconds:4.0,pulse:.035,glow:.72},
+  focus:{orbitSeconds:4.0,pulse:.045,glow:.82},
+  elevated:{orbitSeconds:4.0,pulse:.055,glow:.92},
+  peak:{orbitSeconds:4.0,pulse:.065,glow:1},
+  recovery:{orbitSeconds:4.0,pulse:.04,glow:.76}
+};
+const query=new URLSearchParams(location.search);
+const mode=MODES[query.get("mode")]?query.get("mode"):"idle";
+const profile=MODES[mode],heart=document.getElementById("heart");
+let last=-1,start=performance.now(),acc=0;
+function frame(now){
+  const elapsed=(now-start)/1000;
+  const index=Math.floor(elapsed*FPS)%FRAME_COUNT;
+  if(index!==last){
+    const angle=2*Math.PI*index/FRAME_COUNT;
+    const c=Math.cos(angle),s=Math.sin(angle);
+    const width=Math.max(.075,Math.abs(c));
+    const depth=Math.sin(angle);
+    const shear=depth*.11;
+    const beatPhase=(elapsed*BEATS_PER_SECOND)%1;
+    const beat=Math.pow(Math.max(0,Math.sin(Math.PI*beatPhase)),8);
+    const pulse=1+profile.pulse*beat;
+    const flip=c<0?-1:1;
+    const sx=width*pulse*flip;
+    const sy=(1-.018*Math.abs(depth))*pulse;
+    heart.style.transform="matrix("+sx+","+shear+","+(-shear*.35)+","+sy+",0,0)";
+    heart.style.filter="drop-shadow(0 0 "+(8+10*beat)+"px rgba(220,0,55,"+(profile.glow*.7)+"))";
+    heart.dataset.frame=String(index).padStart(3,"0");
+    heart.dataset.mode=mode;
+    last=index;
+  }
+  acc=requestAnimationFrame(frame);
+}
+document.addEventListener("visibilitychange",()=>{if(!document.hidden){start=performance.now();last=-1}});
+requestAnimationFrame(frame);
+window.addEventListener("pagehide",()=>cancelAnimationFrame(acc),{once:true});
+})();
+</script>
+</body>
+</html>
