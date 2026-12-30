@@ -46,7 +46,7 @@
 | محل | نسخهٔ اعلام‌شده | Git blob SHA | وضعیت |
 |---|---:|---|---|
 | Motor Reservoir: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.0 | `75603a2e7ee32d3dc6fe7b8c9364afb3e2db595f` | منبع upstream منجمد؛ مرجع تخصصی |
-| S.S: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.1 | `a09be55a246da324e87230e1a3035e1a6deabdfa` | منبع canonical محصول؛ در فایل adapter تعبیه شده |
+| S.S: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.1 | `a38f909b3859f10e7211c18e8be26e56e202a1b1` | منبع canonical محصول؛ در فایل adapter تعبیه شده |
 
 نسخهٔ محصول، metadata مربوط به S.S و StressEngine 1.3.0 را دارد. تفاوت‌ها به‌عنوان lineage نسخه‌ای ثبت شده‌اند؛ runtime از دقیقاً محتوای داخلی SVG محصول 2.0.1 استفاده می‌کند. فایل `engine/adrenaline-heart-engine.js` مقدار source SHA را ثبت کرده و همان SVG را داخل عنصر موجود `#vitals-heart` mount می‌کند. فایل upstream در Motor Reservoir دست‌نخورده باقی مانده است.
 
@@ -89,7 +89,7 @@
 
 ## 8. Change Record
 
-- **1.1.0 — 2026-12-30:** SVG محصول 2.0.1 در فایل واحد `engine/adrenaline-heart-engine.js` تعبیه شد؛ adapter به `index.html` متصل شد و چهار حالت بصری را فقط از `heartPhase` موجود StressEngine 1.3.0 می‌گیرد. placeholder حذف شد. Source read-back و V8 compile-only برای هر دو فایل PASS؛ Browser QA، benchmark و visual/owner acceptance همچنان pending هستند.
+- **1.1.0 — 2026-12-30:** SVG محصول 2.0.1 با source blob SHA برابر `a38f909b3859f10e7211c18e8be26e56e202a1b1` در فایل واحد `engine/adrenaline-heart-engine.js` تعبیه شد؛ adapter به `index.html` متصل شد و چهار حالت بصری را فقط از `heartPhase` موجود StressEngine 1.3.0 می‌گیرد. placeholder حذف شد. Source read-back و V8 compile-only برای هر دو فایل PASS؛ Browser QA، benchmark و visual/owner acceptance همچنان pending هستند.
 
 هر تغییر بعدی در موتور، HUD یا asset باید با رکورد جداگانه شامل هدف، SHA مبنا، فایل‌های متأثر، وابستگی‌ها، تصمیم reuse/extension، تست‌ها، read-back و روش بازگشت ثبت شود. تغییرها فقط به‌صورت ترتیبی روی `main` موجود انجام می‌شوند.
 
