@@ -60,3 +60,12 @@ The canonical animated asset is now `assets/adrenaline-heart-pixel-red.svg` (ver
 - Strategy and acceptance gates: `m-ss/docs/ADRENALINE-HEART-REFERENCE-120F-001.md`.
 
 The 3D impression is a 2D transform-and-shading illusion; no true 3D mesh or hidden-side anatomy is claimed.
+
+
+## 7. Version 3.0.0 — timing and mode rebuild
+
+The SVG orbit now completes one revolution per second, sampled at 30 angular positions per second. The four-second loop contains 120 displayed frames at 30 FPS and four complete revolutions. The heartbeat remains 4 Hz (250 ms period; 16 pulses per four-second loop), independent of the orbit.
+
+Five pulse contours are selectable through the root SVG `data-mode`: `baseline`, `stress`, `acute-stress`, `exertion`, and `recovery`. Each profile retains 4 Hz and changes contraction amplitude/timing contour.
+
+The phrase “30 orientation samples × 4 pulse phases = 120 composite states” is treated as the authored composite-state design target. The rendered output is still 30 FPS, not 120 displayed frames per second. Preview mode is selected using the `mode` query parameter.
