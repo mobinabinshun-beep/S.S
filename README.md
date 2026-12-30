@@ -47,6 +47,12 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Wall reservations, bounded spray particles, the cached background, one Canvas and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
 - G.S uses the original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
+## NUGS excitement / stress / adrenaline / cardiac response engine
+
+- Current product runtime: `StressEngine 1.3.0` in `index.html`; the anatomical heart SVG adapter is presentation-only and consumes the existing beat clock.
+- [Canonical engine dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) · [Comparative audit and completion roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-AUDIT-001-fa.md) · [S.S integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
+- The pixel-heart pipeline under `m-ss/` belongs to the separate M-S.S product lineage; its source and assets are preserved in a separate [cold snapshot](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002). It is not connected to this S.S runtime.
+
 ## Stress, IRPD and impact feedback (build 0.10.18)
 
 - Stress engine 1.3.0 uses prioritized modes (idle/running/combat/pursuit), immediate escalation and an 18-frame release debounce; bounded exponential smoothing remains delta-time based.
