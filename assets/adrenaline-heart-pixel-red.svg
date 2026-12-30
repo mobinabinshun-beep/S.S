@@ -1,7 +1,7 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447 447" role="img" aria-label="Vector reconstruction of the supplied pixel-art heart, red on black" data-version="2.1.0" data-frame-count="120" data-frame-rate="30" data-loop-seconds="4" data-heartbeat-rate="4">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447 447" role="img" aria-label="Reference-driven pixel-art heart reconstruction, red on black" data-version="2.2.0" data-frame-count="120" data-frame-rate="30" data-loop-seconds="4" data-heartbeat-rate="4">
 <title>Adrenaline Heart — traced pixel reference</title>
-<desc>Foreground silhouette traced from the supplied 447 by 447 reference. Red monochrome treatment, pixel-grid texture and editable vector layers.</desc>
+<desc>Upright heart silhouette and stepped internal color regions reconstructed from the supplied 447 by 447 pixel reference. Red-only palette, editable SVG anatomy layers, pixel-grid texture, heartbeat and 120-step yaw illusion.</desc>
 <defs>
  <radialGradient id="bg"><stop stop-color="#160008"/><stop offset="1" stop-color="#000"/></radialGradient>
  <linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7899"/><stop offset=".25" stop-color="#ed1557"/><stop offset=".58" stop-color="#a90037"/><stop offset="1" stop-color="#390016"/></linearGradient>
@@ -27,6 +27,47 @@
   <path d="M130 90Q175 110 175 155T145 225Q165 260 210 275T245 360L190 410L90 270Z" fill="url(#shadow)"/>
   <path d="M175 110Q190 155 180 190M210 60Q220 95 212 135M250 70Q230 100 240 130M295 145Q270 165 245 170M320 170Q290 180 270 205M155 225Q185 205 210 220M190 280Q215 260 235 270M225 330Q245 300 265 280" fill="none" stroke="#350018" stroke-width="5" stroke-linecap="square" opacity=".8"/>
   <path d="M175 110Q190 155 180 190M210 60Q220 95 212 135M250 70Q230 100 240 130M295 145Q270 165 245 170M320 170Q290 180 270 205" fill="none" stroke="#ff9bad" stroke-width="2" opacity=".7"/>
+
+  <!-- Reference-matched pixel anatomy: stepped arterial trunks and myocardium planes -->
+  <g id="pixel-anatomy" shape-rendering="crispEdges">
+   <!-- Upper arterial branches -->
+   <path d="M128 57h18v7h12v8h10v13h-8v10h-9v-9h-10v-8h-13v-8h-10v-8h10z" fill="#ff7899"/>
+   <path d="M161 57h13v9h8v17h-7v18h-9v-15h-8V73h-7V64h10z" fill="#c5083b"/>
+   <path d="M207 52h15v9h-5v31h-7v22h-10v-18h5V72h2z" fill="#ff7899"/>
+   <path d="M244 57h12v8h-7v15h-8v20h-10V83h6V68h7z" fill="#c5083b"/>
+   <path d="M260 62h11v7h10v8h7v10h-10v-7h-12v-8h-9z" fill="#ff7899"/>
+   <!-- Aortic arch and pulmonary outflow -->
+   <path d="M183 118h10v-17h9v-13h12v10h-5v17h-9v16h-9v21h-8v17h-10v-26h7v-14h3z" fill="#ed1557"/>
+   <path d="M217 126h11v-13h13v-8h17v8h-9v9h-13v13h-10v22h-9z" fill="#ff7899"/>
+   <path d="M242 137h17v-8h15v-8h13v-8h10v13h-9v9h-16v9h-17v10h-13z" fill="#c5083b"/>
+   <path d="M281 127h13v-8h12v-8h8v17h-8v8h-13v8h-12z" fill="#ff7899"/>
+   <!-- Right-side ventricular highlight mass -->
+   <path d="M223 164h23v-9h22v8h17v10h14v12h10v18h-9v15h-10v18h-10v17h-12v-12h-9v-16h-10v-14h-12v-13h-10v-18h-8z" fill="#ff7899" opacity=".92"/>
+   <path d="M243 181h16v-8h18v10h12v10h8v17h-9v12h-10v14h-11v-12h-9v-15h-9v-12h-6z" fill="#ed1557"/>
+   <!-- Central myocardium planes, deliberately stepped to retain the pixel-art reference -->
+   <path d="M143 173h12v-10h16v10h-7v17h-9v15h-9v19h-10v-18h7v-16h9z" fill="#ff7899"/>
+   <path d="M158 218h12v-10h14v8h13v12h12v14h-10v13h-12v-9h-12v-11h-9v-12h-8z" fill="#c5083b"/>
+   <path d="M183 247h14v-9h13v9h14v11h-8v15h-12v12h-12v-10h-10v-13h-9v-9h10z" fill="#ff7899"/>
+   <path d="M210 277h15v-10h12v9h11v13h-8v15h-11v13h-11v-13h-9v-13h-9z" fill="#ed1557"/>
+   <path d="M240 260h13v-10h11v12h10v13h-8v16h-10v13h-12v-15h-8v-15h4z" fill="#ff7899"/>
+   <!-- Inferior apex and left outer shadow -->
+   <path d="M112 206h11v26h8v20h10v18h12v16h12v14h15v13h12v15h13v10h-8v12h-12v-9h-13v-12h-12v-13h-12v-13h-10v-16h-10v-17h-9v-18h-8v-22h-7z" fill="#7d0029" opacity=".72"/>
+   <path d="M196 318h12v10h11v13h10v12h12v12h-13v-9h-12v-10h-10v-12h-10z" fill="#ff7899"/>
+   <path d="M220 343h12v-10h10v-12h10v-14h10v-12h10v-14h10v-13h9v20h-8v16h-9v15h-9v14h-10v12h-12v12h-12v9h-12z" fill="#9e0034" opacity=".8"/>
+   <!-- Fine coronary branches -->
+   <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
+    <path d="M194 218h-9v12h-9v12h-8v15h-8" stroke="#4b001b" stroke-width="5"/>
+    <path d="M194 218h-9v12h-9v12h-8v15h-8" stroke="#ff9bad" stroke-width="2"/>
+    <path d="M223 239v14h-8v13h-9v14h-9v12" stroke="#4b001b" stroke-width="5"/>
+    <path d="M223 239v14h-8v13h-9v14h-9v12" stroke="#ff9bad" stroke-width="2"/>
+    <path d="M248 238h10v10h9v13h9v13h8" stroke="#4b001b" stroke-width="5"/>
+    <path d="M248 238h10v10h9v13h9v13h8" stroke="#ff9bad" stroke-width="2"/>
+    <path d="M230 278h9v12h9v12h8" stroke="#4b001b" stroke-width="4"/>
+    <path d="M230 278h9v12h9v12h8" stroke="#ff9bad" stroke-width="2"/>
+   </g>
+   <path d="M118 186h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8" fill="none" stroke="#ff9bad" stroke-width="3" opacity=".65"/>
+   <path d="M300 146h10v8h9v8h8v8h8" fill="none" stroke="#ff9bad" stroke-width="3" opacity=".65"/>
+  </g>
   <rect x="95" y="45" width="255" height="360" fill="url(#pixels)"/>
  </g>
  <use href="#heart" fill="none" stroke="#ff9bad" stroke-width="1.5" opacity=".5"/>
