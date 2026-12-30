@@ -1,0 +1,145 @@
+document:
+  id: MSS-ADRENALINE-HEART-ANATOMY-PROMPT-001
+  title: "Human Heart Complete 3D — Model-Readable Anatomy Prompt"
+  product: "M-S.S"
+  subsystem: "NUGS Excitement & Stress Engine (StressEngine)"
+  purpose: "Machine-readable source prompt for generating an intact external 3D human-heart asset and a later XML representation."
+  source_spec: "m-ss/docs/ADRENALINE-ENGINE-HEART-ANATOMY-SPEC-001.md"
+  status:
+    specification: "RECORDED"
+    xml_conversion: "NOT_STARTED"
+    runtime_integration: "NOT_STARTED"
+  coordinate_system:
+    handedness: "right-handed"
+    anatomical_left_right: "subject perspective"
+    x_axis: "anatomical left-right"
+    y_axis: "superior-inferior; superior is positive"
+    z_axis: "anterior-posterior; anterior is positive"
+    origin: "center of the intact heart"
+    normalized_height: 1.0
+    long_axis: "superior great-vessel base toward inferior apex"
+  model:
+    name: "Human_Heart_Complete_3D"
+    type: "anatomical external 3D asset"
+    subject: "complete intact adult human heart"
+    view: "anterior oblique hero view, with optional inspection views"
+    geometry:
+      overall_shape: "asymmetric muscular organ with broad superior base and tapered inferior apex"
+      preserve_natural_asymmetry: true
+      continuous_outer_surface: true
+      right_ventricle: "substantial contribution to anterior surface"
+      left_ventricle: "forms left contour and most of the apex"
+      atria: "smaller superior chambers"
+      ventricles: "larger inferior chambers"
+    chambers:
+      - id: "right_atrium"
+        features: ["superior vena cava entry region", "inferior vena cava entry region", "right auricle"]
+      - id: "left_atrium"
+        features: ["pulmonary vein entry region", "left auricle"]
+      - id: "right_ventricle"
+        features: ["anterior free wall", "anterior interventricular groove boundary"]
+      - id: "left_ventricle"
+        features: ["thicker muscular external contour", "forms the apex"]
+    great_vessels:
+      - id: "ascending_aorta"
+        continuation: "aortic_arch"
+        branches: ["brachiocephalic_trunk", "left_common_carotid_artery", "left_subclavian_artery"]
+      - id: "pulmonary_trunk"
+        branches: ["right_pulmonary_artery", "left_pulmonary_artery"]
+      - id: "superior_vena_cava"
+      - id: "inferior_vena_cava"
+      - id: "pulmonary_veins"
+        conventional_count: 4
+        arrangement: "two from each lung entering the left atrial region"
+    coronary_vessels:
+      arteries:
+        - id: "right_coronary_artery"
+          course: "right atrioventricular groove"
+        - id: "left_main_coronary_artery"
+          branches: ["left_anterior_descending_artery", "left_circumflex_artery"]
+        - id: "left_anterior_descending_artery"
+          alias: "anterior interventricular branch"
+          course: "anterior interventricular groove"
+        - id: "left_circumflex_artery"
+          course: "left atrioventricular groove"
+      veins:
+        - id: "great_cardiac_vein"
+        - id: "middle_cardiac_vein"
+        - id: "small_cardiac_vein"
+        - id: "coronary_sinus"
+          course: "posterior atrioventricular groove"
+      detail_density: "restrained and anatomically readable"
+    external_landmarks:
+      - "apex"
+      - "base"
+      - "coronary sulcus"
+      - "anterior interventricular sulcus"
+      - "posterior interventricular sulcus"
+      - "right auricle"
+      - "left auricle"
+  materials:
+    myocardium:
+      appearance: "muted deep red to reddish-brown organic muscular tissue"
+      texture: "subtle myocardial fiber relief"
+      roughness: 0.68
+      specular: 0.22
+      subsurface_scattering: "subtle"
+    arteries:
+      appearance: "muted arterial red"
+      finish: "restrained semi-gloss"
+    veins:
+      appearance: "desaturated blue-violet"
+      finish: "restrained semi-gloss"
+    epicardial_surface:
+      appearance: "continuous natural outer membrane with subtle connective tissue and fat near coronary grooves"
+  topology:
+    primary_heart_mesh: "watertight and continuous"
+    deformation_friendly: true
+    prohibit:
+      - "non-manifold edges"
+      - "accidental holes"
+      - "self-intersections"
+      - "floating vessels"
+      - "disconnected visible fragments"
+      - "coronary vessels penetrating myocardium"
+      - "abruptly capped or intersecting vessel branches"
+  rendering:
+    style: "photorealistic medical anatomical visualization"
+    background: "dark uncluttered surgical-field-like environment"
+    lighting:
+      key: "focused soft white light revealing anterior muscular relief"
+      fill: "low intensity"
+      rim: "subtle silhouette separation"
+    camera:
+      perspective: "mild, no wide-angle distortion"
+      primary_view: "anterior oblique"
+      optional_views: ["left oblique", "right oblique", "posterior"]
+    framing: "entire heart and visible great-vessel origins remain in frame"
+  exclusions:
+    - "no cutaway, cross-section, dissection, or exploded view"
+    - "do not expose internal chamber cavities"
+    - "no visible valves, chordae tendineae, papillary muscles, or septal interior"
+    - "do not detach great vessels"
+    - "no labels, text, arrows, callouts, logos, controls, or explanatory overlays"
+    - "no blood spray or unrelated surrounding props"
+    - "no extra organs"
+    - "do not imply patient-specific or clinically validated use"
+  validation:
+    - "complete intact adult-heart silhouette is recognizable"
+    - "anatomical left and right are not mirrored"
+    - "right ventricle contributes to the anterior surface"
+    - "left ventricle forms the apex"
+    - "aorta, pulmonary trunk and branches, venae cavae, and pulmonary veins are present and connected plausibly"
+    - "coronary origins and major courses are recognizable"
+    - "no holes, non-manifold surfaces, self-intersections, or floating visible parts"
+    - "materials remain distinguishable under dark focused lighting"
+    - "no cutaway or internal anatomy is exposed"
+  xml_conversion:
+    instruction: "Convert this specification into well-formed XML while preserving identifiers, units, coordinate conventions, required structures, optional presentation settings, exclusions, and validation rules."
+    requirements:
+      - "use stable element IDs"
+      - "represent repeated vessels as explicit collections"
+      - "separate anatomy, materials, topology, rendering, exclusions, and validation"
+      - "validate XML well-formedness and required-field completeness"
+      - "do not invent gameplay hooks, engine APIs, asset paths, or runtime bindings"
+      - "do not implement or replace StressEngine; this is an asset specification only"
