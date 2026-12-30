@@ -7,6 +7,7 @@ document:
   source_spec: "m-ss/docs/ADRENALINE-ENGINE-HEART-ANATOMY-SPEC-001.md"
   status:
     specification: "RECORDED"
+    visual_development_pathway: "RECORDED"
     xml_conversion: "NOT_STARTED"
     runtime_integration: "NOT_STARTED"
   coordinate_system:
@@ -115,6 +116,67 @@ document:
       primary_view: "anterior oblique"
       optional_views: ["left oblique", "right oblique", "posterior"]
     framing: "entire heart and visible great-vessel origins remain in frame"
+  visual_development:
+    objective: "Reach a convincing anatomical visualization; never substitute a symbolic heart icon or diagrammatic silhouette."
+    workflow:
+      - id: "anatomy_reference_lock"
+        steps:
+          - "Collect multiple reliable anatomical references: anterior atlas/model, oblique and posterior views, vessel-root details, coronary origins, and epicardial grooves."
+          - "Lock a canonical orientation and label subject-left and subject-right to prevent mirroring."
+          - "Resolve major forms and vessel relationships before color, texture, or dramatic lighting."
+          - "Do not combine incompatible anatomical variants or camera views."
+      - id: "large_form_blockout"
+        steps:
+          - "Build the broad superior base, asymmetric ventricular body, and tapered inferior apex first."
+          - "Make the right ventricle a substantial anterior mass and the left ventricle the dominant apical mass."
+          - "Place smaller atria and auricles as superior structures with natural transitions."
+          - "Validate the silhouette in clay shading and grayscale before adding detail."
+          - "Keep the organ intact; no cutaway, open chamber, or detached half."
+      - id: "anatomical_construction"
+        steps:
+          - "Construct the aorta and arch with three branch origins, pulmonary trunk and bifurcation, venae cavae, and pulmonary veins as plausibly connected forms."
+          - "Control vessel diameter, wall thickness, curvature, branch angles, and attachment points."
+          - "Route the right coronary artery through the right atrioventricular groove."
+          - "Divide the left main coronary artery into LAD and circumflex branches and follow the appropriate surface grooves."
+          - "Add restrained secondary branches, visible cardiac veins, and selective epicardial fat."
+      - id: "surface_and_material"
+        steps:
+          - "Shape broad myocardial planes and subtle fiber direction before adding microtexture."
+          - "Layer broad form shading, local color variation, fine texture, and restrained specular response."
+          - "Use deep reddish-brown myocardium, muted arterial red, and subdued blue-violet veins."
+          - "Add subtle epicardial membrane, connective tissue, and fat without obscuring anatomy."
+          - "Avoid plastic, wax, stone, wet-gloss, coarse-noise, or repetitive procedural appearances."
+      - id: "lighting_camera_composition"
+        steps:
+          - "Use a dark uncluttered surgical-field-like background; the heart is the sole subject."
+          - "Use a broad soft key, low fill, and subtle rim light to reveal relief and separate the silhouette."
+          - "Avoid flat frontal lighting, clipped highlights, excessive bloom, and shadows that hide coronary paths."
+          - "Use a mild anterior-oblique hero camera with natural perspective and no wide-angle distortion."
+          - "Keep the full heart, apex, and relevant vessel origins in frame."
+          - "Remove labels, controls, arrows, captions, instruments, extra organs, and unrelated props."
+    medium_selection:
+      preferred_photorealism: "True 3D geometry with separate anatomical vessel meshes, physically based materials, controlled lighting, and a physically based renderer."
+      fixed_hero_image: "A 2D painting or raster render is acceptable if anatomy, volume, tissue response, and vessel attachment remain convincing."
+      svg_html: "Use only for scalable vector illustration, simplified overlays, or deliberately stylized output. SVG gradients, filters, and noise do not create true 3D anatomy or guarantee photorealism."
+      disclosure: "If only SVG/HTML is available, classify the result as a vector approximation, not photorealistic."
+      separation: "Keep source geometry, materials, lighting/render settings, and final presentation as separate editable stages when supported."
+    quality_gates:
+      - "Silhouette and overall proportions"
+      - "Anatomical orientation and chamber mass relationships"
+      - "Great-vessel attachment, branching, and scale"
+      - "Coronary origins, courses, and surface integration"
+      - "Three-dimensional volume and lighting readability"
+      - "Tissue material, color variation, and microtexture"
+      - "Clean composition and removal of unwanted elements"
+    acceptance_criteria:
+      - "Reads immediately as a complete adult human heart, not a heart symbol."
+      - "Major anatomical masses and vessels agree with canonical reference views."
+      - "Myocardium has convincing volume and organic tissue character at full-frame and close inspection."
+      - "Coronary vessels follow plausible surface grooves and remain attached."
+      - "No vessel floats, ends abruptly, or intersects another structure implausibly."
+      - "Heart remains recognizable in grayscale and neutral lighting."
+      - "No labels, controls, props, cutaways, or unrelated structures remain."
+      - "Output medium is identified honestly as vector illustration, 2D render, or 3D photorealistic render."
   exclusions:
     - "no cutaway, cross-section, dissection, or exploded view"
     - "do not expose internal chamber cavities"
