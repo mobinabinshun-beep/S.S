@@ -6,10 +6,10 @@
 <meta:asset-id>NUGS.SS.ADRENALINE.HEART.PIXEL.120F.002</meta:asset-id>
 <meta:source>Uploaded 447 by 447 pixel-art reference, traced as editable vector layers.</meta:source>
 <meta:composition>Black field, upright intact heart, red/crimson/pink-red palette, pixel contour and dithering.</meta:composition>
-<meta:timeline>120 displayed states per 4-second loop; 30 FPS.</meta:timeline>
-<meta:turntable>One 360-degree Y-axis revolution per 4 seconds; 120 discrete angular samples.</meta:turntable>
-<meta:pulse>4 Hz independent pulse; 16 contractions per turntable loop.</meta:pulse>
-<meta:modes>baseline, stress, acute-stress, exertion, recovery</meta:modes>
+<meta:timeline>120 displayed frames per 4-second loop; 30 FPS; 33.333 ms per frame.</meta:timeline>
+<meta:turntable>One 360-degree Y-axis revolution per 4 seconds; 30 angular samples per second; 12 degrees per frame.</meta:turntable>
+<meta:pulse>4 Hz independent pulse; 16 contractions per 4-second turntable loop; 250 ms period.</meta:pulse>
+<meta:modes>baseline, stress, acute-stress, exertion, recovery; selectable through root data-mode.</meta:modes>
 <meta:rendering>SVG/CSS 2D pseudo-3D; no true 3D mesh or inferred hidden-side anatomy.</meta:rendering>
 </metadata>
 <defs>
@@ -88,7 +88,12 @@ svg[data-mode="stress"]{--beat:1.045}
 svg[data-mode="acute-stress"]{--beat:1.055}
 svg[data-mode="exertion"]{--beat:1.065}
 svg[data-mode="recovery"]{--beat:1.022}
-@keyframes beat4{0%,100%{transform:scale(1)}10%{transform:scale(1.014)}20%{transform:scale(var(--beat,1.035))}34%{transform:scale(1.008)}48%{transform:scale(1)}}
+@keyframes beat4{0%,100%{transform:scale(1)}8%{transform:scale(1.012)}16%{transform:scale(var(--beat,1.035))}28%{transform:scale(1.008)}42%{transform:scale(1)}}
+svg[data-mode="baseline"]{--beat:1.035}
+svg[data-mode="stress"]{--beat:1.045}
+svg[data-mode="acute-stress"]{--beat:1.055}
+svg[data-mode="exertion"]{--beat:1.062}
+svg[data-mode="recovery"]{--beat:1.022}
 @keyframes turn120{
 0%{transform:perspective(760px) rotateY(0deg) scaleX(1)}
 12.5%{transform:perspective(760px) rotateY(45deg) scaleX(.72)}
@@ -101,5 +106,5 @@ svg[data-mode="recovery"]{--beat:1.022}
 100%{transform:perspective(760px) rotateY(360deg) scaleX(1)}
 }
 @media(prefers-reduced-motion:reduce){#turntable,#pulse{animation:none!important}}
-</style>
+/* 120 samples / 4 s = 30 rendered frames per second; pulse is an independent 4 Hz clock. */\n</style>
 </svg>
