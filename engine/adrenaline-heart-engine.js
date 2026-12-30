@@ -51,7 +51,8 @@
       style.id = 'ss-adrenaline-heart-runtime-style';
       style.textContent = [
         '#vitals-heart.ss-adrenaline-heart-svg{animation:none!important;transform:none!important;filter:none!important}',
-        '#vitals-heart.ss-adrenaline-heart-svg #heart-organ{transition:transform 70ms ease-out;will-change:transform}',
+        '#vitals-heart.ss-adrenaline-heart-svg #heart-organ{transition:transform 70ms ease-out}',
+        '#vitals-heart.ss-adrenaline-heart-svg[data-motion-state="reduced-static"] #heart-organ{transition:none!important}',
         'html.ss-render-suspended #vitals-heart.ss-adrenaline-heart-svg #heart-organ{transition:none!important}'
       ].join('');
       document.head.appendChild(style);
