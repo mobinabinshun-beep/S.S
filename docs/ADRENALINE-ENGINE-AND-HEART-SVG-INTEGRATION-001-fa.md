@@ -1,8 +1,8 @@
 # قرارداد یکپارچگی موتور آدرنالین و SVG قلب — S.S
 
 - **شناسه:** SS-ADRENALINE-HEART-INTEGRATION-001
-- **نسخه:** 1.0.0
-- **وضعیت:** AUDITED / INTEGRATION-PENDING / VISUAL-QA-PENDING
+- **نسخه:** 1.1.0
+- **وضعیت:** RUNTIME-INTEGRATED / SOURCE-READBACK-PASS / V8-COMPILE-PASS / BROWSER-QA-PENDING
 - **محصول:** S.S — Street Stars (بازی کودکی محمد)
 - **شاخه:** `main`
 - **مرجع اجرایی محصول:** `index.html`
@@ -16,10 +16,11 @@
 
 ## 2. منابع canonical و تقدم
 
-1. **کد و runtime بازی:** `S.S/index.html`؛ تنها محل اجرای موتور و HUD در محصول.
-2. **قرارداد فنی و مالکیت asset قابل‌بازیافت:** [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md).
-3. **نامزد SVG مرجع در مخزن تخصصی:** [ADRENALINE-HEART-SVG-CANDIDATE-002.svg](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg).
-4. **این سند:** قرارداد اتصال مختص S.S و ثبت وضعیت تطبیق؛ مالک runtime یا نسخهٔ دوم asset نیست.
+1. **منبع فیزیولوژی و HUD بازی:** `S.S/index.html`؛ مالک یگانهٔ StressEngine 1.3.0، physiology، Canvas و RAF.
+2. **فایل یکپارچهٔ SVG و اتصال بصری:** `engine/adrenaline-heart-engine.js`؛ SVG نسخهٔ 2.0.1 را در خود دارد و فقط به beat clock موتور موجود متصل می‌شود؛ موتور فیزیولوژی دوم نیست.
+3. **منبع SVG محصول:** `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg`؛ نسخهٔ 2.0.1 و SHA ثبت‌شده در فایل adapter.
+4. **قرارداد فنی upstream:** [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md) و نامزد نسخهٔ 2.0.0 در [Motor Reservoir](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg).
+5. **این سند:** قرارداد اتصال مختص S.S؛ مالک runtime فیزیولوژی یا نسخهٔ دوم asset نیست.
 
 قواعد سراسری از [NUGS Protocol Registry](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project.) پیروی می‌کنند؛ به‌ویژه `NUGS-MAINLINE-ONLY-001 v1.4.0` و `NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001 v1.0.2`.
 
@@ -31,10 +32,12 @@
 - state واحد موتور شامل `adrenaline`، `heartRate`، `stress`، `stressZone`، `beatClock` و `beatPulse` است.
 - `beatClock` با زمان شبیه‌سازی و `heartRate` موجود به `beatMs` تبدیل می‌شود؛ فاز چهارگانهٔ قلب از همین منبع محاسبه می‌شود.
 - مانیتور فعلی از همان state، مقدار BPM، نوار آدرنالین، ناحیهٔ استرس و ECG را به‌روزرسانی می‌کند.
-- قلب فعلی داخل HUD یک SVG کوچک و رویه‌ای با شناسهٔ `vitals-heart` است؛ فازهای CSS آن با `data-phase=0..3` کنترل می‌شوند.
-- رابط عمومی `window.NUGSStressEngine` نیز نسخهٔ 1.3.0 همان موتور را ارائه می‌کند.
+- قلب placeholder قبلی با SVG آناتومیک محصول جایگزین شده است؛ همان عنصر میزبان `#vitals-heart` حفظ شده است.
+- `engine/adrenaline-heart-engine.js` فقط یک visual adapter است؛ markup برداری نسخهٔ 2.0.1 را در خود نگه می‌دارد و چهار حالت نمایشی را از `heartPhase` موجود می‌گیرد.
+- `index.html` فایل adapter را پیش از اسکریپت بازی بارگذاری می‌کند و `updatePhysiology()` از طریق `window.SSAdrenalineHeartAdapter.sync(heartPhase, reducedVisuals)` آن را به‌روزرسانی می‌کند.
+- رابط عمومی `window.NUGSStressEngine` همچنان تنها موتور فیزیولوژی و نسخهٔ 1.3.0 باقی می‌ماند.
 
-بنابراین موتور جدید، state دوم، BPM مستقل، beat clock مستقل، HUD دوم، RAF/timer/renderer/canvas جدید یا event loop موازی نباید ساخته شود.
+بنابراین فایل جدید موتور فیزیولوژی نیست: state، BPM، beat clock، HUD، RAF، timer، renderer، canvas یا event loop دوم ایجاد نمی‌کند.
 
 ## 4. وضعیت و یکپارچگی فایل SVG
 
@@ -42,22 +45,23 @@
 
 | محل | نسخهٔ اعلام‌شده | Git blob SHA | وضعیت |
 |---|---:|---|---|
-| Motor Reservoir: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.0 | `75603a2e7ee32d3dc6fe7b8c9364afb3e2db595f` | نامزد مرجع تخصصی؛ هنوز ادغام‌نشده |
-| S.S: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.1 | `a09be55a246da324e87230e1a3035e1a6deabdfa` | نامزد مختص محصول؛ هنوز ادغام‌نشده |
+| Motor Reservoir: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.0 | `75603a2e7ee32d3dc6fe7b8c9364afb3e2db595f` | منبع upstream منجمد؛ مرجع تخصصی |
+| S.S: `docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg` | 2.0.1 | `a09be55a246da324e87230e1a3035e1a6deabdfa` | منبع canonical محصول؛ در فایل adapter تعبیه شده |
 
-نسخهٔ S.S فرادادهٔ محصول و موتور را اضافه می‌کند و تفاوت محتوایی آن با نسخهٔ Motor فراتر از صرفاً SHA است. تا انجام diff ساختاری/معنایی و تعیین lineage، هر دو فایل به‌عنوان candidate نگهداری می‌شوند؛ هیچ‌کدام asset runtime پذیرفته‌شده محسوب نمی‌شود. مرجع تخصصی برای تصمیم دربارهٔ asset، Motor Reservoir است؛ هر نسخهٔ محصولی باید provenance و رابطهٔ نسخه‌ای روشن داشته باشد.
+نسخهٔ محصول، metadata مربوط به S.S و StressEngine 1.3.0 را دارد. تفاوت‌ها به‌عنوان lineage نسخه‌ای ثبت شده‌اند؛ runtime از دقیقاً محتوای داخلی SVG محصول 2.0.1 استفاده می‌کند. فایل `engine/adrenaline-heart-engine.js` مقدار source SHA را ثبت کرده و همان SVG را داخل عنصر موجود `#vitals-heart` mount می‌کند. فایل upstream در Motor Reservoir دست‌نخورده باقی مانده است.
 
 ## 5. قرارداد اتصال قلب به موتور موجود
 
-پس از تکمیل تطبیق asset، اتصال باید در همان HUD موجود و به‌صورت افزایشی انجام شود:
+اتصال runtime در `main` انجام شده است:
 
-1. SVG منتخب به‌عنوان ساختار برداری قلب سالم و نمای بیرونی، جایگزین قلب placeholder فعلی در همان جایگاه `#vitals-heart` شود؛ نه اینکه یک پنل یا مانیتور دوم بسازد.
-2. چهار فاز قلب فقط از `physiology.beatClock` و `beatMs = 60000 / heartRate` محاسبه شوند؛ منبع زمان مستقل مجاز نیست.
-3. اگر asset از `#heart-organ` و `--heart-scale` استفاده می‌کند، مقدار scale فقط از فاز/دامنهٔ beat موجود تزریق شود.
-4. ECG، BPM، آدرنالین، stress zone، glow و marker همگی از همان state موجود خوانده شوند.
-5. هیچ JavaScript، timer، CSS keyframes، RAF، renderer، canvas، event bus یا state مستقل درون asset اضافه نشود.
-6. SVG باید مستقل، بدون raster خارجی، بدون متن/کنترل ناخواسته و با شناسه‌های داخلی یکتا باشد. هر filter پرهزینه باید از نظر هزینهٔ رندر بررسی شود.
-7. pause، hidden tab، scene exit، reduced-motion، low-power، resize و dispose باید lifecycle موجود HUD را رعایت کنند.
+1. SVG نسخهٔ 2.0.1 در فایل واحد `engine/adrenaline-heart-engine.js` تعبیه شده و همان `#vitals-heart` موجود را پر می‌کند؛ پنل یا HUD دوم ساخته نشده است.
+2. `index.html` فایل adapter را پیش از اسکریپت اصلی بارگذاری می‌کند؛ موتور فیزیولوژی `StressEngine 1.3.0` دست‌نخورده و مالک state باقی می‌ماند.
+3. `updatePhysiology()` همان `beatClock` و `beatMs = 60000 / heartRate` را به `heartPhase` موجود تبدیل و به adapter می‌دهد.
+4. نگاشت چهار حالت بصری در adapter: `P00` پرشدن/دیاستول پایانی (`1.000`)، `P01` پایان دیاستول/پیش‌انقباض (`1.012`)، `P02` سیستول/جهش (`0.965`)، `P03` شل‌شدن/دیاستول آغازین (`0.985`). این scaleها نشانه‌های نمایشی‌اند، نه شبیه‌سازی یا اعتبارسنجی پزشکی.
+5. ECG، BPM، آدرنالین، stress zone، glow و marker همچنان از state واحد قبلی خوانده می‌شوند.
+6. هیچ timer، CSS keyframes، RAF، renderer، canvas، event bus یا state فیزیولوژی مستقل به asset افزوده نشده است. adapter تنها یک فایل بصری است.
+7. حالت reduced-motion/low-power با phase ثابت `P00` و scale `1.000` نمایش داده می‌شود؛ lifecycle pause/hidden/scene exit از همان suspension فعلی سند تبعیت می‌کند.
+8. Browser QA، هزینهٔ فیلترهای SVG و benchmark واقعی هنوز باید روی دستگاه/مرورگر هدف بررسی شوند.
 
 ## 6. محدودیت‌های محصول و ایمنی تجربه
 
@@ -72,18 +76,20 @@
 - [x] مخزن و فایل اجرایی محصول شناسایی و read-back شدند.
 - [x] وجود `StressEngine 1.3.0` و state/beatClock/HUD موجود تأیید شد.
 - [x] هر دو candidate SVG و blob SHA آن‌ها ثبت شدند.
-- [ ] diff ساختاری/معنایی دو candidate و lineage نسخه‌ها تکمیل شود.
-- [ ] asset منتخب از نظر provenance، مجوز و بازبینی آناتومیک بررسی و تأیید شود.
-- [ ] قلب منتخب در همان `#vitals-heart` و چهار فاز آن به beatClock متصل شود.
-- [ ] شناسه‌های SVG و DOM، فیلترها، ابعاد و رفتار responsive بررسی شوند.
-- [ ] V8 compile و source read-back پس از تغییر انجام شود.
+- [x] lineage و SHA دو candidate ثبت شد؛ نسخهٔ 2.0.1 محصول به‌عنوان runtime source انتخاب شد.
+- [ ] provenance/license و بازبینی آناتومیک توسط مرجع واجد صلاحیت تأیید شود.
+- [x] SVG در همان `#vitals-heart` و چهار فاز بصری به beatClock موجود متصل شد.
+- [x] شناسهٔ `#heart-organ`، مسیرهای SVG و ساختار DOM از source read-back بررسی شدند.
+- [x] V8 compile و source read-back برای adapter و اسکریپت بازی PASS شد.
 - [ ] Browser QA در desktop/mobile، pause/hidden/scene exit و reduced-motion اجرا شود.
 - [ ] frame-time/FPS/heap در دستگاه و viewport یکسان، قبل و بعد اندازه‌گیری شود.
 - [ ] پذیرش بصری/محصولی مالک ثبت شود.
 
-تا تکمیل موارد باز، وضعیت integration برابر `PENDING` است. Source read-back فعلی، وجود موتور و candidateها را اثبات می‌کند؛ ادغام SVG آناتومیک، Browser QA، benchmark و پذیرش نهایی را اثبات نمی‌کند.
+وضعیت integration برابر `RUNTIME-INTEGRATED` است؛ source read-back و V8 compile-only PASS شده‌اند. این موارد به‌تنهایی Browser QA، benchmark، بازبینی آناتومیک یا پذیرش بصری/محصولی را اثبات نمی‌کنند. SVG همچنان از نظر مجوز/provenance و پذیرش هنری در وضعیت review قرار دارد.
 
 ## 8. Change Record
+
+- **1.1.0 — 2026-12-30:** SVG محصول 2.0.1 در فایل واحد `engine/adrenaline-heart-engine.js` تعبیه شد؛ adapter به `index.html` متصل شد و چهار حالت بصری را فقط از `heartPhase` موجود StressEngine 1.3.0 می‌گیرد. placeholder حذف شد. Source read-back و V8 compile-only برای هر دو فایل PASS؛ Browser QA، benchmark و visual/owner acceptance همچنان pending هستند.
 
 هر تغییر بعدی در موتور، HUD یا asset باید با رکورد جداگانه شامل هدف، SHA مبنا، فایل‌های متأثر، وابستگی‌ها، تصمیم reuse/extension، تست‌ها، read-back و روش بازگشت ثبت شود. تغییرها فقط به‌صورت ترتیبی روی `main` موجود انجام می‌شوند.
 
