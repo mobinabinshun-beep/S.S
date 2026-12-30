@@ -8,6 +8,10 @@
 - **مرجع اجرایی محصول:** `index.html`
 - **مرجع قرارداد فنی و asset موتور:** [NU-Motor-Reservoir-NUGS](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS)
 
+## ارجاع به پروندهٔ مستقل موتور NUGS
+
+هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
+
 ## 1. هدف و دامنه
 
 این سند نقطهٔ اتصال واحد میان موتور هیجان/استرس/آدرنالین موجود در S.S، مانیتور vitals و asset برداری قلب را ثبت می‌کند. «Adrenaline» نام حوزه/خروجی فیزیولوژیک در همین زیرسامانه است؛ محصول یا موتور اجرایی مستقلی با این نام ایجاد نمی‌شود.
