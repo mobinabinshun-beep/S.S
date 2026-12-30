@@ -26,4 +26,4 @@
 @keyframes heartBeat4{0%,24%,100%{transform:scale(1)}25%{transform:scale(1.035,1.025)}50%{transform:scale(.992,.985)}75%{transform:scale(1.018,1.012)}}
 @media(prefers-reduced-motion:reduce){#heart-pulse{animation:none!important}}
 </style>
-</g></g></svg>
+</g></svg>
