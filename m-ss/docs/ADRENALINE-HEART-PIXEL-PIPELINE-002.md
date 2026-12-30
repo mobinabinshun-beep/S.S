@@ -2,7 +2,7 @@
 
 - Document ID: MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002
 - Reference: user-provided 447 × 447 RGB image
-- Deliverable: `assets/adrenaline-heart-pixel-120f.svg`
+- Deliverables: `assets/adrenaline-heart-pixel-red.svg` (canonical) and `assets/adrenaline-heart-pixel-120f.svg` (versioned motion candidate)
 - Status: committed vector-animation candidate; browser/device acceptance pending
 - Runtime class: SVG 2D vector layers + procedural pseudo-3D motion
 
