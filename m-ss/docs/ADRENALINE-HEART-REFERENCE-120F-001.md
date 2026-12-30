@@ -1,74 +1,101 @@
-# Adrenaline Engine — Reference Heart Vector & 120-Frame Motion Plan
+# Adrenaline Engine — Pixel Heart Reconstruction & 120-Frame Motion Strategy
 
 **Document ID:** MSS-ADRENALINE-HEART-REFERENCE-120F-001  
-**Status:** Vector asset rebuilt to v3.0.0; five pulse modes added; runtime integration pending  
-**Source:** User-supplied 447 × 447 pixel-art heart  
-**Canonical vector:** `assets/adrenaline-heart-pixel-red.svg`
+**Revision:** 3.1.0  
+**Source:** User-uploaded 447 × 447 RGB pixel-art heart  
+**Canonical vector:** `assets/adrenaline-heart-pixel-red.svg`  
+**Standalone preview:** `assets/adrenaline-heart-120f.html`  
+**Manifest:** `m-ss/docs/ADRENALINE-HEART-ASSET-MANIFEST-001.xml`  
+**Status:** Vector reconstruction and browser animation candidate; visual pixel-difference acceptance and runtime integration remain pending.
 
-## 1. Visual source lock
-- Preserve the upright pixel-art heart silhouette and its recognizable internal vessel/highlight arrangement.
-- Remove the pale background and white sticker contour.
-- Render the heart in red/crimson/pink-red tones over pure black.
-- Keep the image as one upright heart; no labels, UI, or unrelated scene objects.
-- Preserve the pixel-art contour language while adding restrained 2D shading for a semi-realistic, pseudo-3D appearance.
+## 1. Reference scan record
 
-## 2. Scan and vector stages
-1. **Foreground isolation:** identify the saturated heart pixels and reject the pale background and white sticker border.
-2. **Silhouette trace:** preserve the outer heart contour as a reusable closed SVG path.
-3. **Color segmentation:** separate the internal red-value regions into editable SVG layers; map cyan source values to red highlights rather than retaining cyan.
-4. **Depth compositing:** combine myocardium gradients, dark edge/shadow, highlight overlays, pixel-grid texture, and restrained red glow.
-5. **Motion rig:** place the vector artwork beneath two independent transform groups: `motion-orbit` and `motion-pulse`.
-6. **Loop validation:** confirm the orbit returns to its starting pose and the heartbeat phase is continuous at the loop seam.
+- Raster canvas: 447 × 447 px, RGB.
+- Approximate saturated heart bounds: x=104–341, y=50–395.
+- Excluded source elements: pale background and white sticker/keyline.
+- Retained visual traits: upright anatomical-heart illustration, stepped pixel silhouette, near-black contour, magenta/crimson tissue, turquoise highlight regions, pixel dithering, superior vessel projections and inferior apex.
+- Target art direction: pure black field; red/crimson/pink-red heart only. Cyan source regions are mapped to luminance-matched red/pink highlights.
+- No claim of literal 100% pixel identity: the SVG is an editable vector reconstruction. The uploaded raster remains the visual authority for pixel-difference review.
 
-## 3. Motion contract
-- **Master loop:** 4.0 seconds.
-- **Timeline:** 120 sampled frames.
-- **Playback target:** 30 FPS.
-- **Orbit:** four complete 360° yaw revolutions per four-second master loop (one revolution per second); 30 angular samples per second, 12° per rendered frame.
-- **Pulse:** 4 cycles per second, i.e. 16 pulses per four-second orbit; pulse period is 250 ms.
-- **Pulse profile:** compact expansion, recoil, and settle; the orbit and pulse are independent nested animations. Five mode profiles retain 4 Hz while varying pulse amplitude and contour: baseline, stress, acute-stress, exertion, recovery.
-- **Reduced motion:** honor `prefers-reduced-motion` by disabling both animation tracks.
+## 2. Layer and path architecture
 
-## 4. HTML preview
-`docs/adrenaline-heart-preview.html` hosts the SVG against a black field with perspective and responsive sizing. The SVG remains the canonical animation source; the HTML wrapper does not duplicate its geometry.
+The canonical SVG keeps the following independent vector groups for revision and animation:
 
-## 5. XML / SVG acceptance
-- SVG is well-formed XML.
-- The 447 × 447 coordinate system and original upright composition are retained.
-- Background is black; heart palette is red-only.
-- Sticker/background pixels are not rendered.
-- The SVG contains editable path and tonal layers.
-- Both animation IDs exist and are attached to the vector group.
-- Orbit metadata: 120 rendered frames, 30 FPS, 4-second loop; 30 angular samples each second and four full revolutions across the loop.
-- Pulse metadata: 4 Hz, 16 pulses per orbit loop; five named mode profiles.
+1. `great-vessels` — aortic/pulmonary outflow silhouettes and superior branches.
+2. `atria` — upper chamber surface regions.
+3. `ventricles` — major anterior myocardial masses and apical form.
+4. `coronaries` — branching surface-vessel strokes.
+5. `veins` — restrained venous accents.
+6. `surface-pixels` — clipped tonal patches, dither and pixel-grid treatment.
+7. `edge-highlights` — stepped highlights that preserve the source's pixel language.
+8. `heart` — master silhouette and visual assembly.
 
-## 6. Engineering boundary
-This is a 2D vector animation using perspective transforms, width compression, shading, and layered highlights to suggest 3D rotation. It is not a true 3D mesh and cannot reveal unseen anatomy. Browser transform behavior and integration with the Adrenaline runtime scheduler remain acceptance tasks; no undocumented runtime API is assumed.
+All detail remains within the reusable heart silhouette clip. Keep the sticker outline and light source background excluded.
 
+## 3. Visual reconstruction stages
 
-## 7. Visual fidelity pass — version 2.2.0
+### Stage A — source isolation
+Use the original 447 × 447 image. Isolate the saturated connected heart mass; reject pale background and sticker keyline. Retain source coordinates as the canonical 447-unit viewBox.
 
-Canonical SVG updated in commit `74ea3c19a5efe7d873f0b07a6c7fb0cbac856d08`.
+### Stage B — silhouette trace
+Trace the stepped perimeter, superior vessel branches, rightward vessel projection and inferior apex as closed SVG paths. Preserve the upright portrait orientation and source asymmetry.
 
-- Preserved the original 447 × 447 coordinate system and stepped outer silhouette.
-- Added editable pixel-anatomy regions for the superior vessel branches, aortic/pulmonary outflow forms, right-side ventricular highlight mass, central myocardium planes, inferior apex shading, and branching coronary surface detail.
-- Kept the palette strictly red/crimson/pink-red on black; the cyan regions in the source are represented by luminance-matched red highlights.
-- Retained the 120-step, 30 FPS, four-second orbit and independent 4 Hz pulse tracks.
-- Updated asset metadata to version 2.2.0.
+### Stage C — color-region mapping
+Separate dark contour, crimson base, magenta mid-tones, bright pink highlights and turquoise highlight areas. Map the turquoise regions to pale red/pink values without moving their source positions. Keep color layers independently editable.
 
-**Fidelity note:** the SVG is a hand-refined vector reconstruction guided by the supplied raster reference. Exact 100% pixel identity is not asserted; pixel-perfect matching requires direct pixel-difference review against the original raster at its native dimensions. The added anatomical planes are visual interpretations, not a medical segmentation.
+### Stage D — depth and pixel finish
+Composite directional gradients, edge shadows, highlight planes, clipped pixel patches and a low-opacity grid. Avoid blur or bloom strong enough to erase the stepped pixel contour. Keep the black field visually quiet.
 
-## 7. Composite-frame interpretation
+### Stage E — motion rig
+Nest the pulse group inside the turntable group. The heart remains upright in its front-facing pose; the vertical Y-axis turntable produces horizontal foreshortening, mirrored projection and subtle perspective cues. No hidden-side anatomy is fabricated or represented as observed.
 
-The requested `30 orientation samples/second × 4 pulse phases/second = 120 composite states/second` is implemented as a 120-frame, four-second rendered loop at 30 FPS with four revolutions and 16 pulse cycles. The 30 FPS output budget is 30 displayed frames per second; it cannot display 120 distinct raster frames per second. The 120 authored SVG keyframe samples span the four-second loop. Rotation and pulse are layered independently so the heart keeps beating while it rotates.
+## 4. Timing contract
 
-## 8. Five animation modes
+- Master loop: 4.000 seconds.
+- Display rate: 30 FPS.
+- Master loop frames: 120 (frame indices 0–119).
+- Frame duration: 33.333… ms.
+- Turntable: one 360° vertical-axis revolution per 4-second loop.
+- Angular sampling: 30 orientations per second; 12° per displayed frame.
+- Heartbeat: 4 Hz, 250 ms period, 16 contractions per 4-second master loop.
+- Pulse and turntable are independent nested animation tracks.
+- Five selectable pulse profiles: `baseline`, `stress`, `acute-stress`, `exertion`, `recovery`. Profiles vary contraction amplitude while retaining the authored 4 Hz pulse clock.
+- The result is a 2D SVG pseudo-3D illusion, not a true 3D mesh, volumetric anatomical model or evidence-based reconstruction of the unseen posterior surface.
 
-Set the SVG root `data-mode` attribute to one of:
-- `baseline`
-- `stress`
-- `acute-stress`
-- `exertion`
-- `recovery`
+**Frame-rate clarification:** 120 is the number of displayed frames in the 4-second loop, not 120 FPS. 30 FPS × 4 seconds = 120 displayed frames. The 4 Hz heartbeat creates 16 pulse cycles during that same loop; it does not multiply the display rate.
 
-All five modes preserve the 4 Hz pulse frequency; they vary the contraction amplitude and timing contour. Preview accepts `?mode=baseline`, `?mode=stress`, `?mode=acute-stress`, `?mode=exertion`, or `?mode=recovery`.
+## 5. Five engine presentation modes
+
+| Mode | Intended visual behavior | Pulse clock |
+|---|---|---:|
+| baseline | restrained contraction | 4 Hz |
+| stress | moderately stronger contraction | 4 Hz |
+| acute-stress | strongest authored contraction | 4 Hz |
+| exertion | strong contraction with distinct profile | 4 Hz |
+| recovery | reduced contraction amplitude | 4 Hz |
+
+These are visual animation presets only. They are not physiological simulation, diagnostic values or medically calibrated heart-rate profiles.
+
+## 6. Validation plan
+
+- [x] Record source dimensions and approximate foreground bounds.
+- [x] Define black background and red-only target palette.
+- [x] Preserve upright stepped silhouette and editable vector group architecture.
+- [x] Define 120 frames over four seconds at 30 FPS.
+- [x] Define one vertical-axis revolution per four-second loop.
+- [x] Define independent 4 Hz pulse and five selectable visual modes.
+- [ ] Render all 120 frames to a contact sheet and inspect silhouette stability.
+- [ ] Compare front-facing frame against the uploaded raster at native 447 × 447 using a pixel-difference overlay.
+- [ ] Confirm side-on foreshortening does not collapse to an unintended blank frame.
+- [ ] Inspect frame 119 → frame 000 for a seamless orbit and pulse phase.
+- [ ] Validate SVG as well-formed XML and HTML/JS in target browsers.
+- [ ] Measure real display scheduling; CSS animation timing does not guarantee every device will sustain 30 FPS.
+- [ ] Obtain visual acceptance before production runtime integration.
+
+## 7. Integration boundary
+
+The SVG is the canonical vector asset; the HTML file is a minimal standalone preview host. Runtime integration must follow the S.S asset registry and NUGS engine ownership/resource rules. No undocumented Adrenaline runtime API is assumed. Preserve source attribution and revision history. Do not overwrite the source raster.
+
+## 8. Acceptance status
+
+The supplied image has been used to guide the current silhouette and pixel-art style. Exact 100% matching is not asserted until a native-resolution pixel-difference review is completed. The turntable's rear hemisphere is a 2D visual approximation because the single front-facing reference contains no rear-view information.
