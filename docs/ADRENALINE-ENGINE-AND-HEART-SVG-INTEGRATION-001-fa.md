@@ -12,6 +12,13 @@
 
 هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
 
+## ارجاعات انتقال دانش و بازیابی
+
+- پروندهٔ مستقل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
+- نمای دانشی در Danesh: [NUGS-KNOW-EXCITEMENT-STRESS-ADRENALINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/nugs-excitement-stress-adrenaline-cardiac-engine-fa.md) — UNVERIFIED / human review pending.
+- snapshot سرد و manifest بازیابی: [NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001) — restore test not run.
+- S.S source remains canonical; the Archive contains inert cold text and the Danesh record is a linked draft, not a runtime copy.
+
 ## 1. هدف و دامنه
 
 این سند نقطهٔ اتصال واحد میان موتور هیجان/استرس/آدرنالین موجود در S.S، مانیتور vitals و asset برداری قلب را ثبت می‌کند. «Adrenaline» نام حوزه/خروجی فیزیولوژیک در همین زیرسامانه است؛ محصول یا موتور اجرایی مستقلی با این نام ایجاد نمی‌شود.
