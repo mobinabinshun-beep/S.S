@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<adrenaline-asset xmlns="urn:nugs:adrenaline:asset:1" id="heart-reference-120f" version="2.1.0">
+  <source width="447" height="447" foreground="pixel-heart" excluded="white-sticker,light-background"/>
+  <vector file="assets/adrenaline-heart-pixel-red.svg" coordinate-system="viewBox-447"/>
+  <presentation background="#000000" palette="red-crimson-pink" orientation="upright" style="pixel-art-semi-realistic-2d"/>
+  <animation loop="true" duration-seconds="4" frame-count="120" frame-rate="30">
+    <orbit id="motion-orbit" axis="vertical" degrees="360" degrees-per-frame="3"/>
+    <heartbeat id="motion-pulse" frequency-hz="4" pulses-per-loop="16"/>
+    <depth-cues perspective="true" width-compression="true" layered-shadow="true" highlights="true"/>
+  </animation>
+  <pipeline>
+    <stage order="1" id="foreground-isolation" output="binary-heart-region"/>
+    <stage order="2" id="silhouette-trace" output="closed-svg-path"/>
+    <stage order="3" id="color-segmentation" output="editable-red-tonal-regions"/>
+    <stage order="4" id="depth-compositing" output="pixel-shading-and-glow"/>
+    <stage order="5" id="motion-rig" output="120-frame-orbit-and-4hz-pulse"/>
+    <stage order="6" id="acceptance" checks="xml-well-formed,loop-seam,black-background,red-palette,sticker-excluded"/>
+  </pipeline>
+</adrenaline-asset>
