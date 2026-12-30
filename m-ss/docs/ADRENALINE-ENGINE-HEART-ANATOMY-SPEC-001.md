@@ -2,7 +2,7 @@
 
 **Document ID:** MSS-ADRENALINE-HEART-ASSET-SPEC-001  
 **Product:** M-S.S (adult Mohammad)  
-**Status:** Reference specification; not yet converted to XML or integrated into runtime  
+**Status:** Reference specification; visual-development pathway documented; not yet converted to XML or integrated into runtime  
 **Intended use:** Source of truth for generating a complete, anatomically plausible 3D human-heart asset and its later XML representation.
 
 ## 1. Purpose and scope
@@ -106,7 +106,80 @@ Vessels must have believable wall thickness, smooth junctions, and clear separat
 - [ ] No forbidden cutaway, labels, or internal anatomy is exposed.
 - [ ] Model is centered, consistently oriented, and normalized to the agreed unit scale.
 
-## 10. XML conversion contract
+## 10. Visual-development pathway: reference to final image
+
+The target is a convincing anatomical visualization, not a symbolic heart icon or a diagram. Follow this sequence and do not skip directly from a rough SVG silhouette to decorative detail.
+
+### 10.1 Reference and anatomy lock
+
+1. Gather multiple trustworthy anatomical references: an anterior-view atlas/model, anterior-oblique and posterior views, and close references for the aortic root, pulmonary trunk, venae cavae, pulmonary veins, coronary origins, and epicardial grooves.
+2. Establish one canonical anatomical orientation. Mark subject-left and subject-right explicitly so the model is not mirrored.
+3. Resolve the large forms and vessel relationships against the references before choosing colors, textures, or dramatic lighting.
+4. Treat references as anatomical constraints, not as images to trace blindly. Avoid mixing incompatible views or variant anatomies in one asset.
+
+### 10.2 Large-form blockout
+
+1. Start with the complete outer myocardial mass: broad superior base, asymmetrical ventricular body, and tapered inferior apex.
+2. Establish the right ventricle as a substantial part of the anterior surface and the left ventricle as the dominant apical mass.
+3. Place the atria and auricles as smaller superior structures with natural transitions into the ventricular mass.
+4. Check the silhouette in flat clay shading and in grayscale. If the heart is not recognizable without color or vessels, revise the proportions before proceeding.
+5. Keep the entire organ intact. Do not use a cutaway, open chamber, detached half, or exposed internal anatomy.
+
+### 10.3 Anatomical construction
+
+1. Build the aorta and arch, three supra-aortic branch origins, pulmonary trunk and bifurcation, venae cavae, and pulmonary veins as continuous, plausibly joined forms.
+2. Give vessels credible diameters, wall thickness, curvature, branching angles, and attachment points. Avoid floating tubes, abrupt caps, implausible crossings, and decorative extra branches.
+3. Add the right and left coronary origins at the aortic root. Route the right coronary artery through the right atrioventricular groove; route the left main into LAD and circumflex branches.
+4. Place secondary coronary branches with restrained density, following the surface relief. Add visible cardiac veins only where anatomically useful.
+5. Add epicardial fat selectively around coronary grooves; it must support the anatomy rather than obscure it.
+
+### 10.4 Surface, material, and microdetail
+
+1. Develop the myocardium as organic muscular tissue with broad anatomical planes, subtle fiber direction, and restrained relief. Avoid uniform rubber, plastic, stone, or wax appearance.
+2. Use layered shading: broad form gradients first, then soft local color variation, then fine texture and small specular response.
+3. Keep myocardium deep reddish-brown; use restrained red variation for arteries and subdued cool violet-blue for veins. Color must not be the only way anatomy is distinguished.
+4. Add subtle epicardial membrane, connective tissue, and fat. Keep texture scale appropriate to the final image resolution; avoid coarse noise and repeated procedural patterns.
+5. Use physically plausible roughness and subtle subsurface response. The surface may appear naturally moist, but must not look wet, mirror-polished, or coated in gloss.
+
+### 10.5 Lighting, camera, and composition
+
+1. Use a dark, quiet surgical-field-like environment only as a background treatment; the heart remains the sole subject.
+2. Place a broad soft key light to reveal the anterior curvature and myocardial relief. Add restrained fill so dark regions retain form, and a subtle rim to separate the silhouette from the background.
+3. Avoid flat frontal lighting, harsh clipping, excessive bloom, colored theatrical lights, and shadows that hide coronary paths.
+4. Use a mild anterior-oblique camera as the hero view, with enough frontal visibility to read the anterior interventricular groove. Keep perspective natural and avoid wide-angle distortion.
+5. Keep the complete heart and relevant great-vessel origins inside the frame. Do not crop the apex or vessel roots.
+6. Remove all labels, UI controls, arrows, captions, explanatory graphics, extra organs, instruments, and unrelated props from the final image.
+
+### 10.6 Rendering strategy and format choice
+
+- Preferred route for photorealism: construct a true 3D asset with coherent primary geometry, separate anatomical vessel meshes, high-quality material shading, controlled lighting, and a physically based renderer.
+- A 2D painting or raster render may be used for a fixed hero image, provided it follows the locked anatomy and retains convincing volume, tissue response, and vessel attachment.
+- SVG is appropriate for scalable vector illustration, simplified overlays, or a deliberately stylized asset. It is not, by itself, a reliable route to photorealistic organic anatomy. Gradients, filters, and procedural noise must not be mistaken for real anatomical form or true 3D volume.
+- If only SVG/HTML is available, treat the result as a vector approximation and disclose that limitation in development notes; do not label it photorealistic.
+- Keep source geometry, materials, lighting/render settings, and final presentation as separate editable stages where the chosen toolchain allows.
+
+### 10.7 Iteration and quality gates
+
+Review the image in this order; fix the earliest failing stage before adding detail:
+1. Silhouette and overall proportions.
+2. Anatomical orientation and chamber mass relationships.
+3. Great-vessel attachment, branching, and scale.
+4. Coronary origins, courses, and surface integration.
+5. Three-dimensional volume and lighting readability.
+6. Tissue material, color variation, and microtexture.
+7. Clean composition and removal of unwanted elements.
+
+Final acceptance requires:
+- [ ] It reads immediately as a complete adult human heart, not a heart symbol.
+- [ ] Major anatomical masses and vessels agree with the canonical reference views.
+- [ ] The myocardium has convincing volume and organic tissue character at both full-frame and close inspection.
+- [ ] Coronary vessels follow plausible surface grooves and remain attached to the organ.
+- [ ] No vessel is floating, abruptly capped, or implausibly intersecting another structure.
+- [ ] The heart remains recognizable in grayscale and under neutral lighting.
+- [ ] No labels, controls, props, cutaways, or unrelated structures remain.
+- [ ] The chosen output medium is described honestly: vector illustration, 2D render, or 3D photorealistic render.
+
+## 11. XML conversion contract
 
 This Markdown document is the human-readable source specification. When converting it to XML:
 - Preserve every required anatomical structure, exclusion, coordinate convention, and validation criterion.
@@ -115,8 +188,8 @@ This Markdown document is the human-readable source specification. When converti
 - Distinguish required structures from optional presentation details.
 - Keep visual/material settings separate from anatomical structure definitions.
 - Do not invent gameplay hooks, engine APIs, asset paths, or runtime bindings that are not defined by an approved Adrenaline Engine contract.
-- Validate the resulting XML for well-formedness and required-field completeness before integration.
+- Validate the resulting XML for well-formedness and required-field completeness.
 
-## 11. Provenance and implementation status
+## 12. Provenance and implementation status
 
-This document records the requested heart-model specification for future Adrenaline Engine asset/XML work. It does not claim that a 3D model has been generated, that XML has been authored, or that the asset has been integrated or tested in M-S.S.
+This document records the requested heart-model specification and the visual-development pathway for future Adrenaline Engine asset/XML work. It does not claim that a true 3D model has been generated, that XML has been authored, or that the asset has been integrated or tested in M-S.S.
