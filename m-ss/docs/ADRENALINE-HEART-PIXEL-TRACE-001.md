@@ -69,3 +69,16 @@ The SVG orbit now completes one revolution per second, sampled at 30 angular pos
 Five pulse contours are selectable through the root SVG `data-mode`: `baseline`, `stress`, `acute-stress`, `exertion`, and `recovery`. Each profile retains 4 Hz and changes contraction amplitude/timing contour.
 
 The phrase “30 orientation samples × 4 pulse phases = 120 composite states” is treated as the authored composite-state design target. The rendered output is still 30 FPS, not 120 displayed frames per second. Preview mode is selected using the `mode` query parameter.
+
+
+## 8. Reference-aligned timing correction — revision 3.1.0
+
+The active canonical SVG uses a four-second master loop with 120 discrete rendered frames (30 FPS). The vertical-axis turntable performs **one** 360-degree revolution per loop, therefore each rendered frame advances by 3 degrees. The independent 4 Hz pulse completes 16 cycles during the same loop. This supersedes earlier notes in this document that described four revolutions per loop or 12 degrees per rendered frame.
+
+- SVG orbit group: `turntable`; CSS timing: `4s steps(120,end)`.
+- SVG pulse group: `pulse`; CSS timing: `0.25s` per cycle.
+- Five selectable root `data-mode` profiles: baseline, stress, acute-stress, exertion, recovery.
+- Preview: `assets/adrenaline-heart-120f.html`.
+- XML manifest: `m-ss/docs/ADRENALINE-HEART-ASSET-MANIFEST-001.xml`.
+
+The turntable uses 2D horizontal foreshortening and mirrored projection to suggest depth. A single front-facing reference does not contain the rear anatomy; no actual rear geometry or true 3D mesh is claimed.
