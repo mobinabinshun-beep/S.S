@@ -89,3 +89,8 @@ Pulse and orbit are independent CSS timelines. The pulse is embedded in the SVG;
 - Rotation of one 2D plane cannot reveal unseen anatomy. The rear view is a mirrored 2D illusion.
 - Browser CSS animation is a prototype. Exact frame pacing depends on display refresh, browser scheduling and device load.
 - The 4 Hz visual pulse is an art-directed animation rate, not a medical heart-rate model.
+
+
+## 8. Runtime profile synchronization
+
+The dedicated engine-facing profile is `m-ss/engine/adrenaline/pixel-heart-profile.xml`. Its synchronized browser preview is `m-ss/demos/adrenaline-heart-pixel-motion-002.html`; consolidated debug and integration notes are in `m-ss/docs/ADRENALINE-PIXEL-HEART-RUNTIME-001.md`. The canonical orbit is a complete 360° Y-axis turn every 12 seconds, sampled in 360 CSS steps (30 steps/second target). Earlier 30-step-per-12-second and ±18° oscillation descriptions are superseded. SVG pulse remains 4 Hz and independent from the orbit transform.
