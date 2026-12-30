@@ -63,6 +63,12 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Excitement/arousal, stress, adrenaline load and heart rate are dimensions/outputs of one engine; adrenaline is not a second engine.
 - Extend the existing StressEngine state and vitals HUD. Blind replacement, a second engine/HUD/renderer/RAF, or rewriting without audit is prohibited by [NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001-fa.md).
 
+## Engine knowledge and recovery handoff
+
+- Danesh domain draft: [NUGS-KNOW-EXCITEMENT-STRESS-ADRENALINE-001](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/nugs-excitement-stress-adrenaline-cardiac-engine-fa.md) — UNVERIFIED / HUMAN-REVIEW-PENDING.
+- Cold recovery snapshot: [NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001) — read-back hash verified; restore test not run.
+- Pixel-heart lineage under `m-ss/` carries an MSS document identity and a separate 120-frame/RAF visual pipeline. It is not silently merged into the S.S physiology runtime; ownership and integration remain unresolved.
+
 ## NUGS Excitement & Stress Engine — canonical cross-project dossier
 
 - The independent engine identity, search aliases, architecture, subsystem/asset boundaries and NUGS repository responsibilities are maintained in [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
