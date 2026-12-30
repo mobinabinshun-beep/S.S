@@ -1,0 +1,342 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     viewBox="0 0 1200 1200"
+     width="1200" height="1200"
+     preserveAspectRatio="xMidYMid meet"
+     role="img"
+     aria-label="Intact human heart in a dark open thoracic surgical field"
+     data-nugs-asset="adrenaline-heart"
+     data-version="2.0.1"
+     data-render-mode="static-svg"
+     data-phase-source="external-beat-clock"
+     data-product="S.S"
+     data-engine="StressEngine-1.3.0"
+     data-status="candidate-not-integrated">
+  <title>Intact human heart — S.S Adrenaline monitor asset</title>
+  <defs>
+    <radialGradient id="cavity" cx="50%" cy="44%" r="68%">
+      <stop offset="0" stop-color="#32191e"/>
+      <stop offset=".42" stop-color="#170d13"/>
+      <stop offset=".78" stop-color="#08070c"/>
+      <stop offset="1" stop-color="#020207"/>
+    </radialGradient>
+    <radialGradient id="myocardium" cx="34%" cy="18%" r="88%">
+      <stop offset="0" stop-color="#f2c0ad"/>
+      <stop offset=".13" stop-color="#e7a094"/>
+      <stop offset=".32" stop-color="#cf7777"/>
+      <stop offset=".56" stop-color="#a84f63"/>
+      <stop offset=".78" stop-color="#713047"/>
+      <stop offset="1" stop-color="#2b1023"/>
+    </radialGradient>
+    <radialGradient id="rightVentricle" cx="30%" cy="20%" r="90%">
+      <stop offset="0" stop-color="#edb09d"/>
+      <stop offset=".24" stop-color="#d47c79"/>
+      <stop offset=".58" stop-color="#a94e60"/>
+      <stop offset=".84" stop-color="#6c2945"/>
+      <stop offset="1" stop-color="#291020"/>
+    </radialGradient>
+    <radialGradient id="leftVentricle" cx="30%" cy="16%" r="94%">
+      <stop offset="0" stop-color="#f2c2ad"/>
+      <stop offset=".2" stop-color="#df9187"/>
+      <stop offset=".44" stop-color="#c36570"/>
+      <stop offset=".7" stop-color="#91405a"/>
+      <stop offset=".9" stop-color="#5a2440"/>
+      <stop offset="1" stop-color="#230d20"/>
+    </radialGradient>
+    <linearGradient id="artery" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffd9c4"/>
+      <stop offset=".16" stop-color="#efa995"/>
+      <stop offset=".38" stop-color="#d77b78"/>
+      <stop offset=".65" stop-color="#a94b60"/>
+      <stop offset=".86" stop-color="#713047"/>
+      <stop offset="1" stop-color="#321323"/>
+    </linearGradient>
+    <linearGradient id="vein" x1="0" y1="0" x2="1" y2=".2">
+      <stop offset="0" stop-color="#251a30"/>
+      <stop offset=".22" stop-color="#55405d"/>
+      <stop offset=".46" stop-color="#a27f91"/>
+      <stop offset=".68" stop-color="#78566f"/>
+      <stop offset="1" stop-color="#24172b"/>
+    </linearGradient>
+    <linearGradient id="pulmonary" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#f0c1ae"/>
+      <stop offset=".24" stop-color="#d99a98"/>
+      <stop offset=".5" stop-color="#b66a78"/>
+      <stop offset=".78" stop-color="#79405a"/>
+      <stop offset="1" stop-color="#32172d"/>
+    </linearGradient>
+    <radialGradient id="fat" cx="30%" cy="20%" r="85%">
+      <stop offset="0" stop-color="#f3dfc5"/>
+      <stop offset=".25" stop-color="#d8b99b"/>
+      <stop offset=".55" stop-color="#aa806f"/>
+      <stop offset=".82" stop-color="#684251"/>
+      <stop offset="1" stop-color="#2b1524"/>
+    </radialGradient>
+    <radialGradient id="wet" cx="30%" cy="18%" r="85%">
+      <stop offset="0" stop-color="#fff0e3" stop-opacity=".42"/>
+      <stop offset=".24" stop-color="#ffd0bd" stop-opacity=".16"/>
+      <stop offset=".58" stop-color="#e88e8c" stop-opacity=".045"/>
+      <stop offset="1" stop-color="#170b18" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="fieldLight" cx="50%" cy="46%" r="58%">
+      <stop offset="0" stop-color="#f2b5a3" stop-opacity=".19"/>
+      <stop offset=".42" stop-color="#bd7277" stop-opacity=".075"/>
+      <stop offset="1" stop-color="#000" stop-opacity="0"/>
+    </radialGradient>
+    <filter id="shadow" x="-45%" y="-45%" width="190%" height="200%">
+      <feGaussianBlur stdDeviation="24"/>
+    </filter>
+    <filter id="soft" x="-25%" y="-25%" width="150%" height="150%">
+      <feGaussianBlur stdDeviation="9"/>
+    </filter>
+    <filter id="grain" x="-10%" y="-10%" width="120%" height="120%">
+      <feTurbulence type="fractalNoise" baseFrequency=".58" numOctaves="2" seed="23" result="n"/>
+      <feColorMatrix in="n" type="saturate" values="0" result="m"/>
+      <feComponentTransfer in="m" result="a"><feFuncA type="table" tableValues="0 .11"/></feComponentTransfer>
+      <feBlend in="SourceGraphic" in2="a" mode="soft-light"/>
+    </filter>
+    <clipPath id="thoracicWindow">
+      <path d="M75 110 Q210 28 365 70 Q600 8 835 70 Q990 35 1125 125
+               L1165 410 Q1180 650 1060 900 Q875 1110 600 1140
+               Q325 1110 140 900 Q20 650 35 410Z"/>
+    </clipPath>
+    <path id="organSilhouette" d="
+      M600 395
+      C548 333 468 300 389 319
+      C299 340 244 411 245 505
+      C246 615 326 758 410 867
+      C482 960 558 1030 592 1053
+      C603 1061 615 1055 628 1043
+      C744 936 858 786 924 650
+      C976 541 972 433 909 354
+      C847 278 755 277 681 316
+      C644 335 618 365 600 395Z"/>
+    <clipPath id="organClip"><use xlink:href="#organSilhouette"/></clipPath>
+  </defs>
+
+  <rect width="1200" height="1200" fill="#020207"/>
+  <ellipse cx="600" cy="585" rx="650" ry="720" fill="url(#cavity)"/>
+  <ellipse cx="600" cy="570" rx="520" ry="610" fill="url(#fieldLight)"/>
+
+  <g clip-path="url(#thoracicWindow)">
+    <path d="M0 0H1200V1200H0Z" fill="#08070c"/>
+    <path d="M0 90 Q145 20 285 110 Q210 260 220 450 Q225 710 405 1200H0Z"
+          fill="#28151e" opacity=".88"/>
+    <path d="M1200 90 Q1055 20 915 110 Q990 260 980 450 Q975 710 795 1200H1200Z"
+          fill="#28151e" opacity=".88"/>
+    <path d="M0 260 Q105 205 220 285 M0 390 Q105 345 226 415
+             M0 545 Q110 510 242 575 M1200 260 Q1095 205 980 285
+             M1200 390 Q1095 345 974 415 M1200 545 Q1090 510 958 575"
+          fill="none" stroke="#8d5558" stroke-width="42" opacity=".18"
+          stroke-linecap="round"/>
+    <path d="M0 260 Q105 205 220 285 M0 390 Q105 345 226 415
+             M0 545 Q110 510 242 575 M1200 260 Q1095 205 980 285
+             M1200 390 Q1095 345 974 415 M1200 545 Q1090 510 958 575"
+          fill="none" stroke="#d18b80" stroke-width="8" opacity=".18"
+          stroke-linecap="round"/>
+
+    <!-- Deep pericardial recess; the heart remains intact and externally viewed. -->
+    <ellipse cx="600" cy="590" rx="420" ry="505" fill="#000" opacity=".76" filter="url(#shadow)"/>
+    <path d="M190 270 Q300 160 600 170 Q900 160 1010 270
+             Q1080 500 970 790 Q830 1050 600 1100
+             Q370 1050 230 790 Q120 500 190 270Z"
+          fill="#3c202a" opacity=".45"/>
+    <path d="M190 270 Q300 160 600 170 Q900 160 1010 270
+             Q1080 500 970 790 Q830 1050 600 1100
+             Q370 1050 230 790 Q120 500 190 270Z"
+          fill="none" stroke="#b06a6d" stroke-width="24" opacity=".13"/>
+
+    <!-- Superior vena cava -->
+    <path d="M758 440 C782 330 765 228 790 120 C802 70 842 52 872 77
+             C902 102 885 148 871 199 C845 296 850 381 899 476"
+          fill="none" stroke="#100b17" stroke-width="142" stroke-linecap="round" filter="url(#soft)"/>
+    <path d="M758 440 C782 330 765 228 790 120 C802 70 842 52 872 77
+             C902 102 885 148 871 199 C845 296 850 381 899 476"
+          fill="none" stroke="url(#vein)" stroke-width="108" stroke-linecap="round"/>
+    <path d="M798 157 C809 105 837 79 861 91"
+          fill="none" stroke="#f0c1c7" stroke-width="12" opacity=".25" stroke-linecap="round"/>
+
+    <!-- Inferior vena cava -->
+    <path d="M792 650 C817 770 820 885 849 1105"
+          fill="none" stroke="#100b17" stroke-width="132" stroke-linecap="round"/>
+    <path d="M792 650 C817 770 820 885 849 1105"
+          fill="none" stroke="url(#vein)" stroke-width="96" stroke-linecap="round"/>
+    <path d="M808 712 C829 820 835 927 850 1044"
+          fill="none" stroke="#e0b8c2" stroke-width="9" opacity=".16" stroke-linecap="round"/>
+
+    <!-- Aorta and arch -->
+    <path d="M482 490 C458 405 432 319 438 235
+             C444 145 510 91 590 100 C673 109 721 168 707 245
+             C697 312 650 356 650 416 C650 456 673 502 711 555"
+          fill="none" stroke="#100710" stroke-width="180" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M482 490 C458 405 432 319 438 235
+             C444 145 510 91 590 100 C673 109 721 168 707 245
+             C697 312 650 356 650 416 C650 456 673 502 711 555"
+          fill="none" stroke="url(#artery)" stroke-width="140" stroke-linecap="round" stroke-linejoin="round"/>
+    <path d="M458 255 C458 172 516 120 577 120"
+          fill="none" stroke="#ffe0cf" stroke-width="13" opacity=".36" stroke-linecap="round"/>
+    <path d="M530 91 C516 50 518 22 526 -8 M590 98 C587 55 603 24 623 -8
+             M658 126 C679 86 706 61 735 38"
+          fill="none" stroke="#321323" stroke-width="48" stroke-linecap="round"/>
+    <path d="M530 91 C516 50 518 22 526 -8 M590 98 C587 55 603 24 623 -8
+             M658 126 C679 86 706 61 735 38"
+          fill="none" stroke="url(#artery)" stroke-width="34" stroke-linecap="round"/>
+
+    <!-- Pulmonary trunk and right/left pulmonary arteries -->
+    <path d="M548 492 C531 412 503 336 478 278
+             C451 216 474 174 522 157 C569 141 615 168 633 211
+             C650 252 625 291 607 334 C585 386 609 445 648 505"
+          fill="none" stroke="#100b18" stroke-width="140" stroke-linecap="round"/>
+    <path d="M548 492 C531 412 503 336 478 278
+             C451 216 474 174 522 157 C569 141 615 168 633 211
+             C650 252 625 291 607 334 C585 386 609 445 648 505"
+          fill="none" stroke="url(#pulmonary)" stroke-width="102" stroke-linecap="round"/>
+    <path d="M486 263 C432 222 370 213 310 242"
+          fill="none" stroke="#100b18" stroke-width="82" stroke-linecap="round"/>
+    <path d="M486 263 C432 222 370 213 310 242"
+          fill="none" stroke="url(#pulmonary)" stroke-width="56" stroke-linecap="round"/>
+    <path d="M620 261 C680 221 746 218 811 248"
+          fill="none" stroke="#100b18" stroke-width="82" stroke-linecap="round"/>
+    <path d="M620 261 C680 221 746 218 811 248"
+          fill="none" stroke="url(#pulmonary)" stroke-width="56" stroke-linecap="round"/>
+
+    <!-- Four pulmonary veins entering the left atrium -->
+    <g fill="none" stroke-linecap="round">
+      <path d="M300 350 C370 340 418 366 472 414" stroke="#110c19" stroke-width="58"/>
+      <path d="M300 350 C370 340 418 366 472 414" stroke="url(#vein)" stroke-width="40"/>
+      <path d="M296 430 C365 417 418 441 470 478" stroke="#110c19" stroke-width="54"/>
+      <path d="M296 430 C365 417 418 441 470 478" stroke="url(#vein)" stroke-width="36"/>
+      <path d="M900 350 C830 340 782 366 728 414" stroke="#110c19" stroke-width="58"/>
+      <path d="M900 350 C830 340 782 366 728 414" stroke="url(#vein)" stroke-width="40"/>
+      <path d="M904 430 C835 417 782 441 730 478" stroke="#110c19" stroke-width="54"/>
+      <path d="M904 430 C835 417 782 441 730 478" stroke="url(#vein)" stroke-width="36"/>
+    </g>
+
+    <!-- Intact myocardium -->
+    <use xlink:href="#organSilhouette" fill="#000" opacity=".82"
+         transform="translate(0 26)" filter="url(#shadow)"/>
+    <g id="heart-organ" style="transform-box:fill-box;transform-origin:50% 50%;transform:scale(var(--heart-scale,1))">
+      <use xlink:href="#organSilhouette" fill="url(#myocardium)"
+           stroke="#421729" stroke-width="22" filter="url(#grain)"/>
+      <g clip-path="url(#organClip)">
+        <!-- External ventricular muscular relief; no cutaway or exposed chambers -->
+        <path d="M270 400 C300 333 370 314 444 351
+                 C504 382 532 459 520 555
+                 C506 674 454 805 407 906
+                 C326 814 261 687 245 559
+                 C235 486 242 437 270 400Z"
+              fill="url(#rightVentricle)" opacity=".88"/>
+        <path d="M548 385 C614 321 716 315 806 365
+                 C892 414 931 503 899 615
+                 C859 754 730 923 610 1044
+                 C572 995 546 922 520 842
+                 C485 735 490 586 510 479
+                 C518 435 530 404 548 385Z"
+              fill="url(#leftVentricle)" opacity=".9"/>
+        <path d="M448 405 C455 490 450 600 456 715"
+              fill="none" stroke="#4b1b32" stroke-width="17" opacity=".34"/>
+        <path d="M302 421 C276 501 314 640 374 739
+                 M337 365 C382 338 425 351 461 386
+                 M684 365 C757 339 823 375 857 431
+                 M873 480 C891 569 842 696 774 792
+                 M394 755 C438 838 487 899 535 947
+                 M720 821 C687 891 649 951 612 990"
+              fill="none" stroke="#ffd0bd" stroke-width="12"
+              opacity=".13" stroke-linecap="round"/>
+        <path d="M322 540 C350 610 386 682 424 738
+                 M787 530 C761 625 706 720 657 789
+                 M554 590 C541 684 552 781 586 870"
+              fill="none" stroke="#351323" stroke-width="18"
+              opacity=".19" stroke-linecap="round"/>
+
+        <!-- Epicardial fat in the atrioventricular and interventricular grooves -->
+        <path d="M590 405 C556 466 566 527 593 588
+                 C621 651 608 720 579 785
+                 C552 843 548 899 575 953"
+              fill="none" stroke="#4a202d" stroke-width="72"
+              stroke-linecap="round" opacity=".76"/>
+        <path d="M590 405 C556 466 566 527 593 588
+                 C621 651 608 720 579 785
+                 C552 843 548 899 575 953"
+              fill="none" stroke="url(#fat)" stroke-width="46"
+              stroke-linecap="round" opacity=".78"/>
+        <path d="M324 421 C375 391 431 408 474 449
+                 M605 440 C657 411 715 414 766 447"
+              fill="none" stroke="url(#fat)" stroke-width="34"
+              stroke-linecap="round" opacity=".75"/>
+
+        <!-- Right coronary artery and branches -->
+        <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M319 432 C371 402 422 409 462 445
+                   C487 468 501 501 503 535"
+                stroke="#351321" stroke-width="25"/>
+          <path d="M319 432 C371 402 422 409 462 445
+                   C487 468 501 501 503 535"
+                stroke="url(#artery)" stroke-width="13"/>
+          <path d="M365 415 C348 391 337 370 336 350
+                   M404 420 C399 448 404 468 418 486
+                   M462 445 C445 425 431 410 414 399"
+                stroke="#d9857c" stroke-width="7"/>
+          <!-- Left main, circumflex and anterior interventricular artery -->
+          <path d="M493 438 C534 405 580 397 625 414
+                   C665 429 692 455 711 489"
+                stroke="#351321" stroke-width="25"/>
+          <path d="M493 438 C534 405 580 397 625 414
+                   C665 429 692 455 711 489"
+                stroke="url(#artery)" stroke-width="13"/>
+          <path d="M510 452 C518 506 509 565 492 620
+                   C475 681 468 737 493 794"
+                stroke="#351321" stroke-width="23"/>
+          <path d="M510 452 C518 506 509 565 492 620
+                   C475 681 468 737 493 794"
+                stroke="url(#artery)" stroke-width="12"/>
+          <path d="M492 520 C457 535 429 558 409 589
+                   M485 582 C451 603 430 632 421 665
+                   M478 650 C514 665 538 691 552 724
+                   M626 417 C650 393 668 371 674 346
+                   M675 449 C704 441 729 424 746 402
+                   M710 489 C739 502 758 525 768 552"
+                stroke="#d9857c" stroke-width="7"/>
+        </g>
+
+        <!-- Superficial coronary veins -->
+        <g fill="none" stroke="#67506e" stroke-linecap="round" stroke-linejoin="round" opacity=".84">
+          <path d="M666 454 C701 496 714 546 701 598
+                   C689 650 663 699 641 735" stroke-width="16"/>
+          <path d="M701 598 C735 620 759 654 770 689" stroke-width="9"/>
+          <path d="M641 735 C620 780 617 824 628 862" stroke-width="9"/>
+          <path d="M474 489 C438 514 410 548 394 590
+                   C379 630 382 674 402 713" stroke-width="11"/>
+        </g>
+
+        <!-- Fine surface vessels -->
+        <g fill="none" stroke="#efb3a5" stroke-width="4" opacity=".28" stroke-linecap="round">
+          <path d="M291 486 Q322 463 354 462 M317 568 Q349 545 378 548
+                   M370 704 Q392 745 421 778 M400 777 Q420 816 447 843
+                   M777 475 Q808 501 817 535 M755 632 Q735 674 711 700
+                   M667 872 Q646 907 625 931 M542 601 Q558 639 554 675
+                   M740 742 Q759 773 755 801"/>
+        </g>
+
+        <!-- Wet tissue sheen -->
+        <rect x="220" y="280" width="770" height="800" fill="url(#wet)"/>
+        <path d="M315 409 C355 371 408 359 454 374
+                 M789 402 C833 433 850 473 853 519
+                 M386 755 C431 831 483 893 537 942"
+              fill="none" stroke="#fff0e4" stroke-width="10"
+              opacity=".15" stroke-linecap="round"/>
+      </g>
+      <use xlink:href="#organSilhouette" fill="none"
+           stroke="#682b40" stroke-width="12" opacity=".55"/>
+    </g>
+
+    <!-- Focused surgical light and peripheral falloff -->
+    <ellipse cx="600" cy="570" rx="405" ry="485" fill="url(#fieldLight)"/>
+    <ellipse cx="600" cy="590" rx="510" ry="570"
+             fill="none" stroke="#000" stroke-width="145" opacity=".43"/>
+  </g>
+
+  <rect width="1200" height="1200" fill="none"
+        stroke="#010105" stroke-width="115" opacity=".68"/>
+</svg>
