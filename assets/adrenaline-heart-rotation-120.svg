@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 447 447" width="447" height="447" role="img" aria-label="120-frame rotating pixel-vector heart">
+<title>Adrenaline Heart · 120-frame faux-3D rotation</title>
+<desc>External vector heart artwork with a 30 FPS discrete horizontal rotation loop and an independent 4 Hz heartbeat pulse. Five rendering profiles alter pulse amplitude only.</desc>
+<rect width="447" height="447" fill="#000"/>
+<g id="heart-rotation-frame" transform="translate(0 0)">
+  <g id="heart-beat" transform="translate(223.5 223.5)">
+    <image id="heart-art" xlink:href="adrenaline-heart-pixel-red.svg" href="adrenaline-heart-pixel-red.svg" x="-223.5" y="-223.5" width="447" height="447" preserveAspectRatio="xMidYMid meet"/>
+  </g>
+</g>
+<script type="application/ecmascript"><![CDATA[
+(function(){
+"use strict";
+var FPS=30,FRAME_COUNT=120,BEATS_PER_SECOND=4;
+var profiles={idle:.035,focus:.045,elevated:.055,peak:.065,recovery:.04};
+var mode=(new URLSearchParams(location.search).get("mode")||"idle");
+if(!(mode in profiles))mode="idle";
+var amp=profiles[mode],frame=document.getElementById("heart-rotation-frame");
+var beat=document.getElementById("heart-beat"),last=-1,start=performance.now();
+function tick(now){
+ var t=(now-start)/1000,index=Math.floor(t*FPS)%FRAME_COUNT;
+ if(index!==last){
+  var a=2*Math.PI*index/FRAME_COUNT,c=Math.cos(a),s=Math.sin(a);
+  var sx=Math.max(.075,Math.abs(c))*(c<0?-1:1);
+  var sh=s*.11,phase=(t*BEATS_PER_SECOND)%1;
+  var pulse=1+amp*Math.pow(Math.max(0,Math.sin(Math.PI*phase)),8);
+  frame.setAttribute("transform","matrix("+sx+","+sh+","+(-sh*.35)+","+(1-.018*Math.abs(s))+",0,0)");
+  beat.setAttribute("transform","translate(223.5 223.5) scale("+pulse+") translate(-223.5 -223.5)");
+  frame.setAttribute("data-frame",String(index).padStart(3,"0"));
+  frame.setAttribute("data-mode",mode);
+  last=index;
+ }
+ requestAnimationFrame(tick);
+}
+requestAnimationFrame(tick);
+})();
+]]></script>
+</svg>
