@@ -47,3 +47,16 @@
 - [ ] Adrenaline runtime integration and NUGS acceptance.
 
 The SVG and HTML are development candidates. No production renderer integration or clinically validated anatomy is claimed.
+
+
+## 6. 120-frame animation update
+
+The canonical animated asset is now `assets/adrenaline-heart-pixel-red.svg` (version 2.1.0). Its animation hierarchy has been corrected so the orbit and pulse selectors are attached to real SVG groups.
+
+- Orbit group: `motion-orbit`; 120 sampled keyframes over 4 seconds at 30 FPS, 360° yaw around the vertical axis.
+- Pulse group: `motion-pulse`; 4 Hz, 16 pulses per four-second orbit.
+- HTML preview: `docs/adrenaline-heart-preview.html`.
+- XML manifest: `m-ss/docs/ADRENALINE-HEART-ASSET-MANIFEST-001.xml`.
+- Strategy and acceptance gates: `m-ss/docs/ADRENALINE-HEART-REFERENCE-120F-001.md`.
+
+The 3D impression is a 2D transform-and-shading illusion; no true 3D mesh or hidden-side anatomy is claimed.
