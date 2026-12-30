@@ -99,3 +99,10 @@ Use black at the canvas perimeter. Keep highlights within red/pink-red; do not r
 - Vector asset: `assets/adrenaline-heart-pixel-red.svg`
 - HTML motion preview: `m-ss/demos/adrenaline-heart-pixel-motion-002.html`
 - This strategy document: `m-ss/docs/ADRENALINE-HEART-PIXEL-MOTION-002.md`
+
+
+## 9. Canonical runtime profile and debug correction
+
+The canonical engine-facing configuration is now `m-ss/engine/adrenaline/pixel-heart-profile.xml`; its consolidated implementation notes are in `m-ss/docs/ADRENALINE-PIXEL-HEART-RUNTIME-001.md`. The canonical preview is `m-ss/demos/adrenaline-heart-pixel-motion-002.html`.
+
+The preview now uses a full 360-degree Y-axis orbit over 12 seconds with 360 stepped samples (30 samples/second target). The former -18° to +18° oscillation has been superseded. The SVG group nesting was corrected after the malformed closing tags were identified. The asset path from `m-ss/demos/` is `../../assets/adrenaline-heart-pixel-red.svg`. The pulse remains 4 Hz (250 ms) and is applied inside the SVG; orbit remains an independent HTML transform.
