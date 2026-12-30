@@ -7,7 +7,7 @@
 @keyframes heart-beat{0%,100%{transform:scale(1)}18%{transform:scale(1.045,.965)}34%{transform:scale(.985,1.025)}52%{transform:scale(1.018,.988)}68%{transform:scale(1)}}
 @media(prefers-reduced-motion:reduce){#heart-motion{animation:none}}
 ]]></style>
-<rect width="447" height="447" fill="url(#bg)"/>
+<rect width="447" height="447" fill="#000000"/>
 <g id="heart-orbit" class="heart-orbit">
 <g id="heart-pulse">
 <!-- Stage 1: binary silhouette scan -->
