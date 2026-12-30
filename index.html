@@ -14,7 +14,6 @@ html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}
 #game-stage{position:relative;width:min(100%,1120px);aspect-ratio:16/9;max-height:calc(100vh - 154px);border:1px solid #ffffff55;border-radius:20px;overflow:hidden;box-shadow:0 26px 90px #0009,0 0 0 7px #ffffff08;background:#d8a96e} #game,#cinema{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none}#cinema{pointer-events:none}#vitals-panel{position:absolute;right:12px;top:12px;width:min(244px,58%);padding:8px 10px 7px;z-index:3;pointer-events:none;border:1px solid #d5e7db55;border-radius:12px;background:linear-gradient(145deg,#101c25ed,#1a242ce8 65%,#30232aeb);box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18;backdrop-filter:blur(5px);color:#f5f2e9;font-family:system-ui,sans-serif}
 .vitals-head{display:flex;align-items:center;gap:8px;height:27px}
 #vitals-heart{width:32px;height:29px;flex:0 0 32px;overflow:visible;transform-origin:50% 50%;animation:heart-beat var(--beat-duration,.65s) ease-in-out infinite}
-#vitals-heart path{fill:#d94e61;stroke:#ffc0bd;stroke-width:1.7;filter:drop-shadow(0 0 5px #ff536a88)}#vitals-heart .heart-detail{fill:none;stroke:#ffd6d0;stroke-width:1.5;stroke-linecap:round;opacity:.92;filter:none}#vitals-heart .heart-vessel{fill:none;stroke:#9bd4e7;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;filter:none}#vitals-heart .heart-coronary{fill:none;stroke:#ffd6d0;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;filter:none}
 #vitals-ecg{width:100%;height:27px;overflow:visible}
 #vitals-ecg path{fill:none;stroke:#7be4b0;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:32 68;animation:ecg-flow var(--beat-duration,.65s) linear infinite;filter:drop-shadow(0 0 3px #68e0a088)}
 .vitals-readouts{display:flex;align-items:baseline;justify-content:space-between;margin:1px 0 4px 38px;gap:7px;white-space:nowrap}
@@ -28,9 +27,7 @@ html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}
 #tension-marker{position:absolute;left:0;top:-3px;width:3px;height:13px;border:1px solid #fff;background:#fff;box-shadow:0 0 5px #fff;transform:translateX(-1px)}
 .zone-labels{display:flex;justify-content:space-between;font-size:7px;letter-spacing:.08em;font-weight:900;color:#cbd4d2;margin:3px 1px 0}
 .vitals-foot{font-size:6px;letter-spacing:.11em;text-align:right;color:#8da39d;margin-top:3px}
-#vitals-panel.zone-escape #vitals-heart .heart-body{fill:#e2a94f;stroke:#ffe0a2}
 #vitals-panel.zone-danger{border-color:#ff6b6b99;box-shadow:0 0 12px #f34d4d33,0 7px 22px #0008,inset 0 1px #ffffff18}
-#vitals-panel.zone-danger #vitals-heart .heart-body{fill:#ff4e58;stroke:#ffd0c9}
 #vitals-panel.boost-2 .adrenaline-track:after,#vitals-panel.boost-3 .adrenaline-track:after{content:"";position:absolute;right:2px;top:-2px;border-left:5px solid #fff0a8;border-top:4px solid transparent;border-bottom:4px solid transparent;filter:drop-shadow(0 0 3px #ffcc70);animation:adrenaline-flash .45s ease-in-out infinite alternate}
 @keyframes adrenaline-flash{from{opacity:.35;transform:translateX(-1px)}to{opacity:1;transform:translateX(1px)}}@keyframes ecg-flow{to{stroke-dashoffset:-100}}@keyframes heart-beat{0%,100%{transform:scale(1)}12%{transform:scale(1.14)}24%{transform:scale(1)}38%{transform:scale(1.07)}52%{transform:scale(1)}}
 #below{width:min(100%,1120px);display:flex;justify-content:space-between;gap:12px;align-items:center;color:var(--muted);font-size:12px}#hint{color:var(--ink);font-weight:750;letter-spacing:.01em}
@@ -70,11 +67,6 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 #vitals-heart[data-phase="1"]{transform:scale(1.035);filter:drop-shadow(0 0 7px rgba(255,64,78,.34))}
 #vitals-heart[data-phase="2"]{transform:scale(.965);filter:drop-shadow(0 0 10px rgba(255,64,78,.48))}
 #vitals-heart[data-phase="3"]{transform:scale(1);filter:drop-shadow(0 0 4px rgba(255,64,78,.24))}
-#vitals-heart .heart-body{fill:#b92e46;stroke:#ffb5b4;stroke-width:2.2;stroke-linejoin:round}
-#vitals-heart .heart-chamber{fill:none;stroke:#f47e87;stroke-width:2;stroke-linecap:round;opacity:.9}
-#vitals-heart .heart-vessel{fill:none;stroke:#a8d8e6;stroke-width:5;stroke-linecap:round;stroke-linejoin:round}
-#vitals-heart .heart-coronary{fill:none;stroke:#ffd0c7;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
-#vitals-heart .heart-highlight{fill:none;stroke:#ffe2dc;stroke-width:2;stroke-linecap:round;opacity:.8}
 .vitals-readouts{margin:0 0 2px;justify-content:space-around}
 .vitals-bpm{font-size:21px}
 .vitals-adrenaline{font-size:8px}
