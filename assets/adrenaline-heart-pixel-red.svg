@@ -83,11 +83,6 @@ svg{background:#000;overflow:hidden}
 #turntable{transform-box:view-box;transform-origin:223.5px 223.5px;transform-style:preserve-3d;animation:turn120 4s steps(120,end) infinite}
 #pulse{transform-box:view-box;transform-origin:223.5px 223.5px;animation:beat4 .25s infinite}
 #heart{transform-box:fill-box;transform-origin:center;shape-rendering:crispEdges}
-svg[data-mode="baseline"]{--beat:1.035}
-svg[data-mode="stress"]{--beat:1.045}
-svg[data-mode="acute-stress"]{--beat:1.055}
-svg[data-mode="exertion"]{--beat:1.065}
-svg[data-mode="recovery"]{--beat:1.022}
 @keyframes beat4{0%,100%{transform:scale(1)}8%{transform:scale(1.012)}16%{transform:scale(var(--beat,1.035))}28%{transform:scale(1.008)}42%{transform:scale(1)}}
 svg[data-mode="baseline"]{--beat:1.035}
 svg[data-mode="stress"]{--beat:1.045}
