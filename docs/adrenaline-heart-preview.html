@@ -1,25 +1,15 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adrenaline Heart — 120 Composite Frames</title>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUGS Adrenaline Heart — 120 Frame Preview</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000}
-body{display:grid;place-items:center;overflow:hidden}
-.stage{width:min(96vmin,960px);aspect-ratio:1;display:grid;place-items:center;perspective:900px;background:#000;overflow:hidden}
-object{width:100%;height:100%;display:block}
-</style>
-</head>
-<body>
-<main class="stage"><object id="heart" type="image/svg+xml" data="../assets/adrenaline-heart-pixel-red.svg" aria-label="Red pixel-vector heart animation"></object></main>
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000}body{display:grid;place-items:center;overflow:hidden}
+.stage{width:min(96vmin,960px);aspect-ratio:1;display:grid;place-items:center;background:#000;perspective:760px;overflow:hidden}
+object{display:block;width:100%;height:100%;border:0}
+</style></head><body><main class="stage"><object id="heart" type="image/svg+xml" data="../assets/adrenaline-heart-pixel-red.svg" aria-label="Animated red pixel-art heart"></object></main>
 <script>
-(()=> {
- const modes=new Set(["baseline","stress","acute-stress","exertion","recovery"]);
- const requested=new URLSearchParams(location.search).get("mode")||"baseline";
- const mode=modes.has(requested)?requested:"baseline";
- const heart=document.getElementById("heart");
- heart.addEventListener("load",()=>{const root=heart.contentDocument?.documentElement;if(root)root.setAttribute("data-mode",mode);});
+(()=>{'use strict';
+const valid=new Set(['baseline','stress','acute-stress','exertion','recovery']);
+const q=new URLSearchParams(location.search).get('mode')||'baseline';
+const object=document.getElementById('heart');
+object.addEventListener('load',()=>{const root=object.contentDocument&&object.contentDocument.documentElement;if(root)root.setAttribute('data-mode',valid.has(q)?q:'baseline');});
 })();
-</script>
-</body>
-</html>
+</script></body></html>
