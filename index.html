@@ -286,7 +286,7 @@ function updatePhysiology(dt){
  const beatMs=60000/Math.max(1,physiology.heartRate),beatPhase=clamp(physiology.beatClock/beatMs,0,.999);
  const reducedVisuals=lowPowerMode||reducedMotion,heartPhase=reducedVisuals?0:Math.min(3,Math.floor(beatPhase*4));
  const stress01=clamp(stress/100,0,1),pulse=reducedVisuals?0:clamp(physiology.beatPulse,0,1);
- if(window.SSAdrenalineHeartEngine)window.SSAdrenalineHeartEngine.sync(heartPhase,reducedVisuals);else $('vitals-heart').setAttribute('data-phase',String(heartPhase));
+ if(window.SSAdrenalineHeartAdapter)window.SSAdrenalineHeartAdapter.sync(heartPhase,reducedVisuals);else $('vitals-heart').setAttribute('data-phase',String(heartPhase));
  $('vitals-ecg').style.setProperty('--ecg-phase',reducedVisuals?'0':(-beatPhase*100).toFixed(2));
  panel.style.setProperty('--stress-glow-blur',(3+stress01*24+pulse*5).toFixed(1)+'px');
  panel.style.setProperty('--stress-glow-alpha',(0.035+stress01*.22+pulse*.11).toFixed(3));
