@@ -100,3 +100,8 @@ The original static trace is now paired with the following successor assets:
 - Staged production strategy: `m-ss/docs/ADRENALINE-HEART-ORBIT-002.md`.
 
 The pulse and orbit are separate timelines. The SVG owns the 250 ms pulse cycle; the HTML host owns the 12-second full rotation loop. The orbit is a 2.5D presentation of a 2D vector plane, not a true 3D heart or a reconstructed posterior view. Pixel-perfect source equivalence and target-browser frame pacing remain validation tasks.
+
+
+## 7. Runtime asset and preview links
+
+The corrected animated SVG is configured by `m-ss/engine/adrenaline/pixel-heart-profile.xml`. Use `m-ss/demos/adrenaline-heart-pixel-motion-002.html` as the canonical browser preview. See `m-ss/docs/ADRENALINE-PIXEL-HEART-RUNTIME-001.md` for the asset-path and malformed-SVG debug record. The original scan stages and tone IDs remain stable.
