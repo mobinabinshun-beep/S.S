@@ -2,14 +2,24 @@
 <html lang="en">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adrenaline Heart — 120F Preview</title>
+<title>Adrenaline Heart — 120 Composite Frames</title>
 <style>
-*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:#000}
+*{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;background:#000}
 body{display:grid;place-items:center;overflow:hidden}
-.stage{width:min(94vmin,900px);aspect-ratio:1;display:grid;place-items:center;perspective:900px;background:radial-gradient(ellipse,#170008 0,#050003 52%,#000 82%);overflow:hidden}
-.stage img{width:82%;height:82%;object-fit:contain;image-rendering:pixelated;filter:drop-shadow(0 0 18px #a00030)}
-@media(prefers-reduced-motion:reduce){.stage img{animation:none}}
+.stage{width:min(96vmin,960px);aspect-ratio:1;display:grid;place-items:center;perspective:900px;background:#000;overflow:hidden}
+object{width:100%;height:100%;display:block}
 </style>
 </head>
-<body><main class="stage"><img src="../assets/adrenaline-heart-pixel-red.svg" alt="Upright red pixel-vector heart, beating and orbiting continuously"></main></body>
+<body>
+<main class="stage"><object id="heart" type="image/svg+xml" data="../assets/adrenaline-heart-pixel-red.svg" aria-label="Red pixel-vector heart animation"></object></main>
+<script>
+(()=> {
+ const modes=new Set(["baseline","stress","acute-stress","exertion","recovery"]);
+ const requested=new URLSearchParams(location.search).get("mode")||"baseline";
+ const mode=modes.has(requested)?requested:"baseline";
+ const heart=document.getElementById("heart");
+ heart.addEventListener("load",()=>{const root=heart.contentDocument?.documentElement;if(root)root.setAttribute("data-mode",mode);});
+})();
+</script>
+</body>
 </html>
