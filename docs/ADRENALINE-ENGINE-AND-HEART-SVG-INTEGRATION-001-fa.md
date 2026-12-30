@@ -14,7 +14,7 @@
 
 ## ارجاعات انتقال دانش و بازیابی
 
-- پروندهٔ مستقل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
+- پروندهٔ مستقل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
 - نمای دانشی در Danesh: [NUGS-KNOW-EXCITEMENT-STRESS-ADRENALINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/nugs-excitement-stress-adrenaline-cardiac-engine-fa.md) — UNVERIFIED / human review pending.
 - snapshot سرد و manifest بازیابی: [NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001) — restore test not run.
 - S.S source remains canonical; the Archive contains inert cold text and the Danesh record is a linked draft, not a runtime copy.
@@ -107,3 +107,9 @@
 ---
 
 **اصل نهایی:** یک محصول S.S، یک `StressEngine 1.3.0`، یک state فیزیولوژی، یک vitals HUD، یک beat clock و یک مسیر asset پذیرفته‌شده. آدرنالین و قلب لایه‌ها/خروجی‌های همان سیستم‌اند، نه سامانه‌های موازی.
+
+
+## Operation ledger and unresolved pixel asset boundary
+
+- [NUGS-OPS-20261231-001]( https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2026-12-31/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-KNOWLEDGE-TRANSFER-001-fa.md ) records the transfer commits, exact blob SHAs, read-back results and remaining gates.
+- The `MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002` document and its pixel-heart assets are related candidates only. Ownership and single-clock compatibility are unresolved; no pixel-heart RAF loop is connected to S.S `StressEngine 1.3.0`.
