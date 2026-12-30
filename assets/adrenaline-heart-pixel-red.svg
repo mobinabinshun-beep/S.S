@@ -1,88 +1,54 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<svg data-mode="baseline" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447 447" role="img" aria-label="Reference-driven pixel-art heart reconstruction, red on black" data-version="3.0.0" data-frame-count="120" data-frame-rate="30" data-loop-seconds="4" data-orbit-revolutions="4" data-orientation-samples-per-second="30" data-composite-frames-per-second="30" data-heartbeat-rate="4">
-<title>Adrenaline Heart — traced pixel reference</title>
-<desc>Upright heart silhouette and stepped internal color regions reconstructed from the supplied 447 by 447 pixel reference. Red-only palette, editable SVG anatomy layers, pixel-grid texture, heartbeat and 120-step yaw illusion.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:meta="urn:nugs:adrenaline:heart" viewBox="0 0 447 447" width="447" height="447" data-mode="baseline" role="img" aria-labelledby="t d">
+<title id="t">NUGS Adrenaline Pixel Heart</title><desc id="d">Red and magenta pixel-styled external heart with a continuous 4 Hz pulse and stepped 30 FPS Y-axis turn.</desc>
+<metadata><meta:asset-id>NUGS.SS.ADRENALINE.HEART.PIXEL.120F.001</meta:asset-id><meta:source>Reference image uploaded in the project conversation; 447x447 pixels.</meta:source><meta:design>2D vector pixel-art reconstruction; red palette on black; intact external heart silhouette.</meta:design><meta:timeline>4 seconds; 120 display frames; 30 FPS; infinite loop.</meta:timeline><meta:rotation>30 angular steps per second, full Y-axis revolution in 4 seconds.</meta:rotation><meta:pulse>4 beats per second, independent pulse cycle of 250ms.</meta:pulse><meta:modes>baseline, alert, stress, surge, critical.</meta:modes><meta:limitation>Perspective rotation is a 2D pseudo-3D effect, not a true 3D anatomical model.</meta:limitation></metadata>
 <defs>
- <radialGradient id="bg"><stop stop-color="#160008"/><stop offset="1" stop-color="#000"/></radialGradient>
- <linearGradient id="flesh" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff7899"/><stop offset=".25" stop-color="#ed1557"/><stop offset=".58" stop-color="#a90037"/><stop offset="1" stop-color="#390016"/></linearGradient>
- <linearGradient id="light" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ffb0bf" stop-opacity=".85"/><stop offset=".55" stop-color="#fa315f" stop-opacity=".18"/><stop offset="1" stop-color="#28000c" stop-opacity=".05"/></linearGradient>
- <linearGradient id="shadow" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#21000c" stop-opacity=".9"/><stop offset=".45" stop-color="#21000c" stop-opacity="0"/><stop offset="1" stop-color="#21000c" stop-opacity=".65"/></linearGradient>
- <pattern id="pixels" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M0 0H3V3H0Z" fill="#ffb4c7" opacity=".22"/><path d="M3 3H6V6H3Z" fill="#26000d" opacity=".28"/></pattern>
- <filter id="glow" x="-40%" y="-40%" width="180%" height="180%"><feGaussianBlur stdDeviation="7"/></filter>
- <path id="heart" d="M131,58 L123,66 L123,75 L127,79 L140,79 L142,83 L148,83 L162,97 L162,106 L157,112 L150,112 L150,118 L142,124 L139,133 L135,135 L135,148 L130,151 L131,156 L126,162 L119,162 L120,167 L112,174 L112,180 L104,185 L104,237 L108,239 L107,252 L112,254 L111,271 L116,274 L116,287 L127,296 L127,303 L138,312 L138,317 L146,323 L146,329 L177,358 L177,364 L188,373 L192,384 L203,384 L208,391 L214,391 L216,395 L248,395 L271,372 L271,366 L276,363 L275,359 L283,349 L287,327 L295,318 L299,304 L303,303 L302,293 L306,291 L307,267 L302,264 L302,244 L306,241 L306,197 L302,194 L302,186 L309,183 L316,191 L322,191 L323,187 L327,191 L333,191 L337,187 L337,181 L331,177 L341,172 L341,158 L335,158 L333,150 L321,145 L322,125 L318,120 L311,123 L311,116 L304,116 L291,131 L285,131 L283,135 L273,135 L268,130 L268,124 L256,112 L237,106 L237,97 L241,95 L241,89 L254,76 L264,76 L270,84 L273,80 L279,83 L283,79 L283,69 L271,62 L267,66 L264,64 L268,61 L268,54 L262,54 L260,58 L246,54 L246,60 L227,77 L225,85 L222,83 L221,74 L222,69 L226,67 L226,56 L221,50 L208,50 L208,60 L204,62 L204,83 L200,85 L200,107 L196,108 L195,104 L191,103 L189,89 L187,103 L181,104 L185,111 L184,124 L181,117 L179,119 L179,108 L175,106 L183,100 L183,96 L179,95 L182,93 L177,93 L180,96 L179,100 L173,94 L177,86 L181,86 L175,85 L175,88 L170,88 L165,85 L162,88 L160,81 L156,79 L157,76 L161,76 L163,83 L176,79 L175,76 L178,75 L172,74 L171,68 L172,71 L168,72 L170,63 L167,58 L175,57 L183,78 L180,83 L187,87 L187,74 L183,72 L180,55 L175,50 L162,50 L158,54 L157,64 L160,64 L162,69 L156,77 L142,71 L150,68 L156,72 L152,65 L145,64 L145,58 L138,58 L142,62 L141,70 L130,67 L134,64 L140,66Z"/>
- <clipPath id="heartClip"><use href="#heart"/></clipPath>
-<style><![CDATA[
-#motion-orbit{transform-box:view-box;transform-origin:223.5px 223.5px;animation:orbit120 4s steps(120,end) infinite;transform-style:preserve-3d}
-#motion-pulse{transform-box:fill-box;transform-origin:center;animation:pulse4 .25s ease-in-out infinite}
-@keyframes pulse4{0%,100%{transform:scale(1)}18%{transform:scale(1.035)}36%{transform:scale(.992)}55%{transform:scale(1.018)}72%{transform:scale(1)}}
-@keyframes orbit120{0.00000%{transform:perspective(900px) rotateY(0deg) scaleX(1.0000) skewY(0.000deg)}0.83333%{transform:perspective(900px) rotateY(12deg) scaleX(0.9781) skewY(0.873deg)}1.66667%{transform:perspective(900px) rotateY(24deg) scaleX(0.9135) skewY(1.708deg)}2.50000%{transform:perspective(900px) rotateY(36deg) scaleX(0.8090) skewY(2.469deg)}3.33333%{transform:perspective(900px) rotateY(48deg) scaleX(0.6691) skewY(3.121deg)}4.16667%{transform:perspective(900px) rotateY(60deg) scaleX(0.5000) skewY(3.637deg)}5.00000%{transform:perspective(900px) rotateY(72deg) scaleX(0.3090) skewY(3.994deg)}5.83333%{transform:perspective(900px) rotateY(84deg) scaleX(0.1200) skewY(4.177deg)}6.66667%{transform:perspective(900px) rotateY(96deg) scaleX(0.1200) skewY(4.177deg)}7.50000%{transform:perspective(900px) rotateY(108deg) scaleX(0.3090) skewY(3.994deg)}8.33333%{transform:perspective(900px) rotateY(120deg) scaleX(0.5000) skewY(3.637deg)}9.16667%{transform:perspective(900px) rotateY(132deg) scaleX(0.6691) skewY(3.121deg)}10.00000%{transform:perspective(900px) rotateY(144deg) scaleX(0.8090) skewY(2.469deg)}10.83333%{transform:perspective(900px) rotateY(156deg) scaleX(0.9135) skewY(1.708deg)}11.66667%{transform:perspective(900px) rotateY(168deg) scaleX(0.9781) skewY(0.873deg)}12.50000%{transform:perspective(900px) rotateY(180deg) scaleX(1.0000) skewY(0.000deg)}13.33333%{transform:perspective(900px) rotateY(192deg) scaleX(0.9781) skewY(-0.873deg)}14.16667%{transform:perspective(900px) rotateY(204deg) scaleX(0.9135) skewY(-1.708deg)}15.00000%{transform:perspective(900px) rotateY(216deg) scaleX(0.8090) skewY(-2.469deg)}15.83333%{transform:perspective(900px) rotateY(228deg) scaleX(0.6691) skewY(-3.121deg)}16.66667%{transform:perspective(900px) rotateY(240deg) scaleX(0.5000) skewY(-3.637deg)}17.50000%{transform:perspective(900px) rotateY(252deg) scaleX(0.3090) skewY(-3.994deg)}18.33333%{transform:perspective(900px) rotateY(264deg) scaleX(0.1200) skewY(-4.177deg)}19.16667%{transform:perspective(900px) rotateY(276deg) scaleX(0.1200) skewY(-4.177deg)}20.00000%{transform:perspective(900px) rotateY(288deg) scaleX(0.3090) skewY(-3.994deg)}20.83333%{transform:perspective(900px) rotateY(300deg) scaleX(0.5000) skewY(-3.637deg)}21.66667%{transform:perspective(900px) rotateY(312deg) scaleX(0.6691) skewY(-3.121deg)}22.50000%{transform:perspective(900px) rotateY(324deg) scaleX(0.8090) skewY(-2.469deg)}23.33333%{transform:perspective(900px) rotateY(336deg) scaleX(0.9135) skewY(-1.708deg)}24.16667%{transform:perspective(900px) rotateY(348deg) scaleX(0.9781) skewY(-0.873deg)}25.00000%{transform:perspective(900px) rotateY(0deg) scaleX(1.0000) skewY(0.000deg)}25.83333%{transform:perspective(900px) rotateY(12deg) scaleX(0.9781) skewY(0.873deg)}26.66667%{transform:perspective(900px) rotateY(24deg) scaleX(0.9135) skewY(1.708deg)}27.50000%{transform:perspective(900px) rotateY(36deg) scaleX(0.8090) skewY(2.469deg)}28.33333%{transform:perspective(900px) rotateY(48deg) scaleX(0.6691) skewY(3.121deg)}29.16667%{transform:perspective(900px) rotateY(60deg) scaleX(0.5000) skewY(3.637deg)}30.00000%{transform:perspective(900px) rotateY(72deg) scaleX(0.3090) skewY(3.994deg)}30.83333%{transform:perspective(900px) rotateY(84deg) scaleX(0.1200) skewY(4.177deg)}31.66667%{transform:perspective(900px) rotateY(96deg) scaleX(0.1200) skewY(4.177deg)}32.50000%{transform:perspective(900px) rotateY(108deg) scaleX(0.3090) skewY(3.994deg)}33.33333%{transform:perspective(900px) rotateY(120deg) scaleX(0.5000) skewY(3.637deg)}34.16667%{transform:perspective(900px) rotateY(132deg) scaleX(0.6691) skewY(3.121deg)}35.00000%{transform:perspective(900px) rotateY(144deg) scaleX(0.8090) skewY(2.469deg)}35.83333%{transform:perspective(900px) rotateY(156deg) scaleX(0.9135) skewY(1.708deg)}36.66667%{transform:perspective(900px) rotateY(168deg) scaleX(0.9781) skewY(0.873deg)}37.50000%{transform:perspective(900px) rotateY(180deg) scaleX(1.0000) skewY(0.000deg)}38.33333%{transform:perspective(900px) rotateY(192deg) scaleX(0.9781) skewY(-0.873deg)}39.16667%{transform:perspective(900px) rotateY(204deg) scaleX(0.9135) skewY(-1.708deg)}40.00000%{transform:perspective(900px) rotateY(216deg) scaleX(0.8090) skewY(-2.469deg)}40.83333%{transform:perspective(900px) rotateY(228deg) scaleX(0.6691) skewY(-3.121deg)}41.66667%{transform:perspective(900px) rotateY(240deg) scaleX(0.5000) skewY(-3.637deg)}42.50000%{transform:perspective(900px) rotateY(252deg) scaleX(0.3090) skewY(-3.994deg)}43.33333%{transform:perspective(900px) rotateY(264deg) scaleX(0.1200) skewY(-4.177deg)}44.16667%{transform:perspective(900px) rotateY(276deg) scaleX(0.1200) skewY(-4.177deg)}45.00000%{transform:perspective(900px) rotateY(288deg) scaleX(0.3090) skewY(-3.994deg)}45.83333%{transform:perspective(900px) rotateY(300deg) scaleX(0.5000) skewY(-3.637deg)}46.66667%{transform:perspective(900px) rotateY(312deg) scaleX(0.6691) skewY(-3.121deg)}47.50000%{transform:perspective(900px) rotateY(324deg) scaleX(0.8090) skewY(-2.469deg)}48.33333%{transform:perspective(900px) rotateY(336deg) scaleX(0.9135) skewY(-1.708deg)}49.16667%{transform:perspective(900px) rotateY(348deg) scaleX(0.9781) skewY(-0.873deg)}50.00000%{transform:perspective(900px) rotateY(0deg) scaleX(1.0000) skewY(0.000deg)}50.83333%{transform:perspective(900px) rotateY(12deg) scaleX(0.9781) skewY(0.873deg)}51.66667%{transform:perspective(900px) rotateY(24deg) scaleX(0.9135) skewY(1.708deg)}52.50000%{transform:perspective(900px) rotateY(36deg) scaleX(0.8090) skewY(2.469deg)}53.33333%{transform:perspective(900px) rotateY(48deg) scaleX(0.6691) skewY(3.121deg)}54.16667%{transform:perspective(900px) rotateY(60deg) scaleX(0.5000) skewY(3.637deg)}55.00000%{transform:perspective(900px) rotateY(72deg) scaleX(0.3090) skewY(3.994deg)}55.83333%{transform:perspective(900px) rotateY(84deg) scaleX(0.1200) skewY(4.177deg)}56.66667%{transform:perspective(900px) rotateY(96deg) scaleX(0.1200) skewY(4.177deg)}57.50000%{transform:perspective(900px) rotateY(108deg) scaleX(0.3090) skewY(3.994deg)}58.33333%{transform:perspective(900px) rotateY(120deg) scaleX(0.5000) skewY(3.637deg)}59.16667%{transform:perspective(900px) rotateY(132deg) scaleX(0.6691) skewY(3.121deg)}60.00000%{transform:perspective(900px) rotateY(144deg) scaleX(0.8090) skewY(2.469deg)}60.83333%{transform:perspective(900px) rotateY(156deg) scaleX(0.9135) skewY(1.708deg)}61.66667%{transform:perspective(900px) rotateY(168deg) scaleX(0.9781) skewY(0.873deg)}62.50000%{transform:perspective(900px) rotateY(180deg) scaleX(1.0000) skewY(0.000deg)}63.33333%{transform:perspective(900px) rotateY(192deg) scaleX(0.9781) skewY(-0.873deg)}64.16667%{transform:perspective(900px) rotateY(204deg) scaleX(0.9135) skewY(-1.708deg)}65.00000%{transform:perspective(900px) rotateY(216deg) scaleX(0.8090) skewY(-2.469deg)}65.83333%{transform:perspective(900px) rotateY(228deg) scaleX(0.6691) skewY(-3.121deg)}66.66667%{transform:perspective(900px) rotateY(240deg) scaleX(0.5000) skewY(-3.637deg)}67.50000%{transform:perspective(900px) rotateY(252deg) scaleX(0.3090) skewY(-3.994deg)}68.33333%{transform:perspective(900px) rotateY(264deg) scaleX(0.1200) skewY(-4.177deg)}69.16667%{transform:perspective(900px) rotateY(276deg) scaleX(0.1200) skewY(-4.177deg)}70.00000%{transform:perspective(900px) rotateY(288deg) scaleX(0.3090) skewY(-3.994deg)}70.83333%{transform:perspective(900px) rotateY(300deg) scaleX(0.5000) skewY(-3.637deg)}71.66667%{transform:perspective(900px) rotateY(312deg) scaleX(0.6691) skewY(-3.121deg)}72.50000%{transform:perspective(900px) rotateY(324deg) scaleX(0.8090) skewY(-2.469deg)}73.33333%{transform:perspective(900px) rotateY(336deg) scaleX(0.9135) skewY(-1.708deg)}74.16667%{transform:perspective(900px) rotateY(348deg) scaleX(0.9781) skewY(-0.873deg)}75.00000%{transform:perspective(900px) rotateY(0deg) scaleX(1.0000) skewY(0.000deg)}75.83333%{transform:perspective(900px) rotateY(12deg) scaleX(0.9781) skewY(0.873deg)}76.66667%{transform:perspective(900px) rotateY(24deg) scaleX(0.9135) skewY(1.708deg)}77.50000%{transform:perspective(900px) rotateY(36deg) scaleX(0.8090) skewY(2.469deg)}78.33333%{transform:perspective(900px) rotateY(48deg) scaleX(0.6691) skewY(3.121deg)}79.16667%{transform:perspective(900px) rotateY(60deg) scaleX(0.5000) skewY(3.637deg)}80.00000%{transform:perspective(900px) rotateY(72deg) scaleX(0.3090) skewY(3.994deg)}80.83333%{transform:perspective(900px) rotateY(84deg) scaleX(0.1200) skewY(4.177deg)}81.66667%{transform:perspective(900px) rotateY(96deg) scaleX(0.1200) skewY(4.177deg)}82.50000%{transform:perspective(900px) rotateY(108deg) scaleX(0.3090) skewY(3.994deg)}83.33333%{transform:perspective(900px) rotateY(120deg) scaleX(0.5000) skewY(3.637deg)}84.16667%{transform:perspective(900px) rotateY(132deg) scaleX(0.6691) skewY(3.121deg)}85.00000%{transform:perspective(900px) rotateY(144deg) scaleX(0.8090) skewY(2.469deg)}85.83333%{transform:perspective(900px) rotateY(156deg) scaleX(0.9135) skewY(1.708deg)}86.66667%{transform:perspective(900px) rotateY(168deg) scaleX(0.9781) skewY(0.873deg)}87.50000%{transform:perspective(900px) rotateY(180deg) scaleX(1.0000) skewY(0.000deg)}88.33333%{transform:perspective(900px) rotateY(192deg) scaleX(0.9781) skewY(-0.873deg)}89.16667%{transform:perspective(900px) rotateY(204deg) scaleX(0.9135) skewY(-1.708deg)}90.00000%{transform:perspective(900px) rotateY(216deg) scaleX(0.8090) skewY(-2.469deg)}90.83333%{transform:perspective(900px) rotateY(228deg) scaleX(0.6691) skewY(-3.121deg)}91.66667%{transform:perspective(900px) rotateY(240deg) scaleX(0.5000) skewY(-3.637deg)}92.50000%{transform:perspective(900px) rotateY(252deg) scaleX(0.3090) skewY(-3.994deg)}93.33333%{transform:perspective(900px) rotateY(264deg) scaleX(0.1200) skewY(-4.177deg)}94.16667%{transform:perspective(900px) rotateY(276deg) scaleX(0.1200) skewY(-4.177deg)}95.00000%{transform:perspective(900px) rotateY(288deg) scaleX(0.3090) skewY(-3.994deg)}95.83333%{transform:perspective(900px) rotateY(300deg) scaleX(0.5000) skewY(-3.637deg)}96.66667%{transform:perspective(900px) rotateY(312deg) scaleX(0.6691) skewY(-3.121deg)}97.50000%{transform:perspective(900px) rotateY(324deg) scaleX(0.8090) skewY(-2.469deg)}98.33333%{transform:perspective(900px) rotateY(336deg) scaleX(0.9135) skewY(-1.708deg)}99.16667%{transform:perspective(900px) rotateY(348deg) scaleX(0.9781) skewY(-0.873deg)}100.00000%{transform:perspective(900px) rotateY(0deg) scaleX(1.0000) skewY(0.000deg)}}
-
-svg[data-mode="baseline"] #motion-pulse{animation-name:pulse-baseline}
-svg[data-mode="stress"] #motion-pulse{animation-name:pulse-stress}
-svg[data-mode="acute-stress"] #motion-pulse{animation-name:pulse-acute}
-svg[data-mode="exertion"] #motion-pulse{animation-name:pulse-exertion}
-svg[data-mode="recovery"] #motion-pulse{animation-name:pulse-recovery}
-@keyframes pulse-baseline{0%,100%{transform:scale(1)}18%{transform:scale(1.035)}36%{transform:scale(.992)}55%{transform:scale(1.018)}72%{transform:scale(1)}}
-@keyframes pulse-stress{0%,100%{transform:scale(1)}16%{transform:scale(1.052)}34%{transform:scale(.985)}53%{transform:scale(1.026)}72%{transform:scale(1)}}
-@keyframes pulse-acute{0%,100%{transform:scale(1)}14%{transform:scale(1.072)}32%{transform:scale(.978)}52%{transform:scale(1.034)}72%{transform:scale(1)}}
-@keyframes pulse-exertion{0%,100%{transform:scale(1)}18%{transform:scale(1.062)}36%{transform:scale(.982)}56%{transform:scale(1.03)}74%{transform:scale(1)}}
-@keyframes pulse-recovery{0%,100%{transform:scale(1)}20%{transform:scale(1.025)}38%{transform:scale(.996)}58%{transform:scale(1.012)}76%{transform:scale(1)}}
-
-@media(prefers-reduced-motion:reduce){#motion-orbit,#motion-pulse{animation:none}}
-]]></style></defs>
-<rect width="447" height="447" fill="url(#bg)"/>
-<g id="motion-orbit"><g id="motion-pulse"><g id="heart-vector" transform-origin="223.5px 223.5px">
- <use href="#heart" fill="#ff174f" opacity=".28" filter="url(#glow)"/>
- <use href="#heart" fill="url(#flesh)" stroke="#21000b" stroke-width="5" stroke-linejoin="miter"/>
- <g clip-path="url(#heartClip)">
-  <path d="M115 160Q164 130 190 170T240 195Q280 165 345 145L360 215Q300 200 275 235T210 285Q160 250 100 300Z" fill="url(#light)"/>
-  <path d="M130 90Q175 110 175 155T145 225Q165 260 210 275T245 360L190 410L90 270Z" fill="url(#shadow)"/>
-  <path d="M175 110Q190 155 180 190M210 60Q220 95 212 135M250 70Q230 100 240 130M295 145Q270 165 245 170M320 170Q290 180 270 205M155 225Q185 205 210 220M190 280Q215 260 235 270M225 330Q245 300 265 280" fill="none" stroke="#350018" stroke-width="5" stroke-linecap="square" opacity=".8"/>
-  <path d="M175 110Q190 155 180 190M210 60Q220 95 212 135M250 70Q230 100 240 130M295 145Q270 165 245 170M320 170Q290 180 270 205" fill="none" stroke="#ff9bad" stroke-width="2" opacity=".7"/>
-
-  <!-- Reference-matched pixel anatomy: stepped arterial trunks and myocardium planes -->
-  <g id="pixel-anatomy" shape-rendering="crispEdges">
-   <!-- Upper arterial branches -->
-   <path d="M128 57h18v7h12v8h10v13h-8v10h-9v-9h-10v-8h-13v-8h-10v-8h10z" fill="#ff7899"/>
-   <path d="M161 57h13v9h8v17h-7v18h-9v-15h-8V73h-7V64h10z" fill="#c5083b"/>
-   <path d="M207 52h15v9h-5v31h-7v22h-10v-18h5V72h2z" fill="#ff7899"/>
-   <path d="M244 57h12v8h-7v15h-8v20h-10V83h6V68h7z" fill="#c5083b"/>
-   <path d="M260 62h11v7h10v8h7v10h-10v-7h-12v-8h-9z" fill="#ff7899"/>
-   <!-- Aortic arch and pulmonary outflow -->
-   <path d="M183 118h10v-17h9v-13h12v10h-5v17h-9v16h-9v21h-8v17h-10v-26h7v-14h3z" fill="#ed1557"/>
-   <path d="M217 126h11v-13h13v-8h17v8h-9v9h-13v13h-10v22h-9z" fill="#ff7899"/>
-   <path d="M242 137h17v-8h15v-8h13v-8h10v13h-9v9h-16v9h-17v10h-13z" fill="#c5083b"/>
-   <path d="M281 127h13v-8h12v-8h8v17h-8v8h-13v8h-12z" fill="#ff7899"/>
-   <!-- Right-side ventricular highlight mass -->
-   <path d="M223 164h23v-9h22v8h17v10h14v12h10v18h-9v15h-10v18h-10v17h-12v-12h-9v-16h-10v-14h-12v-13h-10v-18h-8z" fill="#ff7899" opacity=".92"/>
-   <path d="M243 181h16v-8h18v10h12v10h8v17h-9v12h-10v14h-11v-12h-9v-15h-9v-12h-6z" fill="#ed1557"/>
-   <!-- Central myocardium planes, deliberately stepped to retain the pixel-art reference -->
-   <path d="M143 173h12v-10h16v10h-7v17h-9v15h-9v19h-10v-18h7v-16h9z" fill="#ff7899"/>
-   <path d="M158 218h12v-10h14v8h13v12h12v14h-10v13h-12v-9h-12v-11h-9v-12h-8z" fill="#c5083b"/>
-   <path d="M183 247h14v-9h13v9h14v11h-8v15h-12v12h-12v-10h-10v-13h-9v-9h10z" fill="#ff7899"/>
-   <path d="M210 277h15v-10h12v9h11v13h-8v15h-11v13h-11v-13h-9v-13h-9z" fill="#ed1557"/>
-   <path d="M240 260h13v-10h11v12h10v13h-8v16h-10v13h-12v-15h-8v-15h4z" fill="#ff7899"/>
-   <!-- Inferior apex and left outer shadow -->
-   <path d="M112 206h11v26h8v20h10v18h12v16h12v14h15v13h12v15h13v10h-8v12h-12v-9h-13v-12h-12v-13h-12v-13h-10v-16h-10v-17h-9v-18h-8v-22h-7z" fill="#7d0029" opacity=".72"/>
-   <path d="M196 318h12v10h11v13h10v12h12v12h-13v-9h-12v-10h-10v-12h-10z" fill="#ff7899"/>
-   <path d="M220 343h12v-10h10v-12h10v-14h10v-12h10v-14h10v-13h9v20h-8v16h-9v15h-9v14h-10v12h-12v12h-12v9h-12z" fill="#9e0034" opacity=".8"/>
-   <!-- Fine coronary branches -->
-   <g fill="none" stroke-linecap="square" stroke-linejoin="miter">
-    <path d="M194 218h-9v12h-9v12h-8v15h-8" stroke="#4b001b" stroke-width="5"/>
-    <path d="M194 218h-9v12h-9v12h-8v15h-8" stroke="#ff9bad" stroke-width="2"/>
-    <path d="M223 239v14h-8v13h-9v14h-9v12" stroke="#4b001b" stroke-width="5"/>
-    <path d="M223 239v14h-8v13h-9v14h-9v12" stroke="#ff9bad" stroke-width="2"/>
-    <path d="M248 238h10v10h9v13h9v13h8" stroke="#4b001b" stroke-width="5"/>
-    <path d="M248 238h10v10h9v13h9v13h8" stroke="#ff9bad" stroke-width="2"/>
-    <path d="M230 278h9v12h9v12h8" stroke="#4b001b" stroke-width="4"/>
-    <path d="M230 278h9v12h9v12h8" stroke="#ff9bad" stroke-width="2"/>
-   </g>
-   <path d="M118 186h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8v-8h8" fill="none" stroke="#ff9bad" stroke-width="3" opacity=".65"/>
-   <path d="M300 146h10v8h9v8h8v8h8" fill="none" stroke="#ff9bad" stroke-width="3" opacity=".65"/>
-  </g>
-  <rect x="95" y="45" width="255" height="360" fill="url(#pixels)"/>
- </g>
- <use href="#heart" fill="none" stroke="#ff9bad" stroke-width="1.5" opacity=".5"/>
+<linearGradient id="myo" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#ff9bb9"/><stop offset=".28" stop-color="#e83c7b"/><stop offset=".62" stop-color="#a90d3d"/><stop offset="1" stop-color="#390817"/></linearGradient>
+<linearGradient id="vessel" x1="0" y1="0" x2="1" y2="0"><stop stop-color="#5b0824"/><stop offset=".35" stop-color="#f35b8d"/><stop offset=".6" stop-color="#b9184c"/><stop offset="1" stop-color="#41091e"/></linearGradient>
+<linearGradient id="vein" x1="0" y1="0" x2="1" y2="1"><stop stop-color="#390b31"/><stop offset=".45" stop-color="#b32b62"/><stop offset="1" stop-color="#28091c"/></linearGradient>
+<pattern id="pixelGrid" width="6" height="6" patternUnits="userSpaceOnUse"><path d="M6 0H0V6" fill="none" stroke="#230511" stroke-opacity=".24" stroke-width=".7"/></pattern>
+<filter id="glow" x="-30%" y="-30%" width="160%" height="160%"><feGaussianBlur stdDeviation="4" result="b"/><feColorMatrix in="b" type="matrix" values="1 0 0 0 0 0 .08 0 0 0 0 0 .2 0 0 0 0 0 .55 0" result="r"/><feMerge><feMergeNode in="r"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+<clipPath id="heartClip"><path d="M222 111C190 75 154 76 129 101C99 131 100 176 111 223C124 282 163 337 205 382C216 394 232 397 245 383C293 333 333 273 341 211C349 156 327 111 290 98C265 89 241 99 222 111Z"/></clipPath>
+</defs>
+<rect width="447" height="447" fill="#000"/>
+<g id="orbit-stage" style="transform-box:view-box;transform-origin:223.5px 223.5px;animation:orbit30 4s steps(120,end) infinite">
+<g id="pulse-stage" style="transform-box:view-box;transform-origin:223.5px 223.5px;animation:pulse4 .25s infinite">
+<g id="heart-vector" filter="url(#glow)">
+<!-- intact myocardium -->
+<path d="M222 111C190 75 154 76 129 101C99 131 100 176 111 223C124 282 163 337 205 382C216 394 232 397 245 383C293 333 333 273 341 211C349 156 327 111 290 98C265 89 241 99 222 111Z" fill="url(#myo)" stroke="#260613" stroke-width="8"/>
+<!-- pixelated contour blocks -->
+<path d="M124 135h12v-12h12v-9h12v8h12v-8h12v12h-8v12h-8v18h-10v20h-12v24h-12v38h-10v-45h-8v-29h8zM278 105h13v10h13v13h10v17h12v14h-10v-8h-12v-10h-14v-10h-14zM300 204h12v-12h12v17h-9v24h-9v24h-10v26h-12v-18h8v-22h8z" fill="#fb78a1" opacity=".65"/>
+<!-- great vessels -->
+<path d="M184 174C173 138 177 104 194 71L207 51Q214 45 222 51L227 59L215 78C206 103 207 135 216 164Z" fill="url(#vessel)" stroke="#39091c" stroke-width="5"/>
+<path d="M207 80C211 53 229 39 249 40C271 41 286 55 291 75L279 86C272 69 260 61 247 63C232 65 224 80 222 98Z" fill="url(#vessel)" stroke="#3c0a20" stroke-width="5"/>
+<path d="M244 113C256 88 280 77 304 87L319 99L310 111C289 103 273 112 261 132Z" fill="url(#vessel)" stroke="#39091c" stroke-width="5"/>
+<path d="M179 130C157 109 139 100 119 103L112 91C137 78 164 89 188 111Z" fill="url(#vessel)" stroke="#39091c" stroke-width="5"/>
+<path d="M193 62L189 34L201 30L208 62M225 59L225 26L238 25L238 62M259 57L269 31L282 36L275 65" fill="url(#vessel)" stroke="#39091c" stroke-width="5"/>
+<!-- atrial and ventricular surface masses -->
+<path d="M130 177C139 146 164 132 186 146C205 158 205 185 190 204C177 222 151 230 133 214Z" fill="#d82d68" stroke="#5a0928" stroke-width="5"/>
+<path d="M230 145C247 121 281 122 301 145C320 167 314 194 292 207C269 220 240 208 228 187Z" fill="#f06b91" stroke="#650c2b" stroke-width="5"/>
+<path d="M126 216C146 193 181 196 205 218C227 240 232 282 222 320C216 347 206 366 204 377C169 347 140 306 126 267C119 247 117 230 126 216Z" fill="#b9164d" stroke="#4a0922" stroke-width="6"/>
+<path d="M211 213C231 190 267 188 294 209C320 230 323 264 307 300C291 337 262 367 238 384C224 366 220 345 224 316C229 278 218 244 211 213Z" fill="#d92d69" stroke="#4b0920" stroke-width="6"/>
+<!-- coronary arterial paths -->
+<g fill="none" stroke-linecap="round" stroke-linejoin="round">
+<path d="M178 211C192 216 203 229 210 246C221 274 220 312 209 349" stroke="#4b071e" stroke-width="11"/>
+<path d="M178 211C192 216 203 229 210 246C221 274 220 312 209 349" stroke="#ff9ab6" stroke-width="5"/>
+<path d="M211 245C194 251 183 266 178 285M211 272C231 264 249 267 265 281M214 300C194 302 181 316 174 333M216 321C235 312 252 318 266 333" stroke="#f66a96" stroke-width="4"/>
+<path d="M252 205C270 198 290 205 300 221C311 240 307 257 299 272" stroke="#4b071e" stroke-width="10"/>
+<path d="M252 205C270 198 290 205 300 221C311 240 307 257 299 272" stroke="#ff9ab6" stroke-width="4"/>
+<path d="M278 217C269 233 268 247 274 262M292 232C282 247 283 261 289 275" stroke="#f66a96" stroke-width="3"/>
 </g>
-</g></g>
-</svg>
+<!-- venous channels -->
+<path d="M143 232C154 251 164 270 177 289C188 305 190 324 187 342M237 283C251 291 263 306 269 322" fill="none" stroke="url(#vein)" stroke-width="7" stroke-linecap="round"/>
+<!-- muscle pixel highlights -->
+<g fill="none" stroke="#ffb3c5" stroke-width="3" opacity=".34">
+<path d="M134 160l10 -12 10 4M139 246l12 23 13 17M152 292l18 24 14 16M244 151l13 -9 18 3M270 175l14 4 9 13M248 337l-8 18 -12 12"/>
+</g>
+<path d="M222 111C190 75 154 76 129 101C99 131 100 176 111 223C124 282 163 337 205 382C216 394 232 397 245 383C293 333 333 273 341 211C349 156 327 111 290 98C265 89 241 99 222 111Z" fill="url(#pixelGrid)" clip-path="url(#heartClip)" opacity=".8"/>
+</g></g></g>
+<style>
+svg[data-mode="baseline"]{--peak:1.035}svg[data-mode="alert"]{--peak:1.045}svg[data-mode="stress"]{--peak:1.055}svg[data-mode="surge"]{--peak:1.07}svg[data-mode="critical"]{--peak:1.085}
+@keyframes pulse4{0%,100%{transform:scale(1)}12%{transform:scale(1.018)}22%{transform:scale(var(--peak,1.035))}38%{transform:scale(1.006)}52%{transform:scale(1)}}
+@keyframes orbit30{from{transform:perspective(900px) rotateY(0deg)}to{transform:perspective(900px) rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){#orbit-stage,#pulse-stage{animation:none!important}}
+</style></svg>
