@@ -89,3 +89,14 @@ To inspect a particular scan result, toggle the corresponding stage group in an 
 The follow-on implementation is documented in [ADRENALINE-HEART-PIXEL-MOTION-002](./ADRENALINE-HEART-PIXEL-MOTION-002.md). The SVG asset now has a shared `heart-orbit` transform group and a nested `heart-pulse` group so the pulse scales the complete artwork as one object rather than scaling every color island independently. A standalone HTML preview is available at [adrenaline-heart-pixel-motion-002.html](../demos/adrenaline-heart-pixel-motion-002.html).
 
 The 4 Hz stepped pulse and perspective Y-axis orbit are presentation effects on a single 2D vector image. They do not create unseen anatomy or a true 3D mesh. The 30 FPS value is a target display cadence, not a browser scheduling guarantee. Visual comparison and runtime integration remain pending.
+
+
+## 6. Successor animation implementation
+
+The original static trace is now paired with the following successor assets:
+
+- Animated vector: `assets/adrenaline-heart-pixel-red.svg` (version 2.0.0; 4 Hz pulse group).
+- Browser orbit host: `demos/adrenaline-heart-orbit.html` (upright Y-axis orbit, 30-step transform loop).
+- Staged production strategy: `m-ss/docs/ADRENALINE-HEART-ORBIT-002.md`.
+
+The pulse and orbit are separate timelines. The SVG owns the 250 ms pulse cycle; the HTML host owns the 12-second full rotation loop. The orbit is a 2.5D presentation of a 2D vector plane, not a true 3D heart or a reconstructed posterior view. Pixel-perfect source equivalence and target-browser frame pacing remain validation tasks.
