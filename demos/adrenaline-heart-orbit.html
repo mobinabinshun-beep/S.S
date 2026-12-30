@@ -3,22 +3,23 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Adrenaline Heart — Pixel Orbit</title>
+<meta name="color-scheme" content="dark">
+<title>Adrenaline Engine | Pixel Heart Motion</title>
 <style>
-:root{color-scheme:dark;background:#000}
+:root{background:#000;color-scheme:dark}
 *{box-sizing:border-box}
-html,body{width:100%;height:100%;margin:0;background:#000;overflow:hidden}
+html,body{width:100%;height:100%;margin:0;overflow:hidden;background:#000}
 body{display:grid;place-items:center}
-.stage{width:min(88vmin,720px);aspect-ratio:1;display:grid;place-items:center;perspective:1000px;perspective-origin:50% 50%;background:#000}
-.orbit{width:76%;height:76%;display:grid;place-items:center;transform-style:preserve-3d;animation:orbit-y 12s steps(30,end) infinite;will-change:transform}
-.orbit img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 0 16px #a0002a88);backface-visibility:visible}
-@keyframes orbit-y{0%{transform:rotateY(0deg)}100%{transform:rotateY(360deg)}}
-@media(prefers-reduced-motion:reduce){.orbit{animation:none}}
+#stage{width:min(88vmin,720px);height:min(88vmin,720px);display:grid;place-items:center;perspective:1000px;perspective-origin:50% 50%;background:#000;overflow:visible}
+#orbit{width:76%;height:76%;display:grid;place-items:center;transform-style:preserve-3d;animation:orbit-y 12s steps(360,end) infinite;will-change:transform}
+#heart{display:block;width:100%;height:100%;object-fit:contain;transform-origin:50% 50%;backface-visibility:visible;filter:drop-shadow(0 0 16px #a0003038)}
+@keyframes orbit-y{from{transform:rotateY(0deg)}to{transform:rotateY(360deg)}}
+@media(prefers-reduced-motion:reduce){#orbit{animation:none!important}}
 </style>
 </head>
 <body>
-<main class="stage" aria-label="Red pixel heart orbit animation">
-<div class="orbit"><img src="../assets/adrenaline-heart-pixel-red.svg" alt="Red pixel-art heart"></div>
+<main id="stage" aria-label="Red pixel-art heart, upright pulse and continuous Y-axis orbit">
+<div id="orbit"><img id="heart" src="../assets/adrenaline-heart-pixel-red.svg" alt="Red pixel-art heart on black"></div>
 </main>
 </body>
 </html>
