@@ -82,3 +82,10 @@ To inspect a particular scan result, toggle the corresponding stage group in an 
 - [x] Scan stages named and independently inspectable in the SVG.
 - [ ] Manual visual review at native size and at enlarged scale.
 - [ ] Runtime integration and rendering test, if later requested.
+
+
+## 6. Superseding motion pipeline
+
+The follow-on implementation is documented in [ADRENALINE-HEART-PIXEL-MOTION-002](./ADRENALINE-HEART-PIXEL-MOTION-002.md). The SVG asset now has a shared `heart-orbit` transform group and a nested `heart-pulse` group so the pulse scales the complete artwork as one object rather than scaling every color island independently. A standalone HTML preview is available at [adrenaline-heart-pixel-motion-002.html](../demos/adrenaline-heart-pixel-motion-002.html).
+
+The 4 Hz stepped pulse and perspective Y-axis orbit are presentation effects on a single 2D vector image. They do not create unseen anatomy or a true 3D mesh. The 30 FPS value is a target display cadence, not a browser scheduling guarantee. Visual comparison and runtime integration remain pending.
