@@ -44,3 +44,16 @@
 
 ## 6. Engineering boundary
 This is a 2D vector animation using perspective transforms, width compression, shading, and layered highlights to suggest 3D rotation. It is not a true 3D mesh and cannot reveal unseen anatomy. Browser transform behavior and integration with the Adrenaline runtime scheduler remain acceptance tasks; no undocumented runtime API is assumed.
+
+
+## 7. Visual fidelity pass — version 2.2.0
+
+Canonical SVG updated in commit `74ea3c19a5efe7d873f0b07a6c7fb0cbac856d08`.
+
+- Preserved the original 447 × 447 coordinate system and stepped outer silhouette.
+- Added editable pixel-anatomy regions for the superior vessel branches, aortic/pulmonary outflow forms, right-side ventricular highlight mass, central myocardium planes, inferior apex shading, and branching coronary surface detail.
+- Kept the palette strictly red/crimson/pink-red on black; the cyan regions in the source are represented by luminance-matched red highlights.
+- Retained the 120-step, 30 FPS, four-second orbit and independent 4 Hz pulse tracks.
+- Updated asset metadata to version 2.2.0.
+
+**Fidelity note:** the SVG is a hand-refined vector reconstruction guided by the supplied raster reference. Exact 100% pixel identity is not asserted; pixel-perfect matching requires direct pixel-difference review against the original raster at its native dimensions. The added anatomical planes are visual interpretations, not a medical segmentation.
