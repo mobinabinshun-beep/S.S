@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<adrenaline-asset xmlns="urn:nugs:adrenaline:asset:1" id="heart-reference-120f" version="2.1.0">
+<adrenaline-asset xmlns="urn:nugs:adrenaline:asset:1" id="heart-reference-120f" version="2.2.0">
   <source width="447" height="447" foreground="pixel-heart" excluded="white-sticker,light-background"/>
   <vector file="assets/adrenaline-heart-pixel-red.svg" coordinate-system="viewBox-447"/>
   <presentation background="#000000" palette="red-crimson-pink" orientation="upright" style="pixel-art-semi-realistic-2d"/>
@@ -16,4 +16,5 @@
     <stage order="5" id="motion-rig" output="120-frame-orbit-and-4hz-pulse"/>
     <stage order="6" id="acceptance" checks="xml-well-formed,loop-seam,black-background,red-palette,sticker-excluded"/>
   </pipeline>
+  <visual-fidelity revision="2.2.0" method="reference-guided-pixel-vector-refinement" exact-pixel-identity="not-claimed"/>
 </adrenaline-asset>
