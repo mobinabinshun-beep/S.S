@@ -63,6 +63,12 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Excitement/arousal, stress, adrenaline load and heart rate are dimensions/outputs of one engine; adrenaline is not a second engine.
 - Extend the existing StressEngine state and vitals HUD. Blind replacement, a second engine/HUD/renderer/RAF, or rewriting without audit is prohibited by [NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001-fa.md).
 
+## NUGS Excitement & Stress Engine — canonical cross-project dossier
+
+- The independent engine identity, search aliases, architecture, subsystem/asset boundaries and NUGS repository responsibilities are maintained in [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
+- S.S is the current development and test bench. The existing `StressEngine 1.3.0` remains the sole physiology runtime; heart SVG is a presentation asset/adapter, not a second engine.
+- Product-specific runtime evidence remains in [SS-ADRENALINE-HEART-INTEGRATION-001](./docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md); reusable technical constraints remain in [Motor Reservoir](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md).
+
 ## Stress monitor visual contract (specification 1.0.3)
 
 - The current `StressEngine 1.3.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
