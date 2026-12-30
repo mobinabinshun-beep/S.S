@@ -1,11 +1,18 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<adrenaline-asset xmlns="urn:nugs:adrenaline:asset:1" id="heart-reference-120f" version="2.2.0">
+<adrenaline-asset xmlns="urn:nugs:adrenaline:asset:1" id="heart-reference-120f" version="3.0.0">
   <source width="447" height="447" foreground="pixel-heart" excluded="white-sticker,light-background"/>
-  <vector file="assets/adrenaline-heart-pixel-red.svg" coordinate-system="viewBox-447"/>
+  <vector file="assets/adrenaline-heart-pixel-red.svg" coordinate-system="viewBox-447" editable="true"/>
   <presentation background="#000000" palette="red-crimson-pink" orientation="upright" style="pixel-art-semi-realistic-2d"/>
-  <animation loop="true" duration-seconds="4" frame-count="120" frame-rate="30">
-    <orbit id="motion-orbit" axis="vertical" degrees="360" degrees-per-frame="3"/>
-    <heartbeat id="motion-pulse" frequency-hz="4" pulses-per-loop="16"/>
+  <animation loop="true" duration-seconds="4" frame-count="120" frame-rate="30" display-frames-per-second="30">
+    <orbit id="motion-orbit" axis="vertical" revolutions-per-second="1" revolutions-per-loop="4" angular-samples-per-second="30" degrees-per-rendered-frame="12"/>
+    <heartbeat id="motion-pulse" frequency-hz="4" period-ms="250" pulses-per-loop="16"/>
+    <modes>
+      <mode id="baseline" pulse-hz="4" amplitude="0.035"/>
+      <mode id="stress" pulse-hz="4" amplitude="0.052"/>
+      <mode id="acute-stress" pulse-hz="4" amplitude="0.072"/>
+      <mode id="exertion" pulse-hz="4" amplitude="0.062"/>
+      <mode id="recovery" pulse-hz="4" amplitude="0.025"/>
+    </modes>
     <depth-cues perspective="true" width-compression="true" layered-shadow="true" highlights="true"/>
   </animation>
   <pipeline>
@@ -13,8 +20,10 @@
     <stage order="2" id="silhouette-trace" output="closed-svg-path"/>
     <stage order="3" id="color-segmentation" output="editable-red-tonal-regions"/>
     <stage order="4" id="depth-compositing" output="pixel-shading-and-glow"/>
-    <stage order="5" id="motion-rig" output="120-frame-orbit-and-4hz-pulse"/>
-    <stage order="6" id="acceptance" checks="xml-well-formed,loop-seam,black-background,red-palette,sticker-excluded"/>
+    <stage order="5" id="motion-rig" output="120-rendered-frames-30fps-4hz-pulse"/>
+    <stage order="6" id="mode-profiles" output="baseline-stress-acute-stress-exertion-recovery"/>
+    <stage order="7" id="acceptance" checks="xml-well-formed,loop-seam,black-background,red-palette,sticker-excluded"/>
   </pipeline>
-  <visual-fidelity revision="2.2.0" method="reference-guided-pixel-vector-refinement" exact-pixel-identity="not-claimed"/>
+  <preview file="docs/adrenaline-heart-preview.html" modes="baseline,stress,acute-stress,exertion,recovery"/>
+  <engineering-note>Two-dimensional SVG perspective illusion; not a true 3D mesh.</engineering-note>
 </adrenaline-asset>
