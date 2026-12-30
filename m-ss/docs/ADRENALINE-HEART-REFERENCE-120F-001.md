@@ -56,7 +56,7 @@ Nest the pulse group inside the turntable group. The heart remains upright in it
 - Master loop frames: 120 (frame indices 0–119).
 - Frame duration: 33.333… ms.
 - Turntable: one 360° vertical-axis revolution per 4-second loop.
-- Angular sampling: 30 orientations per second; 12° per displayed frame.
+- Angular sampling: 30 orientations per second; 3° per displayed frame.
 - Heartbeat: 4 Hz, 250 ms period, 16 contractions per 4-second master loop.
 - Pulse and turntable are independent nested animation tracks.
 - Five selectable pulse profiles: `baseline`, `stress`, `acute-stress`, `exertion`, `recovery`. Profiles vary contraction amplitude while retaining the authored 4 Hz pulse clock.
