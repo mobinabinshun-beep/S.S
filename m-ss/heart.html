@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>Adrenaline — Pixel Heart</title>
+<style>
+:root{color-scheme:dark;background:#000}
+*{box-sizing:border-box}
+html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#000}
+body{display:grid;place-items:center;perspective:1000px}
+#stage{width:min(94vmin,760px);height:min(94vmin,760px);display:grid;place-items:center;perspective:1000px;overflow:visible}
+#heart{display:block;width:100%;height:100%;overflow:visible}
+#heart-orbit{transform-box:view-box;transform-origin:50% 50%;will-change:transform}
+#heart-pulse{transform-box:view-box;transform-origin:50% 50%;animation:heartBeat4 250ms steps(1,end) infinite;will-change:transform}
+@keyframes heartBeat4{
+0%,24%,100%{transform:scale(1)}
+25%{transform:scale(1.035,1.025)}
+50%{transform:scale(.992,.985)}
+75%{transform:scale(1.018,1.012)}
+}
+@media(prefers-reduced-motion:reduce){#heart-pulse{animation:none!important}}
+</style>
+</head>
+<body>
+<main id="stage" aria-label="Red pixel heart animation">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 447 447" width="447" height="447" role="img" aria-label="Red pixel-art heart on black" data-asset="adrenaline-heart-pixel-vector" data-version="1.0.0">
+<title>Adrenaline Heart — Red Pixel Vector</title>
+<desc>Vector trace of the supplied 447 by 447 reference. Sticker border excluded; cyan pixels remapped to red tones.</desc>
+<defs><radialGradient id="bg"><stop offset="0" stop-color="#160008"/><stop offset="1" stop-color="#000000"/></radialGradient><filter id="glow"><feGaussianBlur stdDeviation="7"/></filter><path id="heart-outline" d="M131,58 L123,66 L123,75 L149,84 L162,97 L162,106 L150,112 L150,118 L135,135 L131,156 L119,162 L112,179 L104,185 L104,237 L108,239 L107,252 L112,254 L111,271 L116,274 L116,287 L146,323 L146,330 L177,358 L192,384 L203,384 L216,395 L249,395 L272,371 L271,366 L283,349 L287,327 L303,303 L307,266 L302,264 L302,244 L306,241 L306,197 L302,187 L309,183 L316,191 L323,187 L333,191 L337,181 L331,178 L341,172 L341,158 L335,158 L333,150 L322,145 L322,124 L318,120 L312,123 L311,116 L304,116 L291,131 L273,135 L256,112 L237,106 L241,89 L254,76 L264,76 L270,84 L283,79 L283,69 L271,62 L264,64 L268,54 L260,58 L246,54 L246,60 L227,77 L225,85 L221,74 L226,68 L226,56 L222,50 L208,50 L204,83 L200,85 L200,107 L191,103 L188,89 L188,100 L181,104 L184,111 L181,109 L180,117 L175,106 L184,98 L179,95 L182,93 L173,93 L181,86 L162,88 L158,80 L174,82 L168,81 L175,80 L178,74 L172,73 L171,67 L168,72 L168,58 L175,57 L183,78 L179,82 L187,87 L180,55 L175,50 L162,50 L157,55 L157,64 L162,69 L156,77 L142,71 L157,71 L145,64 L145,58 L138,58 L141,65Z"/></defs>
+<rect width="447" height="447" fill="url(#bg)"/>
+<g id="heart-orbit" class="heart-orbit">
+<g id="heart-pulse">
+<!-- Stage 1: binary silhouette scan -->
+<g id="stage-1-silhouette" data-stage="1"><use href="#heart-outline" fill="#39000f" stroke="#120006" stroke-width="5" stroke-linejoin="round"/></g>
+<!-- Stage 2: six-tone color segmentation -->
+<g id="stage-2-color-regions" data-stage="2">
+<path id="tone-1" fill="#25000b" fill-rule="evenodd" d="M249,385 L208,391 L248,395Z M157,332 L187,365 L187,351 L179,359Z M235,289 L227,322 L233,311 L237,323Z M111,250 L123,291 L125,266Z M302,242 L295,258 L270,258 L300,262 L300,303Z M245,239 L242,268 L224,284 L241,283 L252,261Z M107,234 L108,250 L112,237 L133,252 L136,235Z M207,216 L185,226 L201,234Z M243,208 L239,237 L248,229 L251,238Z M191,208 L168,207 L171,185 L166,210 L146,226 L156,230 L165,214 L183,222Z M322,124 L318,150 L315,124 L308,128 L317,153Z M142,82 L165,101 L158,111 L179,103Z"/>
+<path id="tone-2" fill="#570018" fill-rule="evenodd" d="M141,304 L138,317 L145,311 L179,358 L187,350Z M303,265 L288,261 L300,298 L273,328 L265,365 L240,389 L224,389 L208,369 L204,381 L191,368 L204,353 L187,353 L180,362 L192,383 L240,392 L249,384 L249,395 L279,357 L272,351 L291,305 L299,310Z M272,237 L273,252 L258,253 L284,264 L269,260 L289,254 L277,254Z M310,177 L296,185 L299,216 L299,185 L315,185Z M254,177 L236,207 L238,237 L257,239 L245,247 L253,258 L254,246 L265,251 L238,227Z M137,157 L104,186 L104,236 L115,236 L108,253 L116,265 L123,256 L118,283 L134,307 L133,253 L127,265 L126,243 L114,248 L130,231 L110,221 L110,190Z M213,150 L204,165 L210,172 L215,162 L219,187 L208,181 L187,208 L169,203 L185,208 L181,218 L205,187 L221,188Z M138,131 L132,153 L143,142 L161,153Z M318,121 L315,156 L284,164 L315,156Z M273,138 L249,109 L266,136 L243,131 L215,148 L223,138 L256,141 L252,149Z M172,105 L163,100 L142,129Z M202,85 L203,107 L185,123 L202,111Z"/>
+<path id="tone-3" fill="#970026" fill-rule="evenodd" d="M276,335 L226,384 L215,371 L208,380 L240,388Z M127,266 L127,284 L142,293 L134,298 L184,349Z M295,262 L292,295 L272,327 L299,298Z M290,204 L300,221 L277,253 L295,249 L303,221Z M222,185 L185,221 L195,226 L187,216Z M304,173 L322,188 L318,173Z M203,166 L200,187 L210,180Z M148,146 L111,190 L119,233 L118,185 L137,195 L149,183 L141,165 L129,180Z M242,131 L208,146 L208,169 L210,146 L227,134 L246,138Z M280,72 L268,73 L272,81Z"/>
+<path id="tone-4" fill="#d20b42" fill-rule="evenodd" d="M272,328 L262,328 L245,366 L212,366 L219,380 L260,357Z M142,273 L138,287 L150,285 L196,353 L164,298 L168,280 L155,289Z M145,239 L131,255 L134,276Z M279,200 L298,222 L299,208Z M334,162 L319,165 L319,154 L273,172 L295,169 L290,184 L295,165 L310,161 L320,168 L304,172 L333,184 L318,171Z M216,150 L223,185 L218,159 L230,154Z M149,150 L119,185 L119,226 L131,233 L145,218 L137,213 L156,207 L157,189 L145,191 L157,175 L145,172Z M125,186 L137,183 L138,195Z M140,164 L148,185 L133,180Z M245,130 L215,135 L200,168 L219,134Z M172,107 L146,135 L162,153 L157,135Z M230,86 L223,110 L204,104 L211,114 L181,138 L172,183 L181,203 L183,139 L225,111Z"/>
+<path id="tone-5" fill="#f02b66" fill-rule="evenodd" d="M268,324 L257,328 L252,357 L214,359 L219,372 L245,365Z M254,257 L283,270 L283,300 L287,265Z M162,246 L165,279 L154,279 L149,254 L142,279 L155,288 L169,280 L165,298 L202,349 L212,338 L201,342 L172,306 L178,247 L169,258Z M284,209 L288,233 L295,220Z M319,166 L268,175 L294,193 L303,176 L295,170Z M255,154 L219,159 L219,196 L225,159Z M152,150 L146,172 L157,184 L142,187 L158,189 L148,208 L157,214 L149,219 L138,200 L146,210 L134,217 L146,218 L131,230 L160,211Z M257,124 L229,104 L252,125 L208,132 L196,157 L228,126 L256,133Z M226,100 L221,116 L184,139 L181,199 L191,199 L181,191 L184,144 L200,123 L223,122Z M130,59 L127,68 L143,73Z M265,58 L251,70 L244,61 L249,73 L234,70 L234,95 L246,73 L272,72Z"/>
+<path id="tone-6" fill="#ff7897" fill-rule="evenodd" d="M230,285 L200,316 L209,332 L214,320 L212,336Z M270,291 L262,308 L260,289 L246,286 L238,318 L247,333 L232,318 L216,357 L233,330 L240,352 L244,339 L252,344 L246,293 L271,318Z M255,260 L274,290 L271,270Z M217,239 L195,257 L208,284 L181,299 L202,303 L208,284 L237,272 L240,255 L221,244 L220,255Z M220,258 L227,271 L217,276Z M169,216 L195,255 L202,235Z M279,207 L263,228 L275,234 L288,222Z M233,204 L216,216 L223,231Z M285,189 L259,182 L250,207Z M301,139 L234,162 L226,198 L256,161Z"/>
+</g>
+<!-- Stage 3: edge finish -->
+<g id="stage-3-finish" data-stage="3" pointer-events="none"><use href="#heart-outline" fill="none" stroke="#ff315e" stroke-opacity=".22" stroke-width="3" filter="url(#glow)"/><use href="#heart-outline" fill="none" stroke="#170008" stroke-width="1.5"/></g>
+</g>
+</g>
+</svg>
+</main>
+<script>
+(()=>{
+const orbit=document.getElementById('heart-orbit');
+if(!orbit)return;
+const fps=30,step=1000/fps;
+let last=0,phase=0;
+function render(now){
+ requestAnimationFrame(render);
+ if(now-last<step)return;
+ last=now-(now-last)%step;
+ phase=(phase+1)%48;
+ const angle=-18+36*(0.5-0.5*Math.cos(phase/48*Math.PI*2));
+ const foreshorten=Math.max(.16,Math.abs(Math.cos(angle*Math.PI/180)));
+ orbit.style.transform='perspective(1000px) rotateY('+angle.toFixed(2)+'deg) scaleX('+foreshorten.toFixed(3)+')';
+}
+requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
