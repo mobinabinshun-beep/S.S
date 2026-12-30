@@ -22,10 +22,9 @@
 </g>
 </g>
 <style>
-#heart-orbit{transform-box:view-box;transform-origin:50% 50%;animation:heartOrbit30 1.6s linear infinite}
+#heart-orbit{transform-box:view-box;transform-origin:50% 50%}
 #heart-pulse{transform-box:view-box;transform-origin:50% 50%;animation:heartBeat4 250ms steps(1,end) infinite}
 @keyframes heartBeat4{0%,24%,100%{transform:scale(1)}25%{transform:scale(1.035,1.025)}50%{transform:scale(.992,.985)}75%{transform:scale(1.018,1.012)}}
-@keyframes heartOrbit30{0%{transform:perspective(900px) rotateY(-12deg)}25%{transform:perspective(900px) rotateY(0)}50%{transform:perspective(900px) rotateY(12deg) scaleX(.94)}75%{transform:perspective(900px) rotateY(0)}100%{transform:perspective(900px) rotateY(-12deg)}}
-@media(prefers-reduced-motion:reduce){#heart-orbit,#heart-pulse{animation:none!important}}
+@media(prefers-reduced-motion:reduce){#heart-pulse{animation:none!important}}
 </style>
 </svg>
