@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<adrenaline-visual-profile id="MSS-ADRENALINE-PIXEL-HEART-001" version="1.0.0" product="S.S" subsystem="NUGS-StressEngine">
+  <asset id="pixel-heart-red" type="image/svg+xml" src="../../../assets/adrenaline-heart-pixel-red.svg" role="stylized-2d-vector">
+    <canvas width="447" height="447" viewBox="0 0 447 447" background="#000000"/>
+    <layers>
+      <layer ref="stage-1-silhouette" order="1"/>
+      <layer ref="stage-2-color-regions" order="2"/>
+      <layer ref="stage-3-finish" order="3"/>
+      <layer ref="tone-1" palette="#25000b"/>
+      <layer ref="tone-2" palette="#570018"/>
+      <layer ref="tone-3" palette="#970026"/>
+      <layer ref="tone-4" palette="#d20b42"/>
+      <layer ref="tone-5" palette="#f02b66"/>
+      <layer ref="tone-6" palette="#ff7897"/>
+    </layers>
+  </asset>
+  <presentation id="heart-pixel-orbit" preview="../../demos/adrenaline-heart-pixel-motion-002.html" background="#000000" orientation="upright" fit="contain">
+    <camera projection="perspective" perspective-distance="1000px" anchor="center"/>
+    <orbit axis="Y" direction="clockwise" duration="12s" degrees="360" frame-rate-target="30" timing="linear" steps="360" loop="indefinite"/>
+    <pulse target="heart-pulse" frequency="4Hz" period="250ms" peak-scale-x="1.035" peak-scale-y="1.025" timing="stepped" loop="indefinite"/>
+    <composition pulse="independent" orbit="independent" preserve-upright-axis="true" background-fixed="true"/>
+  </presentation>
+  <accessibility reduced-motion="disable-all-motion"/>
+  <runtime>
+    <status>browser-preview-ready-engine-adapter-pending</status>
+    <contract>Declarative visual profile only; no undocumented StressEngine API is assumed.</contract>
+    <fps-note>30 FPS is a target sampling cadence; browser scheduling and display refresh determine actual presentation.</fps-note>
+    <depth-note>Single 2D vector plane with perspective Y-axis rotation; faux-3D only, not a 3D mesh or hidden-side anatomy.</depth-note>
+  </runtime>
+  <validation>
+    <check id="svg-well-formed" required="true"/>
+    <check id="asset-url-resolves" required="true"/>
+    <check id="black-background" required="true"/>
+    <check id="pulse-4hz" required="true"/>
+    <check id="orbit-y-360-12s-30fps-target" required="true"/>
+    <check id="reduced-motion" required="true"/>
+    <check id="native-size-visual-review" required="true" status="pending"/>
+  </validation>
+</adrenaline-visual-profile>
