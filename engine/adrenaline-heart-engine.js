@@ -79,7 +79,7 @@
     return true;
   }
 
-  window.SSAdrenalineHeartEngine = Object.freeze({
+  window.SSAdrenalineHeartAdapter = Object.freeze({
     version: '1.0.0',
     assetVersion: '2.0.1',
     sourceBlobSha: 'a09be55a246da324e87230e1a3035e1a6deabdfa',
