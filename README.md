@@ -120,3 +120,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Performance measurements on low-end hardware: NOT MEASURED.
 - Localization: English strings are hard-coded; no approved locale catalog, RTL/LTR layout, or translated cutscenes yet.
 - Age-four playable episode, age-six episode, final character sheets and Diploma Regular font verification: OPEN.
+
+
+- Transfer operation ledger: [NUGS-OPS-20261231-001]( https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2026-12-31/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-KNOWLEDGE-TRANSFER-001-fa.md ).
+- Pixel-heart lineage remains unresolved: pipeline document ID `MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002`; source SVG assets are not integrated into the S.S physiology runtime and were excluded from the cold snapshot pending ownership and single-clock compatibility review.
