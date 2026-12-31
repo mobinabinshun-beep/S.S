@@ -673,7 +673,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const greenProfile=greenCyclistProfiles.find(profile=>profile.label===label);
  let identity=null;
  if(isPlayer){identity=SS_CHARACTER_VISUALS.mohammad;wardrobe=scene===4?'mohammad-winter':'mohammad-core';}
- else if(label==='Kwame'){identity=SS_CHARACTER_VISUALS.kwame;wardrobe=scene===3&&kwameInjury.bleeding?'kwame-injury':scene===4?'kwame-winter':'kwame-summer';}
+ else if(label==='Kwame'){identity=SS_CHARACTER_VISUALS.kwame;wardrobe=scene>=3?'kwame-injury':'kwame-summer';}
  else if(label==='Kwame’s older brother'){identity=SS_CHARACTER_VISUALS.olderBrother;wardrobe='older-brother';}
  else if(label&&label.indexOf('Ama')===0){identity=SS_CHARACTER_VISUALS.ama;wardrobe=scene===4?'ama-winter':'ama';}
  else if(label==='Kwame’s mother'){identity=SS_CHARACTER_VISUALS.mother;wardrobe='mother';}
@@ -927,7 +927,7 @@ function draw(){
    drawPoliceOfficer();
    if(policeArrest&&policeArrest.phase==='escort'){ctx.save();ctx.strokeStyle='#e9d49b';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(policeOfficer.x,policeOfficer.y+10,82,28,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();ctx.save();ctx.fillStyle='#101722dd';ctx.beginPath();ctx.roundRect(280,420,400,48,10);ctx.fill();ctx.fillStyle='#fff0d4';ctx.font='900 13px system-ui';ctx.fillText('ENTER RING · TAP ACTION / SPACE  '+(policeArrest.taps||0)+'/5',296,439);ctx.fillStyle='#3c4a49';ctx.fillRect(296,447,366,8);ctx.fillStyle='#7ce29a';ctx.fillRect(296,447,366*(policeArrest.meter||0),8);ctx.restore();}
   }
- // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
+ // Mohammad: child protagonist. Specific facial/skin details remain a project visual baseline, not story-confirmed canon; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
  person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
  if(scene===2&&homeInterior){ctx.save();ctx.fillStyle='#704d3a';ctx.fillRect(350,265,260,8);ctx.fillStyle='#c7a477';ctx.fillRect(350,261,260,4);ctx.restore();}
