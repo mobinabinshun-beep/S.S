@@ -193,3 +193,14 @@ This Markdown document is the human-readable source specification. When converti
 ## 12. Provenance and implementation status
 
 This document records the requested heart-model specification and the visual-development pathway for future Adrenaline Engine asset/XML work. It does not claim that a true 3D model has been generated, that XML has been authored, or that the asset has been integrated or tested in M-S.S.
+
+## 12. Pixel-art Adrenaline display asset relationship
+
+The supplied pixel-art heart and its red SVG turntable are a separate art-direction asset, not a replacement for the complete external-anatomy model specified above.
+
+- Canonical pixel-art display: `assets/adrenaline-heart-pixel-red.svg`.
+- Minimal preview: `assets/adrenaline-heart-120f.html`.
+- 120-state animation plan: `m-ss/docs/ADRENALINE-HEART-120F-IMPLEMENTATION-PLAN-001.md`.
+- Vector trace record: `m-ss/docs/ADRENALINE-HEART-PIXEL-TRACE-001.md`.
+
+The pixel-art asset preserves the uploaded illustration's upright silhouette and block-color style. Its 2D yaw/mirroring technique is an animation illusion and must not be interpreted as complete posterior anatomy, chamber topology, or a medically accurate 3D heart. The anatomical model defined in this specification remains a distinct future asset and must be authored and validated independently.
