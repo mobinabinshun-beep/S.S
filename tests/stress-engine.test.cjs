@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('node:fs');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(new URL('../index.html', import.meta.url), 'utf8');
+const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
 const match = html.match(/const StressEngine=Object\.freeze\(\{[\s\S]*?\n\}\);/);
 if (!match) throw new Error('StressEngine source block not found');
 const sandbox = { clamp: (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0)) };
