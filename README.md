@@ -141,6 +141,8 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Browser/device QA: PENDING.
 - Human playtest and owner approval: PENDING.
 - Performance measurements on low-end hardware: NOT MEASURED.
+- G.S choreography: IMPLEMENTED in 0.10.28 (compile/read-back pass); browser visual QA remains pending.
+- Remaining animation gaps: polished full-body walk cycle, synchronized rider knees/hips/ankles, character-specific facial expressions, and animated dialogue bubbles/cinematic gestures.
 - Localization: English strings are hard-coded; no approved locale catalog, RTL/LTR layout, or translated cutscenes yet.
 - Age-four playable episode, age-six episode, final character sheets and Diploma Regular font verification: OPEN.
 
