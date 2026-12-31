@@ -1,0 +1,33 @@
+name: S.S runtime validation
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Check embedded game JavaScript syntax
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          import re
+          html = Path("index.html").read_text(encoding="utf-8")
+          scripts = re.findall(r"<script>([\\s\\S]*?)</script>", html)
+          if len(scripts) != 1:
+              raise SystemExit(f"Expected one inline game script, found {len(scripts)}")
+          Path("/tmp/ss-game.js").write_text(scripts[0], encoding="utf-8")
+          PY
+          node --check /tmp/ss-game.js
+      - name: Run StressEngine behavior tests
+        run: node --test tests/stress-engine.test.cjs
+      - name: Check patch whitespace
+        run: git diff --check HEAD^ HEAD
