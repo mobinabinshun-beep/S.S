@@ -470,6 +470,11 @@ function graffitiWallAt(x,y){return graffitiWalls.find(w=>x>=w.left&&x<=w.right&
 function graffitiSlotUsed(slotId){return graffitiMarks.some(m=>m.slotId===slotId)||graffitiAction?.slotId===slotId||graffitiNpcActions.some(a=>a.slotId===slotId);}
 function graffitiWallReserved(wallId){return graffitiAction?.wallId===wallId||graffitiNpcActions.some(a=>a.wallId===wallId);}
 function graffitiFreeSlot(owner,wallId){return graffitiSlots.find(s=>s.owner===owner&&s.wallId===wallId&&!graffitiSlotUsed(s.id))||null;}
+function graffitiClearY(wall,x,preferred){
+ const occupied=graffitiMarks.filter(m=>m.wallId===wall.id).concat(graffitiAction&&graffitiAction.wallId===wall.id?[graffitiAction]:[],graffitiNpcActions.filter(a=>a.wallId===wall.id));
+ const candidates=[preferred,preferred-28,preferred+28,preferred-52,preferred+52].map(v=>Math.max(wall.top+18,Math.min(wall.bottom-18,v)));
+ return candidates.find(y=>!occupied.some(m=>Math.abs(m.x-x)<64&&Math.abs(m.y-y)<24));
+}
 function makeGraffitiAction(slot,performer){
  const x=slot.x,y=slot.y,actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x;
  const face=x>=actorX?1:-1,actorOffset=performer==='Kwame'?70:0;
@@ -478,11 +483,13 @@ function makeGraffitiAction(slot,performer){
 function chooseNpcGraffitiAction(performer){
  const actorX=performer==='Kwame'?kwame.x+70:ama.x,actorY=performer==='Kwame'?kwame.y:ama.y;
  const candidates=graffitiWalls.filter(w=>!graffitiWallReserved(w.id)&&graffitiFreeSlot(performer,w.id)).map(w=>{
-  const slot=graffitiFreeSlot(performer,w.id),center=(w.left+w.right)*.5;
+  const base=graffitiFreeSlot(performer,w.id),safeY=graffitiClearY(w,base.x,base.y),slot=safeY===undefined?null:{...base,y:safeY};
+  const center=(w.left+w.right)*.5;
   const distance=Math.hypot(center-actorX,(w.top+w.bottom)*.5-actorY);
+  const occupiedByOthers=graffitiMarks.filter(m=>m.wallId===w.id&&m.performer!==performer).length;
   const nearbyArtist=graffitiNpcActions.some(a=>a.performer!==performer&&a.wallId===w.id)?900:0;
-  return {wall:w,slot,cost:distance+nearbyArtist};
- }).sort((a,b)=>a.cost-b.cost);
+  return {wall:w,slot,cost:distance+nearbyArtist+occupiedByOthers*180};
+ }).filter(option=>option.slot).sort((a,b)=>a.cost-b.cost);
  if(!candidates.length)return null;
  // Evaluate up to three valid plans; deterministic seeded variation prevents both NPCs choosing the same nearest-looking route.
  const options=candidates.slice(0,3),weights=options.map((option,i)=>1/(1+i*.8)),total=weights.reduce((sum,v)=>sum+v,0);
