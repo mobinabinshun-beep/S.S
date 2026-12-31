@@ -1251,7 +1251,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  }
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
- let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
+ const controlFactor=.82+.18*clamp(physiology.control,0,100)/100;let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*controlFactor*dt;
  if(dx||dy){if(scene===0&&!['kwame-arrival','kwame-argument','group-departure','kwame-help'].includes(openingPhase))openingFallPose=false;moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
  else if(moveTarget&&! (policeEscapeRoute?.name==='Mohammad')){
   if(scene===0&&!['kwame-arrival','kwame-argument','group-departure','kwame-help'].includes(openingPhase))openingFallPose=false;
