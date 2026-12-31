@@ -20,7 +20,7 @@ M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up. It is separate
 
 ## Controls
 
-- Move: WASD or arrow keys.
+- Move: WASD, arrow keys, or click a walkable point.
 - Attack: Space / Enter or touch HIT.
 - Jump: J or touch JUMP.
 - Pause / resume: P or on-screen button.
