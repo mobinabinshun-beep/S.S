@@ -308,6 +308,10 @@ const StressEngine=Object.freeze({
  createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,stressZone:'resist',mode:0,modeCandidate:0,modeHold:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1,strain:0,focus:100,control:100,performance:100};},
  applyDamage(state,amount){state.damage=clamp(state.damage+Math.max(0,amount),0,100);return state.damage;},
  update(state,dt,context={}){
+  if(!Number.isFinite(state.strain))state.strain=0;
+  if(!Number.isFinite(state.focus))state.focus=100;
+  if(!Number.isFinite(state.control))state.control=100;
+  if(!Number.isFinite(state.performance))state.performance=100;
   const step=clamp(Number(dt)||0,0,2),seconds=step/60;
   const threat=clamp(context.threat??(context.critical?96:context.combat?56:0),0,100);
   const physicalLoad=clamp(context.physicalLoad??(context.running?72:context.combat?28:0),0,100);
