@@ -208,7 +208,11 @@ const c=document.getElementById('game'),cinema=document.getElementById('cinema')
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
-let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};
+let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'},policeLastTarget=null,policeEscapeRoute=null,checkpointClock=0;
+const GRAFFITI_CHECKPOINT_KEY='ss-graffiti-checkpoint-v1';
+function saveGraffitiCheckpoint(){if(scene!==4||!started)return;try{const snap={v:1,at:Date.now(),scene,player:{x:player.x,y:player.y,face:player.face},kwame:{x:kwame.x,y:kwame.y},ama:{x:ama.x,y:ama.y},graffitiMarks,graffitiMode,graffitiRng,stars,collected,policeChase,policeChaseTime,policeOfficer,policeArrest:policeArrest?{name:policeArrest.name,phase:policeArrest.phase,taps:policeArrest.taps||0,meter:policeArrest.meter||0,meterDrain:policeArrest.meterDrain||0,cooldown:policeArrest.cooldown||0}:null,policeOutcomes,policeAvoided:[...policeAvoided],policeLastTarget,policeEscapeRoute,policeCatchCooldown,policeGroupWait,physiology};localStorage.setItem(GRAFFITI_CHECKPOINT_KEY,JSON.stringify(snap));}catch(e){/* Storage can be unavailable in private browsing; gameplay remains available. */}}
+function restoreGraffitiCheckpoint(){try{const raw=localStorage.getItem(GRAFFITI_CHECKPOINT_KEY);if(!raw)return false;const s=JSON.parse(raw);if(!s||s.v!==1||s.scene!==4||Date.now()-s.at>7*24*60*60*1000)return false;scene=4;Object.assign(player,s.player||{});Object.assign(kwame,s.kwame||{});Object.assign(ama,s.ama||{});graffitiMarks=Array.isArray(s.graffitiMarks)?s.graffitiMarks:[];graffitiMode=!!s.graffitiMode;graffitiRng=s.graffitiRng||graffitiRng;stars=s.stars||0;collected=Object.assign(collected,s.collected||{});policeChase=!!s.policeChase;policeChaseTime=s.policeChaseTime||0;policeOfficer=s.policeOfficer||null;policeOutcomes=Object.assign({Mohammad:'active',Kwame:'active',Ama:'active'},s.policeOutcomes||{});policeAvoided=new Set(s.policeAvoided||[]);policeLastTarget=s.policeLastTarget||null;policeEscapeRoute=s.policeEscapeRoute||null;policeCatchCooldown=s.policeCatchCooldown||0;policeGroupWait=!!s.policeGroupWait;if(s.physiology&&typeof s.physiology==='object')Object.assign(physiology,s.physiology);if(s.policeArrest){const refs={Mohammad:player,Kwame:kwame,Ama:ama};policeArrest={...s.policeArrest,target:s.policeArrest.name,ref:refs[s.policeArrest.name]||player};}else policeArrest=null;started=true;paused=true;cutscene=null;moveTarget=null;autoInteract=false;selectedTarget=null;homeInterior=false;bgCacheValid=false;$('overlay').classList.add('hide');$('chapter').textContent=scenes[4].name;$('pause').textContent='▶ RESUME';document.documentElement.classList.add('ss-render-suspended');return true;}catch(e){return false;}}
+
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
@@ -406,12 +410,12 @@ function action(){
   policeArrest.meterDrain=.004*Math.pow(2,Math.max(0,policeArrest.taps-1));
   sfx(880,.045);say('BREAK FREE · TAP '+policeArrest.taps+'/5');
   if(policeArrest.taps>=5){
-   const rescued=policeArrest.name,target=policeArrest.ref,offset=scene===4&&target!==player?70:0;
-   policeAvoided.add(rescued);policeOutcomes[rescued]='active';
-   if(target===player){player.x=Math.max(45,policeOfficer.x-85);moveTarget={x:62,y:390};}
-   else{target.x=Math.max(45,policeOfficer.x-100-offset);target.y=policeOfficer.y+8;}
-   policeArrest.phase='cooldown';policeArrest.cooldown=115;policeArrest.taps=0;policeArrest.meter=0;policeOfficer.x=Math.min(900,policeOfficer.x+28);
-   say(rescued+' breaks free. The officer is stunned; run for the alley!');
+   const rescued=policeArrest.name,target=policeArrest.ref;
+   policeAvoided.add(rescued);policeOutcomes[rescued]='captured';
+   policeEscapeRoute={name:rescued,index:0,points:[{x:900,y:300},{x:900,y:255},{x:620,y:255},{x:62,y:410}]};
+   moveTarget=null;autoInteract=false;
+   policeArrest.phase='cooldown';policeArrest.cooldown=115;policeArrest.taps=0;policeArrest.meter=0;policeOfficer.x=Math.max(680,Math.min(900,policeOfficer.x+34));
+   say(rescued+' breaks free. Move right, circle above the police zone, then sprint left to the alley!');
   }
   return;
  }
@@ -429,18 +433,18 @@ function action(){
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
  say('Not quite close enough. Explore the street and look around.');
 }
-function finish(){disposeSceneTransientWork();started=false;paused=true;cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">PLAYABLE SLICE COMPLETE · AGE FIVE</div><h1>STREET<br>STARS.</h1><p>I meet Kwame at age three. We become friends through play, family visits, neighborhood trouble and the moments when we look after one another.</p><p>At five, Kwame, Ama and I paint the winter-night walls and run from the police. The canonical age-six neighborhood-club event remains the next story beat, outside this current playable slice.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
+function finish(){try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY)}catch(e){}disposeSceneTransientWork();started=false;paused=true;cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">PLAYABLE SLICE COMPLETE · AGE FIVE</div><h1>STREET<br>STARS.</h1><p>I meet Kwame at age three. We become friends through play, family visits, neighborhood trouble and the moments when we look after one another.</p><p>At five, Kwame, Ama and I paint the winter-night walls and run from the police. The canonical age-six neighborhood-club event remains the next story beat, outside this current playable slice.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
 function up(e){keys[e.key.toLowerCase()]=false}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
-document.addEventListener('visibilitychange',()=>{if(document.hidden&&started&&!paused)togglePause()});
+document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){saveGraffitiCheckpoint();if(!paused)togglePause();}});
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 // Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
-window.addEventListener('pagehide',()=>{if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
+window.addEventListener('pagehide',()=>{saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['I was three that summer, wandering around the streets looking for something to do when I heard bicycle bells.','One rider sped past me. I stumbled backward into another cyclist coming up behind and fell.','Kwame, wearing a gold chain, hit the brakes and asked if I was okay.','One of Kwame’s three green-clad friends called him an idiot for being left behind and asked who cared about me. Kwame said, “Shut up for a second. I care.” Another friend pedaled away, saying he had always been an idiot. The third turned around, asked why they were always fighting, then called it the same old story and told Kwame goodbye.','They rode away. Kwame stayed with me, asked again if I was okay, and introduced himself. I told him my name. He welcomed me to the neighborhood, said maybe we would play together sometime, and rode away.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY)}catch(e){}$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['I was three that summer, wandering around the streets looking for something to do when I heard bicycle bells.','One rider sped past me. I stumbled backward into another cyclist coming up behind and fell.','Kwame, wearing a gold chain, hit the brakes and asked if I was okay.','One of Kwame’s three green-clad friends called him an idiot for being left behind and asked who cared about me. Kwame said, “Shut up for a second. I care.” Another friend pedaled away, saying he had always been an idiot. The third turned around, asked why they were always fighting, then called it the same old story and told Kwame goodbye.','They rode away. Kwame stayed with me, asked again if I was okay, and introduced himself. I told him my name. He welcomed me to the neighborhood, said maybe we would play together sometime, and rode away.'],()=>{openingRiders.length=0;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Kwame is waiting. Click him to talk.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -868,7 +872,7 @@ function draw(){
 }
 let policeArrival=0;
 function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama}].filter(t=>t.ref&&policeOutcomes[t.name]==='active'&&t.ref.x>40&&t.ref.x<940);}
-function selectPoliceTarget(){const candidates=policeTargets().filter(t=>!policeAvoided.has(t.name));if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
+function selectPoliceTarget(){const candidates=policeTargets();if(!candidates.length){policeArrest=null;return false;}const weighted=candidates.map(t=>{const d=Math.hypot(t.ref.x-policeOfficer.x,t.ref.y-policeOfficer.y);let weight=1/Math.pow(d+70,1.15);if(t.name===policeLastTarget)weight*=.42;return {t,weight};});const total=weighted.reduce((n,x)=>n+x.weight,0);let roll=Math.random()*total,next=weighted[weighted.length-1].t;for(const item of weighted){roll-=item.weight;if(roll<=0){next=item.t;break;}}policeLastTarget=next.name;policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0,retarget:42};return true;}
 function beginPoliceArrestCheck(){
  policeAvoided=new Set();policeGroupWait=false;policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('IRPD PURSUIT · Stay together and reach the alley.');
 }
@@ -879,6 +883,7 @@ function recoverFromPoliceBoundary(){
  physiology.criticalSeconds=0;
  say('THE ROAD IS BLOCKED · Turn back and take the alley.');sfx(260,.16);
 }
+function updatePoliceEscapeRoute(dt){if(!policeEscapeRoute||!policeChase)return;const refs={Mohammad:player,Kwame:kwame,Ama:ama},actor=refs[policeEscapeRoute.name],point=policeEscapeRoute.points[policeEscapeRoute.index];if(!actor||!point){policeEscapeRoute=null;return;}const dx=point.x-actor.x,dy=point.y-actor.y,d=Math.hypot(dx,dy)||1,step=4.6*dt;if(d<=step+3){actor.x=point.x;actor.y=point.y;policeEscapeRoute.index++;if(policeEscapeRoute.index>=policeEscapeRoute.points.length){policeEscapeRoute=null;if(actor===player){policeGroupWait=true;say('You made it around the police zone. Wait for your friends at the left alley.');}else say(policeArrest?.name+' reaches the safe alley route.');}}else{actor.x+=dx/d*step;actor.y+=dy/d*step;if(actor===player){player.face=Math.sign(dx)||player.face;walkCycle+=dt;}}}
 function updatePoliceArrest(dt){
  if(!policeArrest||!policeOfficer||!policeChase)return;
  if(policeArrest.phase==='cooldown'){
@@ -892,7 +897,7 @@ function updatePoliceArrest(dt){
  if(policeArrest.phase==='approach'){
   const dx=target.x+renderOffset-policeOfficer.x,dy=target.y-policeOfficer.y,d=Math.hypot(dx,dy)||1;
   policeOfficer.x+=dx/d*3.25*dt;policeOfficer.y+=dy/d*1.45*dt;
-  if(d<28){policeArrest.phase='escort';policeArrest.taps=0;sfx(360,.12);say('The officer catches '+policeArrest.name+'. Tap ACTION to break free!');}
+  if(d<28){if(Math.random()<.42){policeArrest.phase='escort';policeArrest.taps=0;sfx(360,.12);say('The officer catches '+policeArrest.name+'. Tap ACTION to break free!');}else{policeLastTarget=policeArrest.name;target.x=Math.min(925,target.x+38);policeArrest.phase='cooldown';policeArrest.cooldown=38;say(policeArrest.name+' narrowly avoids the officer.');}}
  }else if(policeArrest.phase==='escort'){
   // The two free companions run into the capture ring to assist; Mohammad remains player-controlled.
   const helpers=[{name:'Kwame',ref:kwame,offset:70},{name:'Ama',ref:ama,offset:0}].filter(h=>h.ref&&h.name!==policeArrest.name&&policeOutcomes[h.name]==='active');
@@ -912,10 +917,9 @@ function updatePoliceArrest(dt){
    // S.S is a no-game-over story: record the capture, keep Mohammad controllable,
    // and let the player regroup in the alley instead of destroying the run.
    policeOutcomes.Mohammad='captured';policeAvoided.add('Mohammad');
-   target.x=Math.max(45,policeOfficer.x-82);target.y=policeOfficer.y+8;
+   policeEscapeRoute={name:'Mohammad',index:0,points:[{x:900,y:300},{x:900,y:255},{x:620,y:255},{x:62,y:410}]};
    policeArrest.phase='cooldown';policeArrest.cooldown=90;policeArrest.taps=0;policeArrest.meter=0;
-   policeOfficer.x=Math.min(900,policeOfficer.x+32);
-   say('Mohammad is stopped for a moment. Keep moving left; the friends will regroup safely.');
+   say('Mohammad is stopped briefly. Move right, circle above the police zone, then escape left.');
    return;
   }
  }
@@ -996,7 +1000,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
  window.__SS_RENDER_STATS__={build:'0.10.24',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
-function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
+function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
@@ -1006,10 +1010,10 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   say('Catch your breath and keep moving toward the alley.');
  }
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
- let dx=(cutscene||graffitiAction)?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction)?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
+ let dx=(cutscene||graffitiAction||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
  if(dx||dy){moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
- else if(moveTarget){
+ else if(moveTarget&&! (policeEscapeRoute?.name==='Mohammad')){
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
   if(dist<Math.max(5,speed+2)){
    player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
@@ -1028,14 +1032,15 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   else if(player.x<86&&!allResolved&&!policeGroupWait){policeGroupWait=true;say('Wait in the alley while Ama and Kwame reach safety.');}
   else if(player.x>=86)policeGroupWait=false;
  }
- policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
+ policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);
 }
+ if(scene===4&&started&&!paused){checkpointClock+=dt;if(checkpointClock>=60){checkpointClock=0;saveGraffitiCheckpoint();}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||(scene===2&&homeInterior&&homeBrother.active)||graffitiAction||graffitiNpcActions.length||graffitiMarks.some(mark=>(mark.reveal||0)<1)||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>1.5||physiology.adrenaline>1||physiology.stress>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
   const updateMs=profileEnabled?performance.now()-profileStart:0;let didDraw=false,drawMs=0;if(!lastRender||t-lastRender>=renderInterval){const drawStart=profileEnabled?performance.now():0;draw();drawCutscene();lastRender=t;didDraw=true;if(profileEnabled)drawMs=performance.now()-drawStart;}recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion);
   if(started&&!paused){if(hasWork)rafId=requestAnimationFrame(loop);else{rafId=0;document.documentElement.classList.add('ss-render-suspended');releaseAudio();}}}
 // Initial title composition is deferred until the game stage is actually visible.
-if(viewportActive)draw();
+if(!restoreGraffitiCheckpoint()&&viewportActive)draw();
 })();
 </script></body></html>
