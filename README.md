@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.44 · **Status:** EP03-B01 interactive bicycle choreography; EP03-B02 interactive ball-play; mission-scoped police-chase GAME OVER and checkpoint retry; browser/device QA and performance benchmark pending  
+**Build:** 0.10.45 · **Status:** StressEngine 1.4.0 gameplay performance model; single Stress & Adrenaline monitor; EP03-B01/B02 playable; automated runtime validation added; browser/device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -73,7 +73,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## NUGS excitement / stress / adrenaline / cardiac response engine
 
-- Current product runtime: `StressEngine 1.3.0` in `index.html`; the anatomical heart SVG adapter is presentation-only and consumes the existing beat clock.
+- Current product runtime: `StressEngine 1.4.0` in `index.html`; the anatomical heart SVG adapter is presentation-only and consumes the existing beat clock.
 - [Canonical engine dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) · [Comparative audit and completion roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-AUDIT-001-fa.md) · [S.S integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
 - The pixel-heart pipeline under `m-ss/` belongs to the separate M-S.S product lineage; its source and assets are preserved in a separate [cold snapshot](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002). It is not connected to this S.S runtime.
 
@@ -243,9 +243,21 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Current source reconciliation — 2027-01-01
 
-- The runtime title in this file's sibling index.html identifies S.S Build 0.10.44. This README is aligned to that source build; the documentation-only update does not change runtime code.
+- The runtime title in this file's sibling index.html identifies S.S Build 0.10.45. This README is aligned to that source build; the documentation-only update does not change runtime code.
 - The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.199. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
 - S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
 - Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
 - The five S.S scene entries are not five complete story episodes. Age-six club invitation remains a documented future story beat.
 - Browser/device playthrough, human visual acceptance and measured FPS/frame-time/heap remain pending; no performance improvement is claimed by this documentation reconciliation.
+
+
+## Stress & Adrenaline runtime — 2027-01-01
+
+- Runtime: StressEngine 1.4.0 in the existing index.html state/clock; no parallel physiology engine or renderer.
+- Inputs: threat, physical load, social pressure, play excitement, impact and background fatigue.
+- Outputs: stress zone, adrenaline, heart-rate simulation, sustained strain, focus, control and combined gameplay performance.
+- Player-facing HUD: one Stress & Adrenaline monitor and a simple performance bar. Respiration/energy calculations remain background support values.
+- Existing RESIST / ESCAPE / DANGER thresholds and mission-ending rules are unchanged. All new performance values are gameplay abstractions, not medical measurements.
+- Automated checks: tests/stress-engine.test.cjs; .github/workflows/runtime-validation.yml.
+- Runtime source commit: 68c2a0e0af15229ae023ad6d5cd383cf2a65ef5e. Latest validation workflow commit: 666fa55ad4878dcf05e4f40696953221517c4bb4.
+- [S.S engine integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
