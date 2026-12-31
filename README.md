@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.32 · **Status:** story-led character profiles and Kwame wardrobe correction implemented; browser/device visual QA and performance benchmark pending  
+**Build:** 0.10.33 · **Status:** EP03-B01 collision/interaction canon-alignment implemented; browser/device visual QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -182,7 +182,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Build/profile metadata updated to 0.10.31. Runtime read-back confirms the old wisp paths are absent; browser visual QA, V8 compile validation and performance benchmarks for 0.10.31 remain pending.
 
 
-### Latest implementation — 0.10.31
+### Latest implementation — 0.10.33
 - Graffiti completion trigger corrected: immediately after Mohammad's third completed wall mark, graffiti mode closes, NPC graffiti actions and spray effects are cleared, and the police arrival cutscene begins.
 - The former nine-mark team-completion gate (3 Mohammad + 3 Kwame + 3 Ama) no longer delays police arrival. The existing police chase and recovery flow remains the follow-on gameplay.
 - Runtime commit: `c5fbcdf208ac4d872d5beb51f23507e05e8350d0`.
@@ -200,3 +200,13 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Static source/canon audit and V8 compile-only checks are recorded in [roadmap section 72](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#72-تثبیت-شواهد-s0-و-خط-مبنای-واقعی-محصول--2026-12-31).
 - [Execution control dossier v1.0.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) and [baseline audit v1.0.29](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) track the open gate.
 - Live desktop/mobile playthrough, performance profiling, human test and owner acceptance are NOT RUN / NOT MEASURED. Runtime and assets were not changed in the evidence batch.
+
+
+## Latest playable story implementation — 0.10.33 · EP03-B01
+
+- The opening collision now ends before the player-controlled introduction. Mohammad visibly stumbles/falls; Kwame stops while the three green-clad companions ride on.
+- After the opening, approach Kwame by clicking the street or using WASD/arrow keys. Click Kwame or move close and press **E / Space** to complete the introduction.
+- The introduction is no longer narrated twice. Kwame departs during the final line; the next playable story beat begins with his later return and the ball.
+- Canon/implementation record: [Roadmap section 73](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#73-اجرای-مرحله-اول-از-روی-canon--ep03-b01--2026-12-31) · [Screenplay SC00 v1.0.4](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) · [Traceability v0.9.5](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md#22-تطبیق-و-پیادهسازی-مرحله-اول--ep03-b01--2026-12-31).
+- V8 compile-only: PASS. Browser/device playthrough and measured performance: pending.
+- [Play the current S.S build](https://mobinabinshun-beep.github.io/S.S/).
