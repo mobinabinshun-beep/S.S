@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.20 · **Status:** Rear-facing spray animation, winter-night lighting and IRPD cooldown visual pass integrated  
+**Build:** 0.10.21 · **Status:** Graffiti animation, winter-night art, IRPD regroup and group-escape resolution integrated  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -37,7 +37,7 @@ The Milad Tower silhouette is an intentional Iranian-creator visual joke/easter 
 
 The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.20)
+## Graffiti mission (build 0.10.21)
 
 - Three physical villa walls each contain three separated decal cells; each wall is reserved by at most one active artist at a time.
 - Mohammad chooses any available wall by clicking it; his decal placement is randomized within his free cell and always requires direct player input.
@@ -49,6 +49,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Scripted NPC approach now animates a two-step gait; bicycle wheel spokes and crank rotate with the existing scene clock. Full rider knee/hip pedaling sync remains a later animation task.
 - NPC wall selection evaluates up to three unreserved wall plans with seeded variation; the current wall reservation still prevents competing artists from sharing a wall.
 - The winter-night pass adds cached-neighborhood grading, three streetlamp pools and the creator-signature Milad Tower silhouette; IRPD vehicle branding and same-position dizzy cooldown are visualized.
+- During pursuit, Ama and Kwame flee autonomously; the player can wait at the alley while they reach safety. Captured companions are marked as safely returned to a parent/guardian, and the episode resolves only after every child is accounted for.
 - G.S uses the original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
 ## NUGS excitement / stress / adrenaline / cardiac response engine
