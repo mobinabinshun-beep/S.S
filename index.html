@@ -327,7 +327,7 @@ const StressEngine=Object.freeze({
   const adrenalineRate=adrenalineTarget>state.adrenaline?.075:.035;
   state.adrenaline=clamp(state.adrenaline+(adrenalineTarget-state.adrenaline)*(1-Math.exp(-adrenalineRate*step)),0,100);
   state.speedMultiplier=state.adrenaline>=50?3:state.adrenaline>=25?2:1;
-  const stressTarget=clamp(threat*.66+socialPressure*.2+physicalLoad*.12+impact*.22+excitement*.08,0,100);
+  const stressTarget=clamp(threat*.72+socialPressure*.2+physicalLoad*.12+impact*.22+excitement*.08,0,100);
   if(threat>=85)state.criticalSeconds+=seconds;else state.criticalSeconds=0;
   const stressRate=stressTarget>state.stress?.055:.028;
   state.stress=clamp(state.stress+(stressTarget-state.stress)*(1-Math.exp(-stressRate*step)),0,100);
