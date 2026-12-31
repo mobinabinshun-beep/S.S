@@ -654,17 +654,28 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
  px(7,18,2,2,'#ffffff40');px(15,22,2,2,'#ffffff24');
  if(spriteCache.size>=96){const oldest=spriteCache.keys().next().value;if(oldest!==undefined)spriteCache.delete(oldest);}spriteCache.set(key,sc);return sc;
 }
+// Canonical S.S child-era visual identities. Scene wardrobe may change; face, palette and body silhouette do not.
+const SS_CHARACTER_VISUALS=Object.freeze({
+ mohammad:Object.freeze({shirt:'#173e3d',pants:'#34443e',hair:'#171719',skin:'#bd805c',build:'slim',curl:false}),
+ kwame:Object.freeze({shirt:'#f8f6e9',pants:'#31577b',hair:'#171514',skin:'#563326',build:'slim',curl:false}),
+ ama:Object.freeze({shirt:'#bd6d9c',pants:'#343a4b',hair:'#21191b',skin:'#86533a',build:'slim',curl:true}),
+ mother:Object.freeze({shirt:'#8050a0',pants:'#503c52',hair:'#171414',skin:'#70422e',build:'stout',curl:true}),
+ olderBrother:Object.freeze({shirt:'#4b514c',pants:'#303633',hair:'#171719',skin:'#70452f',build:'strong',curl:false})
+});
 function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false,masked=false){
  let wardrobe='street';
- if(isPlayer)wardrobe=scene===4?'mohammad-winter':'mohammad-core';
- else if(label==='Kwame')wardrobe='kwame-summer';
- if(label==='Kwame'){skin='#563326';hair='#171514';curl=false;}
- else if(label==='Kwame’s older brother')wardrobe='older-brother';
- else if(label&&label.indexOf('Ama')===0)wardrobe=scene===4?'ama-winter':'ama';
- else if(label==='Kwame’s mother')wardrobe='mother';
+ const greenProfile=greenCyclistProfiles.find(profile=>profile.label===label);
+ let identity=null;
+ if(isPlayer){identity=SS_CHARACTER_VISUALS.mohammad;wardrobe=scene===4?'mohammad-winter':'mohammad-core';}
+ else if(label==='Kwame'){identity=SS_CHARACTER_VISUALS.kwame;wardrobe=scene===4?'kwame-winter':'kwame-summer';}
+ else if(label==='Kwame’s older brother'){identity=SS_CHARACTER_VISUALS.olderBrother;wardrobe='older-brother';}
+ else if(label&&label.indexOf('Ama')===0){identity=SS_CHARACTER_VISUALS.ama;wardrobe=scene===4?'ama-winter':'ama';}
+ else if(label==='Kwame’s mother'){identity=SS_CHARACTER_VISUALS.mother;wardrobe='mother';}
  else if(label==='Auntie')wardrobe='auntie';
  else if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))wardrobe='lower';
+ else if(greenProfile){shirt=greenProfile.shirt;build=greenProfile.build;skin='#75472f';hair='#201c1b';curl=true;if(scene===3||scene===4)wardrobe='rider';}
  else if(scene===3||scene===4)wardrobe='rider';
+ if(identity){shirt=identity.shirt;shorts=identity.pants;hair=identity.hair;skin=identity.skin;build=identity.build;curl=identity.curl;}
  // Skip all sprite, shadow and label work for actors outside the active canvas viewport.
  if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
  const activeArtistAction=isPlayer?graffitiAction:graffitiNpcActions.find(a=>a.performer===label);
