@@ -595,6 +595,12 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
   px(7,15,2,9,'#f8f6e9');px(15,15,2,9,'#f8f6e9');px(9,15,6,2,'#d9d4c6');px(10,18,4,5,'#fffdf5');
   px(7,25,10,1,'#d9d4c6');
  }
+ if(wardrobe==='kwame-injury'){
+  // Story-specific later outfit: green T-shirt with red 88 mark, tucked into the same denim shorts.
+  px(5,15,14,9,outline);px(6,16,12,7,'#287c43');px(8,17,2,5,'#3b9652');px(15,18,2,4,'#1c6138');
+  px(10,18,5,4,'#b9363d');px(10,18,5,1,'#f2c4a1');
+  px(6,24,12,1,'#e7d8b8');
+ }
  if(wardrobe==='kwame-winter'||wardrobe==='mohammad-winter'){
   const hood=wardrobe==='kwame-winter'?'#247744':'#17191d';
   px(4,10,16,8,outline);px(5,11,14,6,hood);px(3,14,4,7,hood);px(17,14,4,7,hood);
@@ -667,7 +673,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const greenProfile=greenCyclistProfiles.find(profile=>profile.label===label);
  let identity=null;
  if(isPlayer){identity=SS_CHARACTER_VISUALS.mohammad;wardrobe=scene===4?'mohammad-winter':'mohammad-core';}
- else if(label==='Kwame'){identity=SS_CHARACTER_VISUALS.kwame;wardrobe=scene===4?'kwame-winter':'kwame-summer';}
+ else if(label==='Kwame'){identity=SS_CHARACTER_VISUALS.kwame;wardrobe=scene===3&&kwameInjury.bleeding?'kwame-injury':scene===4?'kwame-winter':'kwame-summer';}
  else if(label==='Kwame’s older brother'){identity=SS_CHARACTER_VISUALS.olderBrother;wardrobe='older-brother';}
  else if(label&&label.indexOf('Ama')===0){identity=SS_CHARACTER_VISUALS.ama;wardrobe=scene===4?'ama-winter':'ama';}
  else if(label==='Kwame’s mother'){identity=SS_CHARACTER_VISUALS.mother;wardrobe='mother';}
@@ -688,7 +694,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36,sh=isPlayer?54*childScale:adultBrother?64:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);ctx.restore();
  if(masked||(scene===4&&(isPlayer||label==='Kwame'||label==='Ama'))){ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#176d38';ctx.fillRect(Math.round(x-13),Math.round(y-24),26,9);ctx.fillStyle='#39a94d';ctx.fillRect(Math.round(x-11),Math.round(y-23),20,3);ctx.fillStyle='#155b38';ctx.fillRect(Math.round(x-13),Math.round(y-15),26,2);ctx.fillRect(Math.round(x+10),Math.round(y-22),7,3);ctx.fillRect(Math.round(x-16),Math.round(y-20),4,3);ctx.fillStyle='#8bdd68';ctx.fillRect(Math.round(x-8),Math.round(y-21),5,1);ctx.restore();}
  if(label&&label.indexOf('Lower-street')===0){const crewIndex=Number(label.slice(-1))||1;const band=['#a53f4b','#d0a34c','#426b9b'][(crewIndex-1)%3];ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle=crewIndex===2?'#202a3a':'#26202a';ctx.fillRect(Math.round(x-12),Math.round(y-41),24,6);ctx.fillRect(Math.round(x-8),Math.round(y-45),17,6);ctx.fillStyle=band;ctx.fillRect(Math.round(x+1),Math.round(y-35),13,3);ctx.fillRect(Math.round(x-8),Math.round(y-9),17,4);ctx.fillRect(Math.round(x+6),Math.round(y-5),4,7);ctx.strokeStyle='#d9b66d';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-5,y-17);ctx.lineTo(x+4,y-10);ctx.lineTo(x+8,y-17);ctx.stroke();ctx.fillStyle='#e7e0d1';ctx.fillRect(Math.round(x-12),Math.round(y+10),8,2);ctx.fillRect(Math.round(x+5),Math.round(y+10),8,2);ctx.restore();}
- if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);if(scene===4){ctx.fillStyle='#d95748';ctx.fillRect(x+4,y-8,8,7);ctx.fillStyle='#fff0d0';ctx.font='900 6px system-ui';ctx.fillText('88',x+5,y-3);}ctx.restore();}
+ if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);ctx.restore();}
  if(label&&label.indexOf('Ama')===0){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x-13,y-25,3,0,Math.PI*2);ctx.arc(x+13,y-25,3,0,Math.PI*2);ctx.stroke();ctx.fillStyle='#e7c56e';ctx.fillRect(x+6,y-38,3,3);ctx.restore();}
  if(scene===4&&!isPlayer){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
  if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Rival-street')===0?'RIVAL STREET':label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
