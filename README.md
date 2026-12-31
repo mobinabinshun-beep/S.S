@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.21 · **Status:** Graffiti animation, winter-night art, IRPD regroup and group-escape resolution integrated  
+**Build:** 0.10.21 · **Status:** Story/runtime audit v0.8.0 recorded; graffiti wall terminology canon-aligned; EP04 playable and collision contracts remain open  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -110,7 +110,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 - [Strategic Operational Roadmap — v1.0.147](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
-- [Story-to-Production Traceability Matrix — v0.7.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
+- [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
 - [N.U Visual Engine Book](https://medium.com/@The.World.of.Niroo.TWoN.N.C/n-u-visual-engine-book-5b909ece70a6)
 - [N.U — The Grammar of Point of View in Narrative](https://medium.com/@The.World.of.Niroo.TWoN.N.C/n-u-the-grammar-of-point-of-view-in-narrative-bbb080908def)
@@ -135,3 +135,13 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 - Transfer operation ledger: [NUGS-OPS-20261231-001]( https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2026-12-31/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-KNOWLEDGE-TRANSFER-001-fa.md ).
 - Pixel-heart lineage remains unresolved: pipeline document ID `MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002`; source SVG assets are not integrated into the S.S physiology runtime and were excluded from the cold snapshot pending ownership and single-clock compatibility review.
+
+
+## Story-to-player experience audit (2026-12-31)
+
+- 18/18 story beats have source locators; this is traceability, not 18 playable missions.
+- Current runtime has five scene states. Age-four EP04 remains mostly cinematic and age-six EP06 is not yet playable.
+- Estimated playable story coverage is about 45%; estimated professional readiness is about 43/100. These are engineering estimates, not browser-test results.
+- The free-roam movement currently permits passing through people and props; valid walkable/collision maps and interaction QA remain open.
+- Graffiti wall labels now use “lower-street wall” rather than asserting an unverified villa setting.
+- Full findings and operational checklists: [Story-to-Production Traceability Matrix v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md).
