@@ -54,7 +54,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Mohammad chooses any available wall by clicking it; his decal placement is randomized within his free cell and always requires direct player input.
 - Kwame and Ama independently select unreserved walls and paint concurrently with Mohammad and each other; they never claim the player's active wall or the same wall as one another.
 - Finished cells remain occupied. A final overlap guard prevents painting over an existing decal; each completed G.S mark is revealed as a small die-cut sticker on the plaster.
-- The existing 3+3+3 / 9-mark gameplay adaptation and police dispatch gate remain: IRPD pursuit begins only after all nine marks are complete.
+- The current trigger supersedes the older 9-mark team gate: IRPD arrival begins immediately after Mohammad completes his third mark; NPC graffiti actions are stopped/cleared and the existing police arrival, pursuit and recovery flow follows.
 - Wall reservations, bounded spray particles, the cached background, two on-screen canvases (game and cinematic overlay), one offscreen background cache, and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
 - Build 0.10.28 adds the owner-directed G.S choreography on the existing actor/render clock: 5 FPS wall-facing lookout (left 1s / forward 3s / right 1s), 8 FPS spray performance for 8s with eight directional spark beats and an orbiting hand/can, a 1s hold, a 0.6s turn back to camera, input unlock, then a 1s drifting green aerosol reveal. The back-view replacement masks the base sprite during the gesture so the artist has exactly two visible arms; the nine decals are staggered across three vertical rows to prevent visual overlap.
 - Scripted NPC approach now animates a two-step gait; bicycle wheel spokes and crank rotate with the existing scene clock. Full rider knee/hip pedaling sync remains a later animation task.
@@ -74,7 +74,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Stress engine 1.3.0 uses prioritized modes (idle/running/combat/pursuit), immediate escalation and an 18-frame release debounce; bounded exponential smoothing remains delta-time based.
 - Stress zones use hysteresis (danger exits below 63.7; escape exits below 30.4) so the HUD does not flicker at 33.4/66.7 while the stress value remains free to cross zones within 0..100.
 - During police pursuit, the thin green `IRPD · PURSUIT` strip shows officer proximity/escort pressure. Police dispatch remains gated on the completed three-wall, nine-sticker team mission.
-- Police dispatch is gated on all nine team graffiti marks: Mohammad 3/3, Kwame 3/3 and Ama 3/3. Completing Mohammad's three marks closes player tagging but does not cancel NPC work.
+- Police arrival is triggered by Mohammad's 3/3 marks; the former requirement to wait for all nine team marks is superseded. NPC actions and spray effects are cleared as the police-arrival cutscene begins.
 - Alley impact now records bounded rival damage and adds short hit flash/shake, pixel sparks and stylized ketchup-red droplets. Effects are capped at 48 and disposed at scene transitions; no realistic gore or player game-over.
 - Stress simulation: sustained pursuit converged to 84/danger; an 8-frame input drop did not downgrade the mode/zone; recovery returned to 0/resist; alternating sprint input stayed bounded. V8 inline-script compile-only: PASS.
 - Browser/mobile QA, actual frame-time/FPS/heap profiling and visual acceptance remain pending.
@@ -120,7 +120,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 ## Canonical production references
 
 
-- [Strategic Operational Roadmap — v1.0.165](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is SI-0/SI-1 source and scene-profile reconciliation; runtime changes remain pending until source/identity contradictions are reconciled.
+- [Strategic Operational Roadmap — v1.0.176](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is the S.S vehicle and camera/projection inventory (roadmap section 68.9), followed by one in-engine art anchor; runtime or asset production remains gated by the current roadmap and measured acceptance.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
@@ -163,8 +163,8 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Operational references — canonical production dossier
 
-- [Strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S.
-- [Current baseline audit v1.0.25](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
+- [Strategic operational roadmap v1.0.176](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S; next gate: vehicle/camera inventory and one art anchor, per section 68.9.
+- [Current baseline audit v1.0.26](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
 - [Art, animation and VFX quality strategy](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#67-%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87-%D8%B1%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%DB%8C-%D8%A7%D8%B1%D8%AA%D9%82%D8%A7%DB%8C-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%DB%8C-%D8%A7%D9%86%DB%8C%D9%85%DB%8C%D8%B4%D9%86-%D9%88-vfx--ss) — compact cartoon graffiti dust, fixed-length articulated arm rig, animation bible, VFX budgets and staged acceptance checks.
 - [S.S cinematic story execution](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — scene-by-scene staging and playable objectives.
 - [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
