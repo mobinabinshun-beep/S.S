@@ -904,7 +904,7 @@ function updatePoliceArrest(dt){
   const helpers=[{name:'Kwame',ref:kwame,offset:70},{name:'Ama',ref:ama,offset:0}].filter(h=>h.ref&&h.name!==policeArrest.name&&policeOutcomes[h.name]==='active');
   for(const helper of helpers){const targetX=policeOfficer.x-58-helper.offset,delta=targetX-helper.ref.x;if(Math.abs(delta)>8)helper.ref.x+=Math.sign(delta)*Math.min(Math.abs(delta),2.7*dt);helper.ref.y+=Math.sign((policeOfficer.y+14)-helper.ref.y)*Math.min(Math.abs((policeOfficer.y+14)-helper.ref.y),1.2*dt);}
   const dx=carX-policeOfficer.x,dy=carY-policeOfficer.y,d=Math.hypot(dx,dy)||1;
-  policeOfficer.x+=dx/d*2.15*dt;policeOfficer.y+=dy/d*1.0*dt;
+  policeOfficer.x+=dx/d*.75*dt;policeOfficer.y+=dy/d*.45*dt;
   if(target===player){target.x=policeOfficer.x-12;target.y=policeOfficer.y+3;}else{target.x=policeOfficer.x-12-renderOffset;target.y=policeOfficer.y+3;}
   policeArrest.meter=Math.max(0,(policeArrest.meter||0)-(policeArrest.meterDrain||0)*dt);
   if(policeArrest.meter<=0&&(policeArrest.taps||0)>0){policeArrest.taps=0;policeArrest.meter=0;policeArrest.meterDrain=.004;say('The escape window closed. Enter the ring and try again.');}
