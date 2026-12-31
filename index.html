@@ -392,7 +392,23 @@ function bindPointAndClick(){
 }
 bindPointAndClick();
 function action(){
- if(policeArrest&&policeArrest.phase==='escort'){policeArrest.taps++;sfx(880,.045);say('Help '+policeArrest.name+' break free · '+Math.max(0,5-policeArrest.taps)+' taps left!');if(policeArrest.taps>=5){const escaped=policeArrest.name;policeAvoided.add(escaped);policeArrest.phase='cooldown';policeArrest.cooldown=60;policeArrest.taps=0;policeOfficer.x=Math.min(900,policeOfficer.x+35);say(escaped+' breaks free. The officer regroups for one second.');}return;}
+ if(policeArrest&&policeArrest.phase==='escort'){
+  if(!policeOfficer)return;
+  if(Math.hypot(player.x-policeOfficer.x,player.y-policeOfficer.y)>78){moveTarget={x:policeOfficer.x-58,y:policeOfficer.y+12};say('Enter the police ring to help '+policeArrest.name+'.');return;}
+  policeArrest.taps=Math.min(5,(policeArrest.taps||0)+1);
+  policeArrest.meter=[0,.8,.6,.4,.2,1][policeArrest.taps];
+  policeArrest.meterDrain=.004*Math.pow(2,Math.max(0,policeArrest.taps-1));
+  sfx(880,.045);say('BREAK FREE · TAP '+policeArrest.taps+'/5');
+  if(policeArrest.taps>=5){
+   const rescued=policeArrest.name,target=policeArrest.ref,offset=scene===4&&target!==player?70:0;
+   policeAvoided.add(rescued);policeOutcomes[rescued]='active';
+   if(target===player){player.x=Math.max(45,policeOfficer.x-85);moveTarget={x:62,y:390};}
+   else{target.x=Math.max(45,policeOfficer.x-100-offset);target.y=policeOfficer.y+8;}
+   policeArrest.phase='cooldown';policeArrest.cooldown=115;policeArrest.taps=0;policeArrest.meter=0;policeOfficer.x=Math.min(900,policeOfficer.x+28);
+   say(rescued+' breaks free. The officer is stunned; run for the alley!');
+  }
+  return;
+ }
  if(cutscene)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&near(player,kwame)){collected.friend=true;addStar();beginCutscene(['Kwame: “You okay? I’m Kwame. Welcome to our neighborhood!”'],()=>{if(scene===0)next(1)});return}
@@ -406,6 +422,12 @@ function action(){
  if(selectedTarget?.person){say('You greet '+selectedTarget.name+'.');sfx(520,.08);selectedTarget=null;return}
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
  say('Not quite close enough. Explore the street and look around.');
+}
+function failRun(reason){
+ disposeSceneTransientWork();started=false;paused=true;if(rafId)cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};moveTarget=null;autoInteract=false;
+ document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');
+ const arrested=reason==='POLICE_ARREST';
+ $('overlay').innerHTML='<div class="panel"><div class="kicker">WINTER NIGHT · '+(arrested?'POLICE ARREST':'CRITICAL STRESS')+'</div><h1>'+(arrested?'CAUGHT.':'TOO MUCH.').replace(' ','<br>')+'</h1><p>'+(arrested?'Mohammad is taken by the police. The night ends before the friends can reach the alley.':'The chase overwhelms Mohammad. The story records a fictional stress-collapse ending before the group reaches safety.')+'</p><p class="small">This is a story outcome, not a medical simulation.</p><button class="btn" onclick="location.reload()">TRY AGAIN ↻</button></div>';
 }
 function finish(){disposeSceneTransientWork();started=false;paused=true;cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">PLAYABLE SLICE COMPLETE · AGE FIVE</div><h1>STREET<br>STARS.</h1><p>I meet Kwame at age three. We become friends through play, family visits, neighborhood trouble and the moments when we look after one another.</p><p>At five, Kwame, Ama and I paint the winter-night walls and run from the police. The canonical age-six neighborhood-club event remains the next story beat, outside this current playable slice.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
@@ -868,7 +890,15 @@ function updatePoliceArrest(dt){
   const dx=carX-policeOfficer.x,dy=carY-policeOfficer.y,d=Math.hypot(dx,dy)||1;
   policeOfficer.x+=dx/d*2.15*dt;policeOfficer.y+=dy/d*1.0*dt;
   if(target===player){target.x=policeOfficer.x-12;target.y=policeOfficer.y+3;}else{target.x=policeOfficer.x-12-renderOffset;target.y=policeOfficer.y+3;}
-  if(d<24){if(target===player){recoverFromPoliceBoundary();return;}policeOutcomes[policeArrest.name]='captured';say(policeArrest.name+' is safely escorted to a parent or guardian. IRPD regroups.');target.x=-120;policeArrest.phase='cooldown';policeArrest.cooldown=78;}
+  policeArrest.meter=Math.max(0,(policeArrest.meter||0)-(policeArrest.meterDrain||0)*dt);
+  if(policeArrest.meter<=0&&(policeArrest.taps||0)>0){policeArrest.taps=0;policeArrest.meter=0;policeArrest.meterDrain=.004;say('The escape window closed. Enter the ring and try again.');}
+  if(target!==player&&d<86){
+   policeOutcomes[policeArrest.name]='escaped';policeAvoided.add(policeArrest.name);
+   target.x=Math.max(45,policeOfficer.x-78-renderOffset);target.y=policeOfficer.y+8;
+   policeArrest.phase='cooldown';policeArrest.cooldown=105;policeArrest.taps=0;policeArrest.meter=0;
+   say(policeArrest.name+' slips away just before the police car.');return;
+  }
+  if(d<24&&target===player){policeOutcomes.Mohammad='captured';failRun('POLICE_ARREST');return;}
  }
 }
 function updateSceneEffects(dt){
@@ -948,6 +978,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
+ if(policeChase&&physiology.criticalSeconds>=18&&physiology.stress>=78){failRun('CRITICAL_STRESS');return;}
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=cutscene?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=cutscene?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
