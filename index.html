@@ -888,7 +888,7 @@ function draw(){
  if(scene===0){
   // The passing trio is drawn only while still inside the opening street; the cutscene handoff clears them.
   for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index>=1);}
-  const kwamePedaling=openingKwameDeparture&&!!cutscene;bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  const kwamePedaling=openingKwameDeparture&&!!cutscene&&cutscene.index===4;bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   if(cutscene&&cutscene.index===1){
    // Opening collision beat: show the second bicycle's contact and Mohammad's stumble, not dialogue alone.
    const impactX=player.x+18,impactY=player.y+2,pulse=.55+Math.sin(frame*.42)*.18;
@@ -1189,7 +1189,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
    if(doAction)action();
   }else{player.x+=vx/dist*speed;player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+vy/dist*speed));player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
- if(scene===0&&cutscene&&cutscene.index>=1){for(const rider of openingRiders)rider.x+=rider.speed*dt;}if(scene===0&&cutscene&&openingKwameDeparture){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}
+ if(scene===0&&cutscene&&cutscene.index>=1){for(const rider of openingRiders)rider.x+=rider.speed*dt;}if(scene===0&&cutscene&&openingKwameDeparture&&cutscene.index===4){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
  if(scene===3&&ageFourMode&&ageFourPhase===4){for(const r of runners){r.x=Math.min(940,r.x+1.7*dt);}kwame.x=Math.min(880,kwame.x+1.4*dt);ama.x=Math.min(860,ama.x+1.5*dt);}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
