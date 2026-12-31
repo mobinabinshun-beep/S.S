@@ -56,35 +56,45 @@ function jump(){if(player.jump===0){player.jumpV=-8.8;tone(390,.07)}}
 function checkLevel(){const n=1+Math.floor(score/1000);if(n>level){level=n;tone(850,.22);say('LEVEL UP! The streets grow tougher.')}updateHud()}
 function spawnEnemy(){const side=Math.random()<.5?1:-1;enemies.push({x:side===1?Math.max(800,player.x+460):Math.max(500,player.x+250),y:300+Math.random()*150,hp:1+Math.floor((level-1)/5),speed:1+Math.min(1.3,level*.045),vx:0,stun:0,attack:0,wait:20+Math.random()*50,phase:Math.random()*6})}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-function city(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#1a2e4a');sky.addColorStop(.55,'#48627a');sky.addColorStop(1,'#c38b65');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
-ctx.fillStyle='#f4d99a';ctx.beginPath();ctx.arc(750,105,43,0,7);ctx.fill();
-for(let i=0;i<13;i++){const x=((i*103-camera*.18)%1250+1250)%1250-120,h=95+(i*47)%110;rect(x,235-h,78,h,'#27394b');rect(x+8,245-h,62,h-8,'#35495a');for(let j=0;j<4;j++)rect(x+13+j*14,258-h,5,10,'#e6b97777');}
-for(let i=0;i<5;i++){const x=((i*250-camera*.32)%1250+1250)%1250-130;rect(x,210,120,105,'#b67c5e');rect(x+12,190,96,24,'#d7a26e');rect(x+45,150,30,40,'#b67c5e');rect(x+53,135,14,15,'#d9b17a');}
+function city(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#17263d');sky.addColorStop(.42,'#3d5872');sky.addColorStop(.76,'#987d78');sky.addColorStop(1,'#d1a17a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
+ctx.fillStyle='#f4d99a';ctx.beginPath();ctx.arc(750,105,43,0,7);ctx.fill();ctx.fillStyle='#fff0c4';ctx.beginPath();ctx.arc(750,105,30,0,7);ctx.fill();
+for(let i=0;i<13;i++){const x=((i*103-camera*.18)%1250+1250)%1250-120,h=95+(i*47)%110;rect(x,235-h,78,h,'#27394b');rect(x+8,245-h,62,h-8,'#35495a');rect(x+4,238-h,70,3,'#78818a');for(let j=0;j<4;j++){rect(x+13+j*14,258-h,5,10,'#e6b97777');rect(x+13+j*14,277-h,5,8,'#e6b97755');}}
+for(let i=0;i<5;i++){const x=((i*250-camera*.32)%1250+1250)%1250-130;rect(x,210,120,105,'#b67c5e');rect(x+12,190,96,24,'#d7a26e');rect(x+45,150,30,40,'#b67c5e');rect(x+53,135,14,15,'#d9b17a');rect(x+7,225,106,4,'#78554b');rect(x+18,238,84,4,'#d4b28b');for(let j=0;j<3;j++){rect(x+17+j*35,207,18,24,'#526b72');rect(x+19+j*35,209,14,20,'#f1d39b');}}
+ // Street furniture and warm pools of light: bounded, deterministic detail.
+for(let i=0;i<4;i++){const x=((i*285+110-camera*.55)%1180+1180)%1180-90;rect(x,215,4,103,'#1c2830');rect(x-8,212,20,4,'#1c2830');rect(x-7,207,18,6,'#e6cf9d');rect(x-5,208,14,2,'#fff0c4');}
 rect(0,320,W,220,'#2a303a');rect(0,315,W,9,'#d4b28b');rect(0,430,W,110,'#343941');
-for(let i=0;i<18;i++){let x=((i*82-camera*.8)%1100+1100)%1100-70;rect(x,326,60,3,'#7c7270');}
-for(let i=0;i<10;i++){let x=((i*120-camera)%1200+1200)%1200-90;rect(x,476,62,4,'#59616a');}
-for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14,52,'#172a30');rect(x-9,260,32,12,'#56745c');}}
-function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){
- ctx.save();ctx.translate(Math.round(x),Math.round(y+jumpY));ctx.scale(face,1);const bob=Math.sin(frame*.17+x*.02)*1.25;
+for(let i=0;i<18;i++){let x=((i*82-camera*.8)%1100+1100)%1100-70;rect(x,326,60,3,'#7c7270');rect(x+5,331,48,1,'#9b9280');}
+for(let i=0;i<10;i++){let x=((i*120-camera)%1200+1200)%1200-90;rect(x,476,62,4,'#59616a');rect(x+8,483,46,2,'#464e57');}
+for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14,52,'#172a30');rect(x-9,260,32,12,'#56745c');rect(x-4,256,22,4,'#83a16e');}
+}function drawHero(x,y,face,attackFrame=0,jumpY=0,enemy=false){
+ ctx.save();ctx.translate(Math.round(x),Math.round(y+jumpY));ctx.scale(face,1);
+ const gait=enemy?frame*.19+x*.027:player.walk*.76;
+ const stride=attackFrame>0?0:Math.sin(gait),idleBob=Math.sin(frame*.17+x*.02)*.7;
+ const bob=idleBob+(Math.abs(stride)*.9);
  rect(-20,12,40,8,'#11172277');
  if(enemy){
-  rect(-11,-3+bob,9,18,'#4b536b');rect(3,-3+bob,9,18,'#4b536b');rect(-14,13,12,6,'#11151d');rect(2,13,14,6,'#11151d');
-  rect(-13,-27+bob,26,29,'#8a5360');rect(-16,-24+bob,6,21,'#8a5360');rect(11,-24+bob,6,21,'#8a5360');rect(-9,-47+bob,18,19,'#9b624c');rect(-12,-51+bob,24,10,'#242c3b');rect(-8,-34+bob,16,5,'#29212a');rect(3,-43+bob,2,2,'#f8e6c8');
+  // Challengers use the same planted-foot gait timing as the hero, with a distinct silhouette.
+  ctx.save();ctx.translate(-7,-3+bob);ctx.rotate(-stride*.34);rect(-5,0,10,18,'#4b536b');rect(-7,14,13,6,'#11151d');rect(-6,14,10,2,'#747b8c');ctx.restore();
+  ctx.save();ctx.translate(7,-3+bob);ctx.rotate(stride*.34);rect(-5,0,10,18,'#4b536b');rect(-5,14,13,6,'#11151d');rect(-4,14,10,2,'#747b8c');ctx.restore();
+  rect(-13,-27+bob,26,29,'#8a5360');rect(-16,-24+bob,6,21,'#8a5360');rect(11,-24+bob,6,21,'#8a5360');
+  rect(-9,-47+bob,18,19,'#9b624c');rect(-12,-51+bob,24,10,'#242c3b');rect(-8,-34+bob,16,5,'#29212a');rect(3,-43+bob,2,2,'#f8e6c8');
+  ctx.save();ctx.translate(-12,-23+bob);ctx.rotate(stride*.34);rect(-3,0,6,17,'#8a5360');ctx.restore();
+  ctx.save();ctx.translate(12,-23+bob);ctx.rotate(-stride*.34);rect(-3,0,6,17,'#8a5360');ctx.restore();
  }else{
-  // Adult Mohammad: separate hoodie, scarf, face, quiff, beard and accessory layers.
+  // Adult Mohammad: layered clothing stays consistent while limbs articulate around stable hips/shoulders.
   const hoodie='#171b22',hoodShade='#303741',pants='#252a31',skin='#9b624c',beard='#211d1b',scarf='#65717b';
-  // Loose cargo trousers and heavy boots.
-  rect(-12,-5+bob,10,21,pants);rect(2,-5+bob,11,21,pants);rect(-13,8+bob,12,4,'#3b4148');rect(2,8+bob,12,4,'#3b4148');
-  rect(-16,14,15,7,'#11151b');rect(1,14,17,7,'#11151b');rect(-16,14,15,2,'#59616a');rect(1,14,17,2,'#59616a');
+  // Independent legs and boots: planted alternating steps replace the sliding blockout.
+  ctx.save();ctx.translate(-7,-5+bob);ctx.rotate(-stride*.42);rect(-5,0,10,19,pants);rect(-6,15,13,6,'#11151b');rect(-6,15,11,2,'#59616a');ctx.restore();
+  ctx.save();ctx.translate(7,-5+bob);ctx.rotate(stride*.42);rect(-5,0,10,19,pants);rect(-6,15,13,6,'#11151b');rect(-5,15,10,2,'#59616a');ctx.restore();
   rect(-12,1+bob,4,5,'#343a42');rect(7,1+bob,4,5,'#343a42');
   // Hoodie silhouette, hood and undershirt remain separate pixel clusters.
   rect(-15,-31+bob,30,31,hoodShade);rect(-12,-29+bob,24,27,hoodie);rect(-17,-27+bob,7,23,hoodie);rect(10,-27+bob,7,23,hoodie);
   rect(-6,-28+bob,12,5,'#353d47');rect(-4,-27+bob,8,3,'#d0c6b1');rect(-1,-26+bob,2,8,'#b99b62');
   // Separate scarf loop and two short tails; exact canonical scarf color remains provisional.
   rect(-9,-33+bob,18,5,scarf);rect(-8,-30+bob,5,13,'#505b66');rect(3,-30+bob,5,10,'#77838d');rect(-7,-19+bob,3,3,'#87929b');
-  // Arms, dark gloves, red left armband and green right wristband.
-  rect(-19,-26+bob,6,20,hoodie);rect(13,-26+bob,6,20,hoodie);rect(-19,-17+bob,6,4,'#c3484f');rect(13,-10+bob,6,4,'#4eaa7a');
-  rect(-20,-6+bob,8,5,'#11151b');rect(12,-6+bob,8,5,'#11151b');rect(-19,-7+bob,6,2,'#41474e');rect(13,-7+bob,6,2,'#41474e');
+  // Arms counter-swing against the legs; attack pose takes priority over gait.
+  ctx.save();ctx.translate(-16,-25+bob);ctx.rotate(attackFrame>0?-.12:-stride*.38);rect(-3,0,7,18,hoodie);rect(-3,10,7,4,'#c3484f');rect(-3,15,8,5,'#11151b');ctx.restore();
+  ctx.save();ctx.translate(15,-25+bob);ctx.rotate(attackFrame>0?-.9:stride*.38);rect(-3,0,7,18,hoodie);rect(-3,8,7,4,'#4eaa7a');rect(-3,15,8,5,'#11151b');ctx.restore();
   // Neck, face, full beard and moustache.
   rect(-4,-40+bob,8,8,skin);rect(-10,-49+bob,20,17,skin);rect(-12,-45+bob,3,7,'#754a3e');rect(9,-45+bob,3,7,'#754a3e');
   rect(-9,-38+bob,18,7,beard);rect(-7,-35+bob,14,5,'#302722');rect(-7,-39+bob,5,3,beard);rect(2,-39+bob,5,3,beard);rect(-4,-40+bob,8,2,'#171514');
