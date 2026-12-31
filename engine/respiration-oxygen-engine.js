@@ -1,5 +1,5 @@
 /*!
- * NUGS Respiration & Oxygen Engine — 0.1.0
+ * NUGS Respiration & Oxygen Engine — 0.1.1
  * Standalone simulation module. No DOM, canvas, RAF, timers, or renderer ownership.
  * Game values are abstract teaching/gameplay indicators, NOT clinical measurements.
  */
@@ -11,7 +11,7 @@
 
   function createState(config = {}) {
     return {
-      version: '0.1.0',
+      version: '0.1.1',
       breathPhase: 0,
       breathsPerMinute: config.restingBreathsPerMinute || 16,
       tidalVolumeIndex: 0.5,
@@ -69,7 +69,7 @@
     const demand = clamp(state.exertion * 0.72 + stress * 0.12 + adrenaline * 0.08, 0, 1.15);
     const recovery = resting ? 0.48 : 0.05;
     state.energy = clamp(state.energy + (recovery - demand * 0.62) * seconds * 100 / 100, 0, 100);
-    state.oxygenReserve = clamp(state.oxygenReserve + (resting ? 0.42 : 0.035) * seconds - demand * 0.42 * seconds, 0, 100);
+    state.oxygenReserve = clamp(state.oxygenReserve + (resting ? 0.42 : 0.035) * seconds - demand * 0.42 * seconds - explicitHypoxia * 0.75 * seconds, 0, 100);
     state.fatigue = clamp(100 - state.energy, 0, 100);
 
     // A simple relative circulation/oxygen-delivery indicator, not a clinical CO/DO2 estimate.
@@ -102,7 +102,7 @@
   }
 
   window.NUGSRespirationOxygenEngine = Object.freeze({
-    version: '0.1.0',
+    version: '0.1.1',
     model: 'gameplay-educational-abstraction',
     createState,
     update,
