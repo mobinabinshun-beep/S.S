@@ -10,7 +10,7 @@ M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up. It is separate
 ## Current prototype
 
 - Title screen and start flow.
-- Keyboard and touch movement, lane/depth movement, jump and arcade attack.
+- Keyboard, touch and click-to-move controls; clicking a walkable point directs adult Mohammad toward that position.
 - Fictional street challengers with simple approach/attack behavior.
 - Health, score, level progression (1,000 points per level), defeat and restart.
 - Pause/resume, visibility/blur pause and optional synthesized sound.
