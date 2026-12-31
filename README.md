@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.25 (source title) · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
+**Build:** 0.10.26 (source title) · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -15,6 +15,11 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Pause: P or the on-screen button.
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
+
+## Cinematic execution reference
+
+- [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, playable objectives and machine/human acceptance.
+- Build 0.10.26: bicycle pedal animation is gated by rider movement; the opening scene has a visual collision cue, warm noon grade and a narrow far-horizon Milad Tower silhouette. Browser and human visual QA remain pending.
 
 ## Current story coverage
 
