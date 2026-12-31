@@ -59,3 +59,8 @@ test('damage remains bounded and existing thresholds remain stable', () => {
   assert.equal(engine.escapeFloor, 33.4);
   assert.equal(engine.dangerFloor, 66.7);
 });
+
+test('reduced control is connected to player movement speed', () => {
+  assert.match(html, /const controlFactor=\.82\+\.18\*clamp\(physiology\.control,0,100\)\/100/);
+  assert.match(html, /\*controlFactor\*dt/);
+});
