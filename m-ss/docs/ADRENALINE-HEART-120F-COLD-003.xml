@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<adrenaline-heart-cold-spec xmlns="urn:nugs:adrenaline:heart:cold:1" id="MSS-ADRENALINE-HEART-120F-COLD-003" version="1.0.0" status="COLD">
+  <lineage product="M-S.S" runtime-integration="false" s-s-stress-engine-binding="prohibited"/>
+  <reference width="447" height="447" color-space="sRGB" source="user-supplied-raster" pixel-perfect-status="unverified"/>
+  <visual background="#000000" orientation="upright" silhouette="pixel-art" palette="red-crimson-pink-red" intact="true" labels="false" cutaway="false" sticker-keyline="excluded"/>
+  <assets>
+    <vector path="assets/adrenaline-heart-pixel-red.svg" role="canonical-vector-candidate"/>
+    <vector path="assets/adrenaline-heart-pixel-120f.svg" role="120-frame-motion-candidate"/>
+  </assets>
+  <timeline duration-ms="4000" logical-frames="120" target-fps="30" loop="true">
+    <orbit axis="vertical-y" degrees-per-frame="3" revolutions="1" direction="continuous" projection="2d-pseudo-3d"/>
+    <pulse frequency-hz="4" period-ms="250" cycles-per-loop="16" independent-of-orbit="true"/>
+  </timeline>
+  <presets parameter="mode">
+    <preset index="0" id="idle"/>
+    <preset index="1" id="alert"/>
+    <preset index="2" id="calm"/>
+    <preset index="3" id="stress"/>
+    <preset index="4" id="peak"/>
+  </presets>
+  <layers>
+    <layer order="1" id="stage" dynamic="false"/>
+    <layer order="2" id="ambient" dynamic="false"/>
+    <layer order="3" id="turntable" transform="yaw-foreshortening"/>
+    <layer order="4" id="pulse" transform="independent-scale-luminance"/>
+    <layer order="5" id="heart-art" content="editable-vector-paths"/>
+    <layer order="6" id="pixel-detail" rendering="crisp-edges"/>
+  </layers>
+  <runtime single-clock="required" private-raf="false" private-timer="false" parallel-renderer="false" cold-only="true"/>
+  <constraints rear-anatomy="not-reconstructed" true-3d="false" medical-model="false" gltf-authorized="false"/>
+  <validation xml-well-formed="pending" pixel-overlay="pending" frame-capture="pending" loop-seam="pending" browser-qa="pending" reduced-motion="pending" human-visual-approval="pending"/>
+</adrenaline-heart-cold-spec>
