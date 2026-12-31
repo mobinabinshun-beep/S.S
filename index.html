@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.25</title>
+<title>S.S — Street Stars | Story Build 0.10.26</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -640,12 +640,12 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(scene===4&&!isPlayer){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
  if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Rival-street')===0?'RIVAL STREET':label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
-function drawGreenFriend(profile,x,y,withBike=false){
+function drawGreenFriend(profile,x,y,withBike=false,pedaling=false){
  // Cull offscreen companion details before cap, glasses and gesture drawing.
  if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
  const nod=profile.motion==='emphatic-nod'?Math.sin(frame*.095)*1.35:0;
  const headDown=profile.motion==='head-down'?2.2:0;
- if(withBike)bike(x,y+3);
+ if(withBike)bike(x,y+3,pedaling);
  person(x,y-2+nod+headDown,profile.shirt,'#354d43','#201c1b',profile.label,false,'#75472f',profile.build,true,false);
  const hx=Math.round(x),hy=Math.round(y-31+nod+headDown);
  ctx.save();ctx.imageSmoothingEnabled=false;
@@ -670,7 +670,7 @@ function drawGreenFriend(profile,x,y,withBike=false){
  ctx.restore();
 }
 function cyclist(x,y,shirt='#65a84d',label='',masked=false,build='slim'){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f',build,true,masked)}
-function bike(x,y){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();const spin=frame*.18;ctx.save();ctx.strokeStyle='#b8c2b8';ctx.lineWidth=1.2;for(const wx of [x-20,x+23]){ctx.save();ctx.translate(wx,y);ctx.rotate(spin);for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-13);ctx.stroke();}ctx.restore();}ctx.restore();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke();ctx.save();ctx.translate(x+2,y-1);ctx.rotate(spin*1.7);ctx.strokeStyle='#c8a76a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.moveTo(0,0);ctx.lineTo(7,5);ctx.moveTo(0,0);ctx.lineTo(-7,-5);ctx.stroke();ctx.restore()}
+function bike(x,y,pedaling=false){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();const spin=pedaling?frame*.18:0;ctx.save();ctx.strokeStyle='#b8c2b8';ctx.lineWidth=1.2;for(const wx of [x-20,x+23]){ctx.save();ctx.translate(wx,y);ctx.rotate(spin);for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-13);ctx.stroke();}ctx.restore();}ctx.restore();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke();ctx.save();ctx.translate(x+2,y-1);ctx.rotate(spin*1.7);ctx.strokeStyle='#c8a76a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.moveTo(0,0);ctx.lineTo(7,5);ctx.moveTo(0,0);ctx.lineTo(-7,-5);ctx.stroke();ctx.restore()}
 function seatedFriend(x,y,shirt,shorts,hair,skin,label,index=0){
  const bob=Math.sin(frame*.045+index*1.7)*.8,yy=y+bob;
  groundShadow(x,y+5,18,4,.22);
@@ -695,6 +695,8 @@ function draw(){
   // The source story does not name a city; keep the distant neighborhood skyline geographically neutral.
   const skyline=['#9c8f89','#a89a91','#8f8b86','#b2a094','#8e8d87'];
   for(let i=0;i<18;i++){const x=i*58-12,h=24+(i*37)%58,w=34+(i*13)%28;rect(x,224-h,w,h,skyline[i%skyline.length]);rect(x+5,230-h,w-10,3,'#d5b9a5');for(let wy=0;wy<Math.floor(h/13);wy++)rect(x+7,230-h+wy*13,3,4,'#e9c99d');}
+  // Owner-directed far-horizon landmark: a narrow, low-contrast Milad Tower silhouette behind rooftops.
+  ctx.save();ctx.globalAlpha=.34;ctx.fillStyle='#766f70';ctx.beginPath();ctx.moveTo(821,224);ctx.lineTo(827,159);ctx.lineTo(824,159);ctx.lineTo(831,115);ctx.lineTo(834,159);ctx.lineTo(831,159);ctx.lineTo(838,224);ctx.closePath();ctx.fill();ctx.fillRect(825,111,10,3);ctx.fillRect(829,101,2,10);ctx.restore();
   // Neutral distant apartment silhouette; no unverified city landmark.
   rect(756,154,38,70,'#87918d');rect(762,162,5,7,'#d8c6a8');rect(774,162,5,7,'#d8c6a8');rect(762,177,5,7,'#d8c6a8');rect(774,177,5,7,'#d8c6a8');rect(762,192,5,7,'#d8c6a8');rect(774,192,5,7,'#d8c6a8');rect(751,224,48,4,'#a18d82');
   const palm=(x,y,h)=>{ctx.save();ctx.strokeStyle='#705d4c';ctx.lineWidth=5;ctx.beginPath();ctx.moveTo(x,y);ctx.quadraticCurveTo(x-7,y-h*.55,x,y-h);ctx.stroke();ctx.fillStyle='#47745a';for(let k=0;k<6;k++){const a=-Math.PI*.9+k*Math.PI*.32;ctx.beginPath();ctx.ellipse(x+Math.cos(a)*h*.18,y-h+Math.sin(a)*h*.1, h*.23,4,a,0,Math.PI*2);ctx.fill();}ctx.restore();};
@@ -809,14 +811,21 @@ function draw(){
   for(const lx of [170,480,790]){const glow=ctx.createRadialGradient(lx,242,5,lx,242,132);glow.addColorStop(0,'rgba(235,202,133,.26)');glow.addColorStop(.48,'rgba(215,177,112,.10)');glow.addColorStop(1,'rgba(215,177,112,0)');ctx.fillStyle=glow;ctx.fillRect(lx-132,110,264,265);ctx.fillStyle='#26323a';ctx.fillRect(lx-2,174,4,115);ctx.fillStyle='#d5bd8a';ctx.fillRect(lx-9,170,18,5);ctx.fillStyle='#fff0c4';ctx.fillRect(lx-5,175,10,3);}
   ctx.restore();
  }
+  // Warm midday grade: amber/orange sunlight, while road and character contrast stay neutral.
+  if(scene===0){const noon=ctx.createLinearGradient(0,0,0,285);noon.addColorStop(0,'rgba(255,157,76,.20)');noon.addColorStop(.72,'rgba(245,173,94,.10)');noon.addColorStop(1,'rgba(255,196,120,.04)');ctx.fillStyle=noon;ctx.fillRect(0,0,W,285);}
  // Lightweight ambient motion: slow cloud drift and distant birds add life without rebuilding the cached neighborhood.
  if(ambientEffectsEnabled){const cloudX=(frame*.12)%1120-80;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#fff4dc';for(let i=0;i<3;i++){const cx=(cloudX+i*360)%1120-80,cy=66+(i%2)*24;ctx.beginPath();ctx.ellipse(cx,cy,34,8,0,0,Math.PI*2);ctx.ellipse(cx+18,cy-5,20,9,0,0,Math.PI*2);ctx.fill();}ctx.restore();
  ctx.save();ctx.strokeStyle='#5e5650';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const bx=(frame*.8+i*92)%1040-40,by=94+(i%2)*23,w=4+Math.sin(frame*.2+i)*2;ctx.beginPath();ctx.moveTo(bx-w,by);ctx.quadraticCurveTo(bx,by-w,bx+w,by);ctx.stroke();}ctx.restore();
  }
  if(scene===0){
   // The passing trio is drawn only while still inside the opening street; the cutscene handoff clears them.
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true);}
-  bike(kwame.x-35,kwame.y-12);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index>=3);}
+  bike(kwame.x-35,kwame.y-12,false);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  if(cutscene&&cutscene.index===1){
+   // Opening collision beat: show the second bicycle's contact and Mohammad's stumble, not dialogue alone.
+   const impactX=player.x+18,impactY=player.y+2,pulse=.55+Math.sin(frame*.42)*.18;
+   ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#f4d48a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(impactX-20,impactY-22);ctx.lineTo(impactX-8,impactY-8);ctx.moveTo(impactX+20,impactY-22);ctx.lineTo(impactX+8,impactY-8);ctx.moveTo(impactX,impactY-30);ctx.lineTo(impactX,impactY-12);ctx.stroke();ctx.globalAlpha=pulse;ctx.fillStyle='#f5b45e';ctx.beginPath();ctx.arc(impactX,impactY-13,8,0,Math.PI*2);ctx.fill();ctx.restore();
+  }
  }
  if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<ballChasers.length;i++){const r=ballChasers[i];person(r.x,r.y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2&&homeInterior){
