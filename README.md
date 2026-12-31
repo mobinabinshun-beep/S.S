@@ -164,7 +164,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 ## Operational references — canonical production dossier
 
 - [Strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S.
-- [Current baseline audit v1.0.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
+- [Current baseline audit v1.0.20](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
 - [S.S cinematic story execution](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — scene-by-scene staging and playable objectives.
 - [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
 
