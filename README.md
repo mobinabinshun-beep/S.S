@@ -46,6 +46,8 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - The existing 3+3+3 / 9-mark gameplay adaptation and police dispatch gate remain: IRPD pursuit begins only after all nine marks are complete.
 - Wall reservations, bounded spray particles, the cached background, one Canvas and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
 - Artist animation now includes a left/right lookout, back-to-camera wall-facing pose, fast circular spray-arm motion, bounded green aerosol between artist and wall, and delayed G.S reveal after the cloud clears.
+- Scripted NPC approach now animates a two-step gait; bicycle wheel spokes and crank rotate with the existing scene clock. Full rider knee/hip pedaling sync remains a later animation task.
+- NPC wall selection evaluates up to three unreserved wall plans with seeded variation; the current wall reservation still prevents competing artists from sharing a wall.
 - The winter-night pass adds cached-neighborhood grading, three streetlamp pools and the creator-signature Milad Tower silhouette; IRPD vehicle branding and same-position dizzy cooldown are visualized.
 - G.S uses the original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
