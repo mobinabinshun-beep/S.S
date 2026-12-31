@@ -359,7 +359,9 @@ function bindPointAndClick(){
    if(graffitiWallReserved(wall.id)){say('That wall is occupied. Choose another clear wall.');return;}
    const slot=graffitiFreeSlot('Mohammad',wall.id);
    if(!slot){say('Your mark on this wall is already complete. Choose another wall.');return;}
-   const action=makeGraffitiAction(slot,'Mohammad');
+   // Player input selects the actual plaster point; clamp away from wall edges and openings.
+   const paintPoint={...slot,x:Math.max(wall.left+68,Math.min(wall.right-78,x)),y:Math.max(wall.top+22,Math.min(wall.bottom-22,y))};
+   const action=makeGraffitiAction(paintPoint,'Mohammad');
    if(graffitiMarks.some(m=>m.wallId===wall.id&&Math.abs(m.x-action.x)<64&&Math.abs(m.y-action.y)<24)){say('That wall area is already painted. Choose another wall.');return;}
    graffitiAction=action;moveTarget=null;autoInteract=false;sfx(260,.16);say('Mohammad heads to the selected wall…');wakeLoop();draw();return;
   }
@@ -441,8 +443,7 @@ function graffitiSlotUsed(slotId){return graffitiMarks.some(m=>m.slotId===slotId
 function graffitiWallReserved(wallId){return graffitiAction?.wallId===wallId||graffitiNpcActions.some(a=>a.wallId===wallId);}
 function graffitiFreeSlot(owner,wallId){return graffitiSlots.find(s=>s.owner===owner&&s.wallId===wallId&&!graffitiSlotUsed(s.id))||null;}
 function makeGraffitiAction(slot,performer){
- const jitterX=(graffitiRandom()-.5)*8,jitterY=(graffitiRandom()-.5)*20;
- const x=slot.x+jitterX,y=slot.y+jitterY,actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x;
+ const x=slot.x,y=slot.y,actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x;
  const face=x>=actorX?1:-1,actorOffset=performer==='Kwame'?70:0;
  return {x,y,section:slot.section,slotId:slot.id,wallId:slot.wallId,phase:0,elapsed:0,scale:.9+graffitiRandom()*.18,performer,face,standX:Math.max(36,Math.min(W-36,x-face*42))-actorOffset,standY:Math.max(292,Math.min(365,y+112))};
 }
@@ -773,8 +774,6 @@ function draw(){
   // Winter-night grade and three restrained streetlamp pools; static neighborhood remains cached.
   ctx.save();const night=ctx.createLinearGradient(0,0,0,H);night.addColorStop(0,'rgba(13,24,38,.58)');night.addColorStop(.52,'rgba(18,28,36,.42)');night.addColorStop(1,'rgba(8,15,22,.58)');ctx.fillStyle=night;ctx.fillRect(0,0,W,H);
   for(const lx of [170,480,790]){const glow=ctx.createRadialGradient(lx,242,5,lx,242,132);glow.addColorStop(0,'rgba(235,202,133,.26)');glow.addColorStop(.48,'rgba(215,177,112,.10)');glow.addColorStop(1,'rgba(215,177,112,0)');ctx.fillStyle=glow;ctx.fillRect(lx-132,110,264,265);ctx.fillStyle='#26323a';ctx.fillRect(lx-2,174,4,115);ctx.fillStyle='#d5bd8a';ctx.fillRect(lx-9,170,18,5);ctx.fillStyle='#fff0c4';ctx.fillRect(lx-5,175,10,3);}
-  // Creator-signature Milad Tower silhouette as a distant, non-geographic easter egg.
-  ctx.fillStyle='#101b26';ctx.beginPath();ctx.moveTo(505,245);ctx.lineTo(511,150);ctx.lineTo(516,118);ctx.lineTo(520,88);ctx.lineTo(523,70);ctx.lineTo(526,88);ctx.lineTo(530,118);ctx.lineTo(535,150);ctx.lineTo(541,245);ctx.closePath();ctx.fill();ctx.fillRect(517,57,10,14);ctx.fillRect(519,48,6,10);ctx.fillStyle='#d7c18d';ctx.fillRect(517,116,14,3);ctx.fillRect(514,149,22,3);ctx.fillStyle='#263847';ctx.fillRect(510,245,27,5);
   ctx.restore();
  }
  // Lightweight ambient motion: slow cloud drift and distant birds add life without rebuilding the cached neighborhood.
@@ -803,11 +802,14 @@ function draw(){
  if(scene===4){person(kwame.x+70,kwame.y,'#287c43','#276b40','#211b1b','Kwame',false,'#75452f','slim',true);person(ama.x,ama.y,'#bd6d9c','#343a4b','#21191b','Ama',false,'#86533a','slim',true);
    for(const mark of graffitiMarks){
     const reveal=mark.reveal===undefined?1:mark.reveal;
-    ctx.save();ctx.globalAlpha=reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.rotate((mark.section-1)*-.018);ctx.scale(mark.scale,mark.scale);
-    // Finished work becomes a small die-cut sticker on the plaster, with a restrained shadow and clean edge.
-    ctx.shadowColor='#17201b99';ctx.shadowBlur=5;ctx.shadowOffsetY=2;ctx.fillStyle='#f7f0dc';ctx.strokeStyle='#27362d';ctx.lineWidth=2;
-    ctx.beginPath();ctx.roundRect(-32,-12,64,24,4);ctx.fill();ctx.stroke();ctx.shadowColor='transparent';ctx.shadowBlur=0;ctx.shadowOffsetY=0;
-    if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-29,-8,58,16);}else{text('G.S',-20,6,16,'#38a957','italic 1000');}
+    const wall=graffitiWalls.find(w=>w.id===mark.wallId);
+    if(!wall)continue;
+    ctx.save();
+    ctx.beginPath();ctx.rect(wall.left+5,wall.top+5,wall.right-wall.left-10,wall.bottom-wall.top-10);ctx.clip();
+    ctx.globalAlpha=reveal;ctx.translate(Math.round(mark.x),Math.round(mark.y));ctx.scale(mark.scale,mark.scale);
+    // Paint is composited directly onto the plaster: no card, sticker backing, drop shadow or floating label.
+    if(graffitiArt.complete&&graffitiArt.naturalWidth){ctx.drawImage(graffitiArt,-55,-14,110,28);}
+    else{text('G.S',-25,7,22,'#38a957','italic 1000');}
     ctx.restore();
    }
    for(const p of sprayFx){ctx.save();ctx.globalAlpha=Math.min(.42,p.life/42);ctx.fillStyle='#65d879';ctx.beginPath();ctx.ellipse(p.x,p.y,p.size||2,(p.size||2)*.62,0,0,Math.PI*2);ctx.fill();ctx.restore();}
@@ -917,50 +919,22 @@ function updateSceneEffects(dt){
  if(policeFlash)policeArrival=Math.min(1,policeArrival+dt/85);
 }
 function drawGraffitiPerformer(a){
- if(!a)return;
+ // Keep the canonical character sprite intact. Only draw a compact spray-can arm after arrival.
+ if(!a||a.phase===0)return;
  const x=a.performer==='Mohammad'?player.x:a.performer==='Kwame'?kwame.x+70:ama.x;
  const y=a.performer==='Mohammad'?player.y:a.performer==='Kwame'?kwame.y:ama.y;
- const scanning=a.phase===1,spraying=a.phase===2,steppingBack=a.phase>=3;
- const glance=scanning?Math.sin(a.elapsed*.24)*3:0;
- const armOrbit=spraying?a.elapsed*.16:Math.sin(frame*.035)*.08;
- const jacket=a.performer==='Kwame'?'#237a43':a.performer==='Ama'?'#a94f83':'#171b20';
- const shade=a.performer==='Kwame'?'#174d32':a.performer==='Ama'?'#703b61':'#30363c';
- const hair=a.performer==='Ama'?'#20171b':'#171719';
- // Rear-facing working pose: the wall is above the character, never the camera.
- ctx.save();ctx.translate(Math.round(x),Math.round(y+2));
- ctx.imageSmoothingEnabled=false;
- // Grounded winter stance and readable rear silhouette.
- ctx.fillStyle='#15191d';ctx.fillRect(-12,5,10,13);ctx.fillRect(3,5,10,13);
- ctx.fillStyle='#33383d';ctx.fillRect(-13,15,12,4);ctx.fillRect(2,15,13,4);
- ctx.fillStyle=shade;ctx.fillRect(-15,-31,30,34);ctx.fillStyle=jacket;ctx.fillRect(-12,-29,24,29);
- ctx.fillStyle='#ffffff20';ctx.fillRect(-9,-25,2,18);ctx.fillRect(7,-22,2,14);
- // Head turns left/right during the lookout beat, then faces the wall for the spray pass.
- ctx.save();ctx.translate(glance,0);
- ctx.fillStyle=hair;ctx.fillRect(-11,-47,22,10);ctx.fillRect(-9,-52,18,7);ctx.fillRect(-7,-55,13,4);
- ctx.fillStyle='#bd805c';ctx.fillRect(-8,-43,16,10);
- if(scanning){ctx.fillStyle='#24201e';ctx.fillRect(-8,-40,3,2);ctx.fillRect(5,-40,3,2);}
- else{ctx.fillStyle=hair;ctx.fillRect(-9,-44,18,12);ctx.fillRect(-12,-41,4,8);ctx.fillRect(8,-41,4,8);}
- ctx.restore();
- // Non-spraying arm rests low; active arm swings quickly around shoulder and aims at the wall.
- ctx.save();ctx.translate(9,-25);ctx.rotate(spraying?-Math.PI/2+armOrbit:steppingBack?-.45:-.18);
- ctx.fillStyle=jacket;ctx.fillRect(-3,0,8,15);ctx.fillStyle='#bd805c';ctx.fillRect(-2,12,7,6);
+ const face=a.face||1,spraying=a.phase===2;
+ const jacket=a.performer==='Kwame'?'#237a43':a.performer==='Ama'?'#a94f83':'#252a30';
+ ctx.save();ctx.translate(Math.round(x),Math.round(y-24));ctx.scale(face,1);
+ ctx.fillStyle='#24272b';ctx.fillRect(7,-2,7,13);
+ ctx.fillStyle=jacket;ctx.fillRect(5,-4,7,11);
+ ctx.fillStyle='#bd805c';ctx.fillRect(9,5,6,5);
  if(spraying){
-  ctx.translate(1,15);ctx.rotate(.22+Math.sin(a.elapsed*1.45)*.34);
-  ctx.fillStyle='#8bda63';ctx.fillRect(-1,-5,8,14);ctx.fillStyle='#e2eee0';ctx.fillRect(1,-8,5,3);ctx.fillStyle='#29352d';ctx.fillRect(0,9,7,2);
-  ctx.fillStyle='#b8c5ad';ctx.fillRect(4,-7,3,2);
+  ctx.save();ctx.translate(13,8);ctx.rotate(-.28+Math.sin(a.elapsed*.24)*.12);
+  ctx.fillStyle='#8bda63';ctx.fillRect(-2,-8,8,14);ctx.fillStyle='#e5eee0';ctx.fillRect(-1,-11,6,3);
+  ctx.fillStyle='#26352b';ctx.fillRect(-1,5,6,2);ctx.restore();
  }
  ctx.restore();
- // Opposite hand balances the body instead of remaining in a static T-pose.
- ctx.save();ctx.translate(-10,-24);ctx.rotate(scanning?Math.sin(a.elapsed*.22)*.18:steppingBack?.48:.12);
- ctx.fillStyle=jacket;ctx.fillRect(-3,0,7,14);ctx.fillStyle='#bd805c';ctx.fillRect(-3,11,7,5);ctx.restore();
- ctx.restore();
- if(spraying&&ambientEffectsEnabled){
-  // Bounded green aerosol cloud occupies the gap between the rear-facing artist and wall.
-  const cx=(x+a.x)*.5,cy=(y-20+a.y)*.5,pulse=Math.sin(a.elapsed*.8)*2;
-  ctx.save();ctx.globalAlpha=.28;
-  for(let i=0;i<7;i++){const angle=i*Math.PI*2/7+a.elapsed*.035,rx=10+(i%3)*4,ry=6+(i%2)*3;ctx.fillStyle=i%2?'#55d66d':'#8de98a';ctx.beginPath();ctx.ellipse(cx+Math.cos(angle)*rx,cy+Math.sin(angle)*ry+pulse,8+(i%3)*2,5+(i%2)*2,angle*.25,0,Math.PI*2);ctx.fill();}
-  ctx.restore();
- }
 }
 function updateVisualTimers(dt){if(toastT>0)toastT=Math.max(0,toastT-dt);if(fade>0)fade=Math.max(0,fade-.035*dt);kwameHitTimer=Math.max(0,kwameHitTimer-dt);for(let i=0;i<rivalHitTimers.length;i++)rivalHitTimers[i]=Math.max(0,rivalHitTimers[i]-dt);for(let i=impactFx.length-1;i>=0;i--){const p=impactFx[i];p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.075*dt;p.life-=dt;if(p.life<=0)impactFx.splice(i,1);}}
 function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion){
