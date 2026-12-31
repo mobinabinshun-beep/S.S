@@ -24,7 +24,7 @@ test('sustained threat raises stress and reduces game performance', () => {
   for (let i = 0; i < 720; i++) engine.update(state, 1, {
     threat: 96, physicalLoad: 78, socialPressure: 24, fatigue: 20
   });
-  assert.ok(state.stress >= 66.7);
+  assert.ok(state.stress >= 78);
   assert.equal(state.stressZone, 'danger');
   assert.ok(state.performance < 75);
   assert.ok(state.focus < 100);
