@@ -338,7 +338,7 @@ function interactiveTargets(){
  if(scene===2&&homeInterior){personTarget(460,310,'Kwame’s mother',52);personTarget(555,310,'Kwame',46);}
  if(scene===2&&!homeInterior){personTarget(390,310,'Ama',58);personTarget(545,310,'Kwame',48);list.push({x:490,y:250,radius:48,label:'Shop counter',object:true});}
  if(scene===3){runners.forEach((r,i)=>personTarget(r.x,r.y,'Rival-street kid '+(i+1),42));personTarget(kwame.x,kwame.y,'Kwame',48);[[410,342],[485,342],[560,342]].forEach((p,i)=>personTarget(p[0],p[1],greenCyclistProfiles[i].label,44));}
- if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean villa wall',object:true});personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
+ if(scene===4){list.push({x:480,y:200,radius:82,label:'Clean lower-street wall',object:true});personTarget(kwame.x+70,kwame.y,'Kwame',48);personTarget(ama.x,ama.y,'Ama',52);}
  return list;
 }
 function bindPointAndClick(){
@@ -355,7 +355,7 @@ function bindPointAndClick(){
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    if(graffitiAction){say('Finish Mohammad’s current wall first.');return;}
    const wall=graffitiWallAt(x,y);
-   if(!wall){say('Choose one of the three clear villa walls.');return;}
+   if(!wall){say('Choose one of the three clear lower-street walls.');return;}
    if(graffitiWallReserved(wall.id)){say('That wall is occupied. Choose another clear wall.');return;}
    const slot=graffitiFreeSlot('Mohammad',wall.id);
    if(!slot){say('Your mark on this wall is already complete. Choose another wall.');return;}
@@ -720,7 +720,7 @@ function draw(){
   rect(0,340,W,200,'#77746b');rect(0,340,W,5,'#d9c7a8');for(let x=0;x<W;x+=72)rect(x,370,42,2,'#aaa08d');
   // No graffiti is present in the daytime alley before the age-five winter event.
  } else {
-   // Lower-street villa lane: clean white plaster, restrained stone trim, gates and readable wall planes.
+   // Lower-street wall lane: clean white plaster, restrained stone trim, gates and readable wall planes.
    rect(0,105,W,180,'#f1eee4');rect(0,105,W,9,'#d4cfc2');rect(0,274,W,12,'#b9b3a5');
    for(const [x,w] of [[35,230],[365,225],[690,235]]){rect(x,124,w,146,'#fffdf5');rect(x,124,w,7,'#d8d1c3');rect(x+12,137,w-24,4,'#e5dfd3');rect(x+18,158,42,64,'#3f5050');rect(x+22,162,34,56,'#9bb2ad');rect(x+39,162,3,56,'#e7e0d1');rect(x+18,222,42,5,'#c4b8a4');rect(x+w-70,148,52,122,'#6e746c');rect(x+w-65,153,42,117,'#b7c1b6');rect(x+w-62,160,36,3,'#e5e9dd');}
    rect(0,235,W,42,'#f8f6ef');for(let x=0;x<W;x+=120){rect(x,235,3,42,'#e2ded4');rect(x+4,239,108,2,'#fff');}
@@ -760,7 +760,7 @@ function draw(){
    rect(448,214,8,18,'#f0d39a');rect(450,216,4,14,'#fff0c1');
   }
   if(scene===4){
-   // Villa lane: stone garden borders, hedge pixels and a clear street-facing path.
+   // Lower-street wall lane: stone garden borders, hedge pixels and a clear street-facing path.
    for(const [x,w] of [[48,190],[380,190],[705,190]]){rect(x,270,w,5,'#b7b2a5');rect(x+4,265,w-8,5,'#6f8b68');for(let k=0;k<Math.floor(w/14);k++){rect(x+8+k*14,260-(k%3),7,7,k%2?'#78966d':'#5f805f');}}
    rect(460,302,40,4,'#e5d7bd');rect(468,309,24,3,'#c7b89d');
   }
