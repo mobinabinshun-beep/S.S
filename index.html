@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.35</title>
+<title>S.S — Street Stars | Story Build 0.10.36</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -56,7 +56,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 @media(max-width:760px){#wrap{justify-content:flex-start;padding:9px;gap:9px}#top{grid-template-columns:1fr auto;gap:7px}#top>.brand{font-size:13px}#top>#chapter{grid-column:1/-1;grid-row:2;justify-self:stretch;order:3}#top>div:last-child{justify-self:end}#game-stage{max-height:calc(100vh - 206px);border-radius:12px}#below{align-items:flex-start;flex-direction:column;gap:5px;padding:9px 11px}#below span:last-child{text-align:left;white-space:normal;font-size:9px}}
 @media(max-width:420px){.product-link{padding:7px 8px;font-size:9px}#chapter,#score{padding:7px 9px;font-size:9px}.sound{padding:7px 8px;font-size:9px}#game-stage{max-height:calc(100vh - 222px)}}
 
-/* NUGS Stress Monitor visual contract · S.S implementation 0.10.35 */
+/* NUGS Stress Monitor visual contract · S.S implementation 0.10.36 */
 #vitals-panel{width:min(190px,48%);aspect-ratio:1/1;min-height:0;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:13px;background:linear-gradient(145deg,rgba(5,9,13,.94),rgba(17,19,25,.86));box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18,0 0 var(--stress-glow-blur,4px) rgba(255,45,65,var(--stress-glow-alpha,.04));transition:border-color .16s ease,box-shadow .16s ease}
 .vitals-head{height:25px;flex:0 0 25px;display:block}
 #vitals-ecg{height:25px;display:block}
@@ -905,8 +905,9 @@ function draw(){
   if(scene===0){const noon=ctx.createLinearGradient(0,0,0,285);noon.addColorStop(0,'rgba(255,157,76,.20)');noon.addColorStop(.72,'rgba(245,173,94,.10)');noon.addColorStop(1,'rgba(255,196,120,.04)');ctx.fillStyle=noon;ctx.fillRect(0,0,W,285);}
   // Sunset transition for the neighborhood chase: magenta horizon into deep lapis, with actors kept readable.
   if(scene===1&&ballChase){const dusk=ctx.createLinearGradient(0,0,0,310);dusk.addColorStop(0,'rgba(173,62,142,.34)');dusk.addColorStop(.48,'rgba(83,63,145,.24)');dusk.addColorStop(1,'rgba(24,49,100,.12)');ctx.fillStyle=dusk;ctx.fillRect(0,0,W,310);}
- // Lightweight ambient motion: slow cloud drift and distant birds add life without rebuilding the cached neighborhood.
- if(ambientEffectsEnabled){const cloudX=(frame*.12)%1120-80;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#fff4dc';for(let i=0;i<3;i++){const cx=(cloudX+i*360)%1120-80,cy=66+(i%2)*24;ctx.beginPath();ctx.ellipse(cx,cy,34,8,0,0,Math.PI*2);ctx.ellipse(cx+18,cy-5,20,9,0,0,Math.PI*2);ctx.fill();}ctx.restore();
+ // Sky ambience is scene-scoped: never animate clouds/birds indoors or during the winter-night graffiti mission.
+ const skyAmbientVisible=scene===0||scene===1||(scene===2&&!homeInterior)||scene===3;
+ if(ambientEffectsEnabled&&skyAmbientVisible){const cloudX=(frame*.12)%1120-80;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#fff4dc';for(let i=0;i<3;i++){const cx=(cloudX+i*360)%1120-80,cy=66+(i%2)*24;ctx.beginPath();ctx.ellipse(cx,cy,34,8,0,0,Math.PI*2);ctx.ellipse(cx+18,cy-5,20,9,0,0,Math.PI*2);ctx.fill();}ctx.restore();
  ctx.save();ctx.strokeStyle='#5e5650';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const bx=(frame*.8+i*92)%1040-40,by=94+(i%2)*23,w=4+Math.sin(frame*.2+i)*2;ctx.beginPath();ctx.moveTo(bx-w,by);ctx.quadraticCurveTo(bx,by-w,bx+w,by);ctx.stroke();}ctx.restore();
  }
  if(scene===0){
@@ -1188,7 +1189,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.35',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.36',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
