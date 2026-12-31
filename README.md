@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.45 · **Status:** StressEngine 1.4.0 gameplay performance model; single Stress & Adrenaline monitor; EP03-B01/B02 playable; automated runtime validation PASS; browser/device QA and measured performance pending  
+**Build:** 0.10.46 · **Status:** StressEngine 1.4.0 gameplay performance model; single Stress & Adrenaline monitor; EP03-B01/B02 playable; automated runtime validation PASS; browser/device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -243,7 +243,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Current source reconciliation — 2027-01-01
 
-- The runtime title in this file's sibling index.html identifies S.S Build 0.10.45. This README is aligned to that source build; the documentation-only update does not change runtime code.
+- The runtime title in this file's sibling index.html identifies S.S Build 0.10.46. This README is aligned to that source build; the documentation-only update does not change runtime code.
 - The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.200. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
 - S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
 - Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
@@ -259,5 +259,5 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Player-facing HUD: one Stress & Adrenaline monitor and a simple performance bar. Respiration/energy calculations remain background support values.
 - Existing RESIST / ESCAPE / DANGER thresholds and mission-ending rules are unchanged. All new performance values are gameplay abstractions, not medical measurements.
 - Automated checks: tests/stress-engine.test.cjs; .github/workflows/runtime-validation.yml.
-- Runtime source commit: 21e9a865c62d815dc911eb763b896ea9d9275251. Latest validation workflow commit: 5e110c1402b90beaa86f8a55c4dc6e1f833e1496 (CI PASS).
+- Runtime source commit: bd071c00a9a10b9ad9727154e160f1b82c2cbce6. Latest validation workflow commit: 5e110c1402b90beaa86f8a55c4dc6e1f833e1496 (CI PASS).
 - [S.S engine integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
