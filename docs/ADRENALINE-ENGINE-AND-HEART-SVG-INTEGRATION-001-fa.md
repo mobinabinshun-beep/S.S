@@ -10,11 +10,11 @@
 
 ## ارجاع به پروندهٔ مستقل موتور NUGS
 
-هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.6](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
+هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.8](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
 
 ## ارجاعات انتقال دانش و بازیابی
 
-- پروندهٔ مستقل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.6](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
+- پروندهٔ مستقل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.8](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
 - نمای دانشی در Danesh: [NUGS-KNOW-EXCITEMENT-STRESS-ADRENALINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Danesh-NU-Library-Repository-NUGS/blob/main/domains/nugs-excitement-stress-adrenaline-cardiac-engine-fa.md) — UNVERIFIED / human review pending.
 - snapshot سرد و manifest بازیابی S.S: [NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/NUGS-ARCHIVE-EXCITEMENT-STRESS-ADRENALINE-HEART-20261231-001) — restore test not run.
 - ممیزی تطبیقی و نقشهٔ تکمیل موتور: [NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-AUDIT-001](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-AUDIT-001-fa.md).
@@ -131,10 +131,10 @@
 - **سازگاری:** stateهای checkpoint قدیمی که فیلدهای strain/focus/control/performance ندارند، در اولین update مقدار اولیهٔ امن دریافت می‌کنند.
 - **ایمنی/دامنه:** این خروجی‌ها شاخص‌های gameplay هستند، نه دادهٔ واقعی یا تشخیص پزشکی. پروفایل STORY_NON_FATAL و منطق موجود پایان مأموریت تغییر نکرده است؛ هیچ پیامد پزشکی terminal جدیدی افزوده نشده است.
 - **اعتبارسنجی خودکار:** tests/stress-engine.test.cjs و .github/workflows/runtime-validation.yml؛ آزمون‌های هیجان بازی، فشار پایدار، بازیابی، سازگاری save قدیمی و ثابت‌ماندن آستانه‌ها را پوشش می‌دهند.
-- **Build:** 0.10.46 · **StressEngine:** 1.4.0 · **Runtime commit:** bd071c00a9a10b9ad9727154e160f1b82c2cbce6؛ آزمون CI در commit 5e110c1402b90beaa86f8a55c4dc6e1f833e1496 با موفقیت کامل شد؛ بررسی syntax و پنج آزمون رفتاری PASS شدند. Browser/device QA و benchmark همچنان بازند.
+- **Build:** 0.10.46 · **StressEngine:** 1.4.0 · **Runtime commit:** bd071c00a9a10b9ad9727154e160f1b82c2cbce6؛ آزمون CI در run 53050364317 روی commit bd071c00a9a10b9ad9727154e160f1b82c2cbce6 با موفقیت کامل شد؛ بررسی syntax و پنج آزمون رفتاری PASS شدند. Browser/device QA و benchmark همچنان بازند.
 
 **Change record — 1.3.0 — 2027-01-01:** توسعهٔ StressEngine 1.4.0 در همان state/clock، افزودن مدل strain و عملکرد، ساده‌سازی HUD به یک مانیتور و انتقال نمایش محاسبات تنفس/انرژی به پس‌زمینه؛ آستانه‌ها و رفتار terminal موجود تغییر نکردند.
 
 **Change record — 1.3.1 — 2027-01-01:** اتصال control به سرعت حرکت محمد با ضریب محدود 0.82 تا 1.0؛ در وضعیت عادی سرعت تغییری نمی‌کند و کاهش control فقط هنگام فشار بالا اثر می‌گذارد. آزمون ایستا برای اتصال gameplay افزوده شد.
 
-**Change record — 1.3.2 — 2027-01-01:** Build 0.10.46؛ تثبیت ضریب control در مسیر حرکت و نسخهٔ build؛ اعتبارسنجی خودکار build جدید در حال اجراست.
+**Change record — 1.3.2 — 2027-01-01:** Build 0.10.46؛ تثبیت ضریب control در مسیر حرکت و نسخهٔ build؛ اعتبارسنجی خودکار build جدید در run 53050364317 PASS شد.
