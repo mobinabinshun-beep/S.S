@@ -1057,7 +1057,7 @@ function drawGraffitiPerformer(a){
   const puff=(px,py,rx,ry,color)=>{ctx.fillStyle=color;ctx.beginPath();ctx.ellipse(Math.round(px),Math.round(py),rx,ry,0,0,Math.PI*2);ctx.fill();};
   puff(cloudX,cloudY,18,11,'#176b39');puff(cloudX-12,cloudY+1,12,9,'#238a45');puff(cloudX+12,cloudY-2,13,10,'#2fa650');puff(cloudX-4,cloudY-9,11,9,'#4fbe62');puff(cloudX+6,cloudY+7,10,7,'#168044');
   puff(cloudX-7,cloudY-3,7,5,'#8be47a');puff(cloudX+7,cloudY-5,5,4,'#a1ed83');
-  ctx.strokeStyle='#a4f28b';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cloudX,cloudY,15,-.7,.85);ctx.stroke();ctx.restore();
+  ctx.strokeStyle='#a4f28b';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(cloudX,cloudY,15,-.7,.85);ctx.stroke();ctx.strokeStyle='rgba(160,242,139,.72)';ctx.lineWidth=2;for(let w=0;w<3;w++){const wx=cloudX-9+w*9,wy=cloudY-10;ctx.beginPath();ctx.moveTo(wx,wy);ctx.quadraticCurveTo(wx-5,wy-7,wx+1,wy-12);ctx.quadraticCurveTo(wx+6,wy-17,wx+2,wy-22);ctx.stroke();}ctx.restore();
  }
  if(a.phase===2){
   // Eight directional bursts, one second each at 8 FPS: diagonals first, then cardinal directions.
