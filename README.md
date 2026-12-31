@@ -255,9 +255,9 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 - Runtime: StressEngine 1.4.0 in the existing index.html state/clock; no parallel physiology engine or renderer.
 - Inputs: threat, physical load, social pressure, play excitement, impact and background fatigue.
-- Outputs: stress zone, adrenaline, heart-rate simulation, sustained strain, focus, control and combined gameplay performance.
+- Outputs: stress zone, adrenaline, heart-rate simulation, sustained strain, focus, control and combined gameplay performance; reduced control slightly reduces player movement speed.
 - Player-facing HUD: one Stress & Adrenaline monitor and a simple performance bar. Respiration/energy calculations remain background support values.
 - Existing RESIST / ESCAPE / DANGER thresholds and mission-ending rules are unchanged. All new performance values are gameplay abstractions, not medical measurements.
 - Automated checks: tests/stress-engine.test.cjs; .github/workflows/runtime-validation.yml.
-- Runtime source commit: 57c3394c7c455f504e9fba8e4d999ce783167d9a. Latest validation workflow commit: 5e110c1402b90beaa86f8a55c4dc6e1f833e1496 (CI PASS).
+- Runtime source commit: 21e9a865c62d815dc911eb763b896ea9d9275251. Latest validation workflow commit: 5e110c1402b90beaa86f8a55c4dc6e1f833e1496 (CI PASS).
 - [S.S engine integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
