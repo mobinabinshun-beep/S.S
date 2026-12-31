@@ -1072,11 +1072,11 @@ function drawGraffitiPerformer(a){
   const backAlpha=a.phase===4?1-(a.turnProgress||0):1;
   if(backAlpha>0.01){
    // Opaque back-view replacement masks the front sprite: exactly two arms remain, never an extra overlay limb.
-   ctx.save();ctx.globalAlpha=backAlpha;ctx.translate(Math.round(x),Math.round(y));
+   ctx.save();ctx.globalAlpha=backAlpha;const bodySway=a.phase===1?[-1,0,1,0][(a.lookFrame||0)%4]:0;ctx.translate(Math.round(x)+bodySway,Math.round(y));
    ctx.fillStyle='#202127';ctx.fillRect(-17,-40,34,54);
    ctx.fillStyle='#28262a';ctx.fillRect(-9,-43,18,11);
-   const headShift=a.phase===1?(a.lookDir||0)*2:a.phase===2?(a.headNod||0):0;
-   ctx.fillStyle='#171719';ctx.fillRect(-10+headShift,-42,20,12);ctx.fillRect(-12+headShift,-38,3,7);ctx.fillRect(9+headShift,-38,3,7);
+   const headShift=a.phase===1?(a.lookDir||0)*2:0,headNod=a.phase===2?(a.headNod||0):0;
+   ctx.fillStyle='#171719';ctx.fillRect(-10+headShift,-42+headNod,20,12);ctx.fillRect(-12+headShift,-38+headNod,3,7);ctx.fillRect(9+headShift,-38+headNod,3,7);
    ctx.fillStyle=a.performer==='Kwame'?'#1c693b':a.performer==='Ama'?'#7d466b':'#15191d';
    ctx.fillRect(-11,-29,22,23);ctx.fillRect(-14,-26,4,17);ctx.fillRect(10,-26,4,17);
    ctx.fillStyle=jacket;ctx.fillRect(-9,-27,18,18);ctx.fillStyle='#ffffff22';ctx.fillRect(-7,-25,3,13);
