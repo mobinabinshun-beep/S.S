@@ -187,3 +187,9 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - The former nine-mark team-completion gate (3 Mohammad + 3 Kwame + 3 Ama) no longer delays police arrival. The existing police chase and recovery flow remains the follow-on gameplay.
 - Runtime commit: `c5fbcdf208ac4d872d5beb51f23507e05e8350d0`.
 - Browser gameplay/visual QA remains pending; source-level checks and GitHub readback are not a substitute for a live playthrough.
+
+
+## Execution path governance — Roadmap 1.0.178
+
+- The canonical staged execution method, P0–P9 discovery-to-acceptance cycle, G0–G9 quality gates, S0–S11 S.S milestones and reusable checklists are maintained in the [Strategic Operational Roadmap, section 70](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#70-نظام-هدایت-مسیر-کشف-مرحله‌ای-و-کنترل-توسعه--execution-path-governance).
+- Current authorized next step: S0 evidence freeze. This documentation update does not change the runtime or claim QA/performance validation.
