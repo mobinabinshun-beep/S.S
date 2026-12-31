@@ -598,9 +598,8 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
  if(wardrobe==='kwame-injury'){
   // Story-specific later outfit: green T-shirt with red 88 mark, tucked into the same denim shorts.
   px(5,15,14,9,outline);px(6,16,12,7,'#287c43');px(8,17,2,5,'#3b9652');px(15,18,2,4,'#1c6138');
-  px(9,17,9,7,'#b9363d');
-  // Two compact pixel 8 glyphs preserve the story's red 88 mark at native sprite resolution.
-  for(const gx of [10,14]){px(gx,18,3,1,'#f2c4a1');px(gx,19,1,1,'#f2c4a1');px(gx+2,19,1,1,'#f2c4a1');px(gx,20,3,1,'#f2c4a1');px(gx,21,1,1,'#f2c4a1');px(gx+2,21,1,1,'#f2c4a1');px(gx,22,3,1,'#f2c4a1');}
+  // Two compact red pixel 8 glyphs preserve the story's red 88 mark directly on the green shirt.
+  for(const gx of [10,14]){px(gx,18,3,1,'#d94b45');px(gx,19,1,1,'#d94b45');px(gx+2,19,1,1,'#d94b45');px(gx,20,3,1,'#d94b45');px(gx,21,1,1,'#d94b45');px(gx+2,21,1,1,'#d94b45');px(gx,22,3,1,'#d94b45');}
   px(6,24,12,1,'#e7d8b8');
  }
  if(wardrobe==='kwame-winter'||wardrobe==='mohammad-winter'){
