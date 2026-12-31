@@ -23,6 +23,12 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists.
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
+
+## Visual architecture and motion standard
+
+- [S.S visual layer stack and implementation outputs](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-VISUAL-LAYER-STACK-AND-IMPLEMENTATION-001-fa.md) — S.S cinematic 2D pixel-art identity, selectable back-to-front layers, panorama merging, viewport visibility, and micro-to-route animation loops.
+- [NUGS visual layering and motion loops protocol](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md) — active cross-project standard; every stage selects only the layers required by its story and style.
+
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, playable objectives and machine/human acceptance.
