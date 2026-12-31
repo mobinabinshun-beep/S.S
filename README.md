@@ -152,3 +152,11 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - The free-roam movement currently permits passing through people and props; valid walkable/collision maps and interaction QA remain open.
 - Graffiti wall labels now use “lower-street wall” rather than asserting an unverified villa setting.
 - Full findings and operational checklists: [Story-to-Production Traceability Matrix v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md).
+
+
+## Operational references — canonical production dossier
+
+- [Strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S.
+- [Current baseline audit v1.0.2](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
+- [S.S cinematic story execution](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — scene-by-scene staging and playable objectives.
+- [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
