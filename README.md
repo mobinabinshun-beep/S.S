@@ -118,7 +118,6 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 ## Canonical production references
 
-- [S.S / M-S.S baseline audit and staged execution register](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — next gate S0-R; no runtime change was made in the documentation batch.
 
 - [Strategic Operational Roadmap — v1.0.165](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is SI-0/SI-1 source and scene-profile reconciliation; runtime changes remain pending until source/identity contradictions are reconciled.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
