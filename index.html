@@ -568,9 +568,9 @@ function disposeSceneTransientWork(){
 }
 // Stable green-friend identities; appearance and body language persist when bicycles are absent.
 const greenCyclistProfiles=[
- {id:'green_leader',label:'Green leader',role:'Kwame companion helper 1',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
- {id:'green_arguer',label:'Green rider',role:'Kwame companion helper 2',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
- {id:'green_calm',label:'Quiet green rider',role:'Kwame companion helper 3',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
+ {id:'green_leader',label:'Swift',role:'Kwame companion helper 1',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
+ {id:'green_arguer',label:'Rider',role:'Kwame companion helper 2',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
+ {id:'green_calm',label:'Smoke',role:'Kwame companion helper 3',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
 ];
 const horizonArt=new Image(),graffitiArt=new Image();
 [horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused&&viewportActive&&!document.hidden)draw();});
@@ -912,8 +912,8 @@ function draw(){
  }
  if(scene===0){
   // The passing trio is drawn only while still inside the opening street; the cutscene handoff clears them.
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index<=5);}
-  const kwamePedaling=!!cutscene&&((!openingKwameDeparture&&cutscene.index>=3&&cutscene.index<=4)||(openingKwameDeparture&&cutscene.index===4));bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&(cutscene.index<=2||cutscene.index===5));}
+  const kwamePedaling=!!cutscene&&((!openingKwameDeparture&&cutscene.index===3)||(openingKwameDeparture&&cutscene.index===4));bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   if(cutscene&&cutscene.index===2){
    // Keep Mohammad in a readable fallen pose through Kwame's braking beat; the pose clears on player handoff.
    if(cutscene.index===2){ctx.save();ctx.strokeStyle='#e8d2a0';ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(kwame.x-46,kwame.y+10);ctx.lineTo(kwame.x-62,kwame.y+10);ctx.moveTo(kwame.x-43,kwame.y+15);ctx.lineTo(kwame.x-57,kwame.y+19);ctx.stroke();ctx.restore();}
