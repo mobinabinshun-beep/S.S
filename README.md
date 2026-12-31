@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.29 · **Status:** Kwame identity and IRPD patrol redesign implemented; browser/device QA and performance benchmark pending  
+**Build:** 0.10.30 · **Status:** graffiti paint-cloud A1 implemented; arm rig A2 and browser/device QA/performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -169,10 +169,12 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
 
 
-## Latest implementation batch — 0.10.29
+## Latest implementation batch — 0.10.30
 
 - Kwame: dark-skinned African boy, round head, close-cropped hair, white vest, blue jeans and fine gold chain.
 - Ama remains Kwame's cousin per the story.
 - Graffiti-scene IRPD patrol sedan redesigned with full-length pistachio-green stripe, IRPD marking and California-inspired silhouette.
 - Two adult officer profiles (woman/man); one is randomly selected per chase. Pistachio uniform and adaptive target reassessment/movement added.
-- Source read-back and V8 compile-only passed. Browser visual QA and performance benchmarks remain pending.
+- Source read-back and V8 compile-only passed for the 0.10.29 batch. Browser visual QA and performance benchmarks remain pending.
+- A1: replaced the graffiti steam/wisp strokes and soft elliptical cloud with a compact, fixed-grid pixel-cluster paint puff; no new assets, timers, particles, renderer or RAF were added. The existing reveal timing and scene lifecycle remain in use.
+- Build/profile metadata updated to 0.10.30. Runtime read-back confirms the old wisp paths are absent; browser visual QA, V8 compile validation and performance benchmarks for 0.10.30 remain pending.
