@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.38 · **Status:** EP03-B01 opening collision/fall/brake staging refined; Kwame introduction and departure handoff retained; interactive ball-play; browser/device QA and performance benchmark pending  
+**Build:** 0.10.44 · **Status:** EP03-B01 interactive bicycle choreography; EP03-B02 interactive ball-play; mission-scoped police-chase GAME OVER and checkpoint retry; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -18,8 +18,8 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.191, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records.
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.199, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.41).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists.
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
@@ -239,3 +239,13 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - V8 compile-only and static invariants: PASS. Browser/device playthrough, performance benchmark and owner acceptance: pending.
 - Runtime commit: 857515195305416bfeacbbe47da7d41ff3a4e1b8.
 - [Play S.S — test EP03-B01 and EP03-B02](https://mobinabinshun-beep.github.io/S.S/).
+
+
+## Current source reconciliation — 2027-01-01
+
+- The runtime title in this file's sibling index.html identifies S.S Build 0.10.44. This README is aligned to that source build; the documentation-only update does not change runtime code.
+- The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.199. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
+- S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
+- Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
+- The five S.S scene entries are not five complete story episodes. Age-six club invitation remains a documented future story beat.
+- Browser/device playthrough, human visual acceptance and measured FPS/frame-time/heap remain pending; no performance improvement is claimed by this documentation reconciliation.
