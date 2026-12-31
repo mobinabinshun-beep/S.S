@@ -994,7 +994,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(policeChase){
   if(!(policeArrest?.phase==='escort'&&policeArrest.ref===kwame)&&policeOutcomes.Kwame==='active'){kwame.x=Math.max(-120,kwame.x-2.0*dt);if(kwame.x<=40){policeOutcomes.Kwame='escaped';kwame.x=-120;}}
   if(!(policeArrest?.phase==='escort'&&policeArrest.ref===ama)&&policeOutcomes.Ama==='active'){ama.x=Math.max(-120,ama.x-2.5*dt);if(ama.x<=40){policeOutcomes.Ama='escaped';ama.x=-120;}}
-  if(player.x<86&&policeOutcomes.Mohammad==='active'){policeOutcomes.Mohammad='escaped';policeGroupWait=true;}
+  if(player.x<86&&policeOutcomes.Mohammad==='active'){policeOutcomes.Mohammad='escaped';if(!policeGroupWait)say('Wait in the alley while Ama and Kwame reach safety.');policeGroupWait=true;}
   const allResolved=Object.values(policeOutcomes).every(status=>status!=='active');
   if(player.x<86&&allResolved){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;physiology.criticalSeconds=0;const captured=Object.entries(policeOutcomes).filter(([,status])=>status==='captured').map(([name])=>name);const lines=['We reach the alley and regroup. Nobody is left behind.'];if(captured.length)lines.push(captured.join(' and ')+' are returned safely to their parent or guardian.');lines.push('The next day, everyone talks about the winter-night adventure. We are still friends, and the neighborhood feels a little smaller.');beginCutscene(lines,()=>finish());}
   else if(player.x<86&&!allResolved&&!policeGroupWait){policeGroupWait=true;say('Wait in the alley while Ama and Kwame reach safety.');}
