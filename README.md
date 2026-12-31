@@ -217,6 +217,6 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Police capture during the age-five graffiti chase now ends the attempt with GAME OVER if the player does not complete the break-free action before the officer reaches the patrol car.
 - RETRY restores the checkpoint saved at the start of the police chase; RESTART STORY clears the checkpoint.
 - The existing StressEngine damage state now has a 100-damage terminal path. A live collision/hazard caller is still pending; no damage-based death gameplay is claimed yet.
-- Roadmap §74 and story traceability §23 record the implementation and QA checklist.
+- [Roadmap §74 — mission failure and Game Over](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#74-شکست-مأموریت-game-over-و-بازیابی-checkpoint--ss-failure-001--2026-12-31) and [story traceability §23](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md#23-شکست-تعقیب-پلیس-game-over-و-retry--ep05-failure-001) record the implementation and QA checklist.
 - V8 compile-only and static invariants: PASS. Browser/device playthrough, storage recovery, owner acceptance and performance benchmarks: pending.
 - Runtime commit: `359a5220c1dccf7b5721fdd9ec7d7cade5a429f7`.
