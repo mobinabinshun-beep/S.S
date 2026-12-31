@@ -3,78 +3,92 @@
 **Document ID:** MSS-ADRENALINE-HEART-PIXEL-TRACE-003  
 **Canonical asset:** `assets/adrenaline-heart-pixel-red.svg`  
 **Runtime preview:** `assets/adrenaline-heart-120f.html`  
-**Reference:** user-supplied 447 × 447 RGB pixel-art heart.
+**Animation pipeline:** `m-ss/docs/ADRENALINE-HEART-120F-ANIMATION-PIPELINE-001.md`  
+**Reference:** user-uploaded 447 × 447 RGB pixel-art heart.
 
-## 1. Source scan and crop
+## 1. Source scan
 
 - Source canvas: 447 × 447 px, RGB.
-- Saturated heart foreground: approximately x=104..341, y=50..394.
-- Pale canvas and white sticker keyline are excluded from the render.
-- Heart remains upright: superior vessels at the top, ventricular apex inferior.
-- Original cyan/mint and magenta/red color regions are remapped to a red-only family for the Adrenaline display: scarlet, crimson, burgundy, oxblood and dark contour.
+- Heart foreground bounds used by the trace: approximately x=104..341, y=50..394.
+- Background canvas and white sticker/keyline are excluded.
+- The upright axis is preserved: great vessels remain superior and the apex remains inferior.
+- The source illustration's cyan/mint and magenta/pink regions are translated into a red-family rendering for the engine: scarlet, crimson, ruby, burgundy, oxblood and near-black contour.
+- Pixel edges are intentionally retained. This is not a smooth Bézier reinterpretation of the source.
 
-## 2. Vector construction
+## 2. Vector layer contract
 
-- Preserve the source's deliberately blocky pixel-art language; do not smooth the silhouette into a generic anatomical icon.
-- Encode the silhouette and internal color regions as editable SVG path geometry.
-- Use crisp-edge rendering to preserve pixel boundaries.
-- Keep the black scene background as a separate SVG rectangle.
-- No labels, controls, decorative scene elements, or sticker outline are included in the heart artwork.
-- The source image is a stylized illustration. This asset is a visual match study, not a medically validated anatomical model.
+The SVG is the canonical editable asset. The outer silhouette and internal pixel-color regions are stored as SVG path geometry. Rendering uses crisp edges to preserve the pixel-art grid.
 
-## 3. Animation contract
-
-| Parameter | Contract |
+| Layer / group | Responsibility |
 |---|---|
-| Output | SVG vector, hosted by a minimal HTML preview |
-| Turntable | 120 discrete orientation samples |
-| Playback | 30 FPS target |
-| Turntable duration | 4 seconds per revolution |
-| Yaw axis | Vertical axis through the upright heart |
-| Foreshortening | Cosine-width projection with mirrored rear-facing half |
-| Pulse | Independent 4 Hz oscillator |
-| Phase relation | Pulse clock is independent of turntable clock |
-| Loop | Continuous; no intended pause at the seam |
-| Orientation | Portrait/upright, apex always inferior |
+| `heart-art` | Pixel-traced foreground geometry |
+| `turntable` | Vertical-axis yaw projection and apparent depth |
+| `pulse` | Independent contraction/relaxation transform |
+| `heartGlow` | Restrained red edge illumination |
+| scene rectangle | Solid #000000 background |
 
-The 120 states represent 30 angular samples per second over a four-second revolution. The independent 4 Hz pulse produces 16 contractions during one complete revolution. The rear-facing half is a mirrored 2D projection; it is not a hidden posterior view.
+The sticker outline, pale source canvas, labels, annotations and external UI are not part of the heart artwork.
 
-## 4. Five Adrenaline modes
+## 3. Motion contract
 
-The preview selects a mode through the `mode` query parameter:
+| Parameter | Required value |
+|---|---|
+| Orientation samples | 120 |
+| Target playback | 30 FPS |
+| Full yaw cycle | 4 seconds |
+| Rotation axis | Vertical axis through the upright heart |
+| Projection | Cosine-width foreshortening, slight tilt and mirrored rear-facing 2D projection |
+| Heartbeat | 4 Hz (four beats per second) |
+| Beat clock | Independent from yaw clock |
+| Loop | Continuous, with no intentional pause |
+| Upright constraint | Apex remains inferior in every frame |
 
-- `?mode=0` — idle: lowest pulse intensity.
-- `?mode=1` — calm: restrained pulse and yaw.
-- `?mode=2` — alert: baseline emphasis.
-- `?mode=3` — stress: stronger pulse and glow.
-- `?mode=4` — peak: highest visual pulse emphasis.
+At 30 FPS for four seconds, the turntable contains 120 orientation samples. A 4 Hz beat produces 16 contraction cycles during one four-second revolution. The 120 samples are animation states, not 120 separate anatomical reconstructions.
 
-These are presentation presets only. They do not represent clinical heart-rate simulation or measured physiology.
+The rear-facing half is a 2D mirrored projection. It must not be described as a medically accurate posterior view or volumetric 3D anatomy.
 
-## 5. Integration sequence
+## 4. Five Adrenaline presentation modes
 
-1. Keep this SVG as the canonical 2D source asset.
-2. Load it in the HTML preview without adding UI over the artwork.
-3. Preserve independent yaw and pulse clocks when integrating with the Adrenaline Engine.
-4. Expose the five mode values through the engine's existing state interface; do not duplicate animation logic in five separate assets.
-5. Profile the target runtime at 30 FPS and confirm the pulse oscillator remains at 4 Hz.
-6. Only consider a GLB/GLTF replacement if a true volumetric rear view is later required.
+The SVG accepts `?mode=N`; the HTML preview forwards the selected query value.
 
-## 6. QA status
+| Mode | Name | Visual intent |
+|---:|---|---|
+| 0 | Idle | Minimum pulse amplitude and restrained glow |
+| 1 | Calm | Soft pulse and reduced yaw emphasis |
+| 2 | Alert | Baseline pulse and turntable |
+| 3 | Stress | Increased pulse amplitude and red glow |
+| 4 | Peak | Maximum presentation intensity |
 
-- [x] Reference image inspected at 447 × 447 RGB.
-- [x] Foreground bounds and upright orientation recorded.
-- [x] Black background and red palette documented.
-- [x] Vector source and HTML preview located in the repository.
-- [x] 120-state / 30 FPS turntable contract recorded.
-- [x] Independent 4 Hz pulse contract recorded.
-- [x] Five mode mapping recorded.
-- [ ] Browser screenshot comparison against the reference at native scale.
-- [ ] Verify exactly 120 distinct orientation states over the 4-second cycle in the target browser.
-- [ ] Verify frame pacing and dropped-frame behavior on target hardware.
-- [ ] Verify seamless yaw seam and pulse continuity under tab throttling.
-- [ ] Visual acceptance sign-off before production integration.
+These are visual presentation presets only. They are not a clinical heart-rate model and must not be interpreted as measured physiology.
 
-## 7. Accuracy boundary
+## 5. Staged production / integration
 
-A pixel-art reference cannot support a claim of 100% anatomical fidelity. The vector asset targets the supplied illustration's silhouette, color blocking, pixel character, and upright composition. It is not a complete human-heart anatomical model, a clinical visualization, or a true 3D reconstruction.
+1. **Reference isolation:** retain the original 447 × 447 reference as the visual source; exclude the pale canvas and sticker keyline.
+2. **Silhouette trace:** preserve the irregular vessel tips, broad superior base, asymmetrical ventricles and tapered inferior apex.
+3. **Color-region trace:** map source color blocks into a red-only palette while preserving the source's pixel boundaries and internal contrast.
+4. **SVG assembly:** keep editable path geometry and named groups; keep the black background separate from the heart artwork.
+5. **Turntable projection:** sample 120 yaw states over four seconds; use cosine foreshortening for a 2D depth illusion.
+6. **Heartbeat overlay:** run a separate 4 Hz pulse oscillator; do not derive beat phase from yaw.
+7. **Mode selection:** route the five Adrenaline presets through the single animation implementation rather than duplicating five SVG assets.
+8. **Runtime integration:** load the SVG through the minimal HTML preview, then connect the selected mode to the engine's state interface.
+9. **Acceptance:** compare native-size screenshots against the uploaded reference and profile frame pacing on the target browser/device.
+
+## 6. QA ledger
+
+- [x] Uploaded source dimensions and color mode inspected (447 × 447 RGB).
+- [x] Upright orientation and approximate foreground bounds recorded.
+- [x] White canvas and sticker border excluded from the artwork specification.
+- [x] Red palette and black background specified.
+- [x] SVG asset metadata aligned to trace revision 003.
+- [x] 120 orientation samples / 30 FPS / four-second revolution specified.
+- [x] Independent 4 Hz heartbeat specified (16 beats per revolution).
+- [x] Five presentation modes documented.
+- [ ] Browser-rendered screenshot comparison against the uploaded source.
+- [ ] Confirm 120 distinct turntable states in the target runtime.
+- [ ] Confirm stable 30 FPS pacing on target hardware.
+- [ ] Confirm heartbeat remains 4 Hz under tab throttling and frame drops.
+- [ ] Visual acceptance sign-off before production release.
+
+## 7. Fidelity boundary
+
+The reference is pixel-art illustration, not a photographic or medically validated anatomical source. The deliverable targets the supplied image's visible silhouette, pixel language, color-region arrangement and upright composition. It does not establish 100% anatomical accuracy, a true 3D rear surface, or clinically meaningful physiology.
