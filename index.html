@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.33</title>
+<title>S.S — Street Stars | Story Build 0.10.34</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -56,7 +56,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 @media(max-width:760px){#wrap{justify-content:flex-start;padding:9px;gap:9px}#top{grid-template-columns:1fr auto;gap:7px}#top>.brand{font-size:13px}#top>#chapter{grid-column:1/-1;grid-row:2;justify-self:stretch;order:3}#top>div:last-child{justify-self:end}#game-stage{max-height:calc(100vh - 206px);border-radius:12px}#below{align-items:flex-start;flex-direction:column;gap:5px;padding:9px 11px}#below span:last-child{text-align:left;white-space:normal;font-size:9px}}
 @media(max-width:420px){.product-link{padding:7px 8px;font-size:9px}#chapter,#score{padding:7px 9px;font-size:9px}.sound{padding:7px 8px;font-size:9px}#game-stage{max-height:calc(100vh - 222px)}}
 
-/* NUGS Stress Monitor visual contract · S.S implementation 0.10.33 */
+/* NUGS Stress Monitor visual contract · S.S implementation 0.10.34 */
 #vitals-panel{width:min(190px,48%);aspect-ratio:1/1;min-height:0;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:13px;background:linear-gradient(145deg,rgba(5,9,13,.94),rgba(17,19,25,.86));box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18,0 0 var(--stress-glow-blur,4px) rgba(255,45,65,var(--stress-glow-alpha,.04));transition:border-color .16s ease,box-shadow .16s ease}
 .vitals-head{height:25px;flex:0 0 25px;display:block}
 #vitals-ecg{height:25px;display:block}
@@ -210,8 +210,23 @@ let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserve
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
 let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'},policeLastTarget=null,policeEscapeRoute=null,checkpointClock=0;
 const GRAFFITI_CHECKPOINT_KEY='ss-graffiti-checkpoint-v1';
+let missionFailed=false;
 function saveGraffitiCheckpoint(){if(scene!==4||!started)return;try{const snap={v:1,at:Date.now(),scene,player:{x:player.x,y:player.y,face:player.face},kwame:{x:kwame.x,y:kwame.y},ama:{x:ama.x,y:ama.y},graffitiMarks,graffitiMode,graffitiRng,stars,collected,policeChase,policeChaseTime,policeOfficer,policeArrest:policeArrest?{name:policeArrest.name,phase:policeArrest.phase,taps:policeArrest.taps||0,meter:policeArrest.meter||0,meterDrain:policeArrest.meterDrain||0,cooldown:policeArrest.cooldown||0}:null,policeOutcomes,policeAvoided:[...policeAvoided],policeLastTarget,policeEscapeRoute,policeCatchCooldown,policeGroupWait,physiology};localStorage.setItem(GRAFFITI_CHECKPOINT_KEY,JSON.stringify(snap));}catch(e){/* Storage can be unavailable in private browsing; gameplay remains available. */}}
 function restoreGraffitiCheckpoint(){try{const raw=localStorage.getItem(GRAFFITI_CHECKPOINT_KEY);if(!raw)return false;const s=JSON.parse(raw);if(!s||s.v!==1||s.scene!==4||Date.now()-s.at>7*24*60*60*1000)return false;scene=4;Object.assign(player,s.player||{});Object.assign(kwame,s.kwame||{});Object.assign(ama,s.ama||{});graffitiMarks=Array.isArray(s.graffitiMarks)?s.graffitiMarks:[];graffitiMode=!!s.graffitiMode;graffitiRng=s.graffitiRng||graffitiRng;stars=s.stars||0;collected=Object.assign(collected,s.collected||{});policeChase=!!s.policeChase;policeChaseTime=s.policeChaseTime||0;policeOfficer=s.policeOfficer||null;policeOutcomes=Object.assign({Mohammad:'active',Kwame:'active',Ama:'active'},s.policeOutcomes||{});policeAvoided=new Set(s.policeAvoided||[]);policeLastTarget=s.policeLastTarget||null;policeEscapeRoute=s.policeEscapeRoute||null;policeCatchCooldown=s.policeCatchCooldown||0;policeGroupWait=!!s.policeGroupWait;if(s.physiology&&typeof s.physiology==='object')Object.assign(physiology,s.physiology);if(s.policeArrest){const refs={Mohammad:player,Kwame:kwame,Ama:ama};policeArrest={...s.policeArrest,target:s.policeArrest.name,ref:refs[s.policeArrest.name]||player};}else policeArrest=null;started=true;paused=true;cutscene=null;moveTarget=null;autoInteract=false;selectedTarget=null;homeInterior=false;bgCacheValid=false;$('overlay').classList.add('hide');$('chapter').textContent=scenes[4].name;$('pause').textContent='▶ RESUME';document.documentElement.classList.add('ss-render-suspended');return true;}catch(e){return false;}}
+function failMission(reason='MISSION FAILED',dead=false){
+ if(missionFailed)return;
+ missionFailed=true;physiology.dead=!!dead;started=false;paused=true;policeChase=false;policeArrest=null;policeOfficer=null;policeEscapeRoute=null;policeFlash=false;policeArrival=0;cutscene=null;graffitiAction=null;graffitiNpcActions.length=0;sprayFx.length=0;moveTarget=null;autoInteract=false;selectedTarget=null;
+ if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();cinemaCtx.clearRect(0,0,W,H);document.documentElement.classList.add('ss-render-suspended');
+ const overlay=$('overlay');overlay.innerHTML='<div class="panel"><div class="kicker">STREET STARS · MISSION ENDED</div><h1>GAME<br>OVER</h1><p><b>MISSION FAILED</b></p><p>'+reason+'</p><p class="small">The story checkpoint is preserved. Try the police escape again, or restart the story from the beginning.</p><button class="btn" id="retry-mission">RETRY POLICE CHASE ↻</button><button class="btn" id="restart-story" style="margin-left:8px;background:#2a3440;color:#fff">RESTART STORY</button></div>';
+ overlay.classList.remove('hide');
+ $('retry-mission').onclick=retryMission;
+ $('restart-story').onclick=()=>{try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY);}catch(e){}location.reload();};
+}
+function retryMission(){
+ missionFailed=false;physiology.dead=false;
+ if(!restoreGraffitiCheckpoint()){try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY);}catch(e){}location.reload();return;}
+ started=true;paused=false;policeChase=true;policeFlash=true;policeArrival=1;moveTarget=null;autoInteract=false;selectedTarget=null;$('overlay').classList.add('hide');$('pause').textContent='Ⅱ PAUSE';document.documentElement.classList.remove('ss-render-suspended');last=performance.now();wakeLoop();
+}
 
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
@@ -300,7 +315,13 @@ const StressEngine=Object.freeze({
 });
 const physiology=StressEngine.createState();
 window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])})});
-function applyDamage(amount,source='impact'){StressEngine.applyDamage(physiology,amount);say('Impact · '+source+' · damage '+Math.round(physiology.damage)+'%');}
+function applyDamage(amount,source='impact'){
+ if(missionFailed||!started)return physiology.damage;
+ const damage=StressEngine.applyDamage(physiology,amount);
+ say('Impact · '+source+' · damage '+Math.round(damage)+'%');
+ if(damage>=100){physiology.dead=true;failMission('OUT OF HEALTH',true);}
+ return damage;
+}
 function spawnImpactFx(x,y){for(let i=0;i<9;i++){const angle=(Math.PI*2*i)/9,life=13+(i%4)*3;impactFx.push({x,y,vx:Math.cos(angle)*(1.2+(i%3)*.35),vy:Math.sin(angle)*(1.1+(i%2)*.4)-.35,life,maxLife:life,kind:'spark'});}for(let i=0;i<5;i++){const life=20+i*2;impactFx.push({x:x+(i-2)*2,y:y-2,vx:(i-2)*.34,vy:-.8-i*.12,life,maxLife:life,kind:'ketchup'});}if(impactFx.length>48)impactFx.splice(0,impactFx.length-48);}
 function applyRivalDamage(index,amount,x,y){if(index<0||index>=rivalDamage.length)return 0;rivalDamage[index]=clamp(rivalDamage[index]+Math.max(0,amount),0,100);rivalHitTimers[index]=20;spawnImpactFx(x,y);return rivalDamage[index];}
 function updatePhysiology(dt){
@@ -999,12 +1020,9 @@ function updatePoliceArrest(dt){
    say(rescued+' is caught, then breaks away through the upper safe route.');return;
   }
   if(d<24&&target===player){
-   // S.S is a no-game-over story: record the capture, keep Mohammad controllable,
-   // and let the player regroup in the alley instead of destroying the run.
-   policeOutcomes.Mohammad='captured';policeAvoided.add('Mohammad');
-   policeEscapeRoute={name:'Mohammad',index:0,points:[{x:900,y:300},{x:900,y:255},{x:620,y:255},{x:62,y:410}]};
-   policeArrest.phase='cooldown';policeArrest.cooldown=90;policeArrest.taps=0;policeArrest.meter=0;
-   say('Mohammad is stopped briefly. Move right, circle above the police zone, then escape left.');
+   // Failure is mission-scoped: capture ends this attempt, not the canonical story.
+   // The saved checkpoint restores the start of the police escape on retry.
+   failMission('MOHAMMAD WAS CAUGHT BY THE POLICE.');
    return;
   }
  }
@@ -1080,7 +1098,7 @@ function updateSceneEffects(dt){
    if(a.performer==='Mohammad'&&ownCount>=3&&!collected.tag){
     collected.tag=true;graffitiMode=false;graffitiNpcQueue.length=0;graffitiNpcActions.length=0;graffitiAction=null;
     policeFlash=true;policeArrival=0;sprayFx.length=0;
-    beginCutscene(['Mohammad has completed all three of his graffiti marks. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
+    beginCutscene(['Mohammad has completed all three of his graffiti marks. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();checkpointClock=0;saveGraffitiCheckpoint();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
    }
    return true;
   }
@@ -1167,7 +1185,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.33',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.34',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
@@ -1205,7 +1223,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);
 }
  if(scene===3&&ageFourMode&&ageFourPhase===4&&player.x>=900){ageFourPhase=5;ageFourMode=false;beginCutscene(['We regrouped and chased the children back toward their parents. Their parents called us uncivilized; we did not understand the words, but we understood the insult in their tone and laughed.','Later, they tore our balls and punctured our bicycle tires.'],()=>{if(scene===3)next(4)});}
- if(scene===4&&started&&!paused){checkpointClock+=dt;if(checkpointClock>=60){checkpointClock=0;saveGraffitiCheckpoint();}}
+ if(scene===4&&started&&!paused&&!policeChase){checkpointClock+=dt;if(checkpointClock>=60){checkpointClock=0;saveGraffitiCheckpoint();}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||(scene===2&&homeInterior&&homeBrother.active)||graffitiAction||graffitiNpcActions.length||graffitiMarks.some(mark=>(mark.reveal||0)<1)||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>1.5||physiology.adrenaline>1||physiology.stress>1);
   const hasWork=activeMotion||!!cutscene||toastT>0||fade>0;
   const renderInterval=lowPowerMode?(activeMotion?33.34:50):(activeMotion?16.67:33.34);
