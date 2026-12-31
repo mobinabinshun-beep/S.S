@@ -121,7 +121,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 ## Canonical production references
 
 
-- [Strategic Operational Roadmap — v1.0.176](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is the S.S vehicle and camera/projection inventory (roadmap section 68.9), followed by one in-engine art anchor; runtime or asset production remains gated by the current roadmap and measured acceptance.
+- [Strategic Operational Roadmap — v1.0.177](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is the S.S vehicle and camera/projection inventory (roadmap section 68.9), followed by one in-engine art anchor; runtime or asset production remains gated by the current roadmap and measured acceptance.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
