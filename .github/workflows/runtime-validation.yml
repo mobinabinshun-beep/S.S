@@ -30,4 +30,4 @@ jobs:
       - name: Run StressEngine behavior tests
         run: node --test tests/stress-engine.test.cjs
       - name: Check patch whitespace
-        run: git diff --check HEAD^ HEAD
+        run: git show --check --format=oneline HEAD
