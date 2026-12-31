@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.34 · **Status:** EP03-B01 canon-aligned; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
+**Build:** 0.10.35 · **Status:** EP03-B01/B02 canon-aligned; interactive ball-play; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -226,3 +226,15 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - [Roadmap §74 — mission failure and Game Over](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#74-شکست-مأموریت-game-over-و-بازیابی-checkpoint--ss-failure-001--2026-12-31) and [story traceability §23](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md#23-شکست-تعقیب-پلیس-game-over-و-retry--ep05-failure-001) record the implementation and QA checklist.
 - V8 compile-only and static invariants: PASS. Browser/device playthrough, storage recovery, owner acceptance and performance benchmarks: pending.
 - Runtime commit: `359a5220c1dccf7b5721fdd9ec7d7cade5a429f7`.
+
+
+## Latest playable story implementation — 0.10.35 · EP03-B02
+
+- After the alley chase, the children catch their breath instead of cutting directly to the home scene.
+- Ball play is now interactive: follow the moving ball and return three passes to Kwame using click-to-move plus click/E/Space.
+- The three-pass count and ball waypoints are gameplay adaptation, not claims about exact canon details; the story's "play until sunset" beat remains intact.
+- The ball uses the existing update loop. No extra RAF, timer, renderer, or subsystem was added.
+- Canon/implementation record: [Roadmap §77](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#77-اجرای-مرحله-دوم-از-روی-canon--ep03-b02-فرار-و-بازی-توپ--2026-12-31) · [Traceability §24](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md#24-اجرای-مرحله-دوم--ep03-b02--بازگشت-kwame-فرار-نفسگیری-و-بازی-توپ) · [Screenplay SC01 §10.9](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md).
+- V8 compile-only and static invariants: PASS. Browser/device playthrough, performance benchmark and owner acceptance: pending.
+- Runtime commit: 857515195305416bfeacbbe47da7d41ff3a4e1b8.
+- [Play S.S — test EP03-B01 and EP03-B02](https://mobinabinshun-beep.github.io/S.S/).
