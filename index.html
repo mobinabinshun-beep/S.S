@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.39</title>
+<title>S.S — Street Stars | Story Build 0.10.40</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -277,7 +277,7 @@ let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
 let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
 const rivalDamage=[0,0,0];
 let impactFx=[],kwameHitTimer=0,rivalHitTimers=[0,0,0];
-let openingRiders=[{x:850,y:337,speed:4.2},{x:735,y:382,speed:3.8},{x:630,y:345,speed:3.2}],openingKwameDeparture=false,openingFallPose=false;
+let openingRiders=[{x:-250,y:337,speed:1.45},{x:-350,y:382,speed:1.45},{x:-450,y:345,speed:1.45}],openingKwameDeparture=false,openingFallPose=false,openingDepartureComplete=false;
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
@@ -376,7 +376,7 @@ function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
   if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
  if(scene===1&&ballPlayReady)return {x:ball.x,y:ball.y,label:'PLAY BALL WITH KWAME · '+ballPlayTouches+'/3',kind:'object'};
- if(scene===0)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};
+ if(scene===0&&!openingDepartureComplete)return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};if(scene===0&&openingDepartureComplete)return {x:910,y:410,label:'CONTINUE RIGHT',kind:'exit'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
  if(scene===2&&homeInterior)return {x:460,y:310,label:'SPEAK WITH KWAME’S MOTHER',kind:'person'};
  if(scene===2&&!collected.snack)return {x:390,y:310,label:'MEET AMA AT TNS',kind:'person'};
@@ -476,7 +476,7 @@ function action(){
  }
  if(cutscene||graffitiAction?.lockInput)return;
  moveTarget=null;autoInteract=false;
- if(scene===0&&near(player,kwame)){openingFallPose=false;collected.friend=true;addStar();openingKwameDeparture=true;beginCutscene(['Kwame: “Are you okay?”','He apologized for what his friend had done and introduced himself.','I told him my name.','Kwame welcomed me to the neighborhood and said we might play together sometime.','Kwame climbed back onto his bicycle and rode away.'],()=>{if(scene===0)next(1)});return}
+ if(scene===0&&near(player,kwame)){openingFallPose=false;collected.friend=true;addStar();openingKwameDeparture=true;beginCutscene(['Kwame: “Are you okay?” He apologized for Smoke bumping into me.','Kwame introduced himself, and I told him my name.','Kwame welcomed me to the neighborhood and said we might play together sometime.','We finished talking. Kwame got back on his bicycle.','Kwame pedaled away and left the scene.'],()=>{if(scene===0){openingDepartureComplete=true;openingKwameDeparture=false;openingFallPose=false;say('Follow the street to the right to continue.');}});return}
  if(scene===1&&ballPlayReady&&near(player,ball,54)){ballPlayTouches++;sfx(620+ballPlayTouches*90,.075);if(ballPlayTouches>=3){ballPlayReady=false;ballPlayTarget=null;beginCutscene(['We caught our breath after the chase.','Then Kwame and I passed the ball back and forth, playing together until the sun began to set.','Tired and happy, we headed toward home.'],()=>{if(scene===1)next(2)});}else{const passes=[{x:700,y:330},{x:390,y:420},{x:610,y:365}];ballPlayTarget=passes[ballPlayTouches-1];say('NICE PASS · '+ballPlayTouches+'/3 · Follow the ball and pass it back.');}return}
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();beginCutscene(['Mohammad finds the ball.','Kwame: “Wanna play?”','Several children rush toward them, shouting.','Kwame: “We gotta run for now!”'],()=>{if(scene===1){ballChase=true;ballChasers=[{x:72,y:350},{x:96,y:390},{x:116,y:320}];say('CHASE · Run right through the alley and gardens!');}});return}
  if(scene===2&&homeInterior&&selectedTarget?.name==='Kwame’s mother'){beginCutscene(['The family visit comes to an end.','The next morning, Mohammad and Kwame go to Auntie’s store.'],()=>{homeInterior=false;homeBrother.active=false;bgCacheValid=false;player.x=130;player.y=380;selectedTarget=null;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');});selectedTarget=null;return;}
@@ -508,7 +508,7 @@ window.addEventListener('pagehide',()=>{saveGraffitiCheckpoint();if(rafId)cancel
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
-$('start').onclick=()=>{try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY)}catch(e){}$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;kwame.x=390;kwame.y=360;openingKwameDeparture=false;openingFallPose=false;openingRiders=[{x:630,y:345,speed:3.2},{x:735,y:382,speed:3.8},{x:850,y:337,speed:4.2}];walkCycle=0;beginCutscene(['I was three that summer, wandering around the streets looking for something to do when I heard bicycle bells.','A cyclist swept past. I stumbled backward into another bicycle and fell onto the hot pavement.','Kwame braked and stopped beside me. His three friends kept riding ahead.'],()=>{openingRiders.length=0;openingFallPose=true;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Kwame has stopped to check on you. Click him, or walk close and press E / Space.');});last=performance.now();wakeLoop()};
+$('start').onclick=()=>{try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY)}catch(e){}$('overlay').classList.add('hide');started=true;player.x=335;player.y=365;kwame.x=390;kwame.y=360;openingKwameDeparture=false;openingFallPose=false;openingRiders=[{x:-250,y:337,speed:1.45},{x:-350,y:382,speed:1.45},{x:-450,y:345,speed:1.45}];kwame.x=-115;kwame.y=360;openingDepartureComplete=false;walkCycle=0;beginCutscene(['I was three that summer, wandering around the street when I heard bicycle bells. Three friends in green shirts rode in from the left, all pedaling.','Swift rode almost all the way across the scene. Mohammad stood between Rider and Smoke. Rider passed without touching him.','As Smoke passed, he deliberately bumped Mohammad with his shoulder. Mohammad lost his balance and fell.','Kwame, who had been following his friends on his bicycle, rode in from the left. He braked and stopped beside Mohammad before reaching him.','Kwame spoke to his friends. Swift turned back toward them.','Smoke called to Kwame, “See you.” The three green-shirted friends kept riding and left through the right side.','Kwame got off his bicycle and helped Mohammad back to his feet.'],()=>{openingRiders.length=0;openingFallPose=false;selectedTarget=null;moveTarget=null;fade=1;physiology.damage=0;physiology.stress=0;physiology.adrenaline=1;physiology.criticalSeconds=0;say('Talk to Kwame. Click him, or walk close and press E / Space.');});last=performance.now();wakeLoop()};
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
 function text(t,x,y,size=16,col='#24232b',font='900'){ctx.fillStyle=col;ctx.font=font+' '+size+'px system-ui';ctx.fillText(t,x,y)}
@@ -912,9 +912,9 @@ function draw(){
  }
  if(scene===0){
   // The passing trio is drawn only while still inside the opening street; the cutscene handoff clears them.
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index>=1);}
-  const kwamePedaling=!!cutscene&&((!openingKwameDeparture&&cutscene.index<=1)||(openingKwameDeparture&&cutscene.index===4));bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
-  if(cutscene&&(cutscene.index===1||cutscene.index===2)){
+  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index<=5);}
+  const kwamePedaling=!!cutscene&&((!openingKwameDeparture&&cutscene.index>=3&&cutscene.index<=4)||(openingKwameDeparture&&cutscene.index===4));bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  if(cutscene&&cutscene.index===2){
    // Keep Mohammad in a readable fallen pose through Kwame's braking beat; the pose clears on player handoff.
    if(cutscene.index===2){ctx.save();ctx.strokeStyle='#e8d2a0';ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(kwame.x-46,kwame.y+10);ctx.lineTo(kwame.x-62,kwame.y+10);ctx.moveTo(kwame.x-43,kwame.y+15);ctx.lineTo(kwame.x-57,kwame.y+19);ctx.stroke();ctx.restore();}
    // Opening collision beat: show the second bicycle's contact and Mohammad's stumble, not dialogue alone.
@@ -957,7 +957,7 @@ function draw(){
   }
  // Mohammad: child protagonist. Specific facial/skin details remain a project visual baseline, not story-confirmed canon; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
- if(scene===0&&((cutscene&&(cutscene.index===1||cutscene.index===2))||openingFallPose)){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(-Math.PI/2);person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
+ if(scene===0&&((cutscene&&(cutscene.index===2||cutscene.index===3||cutscene.index===4||cutscene.index===5))||openingFallPose)){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(-Math.PI/2);person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
  if(scene===2&&homeInterior){ctx.save();ctx.fillStyle='#704d3a';ctx.fillRect(350,265,260,8);ctx.fillStyle='#c7a477';ctx.fillRect(350,261,260,4);ctx.restore();}
  // Subtle ground-only cues: a soft mission shadow and a small V-shaped movement shadow.
  const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:Math.max(285,Math.min(490,mission.y))}:null);
@@ -1214,7 +1214,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
    if(doAction)action();
   }else{player.x+=vx/dist*speed;player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+vy/dist*speed));player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
- if(scene===0&&cutscene&&cutscene.index<=1){kwame.x=Math.min(W+90,kwame.x+3.6*dt);}if(scene===0&&cutscene&&cutscene.index>=1&&cutscene.index<=2){for(const rider of openingRiders)rider.x+=rider.speed*dt;}if(scene===0&&cutscene&&openingKwameDeparture&&cutscene.index===4){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}
+ if(scene===0&&cutscene&&!openingKwameDeparture&&cutscene.index<=2){for(const rider of openingRiders)rider.x=Math.min(W+100,rider.x+rider.speed*dt);}if(scene===0&&cutscene&&!openingKwameDeparture&&cutscene.index>=3&&cutscene.index<=4){kwame.x=Math.min(300,kwame.x+2.35*dt);}if(scene===0&&cutscene&&!openingKwameDeparture&&cutscene.index===5){for(const rider of openingRiders)rider.x=Math.min(W+100,rider.x+4.2*dt);}if(scene===0&&cutscene&&openingKwameDeparture&&cutscene.index===4){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}if(scene===0&&openingDepartureComplete&&player.x>=900){openingDepartureComplete=false;next(1);}
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
  if(scene===3&&ageFourMode&&ageFourPhase===4){for(const r of runners){r.x=Math.min(940,r.x+1.7*dt);}kwame.x=Math.min(880,kwame.x+1.4*dt);ama.x=Math.min(860,ama.x+1.5*dt);}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballPlayReady&&ballPlayTarget){const dx=ballPlayTarget.x-ball.x,dy=ballPlayTarget.y-ball.y,d=Math.hypot(dx,dy);if(d<3){ball.x=ballPlayTarget.x;ball.y=ballPlayTarget.y;ballPlayTarget=null;}else{const step=Math.min(d,3.2*dt);ball.x+=dx/d*step;ball.y+=dy/d*step;}}
