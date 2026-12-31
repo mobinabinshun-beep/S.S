@@ -91,7 +91,7 @@ for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14
   const hoodie='#171b22',hoodShade='#303741',pants='#252a31',skin='#9b624c',beard='#211d1b',scarf='#65717b';
   // Independent legs and boots: planted alternating steps replace the sliding blockout.
   ctx.save();ctx.translate(-7,-5+bob);ctx.rotate(-stride*.42);rect(-5,0,10,19,pants);rect(-7,14,15,8,'#10141b');rect(-7,19,15,2,'#59616a');ctx.restore();
-  ctx.save();ctx.translate(7,-5+bob);ctx.rotate(stride*.42);rect(-5,0,10,19,pants);rect(-6,15,13,6,'#11151b');rect(-5,15,10,2,'#59616a');ctx.restore();
+  ctx.save();ctx.translate(7,-5+bob);ctx.rotate(stride*.42);rect(-5,0,10,19,pants);rect(-6,14,15,8,'#10141b');rect(-6,19,15,2,'#59616a');ctx.restore();
   rect(-12,1+bob,4,5,'#343a42');rect(7,1+bob,4,5,'#343a42');
   // Hoodie silhouette, hood and undershirt remain separate pixel clusters.
   rect(-15,-31+bob,30,31,hoodShade);rect(-12,-29+bob,24,27,hoodie);rect(-17,-27+bob,7,23,hoodie);rect(10,-27+bob,7,23,hoodie);
