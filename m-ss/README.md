@@ -1,7 +1,7 @@
 # M-S.S — Mohammad Street Stars
 
 **Product ID:** NUGS-GAME-MSS-001  
-**Prototype:** 0.3.1 · **Status:** Enemy-facing and frame-time animation fixes integrated / art review pending / browser QA pending  
+**Prototype:** 0.3.2 · **Status:** reusable render ordering, bounded particles and low-power draw pacing integrated / art review pending / browser QA pending  
 **Canonical game source:** this folder in [S.S](https://github.com/mobinabinshun-beep/S.S/tree/main/m-ss)  
 **Playable route:** [M-S.S on GitHub Pages](https://mobinabinshun-beep.github.io/S.S/m-ss/)
 
