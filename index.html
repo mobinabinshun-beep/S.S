@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.30</title>
+<title>S.S — Street Stars | Story Build 0.10.31</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -56,7 +56,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 @media(max-width:760px){#wrap{justify-content:flex-start;padding:9px;gap:9px}#top{grid-template-columns:1fr auto;gap:7px}#top>.brand{font-size:13px}#top>#chapter{grid-column:1/-1;grid-row:2;justify-self:stretch;order:3}#top>div:last-child{justify-self:end}#game-stage{max-height:calc(100vh - 206px);border-radius:12px}#below{align-items:flex-start;flex-direction:column;gap:5px;padding:9px 11px}#below span:last-child{text-align:left;white-space:normal;font-size:9px}}
 @media(max-width:420px){.product-link{padding:7px 8px;font-size:9px}#chapter,#score{padding:7px 9px;font-size:9px}.sound{padding:7px 8px;font-size:9px}#game-stage{max-height:calc(100vh - 222px)}}
 
-/* NUGS Stress Monitor visual contract · S.S implementation 0.10.30 */
+/* NUGS Stress Monitor visual contract · S.S implementation 0.10.31 */
 #vitals-panel{width:min(190px,48%);aspect-ratio:1/1;min-height:0;padding:10px 12px 9px;display:flex;flex-direction:column;justify-content:space-between;gap:4px;border-radius:13px;background:linear-gradient(145deg,rgba(5,9,13,.94),rgba(17,19,25,.86));box-shadow:0 7px 22px #0008,inset 0 1px #ffffff18,0 0 var(--stress-glow-blur,4px) rgba(255,45,65,var(--stress-glow-alpha,.04));transition:border-color .16s ease,box-shadow .16s ease}
 .vitals-head{height:25px;flex:0 0 25px;display:block}
 #vitals-ecg{height:25px;display:block}
@@ -1058,13 +1058,11 @@ function updateSceneEffects(dt){
    const ownCount=graffitiMarks.filter(mark=>mark.performer===a.performer).length;
    say(a.performer+' · '+ownCount+'/3 wall marks · team '+graffitiMarks.length+'/9');
    if(a.performer==='Mohammad'&&ownCount===3&&!collected.tag){graffitiMode=false;say('Mohammad 3/3 · Kwame and Ama are finishing their own walls.');}
-   const teamCounts={Mohammad:0,Kwame:0,Ama:0};
-   for(const mark of graffitiMarks)if(Object.prototype.hasOwnProperty.call(teamCounts,mark.performer))teamCounts[mark.performer]++;
-   const teamComplete=teamCounts.Mohammad===3&&teamCounts.Kwame===3&&teamCounts.Ama===3&&graffitiMarks.length===9;
-   if(teamComplete&&!collected.tag){
+   // Canon trigger: the third Mohammad wall mark ends graffiti immediately and summons police.
+   if(a.performer==='Mohammad'&&ownCount>=3&&!collected.tag){
     collected.tag=true;graffitiMode=false;graffitiNpcQueue.length=0;graffitiNpcActions.length=0;graffitiAction=null;
-    policeFlash=true;policeArrival=0;
-    beginCutscene(['Mohammad, Kwame and Ama have completed all nine wall marks. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
+    policeFlash=true;policeArrival=0;sprayFx.length=0;
+    beginCutscene(['Mohammad has completed all three of his graffiti marks. A siren cuts through the winter night.','Red and blue lights sweep across the street. The police car enters the street.','The three friends spot the officers and run.'],()=>{policeChase=true;policeChaseTime=0;beginPoliceArrestCheck();say('POLICE CHASE · RUN LEFT INTO THE ALLEY!');});
    }
    return true;
   }
@@ -1151,7 +1149,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.30',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.31',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
