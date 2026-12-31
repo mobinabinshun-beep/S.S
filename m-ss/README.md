@@ -5,7 +5,7 @@
 **Canonical game source:** this folder in [S.S](https://github.com/mobinabinshun-beep/S.S/tree/main/m-ss)  
 **Playable route:** [M-S.S on GitHub Pages](https://mobinabinshun-beep.github.io/S.S/m-ss/)
 
-M-S.S is the adult-Mohammad 2D side-scrolling arcade beat-'em-up. It is separate from the childhood S.S experience in the repository root. The two products share narrative continuity, not an executable or identical gameplay.
+M-S.S is the adult-Mohammad 2D street beat-'em-up prototype. The current build is an arena-like bounded scene; continuous side-scrolling and forward camera/world progression are planned but not implemented. It is separate from the childhood S.S experience in the repository root. The two products share narrative continuity, not an executable or identical gameplay.
 
 ## Current prototype
 
