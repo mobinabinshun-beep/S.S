@@ -915,7 +915,7 @@ function drawGraffitiPerformer(a){
  const y=a.performer==='Mohammad'?player.y:a.performer==='Kwame'?kwame.y:ama.y;
  const scanning=a.phase===1,spraying=a.phase===2,steppingBack=a.phase>=3;
  const glance=scanning?Math.sin(a.elapsed*.24)*3:0;
- const armSweep=spraying?Math.sin(a.elapsed*1.05)*.92:Math.sin(frame*.035)*.08;
+ const armOrbit=spraying?a.elapsed*.16:Math.sin(frame*.035)*.08;
  const jacket=a.performer==='Kwame'?'#237a43':a.performer==='Ama'?'#a94f83':'#171b20';
  const shade=a.performer==='Kwame'?'#174d32':a.performer==='Ama'?'#703b61':'#30363c';
  const hair=a.performer==='Ama'?'#20171b':'#171719';
@@ -935,7 +935,7 @@ function drawGraffitiPerformer(a){
  else{ctx.fillStyle=hair;ctx.fillRect(-9,-44,18,12);ctx.fillRect(-12,-41,4,8);ctx.fillRect(8,-41,4,8);}
  ctx.restore();
  // Non-spraying arm rests low; active arm swings quickly around shoulder and aims at the wall.
- ctx.save();ctx.translate(9,-25);ctx.rotate(spraying?-1.28+armSweep:steppingBack?-.45:-.18);
+ ctx.save();ctx.translate(9,-25);ctx.rotate(spraying?-Math.PI/2+armOrbit:steppingBack?-.45:-.18);
  ctx.fillStyle=jacket;ctx.fillRect(-3,0,8,15);ctx.fillStyle='#bd805c';ctx.fillRect(-2,12,7,6);
  if(spraying){
   ctx.translate(1,15);ctx.rotate(.22+Math.sin(a.elapsed*1.45)*.34);
