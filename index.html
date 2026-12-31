@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.37</title>
+<title>S.S — Street Stars | Story Build 0.10.38</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1205,8 +1205,9 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
- if(dx||dy){moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
+ if(dx||dy){if(scene===0)openingFallPose=false;moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
  else if(moveTarget&&! (policeEscapeRoute?.name==='Mohammad')){
+  if(scene===0)openingFallPose=false;
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
   if(dist<Math.max(5,speed+2)){
    player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
