@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.36 · **Status:** EP03-B01/B02 canon-aligned; interactive ball-play; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
+**Build:** 0.10.38 · **Status:** EP03-B01 opening collision/fall/brake staging refined; Kwame introduction and departure handoff retained; interactive ball-play; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -36,6 +36,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 ## Current story coverage
 
+- **EP03-B01 / opening cutscene:** three green-clad companions ride through; Mohammad stumbles and falls after the bicycle encounter; Kwame brakes and stops while the companions continue out of frame. The fallen pose persists into the player handoff and clears when Mohammad moves or interacts. The player approaches Kwame, completes the introduction, then Kwame rides away and the runtime transitions to B02. This follows the cinematic execution spec; the visual staging is an implementation, not extra canon dialogue. Browser/device and human visual QA are still pending.
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
 - Age 4: the empty-lot playground is a playable sequence (the previous general no-fail wording is superseded by the owner-directed mission-scoped failure/Game Over contract): recover the ball, follow it when the lower-street children pass it away, check the bicycles after Ama's cue, regroup with Kwame after the staged fall/recovery, then lead the group toward the parents. This is a gameplay adaptation of the recorded story beats; browser/device QA and human acceptance remain pending.
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
