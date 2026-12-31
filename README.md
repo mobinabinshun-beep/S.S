@@ -39,7 +39,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## Graffiti mission (build 0.10.21)
 
-- Three physical villa walls each contain three separated decal cells; each wall is reserved by at most one active artist at a time.
+- Three clean lower-street wall/lane surfaces each contain three separated decal cells; the source story does not establish a villa setting. Each wall is reserved by at most one active artist at a time.
 - Mohammad chooses any available wall by clicking it; his decal placement is randomized within his free cell and always requires direct player input.
 - Kwame and Ama independently select unreserved walls and paint concurrently with Mohammad and each other; they never claim the player's active wall or the same wall as one another.
 - Finished cells remain occupied. A final overlap guard prevents painting over an existing decal; each completed G.S mark is revealed as a small die-cut sticker on the plaster.
@@ -108,7 +108,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 ## Canonical production references
 
-- [Strategic Operational Roadmap — v1.0.147](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — S.S source audit, S0–S9 execution plan and staged acceptance checklists.
+- [Strategic Operational Roadmap — v1.0.149](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0-R–S9 acceptance checklists. The next authorized gate is S0-R browser/device baseline; no feature expansion is accepted before it.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
