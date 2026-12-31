@@ -813,6 +813,8 @@ function draw(){
  }
   // Warm midday grade: amber/orange sunlight, while road and character contrast stay neutral.
   if(scene===0){const noon=ctx.createLinearGradient(0,0,0,285);noon.addColorStop(0,'rgba(255,157,76,.20)');noon.addColorStop(.72,'rgba(245,173,94,.10)');noon.addColorStop(1,'rgba(255,196,120,.04)');ctx.fillStyle=noon;ctx.fillRect(0,0,W,285);}
+  // Sunset transition for the neighborhood chase: magenta horizon into deep lapis, with actors kept readable.
+  if(scene===1&&ballChase){const dusk=ctx.createLinearGradient(0,0,0,310);dusk.addColorStop(0,'rgba(173,62,142,.34)');dusk.addColorStop(.48,'rgba(83,63,145,.24)');dusk.addColorStop(1,'rgba(24,49,100,.12)');ctx.fillStyle=dusk;ctx.fillRect(0,0,W,310);}
  // Lightweight ambient motion: slow cloud drift and distant birds add life without rebuilding the cached neighborhood.
  if(ambientEffectsEnabled){const cloudX=(frame*.12)%1120-80;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle='#fff4dc';for(let i=0;i<3;i++){const cx=(cloudX+i*360)%1120-80,cy=66+(i%2)*24;ctx.beginPath();ctx.ellipse(cx,cy,34,8,0,0,Math.PI*2);ctx.ellipse(cx+18,cy-5,20,9,0,0,Math.PI*2);ctx.fill();}ctx.restore();
  ctx.save();ctx.strokeStyle='#5e5650';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const bx=(frame*.8+i*92)%1040-40,by=94+(i%2)*23,w=4+Math.sin(frame*.2+i)*2;ctx.beginPath();ctx.moveTo(bx-w,by);ctx.quadraticCurveTo(bx,by-w,bx+w,by);ctx.stroke();}ctx.restore();
