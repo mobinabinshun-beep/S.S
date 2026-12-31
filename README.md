@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.35 · **Status:** EP03-B01/B02 canon-aligned; interactive ball-play; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
+**Build:** 0.10.36 · **Status:** EP03-B01/B02 canon-aligned; interactive ball-play; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -26,7 +26,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 ## Visual architecture and motion standard
 
-- [S.S visual layer stack and implementation outputs](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-VISUAL-LAYER-STACK-AND-IMPLEMENTATION-001-fa.md) — S.S cinematic 2D pixel-art identity, the five runtime scene manifests (§10), selectable back-to-front layers, panorama merging, viewport visibility, and micro-to-route animation loops.
+- [S.S visual layer stack and implementation outputs](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-VISUAL-LAYER-STACK-AND-IMPLEMENTATION-001-fa.md) — S.S cinematic 2D pixel-art identity, the five runtime scene manifests (§10, visual spec v1.0.3), selectable back-to-front layers, panorama merging, viewport visibility, and micro-to-route animation loops.
 - [NUGS visual layering and motion loops protocol](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md) — active cross-project standard; every stage selects only the layers required by its story and style.
 
 ## Cinematic execution reference
@@ -228,7 +228,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Runtime commit: `359a5220c1dccf7b5721fdd9ec7d7cade5a429f7`.
 
 
-## Latest playable story implementation — 0.10.35 · EP03-B02
+## Latest playable story implementation — 0.10.36 · EP03-B02
 
 - After the alley chase, the children catch their breath instead of cutting directly to the home scene.
 - Ball play is now interactive: follow the moving ball and return three passes to Kwame using click-to-move plus click/E/Space.
