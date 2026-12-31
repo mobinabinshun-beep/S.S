@@ -21,6 +21,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records.
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists.
+- [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
 ## Cinematic execution reference
 
