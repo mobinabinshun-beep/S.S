@@ -208,7 +208,7 @@ const c=document.getElementById('game'),cinema=document.getElementById('cinema')
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
-let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0;
+let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};
  const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
@@ -839,10 +839,10 @@ function draw(){
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
 let policeArrival=0;
-function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama}].filter(t=>t.ref&&t.ref.x>40&&t.ref.x<940);}
+function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama}].filter(t=>t.ref&&policeOutcomes[t.name]==='active'&&t.ref.x>40&&t.ref.x<940);}
 function selectPoliceTarget(){const candidates=policeTargets().filter(t=>!policeAvoided.has(t.name));if(!candidates.length){policeArrest=null;return false;}candidates.sort((a,b)=>Math.hypot(a.ref.x-policeOfficer.x,a.ref.y-policeOfficer.y)-Math.hypot(b.ref.x-policeOfficer.x,b.ref.y-policeOfficer.y));const next=candidates[0];policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0};return true;}
 function beginPoliceArrestCheck(){
- policeAvoided=new Set();policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('POLICE RAID · The officer is trying to arrest everyone. Run!');
+ policeAvoided=new Set();policeGroupWait=false;policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('IRPD PURSUIT · Stay together and reach the alley.');
 }
 function recoverFromPoliceBoundary(){
  // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
@@ -869,7 +869,7 @@ function updatePoliceArrest(dt){
   const dx=carX-policeOfficer.x,dy=carY-policeOfficer.y,d=Math.hypot(dx,dy)||1;
   policeOfficer.x+=dx/d*2.15*dt;policeOfficer.y+=dy/d*1.0*dt;
   if(target===player){target.x=policeOfficer.x-12;target.y=policeOfficer.y+3;}else{target.x=policeOfficer.x-12-renderOffset;target.y=policeOfficer.y+3;}
-  if(d<24){if(target===player){recoverFromPoliceBoundary();return;}say(policeArrest.name+' is taken to the police car. The officer turns for another person.');target.x=-120;policeArrest.phase='cooldown';policeArrest.cooldown=60;}
+  if(d<24){if(target===player){recoverFromPoliceBoundary();return;}policeOutcomes[policeArrest.name]='captured';say(policeArrest.name+' is safely escorted to a parent or guardian. IRPD regroups.');target.x=-120;policeArrest.phase='cooldown';policeArrest.cooldown=78;}
  }
 }
 function updateSceneEffects(dt){
@@ -991,7 +991,15 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  if(scene===0&&cutscene&&cutscene.index>=3){for(const rider of openingRiders)rider.x+=rider.speed*dt;}
  if(scene===3){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballChase&&player.x>=900){ballChase=false;beginCutscene(['We sprint through narrow alleys and gardens.','At last, the children lose sight of us.','By sunset, we are tired from playing and head toward home.'],()=>{if(scene===1)next(2)});}
- if(policeChase){kwame.x=Math.max(70,kwame.x-2.0*dt);ama.x=Math.max(55,ama.x-2.5*dt);}
+ if(policeChase){
+  if(!(policeArrest?.phase==='escort'&&policeArrest.ref===kwame)&&policeOutcomes.Kwame==='active'){kwame.x=Math.max(-120,kwame.x-2.0*dt);if(kwame.x<=40){policeOutcomes.Kwame='escaped';kwame.x=-120;}}
+  if(!(policeArrest?.phase==='escort'&&policeArrest.ref===ama)&&policeOutcomes.Ama==='active'){ama.x=Math.max(-120,ama.x-2.5*dt);if(ama.x<=40){policeOutcomes.Ama='escaped';ama.x=-120;}}
+  if(player.x<86&&policeOutcomes.Mohammad==='active'){policeOutcomes.Mohammad='escaped';policeGroupWait=true;}
+  const allResolved=Object.values(policeOutcomes).every(status=>status!=='active');
+  if(player.x<86&&allResolved){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;physiology.criticalSeconds=0;const captured=Object.entries(policeOutcomes).filter(([,status])=>status==='captured').map(([name])=>name);const lines=['We reach the alley and regroup. Nobody is left behind.'];if(captured.length)lines.push(captured.join(' and ')+' are returned safely to their parent or guardian.');lines.push('The next day, everyone talks about the winter-night adventure. We are still friends, and the neighborhood feels a little smaller.');beginCutscene(lines,()=>finish());}
+  else if(player.x<86&&!allResolved&&!policeGroupWait){policeGroupWait=true;say('Wait in the alley while Ama and Kwame reach safety.');}
+  else if(player.x>=86)policeGroupWait=false;
+ }
  policeCatchCooldown=Math.max(0,policeCatchCooldown-dt);if(policeChase&&player.x>=690&&policeCatchCooldown<=0){recoverFromPoliceBoundary();}
  if(policeChase&&player.x<86){policeChase=false;policeFlash=false;policeArrest=null;policeOfficer=null;kwame.x=-120;ama.x=-120;physiology.criticalSeconds=0;beginCutscene(['We cut into the narrow alley and lost sight of the police car.','We were supposed to say we had been home all night. The next day, police came to our house. My parents told them I had been asleep in my room all night.','All the kids were talking about what we had done, and we kept laughing about how much fun it had been.','Kwame’s friends told us we had done something awesome. The friend who had once wanted to fight me finally stopped giving me a hard time.','We stayed together on the front steps, still laughing about that night.'],()=>finish());}}
  const activeMotion=!!(moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||(scene===2&&homeInterior&&homeBrother.active)||graffitiAction||graffitiNpcActions.length||graffitiMarks.some(mark=>(mark.reveal||0)<1)||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>1.5||physiology.adrenaline>1||physiology.stress>1);
