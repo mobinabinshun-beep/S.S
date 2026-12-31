@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.23</title>
+<title>S.S — Street Stars | Story Build 0.10.24</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -428,12 +428,6 @@ function action(){
  if(selectedTarget?.person){say('You greet '+selectedTarget.name+'.');sfx(520,.08);selectedTarget=null;return}
  if(selectedTarget?.object){say('You take a closer look at '+selectedTarget.label+'.');selectedTarget=null;return}
  say('Not quite close enough. Explore the street and look around.');
-}
-function failRun(reason){
- disposeSceneTransientWork();started=false;paused=true;if(rafId)cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};moveTarget=null;autoInteract=false;
- document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');
- const arrested=reason==='POLICE_ARREST';
- $('overlay').innerHTML='<div class="panel"><div class="kicker">WINTER NIGHT · '+(arrested?'POLICE ARREST':'CRITICAL STRESS')+'</div><h1>'+(arrested?'CAUGHT.':'TOO MUCH.').replace(' ','<br>')+'</h1><p>'+(arrested?'Mohammad is taken by the police. The night ends before the friends can reach the alley.':'The chase overwhelms Mohammad. The story records a fictional stress-collapse ending before the group reaches safety.')+'</p><p class="small">This is a story outcome, not a medical simulation.</p><button class="btn" onclick="location.reload()">TRY AGAIN ↻</button></div>';
 }
 function finish(){disposeSceneTransientWork();started=false;paused=true;cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">PLAYABLE SLICE COMPLETE · AGE FIVE</div><h1>STREET<br>STARS.</h1><p>I meet Kwame at age three. We become friends through play, family visits, neighborhood trouble and the moments when we look after one another.</p><p>At five, Kwame, Ama and I paint the winter-night walls and run from the police. The canonical age-six neighborhood-club event remains the next story beat, outside this current playable slice.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
 function down(e){wakeLoop();keys[e.key.toLowerCase()]=true;if(policeArrest&&policeArrest.phase==='escort'&&(e.key===' '||e.key.toLowerCase()==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(e.key.toLowerCase()))e.preventDefault();if(e.key===' '||e.key.toLowerCase()==='e'){if(cutscene){advanceCutscene();drawCutscene();}else action();}if(e.key.toLowerCase()==='p')togglePause();if(e.key.toLowerCase()==='m')$('sound').click()}
@@ -914,7 +908,16 @@ function updatePoliceArrest(dt){
    policeArrest.phase='cooldown';policeArrest.cooldown=105;policeArrest.taps=0;policeArrest.meter=0;
    say(policeArrest.name+' slips away just before the police car.');return;
   }
-  if(d<24&&target===player){policeOutcomes.Mohammad='captured';failRun('POLICE_ARREST');return;}
+  if(d<24&&target===player){
+   // S.S is a no-game-over story: record the capture, keep Mohammad controllable,
+   // and let the player regroup in the alley instead of destroying the run.
+   policeOutcomes.Mohammad='captured';policeAvoided.add('Mohammad');
+   target.x=Math.max(45,policeOfficer.x-82);target.y=policeOfficer.y+8;
+   policeArrest.phase='cooldown';policeArrest.cooldown=90;policeArrest.taps=0;policeArrest.meter=0;
+   policeOfficer.x=Math.min(900,policeOfficer.x+32);
+   say('Mohammad is stopped for a moment. Keep moving left; the friends will regroup safely.');
+   return;
+  }
  }
 }
 function updateSceneEffects(dt){
@@ -991,13 +994,17 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.23',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.24',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
- if(policeChase&&physiology.criticalSeconds>=18&&physiology.stress>=78){failRun('CRITICAL_STRESS');return;}
+ if(policeChase&&physiology.criticalSeconds>=18&&physiology.stress>=78){
+  // Stress is feedback, never a terminal state in the S.S childhood campaign.
+  physiology.criticalSeconds=0;physiology.stress=Math.min(physiology.stress,72);
+  say('Catch your breath and keep moving toward the alley.');
+ }
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
  let dx=(cutscene||graffitiAction)?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction)?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*dt;
