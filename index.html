@@ -598,7 +598,9 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
  if(wardrobe==='kwame-injury'){
   // Story-specific later outfit: green T-shirt with red 88 mark, tucked into the same denim shorts.
   px(5,15,14,9,outline);px(6,16,12,7,'#287c43');px(8,17,2,5,'#3b9652');px(15,18,2,4,'#1c6138');
-  px(10,18,5,4,'#b9363d');px(10,18,5,1,'#f2c4a1');
+  px(9,17,9,7,'#b9363d');
+  // Two compact pixel 8 glyphs preserve the story's red 88 mark at native sprite resolution.
+  for(const gx of [10,14]){px(gx,18,3,1,'#f2c4a1');px(gx,19,1,1,'#f2c4a1');px(gx+2,19,1,1,'#f2c4a1');px(gx,20,3,1,'#f2c4a1');px(gx,21,1,1,'#f2c4a1');px(gx+2,21,1,1,'#f2c4a1');px(gx,22,3,1,'#f2c4a1');}
   px(6,24,12,1,'#e7d8b8');
  }
  if(wardrobe==='kwame-winter'||wardrobe==='mohammad-winter'){
@@ -653,7 +655,7 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
   px(5,3,14,5,outline);px(6,2,12,4,wardrobe==='rider'?'#244d35':'#252d3b');px(5,5,14,3,wardrobe==='rider'?'#173322':'#a34a50');
  }else{
   if(wardrobe==='older-brother'){px(5,3,14,5,outline);px(6,2,12,4,'#171819');px(5,5,14,3,'#242726');px(7,9,10,2,'#302b28');}
-  else if(wardrobe==='kwame-summer'){px(5,3,14,5,outline);px(6,2,12,3,'#171514');px(5,5,14,2,'#211d1b');px(7,4,10,1,'#302722');}
+  else if(wardrobe==='kwame-summer'){px(5,3,14,5,outline);px(6,2,12,3,hair);px(5,5,14,2,'#211d1b');px(7,4,10,1,'#51402f');}
   else if(curl){px(5,3,14,5,outline);px(6,2,3,4,hair);px(10,1,4,5,hair);px(15,2,4,4,hair);px(4,5,3,4,hair);px(18,5,3,4,hair);px(7,4,11,3,hair);}
   else{px(5,3,14,5,outline);px(6,2,12,4,hair);px(5,5,4,5,hair);px(9,4,4,3,hair);px(14,5,5,3,hair);}
  }
@@ -663,7 +665,7 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
 // Canonical S.S child-era visual identities. Scene wardrobe may change; face, palette and body silhouette do not.
 const SS_CHARACTER_VISUALS=Object.freeze({
  mohammad:Object.freeze({shirt:'#173e3d',pants:'#34443e',hair:'#171719',skin:'#bd805c',build:'slim',curl:false}),
- kwame:Object.freeze({shirt:'#f8f6e9',pants:'#31577b',hair:'#171514',skin:'#563326',build:'slim',curl:false}),
+ kwame:Object.freeze({shirt:'#f8f6e9',pants:'#31577b',hair:'#30251f',skin:'#563326',build:'slim',curl:false}),
  ama:Object.freeze({shirt:'#bd6d9c',pants:'#343a4b',hair:'#21191b',skin:'#86533a',build:'slim',curl:true}),
  mother:Object.freeze({shirt:'#8050a0',pants:'#503c52',hair:'#171414',skin:'#70422e',build:'stout',curl:true}),
  olderBrother:Object.freeze({shirt:'#4b514c',pants:'#303633',hair:'#171719',skin:'#70452f',build:'strong',curl:false})
