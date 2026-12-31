@@ -913,7 +913,7 @@ function draw(){
  if(scene===0){
   // The passing trio is drawn only while still inside the opening street; the cutscene handoff clears them.
   for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,!!cutscene&&cutscene.index>=1);}
-  const kwamePedaling=openingKwameDeparture&&!!cutscene&&cutscene.index===4;bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  const kwamePedaling=!!cutscene&&((!openingKwameDeparture&&cutscene.index<=1)||(openingKwameDeparture&&cutscene.index===4));bike(kwame.x-35,kwame.y-12,kwamePedaling);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   if(cutscene&&(cutscene.index===1||cutscene.index===2)){
    // Keep Mohammad in a readable fallen pose through Kwame's braking beat; the pose clears on player handoff.
    if(cutscene.index===2){ctx.save();ctx.strokeStyle='#e8d2a0';ctx.lineWidth=2;ctx.globalAlpha=.8;ctx.beginPath();ctx.moveTo(kwame.x-46,kwame.y+10);ctx.lineTo(kwame.x-62,kwame.y+10);ctx.moveTo(kwame.x-43,kwame.y+15);ctx.lineTo(kwame.x-57,kwame.y+19);ctx.stroke();ctx.restore();}
@@ -1214,7 +1214,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
    if(doAction)action();
   }else{player.x+=vx/dist*speed;player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+vy/dist*speed));player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
- if(scene===0&&cutscene&&cutscene.index>=1){for(const rider of openingRiders)rider.x+=rider.speed*dt;}if(scene===0&&cutscene&&openingKwameDeparture&&cutscene.index===4){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}
+ if(scene===0&&cutscene&&cutscene.index<=1){kwame.x=Math.min(W+90,kwame.x+3.6*dt);}if(scene===0&&cutscene&&cutscene.index<=1){for(const rider of openingRiders)rider.x+=rider.speed*dt;}if(scene===0&&cutscene&&openingKwameDeparture&&cutscene.index===4){kwame.x=Math.min(W+90,kwame.x+2.8*dt);}
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
  if(scene===3&&ageFourMode&&ageFourPhase===4){for(const r of runners){r.x=Math.min(940,r.x+1.7*dt);}kwame.x=Math.min(880,kwame.x+1.4*dt);ama.x=Math.min(860,ama.x+1.5*dt);}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballPlayReady&&ballPlayTarget){const dx=ballPlayTarget.x-ball.x,dy=ballPlayTarget.y-ball.y,d=Math.hypot(dx,dy);if(d<3){ball.x=ballPlayTarget.x;ball.y=ballPlayTarget.y;ballPlayTarget=null;}else{const step=Math.min(d,3.2*dt);ball.x+=dx/d*step;ball.y+=dy/d*step;}}
