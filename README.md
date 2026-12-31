@@ -121,7 +121,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 ## Canonical production references
 
 
-- [Strategic Operational Roadmap — v1.0.177](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The next authorized gate is the S.S vehicle and camera/projection inventory (roadmap section 68.9), followed by one in-engine art anchor; runtime or asset production remains gated by the current roadmap and measured acceptance.
+- [Strategic Operational Roadmap — v1.0.180](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0–S10 and SI-0–SI-9 acceptance checklists. The current gate is S0-R live desktop/mobile browser evidence (roadmap section 72); no new runtime/asset batch starts before reproducible playthrough and performance measurements.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
@@ -164,8 +164,8 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Operational references — canonical production dossier
 
-- [Strategic operational roadmap v1.0.176](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S; next gate: vehicle/camera inventory and one art anchor, per section 68.9.
-- [Current baseline audit v1.0.26](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
+- [Strategic operational roadmap v1.0.180](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S; current gate: S0-R live browser/device baseline, per section 72.
+- [Current baseline audit v1.0.29](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
 - [Art, animation and VFX quality strategy](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#67-%D9%BE%D8%B1%D9%88%D9%86%D8%AF%D9%87-%D8%B1%D8%A7%D9%87%D8%A8%D8%B1%D8%AF%DB%8C-%D8%A7%D8%B1%D8%AA%D9%82%D8%A7%DB%8C-%DA%A9%DB%8C%D9%81%DB%8C%D8%AA-%DA%AF%D8%B1%D8%A7%D9%81%DB%8C%DA%A9%DB%8C-%D8%A7%D9%86%DB%8C%D9%85%DB%8C%D8%B4%D9%86-%D9%88-vfx--ss) — compact cartoon graffiti dust, fixed-length articulated arm rig, animation bible, VFX budgets and staged acceptance checks.
 - [S.S cinematic story execution](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — scene-by-scene staging and playable objectives.
 - [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
@@ -189,7 +189,14 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Browser gameplay/visual QA remains pending; source-level checks and GitHub readback are not a substitute for a live playthrough.
 
 
-## Execution path governance — Roadmap 1.0.178
+## Execution path governance — Roadmap 1.0.180
 
 - The canonical staged execution method, P0–P9 discovery-to-acceptance cycle, G0–G9 quality gates, S0–S11 S.S milestones and reusable checklists are maintained in the [Strategic Operational Roadmap, section 70](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#70-نظام-هدایت-مسیر-کشف-مرحله‌ای-و-کنترل-توسعه--execution-path-governance).
-- Current authorized next step: S0 evidence freeze. This documentation update does not change the runtime or claim QA/performance validation.
+- Current authorized next step: complete S0-R live browser/device evidence; static evidence freeze is recorded in roadmap section 72. Browser QA and performance validation remain pending.
+
+
+## S0 evidence freeze — Roadmap 1.0.180
+
+- Static source/canon audit and V8 compile-only checks are recorded in [roadmap section 72](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#72-تثبیت-شواهد-s0-و-خط-مبنای-واقعی-محصول--2026-12-31).
+- [Execution control dossier v1.0.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) and [baseline audit v1.0.29](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) track the open gate.
+- Live desktop/mobile playthrough, performance profiling, human test and owner acceptance are NOT RUN / NOT MEASURED. Runtime and assets were not changed in the evidence batch.
