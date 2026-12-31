@@ -39,10 +39,15 @@ const $=id=>document.getElementById(id),c=$('game'),ctx=c.getContext('2d'),W=960
 let state='title',score=0,level=1,health=3,frame=0,last=0,rafId=0,spawn=0,shake=0,soundOn=true,audio=null,keys={},touch={},enemies=[],particles=[],camera=0,pointerTarget=null;
 const player={x:170,y:380,face:1,speed:3.2,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0};
 const clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
+const lowPowerDevice=(navigator.hardwareConcurrency>0&&navigator.hardwareConcurrency<=4)||(navigator.deviceMemory>0&&navigator.deviceMemory<=4);
+const renderIntervalMs=lowPowerDevice?1000/30:1000/60;
+let lastRender=0;
+const renderActors=[];
+player.enemy=false;
 function tone(f=420,d=.1){if(!soundOn)return;try{const A=window.AudioContext||window.webkitAudioContext;if(!A)return;audio=audio||new A();if(audio.state==='suspended')audio.resume();const o=audio.createOscillator(),g=audio.createGain();o.type='triangle';o.frequency.setValueAtTime(f,audio.currentTime);o.frequency.exponentialRampToValueAtTime(f*1.35,audio.currentTime+d);g.gain.setValueAtTime(.0001,audio.currentTime);g.gain.exponentialRampToValueAtTime(.055,audio.currentTime+.01);g.gain.exponentialRampToValueAtTime(.0001,audio.currentTime+d);o.connect(g);g.connect(audio.destination);o.start();o.stop(audio.currentTime+d+.02)}catch(e){}}
 function say(t){$('hint').textContent=t}
 function updateHud(){$('score').textContent='SCORE '+String(score).padStart(6,'0');$('level').textContent='LEVEL '+String(level).padStart(2,'0');$('health').textContent='HEALTH '+'♥'.repeat(health)+'♡'.repeat(3-health);$('status').textContent=state.toUpperCase()}
-function start(){state='playing';score=0;level=1;health=3;frame=0;spawn=0;camera=0;pointerTarget=null;enemies=[];particles=[];Object.assign(player,{x:170,y:390,face:1,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0});$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';say('Move forward. Watch the challengers.');updateHud();last=0;if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);tone(520,.18)}
+function start(){state='playing';score=0;level=1;health=3;frame=0;spawn=0;camera=0;pointerTarget=null;lastRender=0;enemies=[];particles=[];Object.assign(player,{x:170,y:390,face:1,attack:0,cool:0,invuln:0,jump:0,jumpV:0,walk:0});$('overlay').classList.add('hidden');$('pause').textContent='Ⅱ PAUSE';say('Move forward. Watch the challengers.');updateHud();last=0;if(rafId)cancelAnimationFrame(rafId);rafId=requestAnimationFrame(loop);tone(520,.18)}
 function end(){state='defeat';if(rafId){cancelAnimationFrame(rafId);rafId=0;}$('overlay').classList.remove('hidden');$('overlay').innerHTML='<div class="panel"><div class="kicker">RUN COMPLETE</div><h1>KEEP<br>YOUR SPIRIT.</h1><p>Your score: <strong>'+score+'</strong> · Level reached: <strong>'+level+'</strong></p><button class="primary" id="restart">TRY AGAIN</button><div class="note">Every run is a new chance to go further.</div></div>';$('restart').onclick=start;updateHud();tone(180,.3)}
 function pause(){if(state==='playing'){state='paused';if(rafId){cancelAnimationFrame(rafId);rafId=0;}$('pause').textContent='▶ RESUME';say('Paused — take a breath.');draw()}else if(state==='paused'){state='playing';$('pause').textContent='Ⅱ PAUSE';say('Back into the streets.');last=0;if(!rafId)rafId=requestAnimationFrame(loop)}updateHud()}
 $('pause').onclick=pause;$('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)tone(500,.1)};$('start').onclick=start;
@@ -52,10 +57,10 @@ function bind(id,key){const el=$(id);el.addEventListener('pointerdown',e=>{e.pre
 [['up','up'],['down','down'],['left','left'],['right','right'],['attack','attack'],['jump','jump']].forEach(x=>bind(...x));
 c.addEventListener('pointerdown',e=>{if(state!=='playing')return;const r=c.getBoundingClientRect();if(!r.width||!r.height)return;const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height;pointerTarget={x:clamp(x,70,900),y:clamp(y,355,490)};});
 function held(k){return !!(keys[k]||touch[k])}
-function attack(){if(player.cool>0)return;player.attack=13;player.cool=25;tone(250,.08);let hit=false;for(const e of enemies){if(e.hp>0&&Math.abs(e.x-player.x)<88&&Math.abs(e.y-player.y)<45&&Math.sign(e.x-player.x)===player.face){e.hp--;e.stun=16;e.vx=player.face*5;hit=true;for(let i=0;i<7;i++)particles.push({x:e.x,y:e.y-25,vx:(Math.random()-.5)*4,vy:-Math.random()*4,life:22,color:'#ffd778'})}}if(hit){score+=100;tone(680,.09);checkLevel()}}
+function attack(){if(player.cool>0)return;player.attack=13;player.cool=25;tone(250,.08);let hit=false;for(const e of enemies){if(e.hp>0&&Math.abs(e.x-player.x)<88&&Math.abs(e.y-player.y)<45&&Math.sign(e.x-player.x)===player.face){e.hp--;e.stun=16;e.vx=player.face*5;hit=true;for(let i=0;i<7;i++)particles.push({x:e.x,y:e.y-25,vx:(Math.random()-.5)*4,vy:-Math.random()*4,life:22,color:'#ffd778'})}}if(particles.length>64)particles.splice(0,particles.length-64);if(hit){score+=100;tone(680,.09);checkLevel()}}
 function jump(){if(player.jump===0){player.jumpV=-8.8;tone(390,.07)}}
 function checkLevel(){const n=1+Math.floor(score/1000);if(n>level){level=n;tone(850,.22);say('LEVEL UP! The streets grow tougher.')}updateHud()}
-function spawnEnemy(){const side=Math.random()<.5?1:-1;const edge=side>0?Math.min(890,player.x+460):Math.max(80,player.x-460);enemies.push({x:edge,y:300+Math.random()*150,face:Math.sign(player.x-edge)||-side,hp:1+Math.floor((level-1)/5),speed:1+Math.min(1.3,level*.045),vx:0,stun:0,attack:0,wait:20+Math.random()*50,phase:Math.random()*6})}
+function spawnEnemy(){const side=Math.random()<.5?1:-1;const edge=side>0?Math.min(890,player.x+460):Math.max(80,player.x-460);enemies.push({x:edge,y:300+Math.random()*150,face:Math.sign(player.x-edge)||-side,hp:1+Math.floor((level-1)/5),speed:1+Math.min(1.3,level*.045),vx:0,stun:0,attack:0,wait:20+Math.random()*50,phase:Math.random()*6,enemy:true})}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
 function city(){const sky=ctx.createLinearGradient(0,0,0,H);sky.addColorStop(0,'#17263d');sky.addColorStop(.42,'#3d5872');sky.addColorStop(.76,'#987d78');sky.addColorStop(1,'#d1a17a');ctx.fillStyle=sky;ctx.fillRect(0,0,W,H);
 ctx.fillStyle='#f4d99a';ctx.beginPath();ctx.arc(750,105,43,0,7);ctx.fill();ctx.fillStyle='#fff0c4';ctx.beginPath();ctx.arc(750,105,30,0,7);ctx.fill();
@@ -85,7 +90,7 @@ for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14
   // Adult Mohammad: layered clothing stays consistent while limbs articulate around stable hips/shoulders.
   const hoodie='#171b22',hoodShade='#303741',pants='#252a31',skin='#9b624c',beard='#211d1b',scarf='#65717b';
   // Independent legs and boots: planted alternating steps replace the sliding blockout.
-  ctx.save();ctx.translate(-7,-5+bob);ctx.rotate(-stride*.42);rect(-5,0,10,19,pants);rect(-6,15,13,6,'#11151b');rect(-6,15,11,2,'#59616a');ctx.restore();
+  ctx.save();ctx.translate(-7,-5+bob);ctx.rotate(-stride*.42);rect(-5,0,10,19,pants);rect(-7,14,15,8,'#10141b');rect(-7,19,15,2,'#59616a');ctx.restore();
   ctx.save();ctx.translate(7,-5+bob);ctx.rotate(stride*.42);rect(-5,0,10,19,pants);rect(-6,15,13,6,'#11151b');rect(-5,15,10,2,'#59616a');ctx.restore();
   rect(-12,1+bob,4,5,'#343a42');rect(7,1+bob,4,5,'#343a42');
   // Hoodie silhouette, hood and undershirt remain separate pixel clusters.
@@ -94,8 +99,8 @@ for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14
   // Separate scarf loop and two short tails; exact canonical scarf color remains provisional.
   rect(-9,-33+bob,18,5,scarf);rect(-8,-30+bob,5,13,'#505b66');rect(3,-30+bob,5,10,'#77838d');rect(-7,-19+bob,3,3,'#87929b');
   // Arms counter-swing against the legs; attack pose takes priority over gait.
-  ctx.save();ctx.translate(-16,-25+bob);ctx.rotate(attackFrame>0?-.12:-stride*.38);rect(-3,0,7,18,hoodie);rect(-3,10,7,4,'#c3484f');rect(-3,15,8,5,'#11151b');ctx.restore();
-  ctx.save();ctx.translate(15,-25+bob);ctx.rotate(attackFrame>0?-.9:stride*.38);rect(-3,0,7,18,hoodie);rect(-3,8,7,4,'#4eaa7a');rect(-3,15,8,5,'#11151b');ctx.restore();
+  ctx.save();ctx.translate(-16,-25+bob);ctx.rotate(attackFrame>0?-.12:-stride*.38);rect(-3,0,7,18,hoodie);rect(-3,10,7,4,'#252a31');rect(-3,15,8,5,'#11151b');ctx.restore();
+  ctx.save();ctx.translate(15,-25+bob);ctx.rotate(attackFrame>0?-.9:stride*.38);rect(-3,0,7,18,hoodie);rect(-3,8,7,4,'#252a31');rect(-3,15,8,5,'#11151b');ctx.restore();
   // Neck, face, full beard and moustache.
   rect(-4,-40+bob,8,8,skin);rect(-10,-49+bob,20,17,skin);rect(-12,-45+bob,3,7,'#754a3e');rect(9,-45+bob,3,7,'#754a3e');
   rect(-9,-38+bob,18,7,beard);rect(-7,-35+bob,14,5,'#302722');rect(-7,-39+bob,5,3,beard);rect(2,-39+bob,5,3,beard);rect(-4,-40+bob,8,2,'#171514');
@@ -107,7 +112,7 @@ for(let i=0;i<5;i++){let x=((i*245-camera*.45)%1200+1200)%1200-100;rect(x,265,14
   if(attackFrame>0){rect(14,-25+bob,21,7,'#bd8e68');rect(32,-28+bob,10,11,'#e4b58d');rect(38,-29+bob,4,3,'#11151b');}
  }
  ctx.restore()}
-function draw(){ctx.clearRect(0,0,W,H);city();const sorted=[...enemies.filter(e=>e.hp>0).map(e=>({...e,enemy:true})),{...player,enemy:false}].sort((a,b)=>a.y-b.y);for(const a of sorted)drawHero(a.x,a.y,a.face,a.enemy?0:player.attack, a.enemy?0:player.jump,a.enemy);
+function draw(){ctx.clearRect(0,0,W,H);city();renderActors.length=0;for(const e of enemies){if(e.hp>0){e.enemy=true;renderActors.push(e)}}renderActors.push(player);renderActors.sort((a,b)=>a.y-b.y);for(const a of renderActors)drawHero(a.x,a.y,a.face,a.enemy?0:player.attack,a.enemy?0:player.jump,a.enemy===true);
 for(const p of particles){ctx.globalAlpha=clamp(p.life/22,0,1);rect(p.x,p.y,4,4,p.color)}ctx.globalAlpha=1;
 if(state==='paused'){rect(0,0,W,H,'#0b1429aa');ctx.fillStyle='#fff';ctx.font='900 30px system-ui';ctx.textAlign='center';ctx.fillText('PAUSED',480,260)}
 if(state==='title'){ctx.fillStyle='#8fdcff';ctx.font='900 14px system-ui';ctx.textAlign='center';ctx.fillText('BLUE HOUR · THE CITY AWAITS',480,80)}}
@@ -117,7 +122,7 @@ player.x=clamp(player.x,70,900);player.y=clamp(player.y,355,490);camera+=Math.ma
 spawn-=dt;if(spawn<=0&&enemies.length<Math.min(7,2+Math.floor(level/2))){spawn=Math.max(38,110-level*3);spawnEnemy()}
 for(const e of enemies){if(e.hp<=0)continue;e.face=Math.sign(player.x-e.x)||e.face||-1;if(e.stun>0){e.stun-=dt;e.x+=e.vx*dt;e.vx*=.85;continue}const diff=player.x-e.x,depth=player.y-e.y;if(Math.abs(diff)>44)e.x+=Math.sign(diff)*e.speed*dt;else if(Math.abs(depth)>18)e.y+=Math.sign(depth)*e.speed*.5*dt;else{e.wait-=dt;if(e.wait<=0){e.attack=12;e.wait=70-level*1.5;if(Math.abs(diff)<58&&player.invuln<=0&&player.jump===0){health--;player.invuln=75;shake=8;tone(120,.18);say('You took a hit — keep moving!');updateHud();if(health<=0){end();return}}}}if(e.attack>0)e.attack-=dt}
 enemies=enemies.filter(e=>e.hp>0&&e.x>-120);for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=.18*dt;p.life-=dt}particles=particles.filter(p=>p.life>0);if(shake>0)shake-=dt;checkLevel();if(held('attack')||held('jump')){touch.attack=false;touch.jump=false}}
-function loop(t){rafId=0;if(state!=='playing')return;const dt=Math.min(2.2,(t-last)/16.67||1);last=t;update(dt);if(state==='playing'){draw();rafId=requestAnimationFrame(loop)}else draw()}
+function loop(t){rafId=0;if(state!=='playing')return;const dt=Math.min(2.2,(t-last)/16.67||1);last=t;update(dt);if(state==='playing'){if(!lastRender||t-lastRender>=renderIntervalMs){draw();lastRender=t}rafId=requestAnimationFrame(loop)}else draw()}
 updateHud();draw();
 })();
 </script></body></html>
