@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.28</title>
+<title>S.S — Street Stars | Story Build 0.10.29</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -222,10 +222,17 @@ const chapterCutscenes={1:['That afternoon, Kwame came back alone with his ball.
 function beginCutscene(lines,onDone){cutscene={lines,index:0,onDone:onDone||null,elapsed:0,shown:0};cinemaDirty=true;moveTarget=null;autoInteract=false;wakeLoop();}
 function advanceCutscene(){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'';if(cutscene.shown<line.length){cutscene.shown=line.length;cutscene.elapsed=0;cinemaDirty=true;return;}cutscene.index++;cutscene.elapsed=0;cutscene.shown=0;cinemaDirty=true;if(cutscene.index>=cutscene.lines.length){const done=cutscene.onDone;cutscene=null;cinemaCtx.clearRect(0,0,W,H);cinemaDirty=false;moveTarget=null;autoInteract=false;selectedTarget=null;keys={};touch={};fade=1;lastRender=0;if(done)done();}}
 function updateCutscene(dt){if(!cutscene)return;const line=cutscene.lines[cutscene.index]||'',before=Math.floor(cutscene.shown);cutscene.elapsed+=dt*16.67;cutscene.shown=Math.min(line.length,cutscene.shown+dt*.62);if(Math.floor(cutscene.shown)!==before)cinemaDirty=true;if(cutscene.shown>=line.length&&cutscene.elapsed>Math.max(1450,line.length*34+850))advanceCutscene();}
+function drawPolicePatrolCar(px,py){
+ ctx.save();ctx.translate(Math.round(px),Math.round(py));ctx.fillStyle='#111820';ctx.fillRect(10,26,196,29);ctx.fillRect(25,17,155,12);ctx.fillRect(43,8,112,12);ctx.fillStyle='#e9ece4';ctx.fillRect(15,24,187,27);ctx.fillRect(33,16,147,10);ctx.fillRect(48,9,101,9);ctx.fillStyle='#182632';ctx.fillRect(54,11,39,10);ctx.fillRect(99,11,43,10);ctx.fillRect(36,18,55,8);ctx.fillRect(101,18,69,8);ctx.fillStyle='#7fc66b';ctx.fillRect(17,31,184,8);ctx.fillStyle='#4d9857';ctx.fillRect(17,37,184,2);ctx.fillStyle='#173523';ctx.font='900 8px system-ui';ctx.fillText('IRPD',104,37);ctx.fillStyle='#f7f8ef';ctx.font='700 5px system-ui';ctx.fillText('CALIFORNIA',58,36);ctx.fillStyle='#f8f0d1';ctx.fillRect(8,29,8,6);ctx.fillRect(199,29,9,6);ctx.fillStyle='#d74c50';ctx.fillRect(77,4,20,5);ctx.fillStyle='#347bd1';ctx.fillRect(97,4,20,5);ctx.fillStyle='#e6e9df';ctx.fillRect(94,3,3,7);for(const wx of [48,164]){ctx.fillStyle='#11151a';ctx.beginPath();ctx.arc(wx,52,10,0,Math.PI*2);ctx.fill();ctx.fillStyle='#9ca8ad';ctx.beginPath();ctx.arc(wx,52,4,0,Math.PI*2);ctx.fill();}ctx.fillStyle='#293b47';ctx.fillRect(22,43,168,2);ctx.restore();
+}
+function drawPoliceOfficer(){
+ if(!policeOfficer)return;const female=policeOfficer.gender==='woman',stride=Math.sin(frame*.19)*3,skin=female?'#9a6548':'#805039';ctx.save();ctx.translate(Math.round(policeOfficer.x),Math.round(policeOfficer.y));ctx.fillStyle='#26352c';ctx.fillRect(-10,-17,8,30);ctx.fillRect(3,-17,8,30);ctx.fillStyle='#18241f';ctx.fillRect(-12,10+stride,11,5);ctx.fillRect(2,10-stride,12,5);ctx.fillStyle='#b7d58d';ctx.fillRect(-15,-43,30,28);ctx.fillRect(-19,-39,7,20);ctx.fillRect(12,-39,7,20);ctx.fillStyle='#8eaf68';ctx.fillRect(-15,-18,30,4);ctx.fillStyle='#d6e8a7';ctx.fillRect(-12,-40,24,3);ctx.fillStyle='#344337';ctx.fillRect(-16,-19,32,5);ctx.fillStyle='#202b25';ctx.fillRect(-16,-16,32,3);ctx.fillStyle='#d9bd72';ctx.fillRect(-3,-39,6,7);ctx.fillRect(10,-37,3,5);ctx.fillStyle=skin;ctx.fillRect(-8,-62,16,18);ctx.fillRect(-11,-56,3,7);ctx.fillRect(8,-56,3,7);ctx.fillStyle='#1d2925';ctx.fillRect(-12,-67,24,6);ctx.fillRect(-9,-73,18,7);ctx.fillStyle='#b7d58d';ctx.fillRect(-8,-68,16,2);if(female){ctx.fillStyle='#171c1a';ctx.fillRect(-9,-62,3,4);ctx.fillRect(6,-62,3,4);ctx.fillStyle=skin;ctx.fillRect(-8,-45,16,2);}ctx.fillStyle='#27362e';ctx.fillRect(-16,-36,5,8);ctx.fillRect(11,-36,5,8);ctx.fillStyle='#b7d58d';ctx.fillRect(-18,-39,5,12);ctx.fillRect(13,-39,5,12);ctx.fillStyle='#d8e4c2';ctx.fillRect(-12,-37,4,5);ctx.fillStyle='#2e4c39';ctx.fillRect(8,-36,3,7);ctx.fillStyle='#111a17';ctx.fillRect(-12,14,11,4);ctx.fillRect(2,14,12,4);ctx.restore();
+}
 function drawCutscene(){if(!cutscene||!cinemaDirty)return;cinemaDirty=false;cinemaCtx.clearRect(0,0,W,H);const line=cutscene.lines[cutscene.index]||'',speaker=(line.match(/^(Mohammad|Kwame|Ama|Auntie|Mother):/i)||[])[1]||'MOHAMMAD · NARRATOR',emotion=/!/.test(line)?'😮':/\?/.test(line)?'🤔':/hurt|bleeding|worry/i.test(line)?'😟':/laugh|play|welcome/i.test(line)?'😊':'🙂';cinemaCtx.save();cinemaCtx.fillStyle='rgba(10,15,21,.93)';cinemaCtx.beginPath();cinemaCtx.roundRect(34,374,892,142,18);cinemaCtx.fill();cinemaCtx.strokeStyle='#d9ef9a';cinemaCtx.lineWidth=2;cinemaCtx.stroke();cinemaCtx.fillStyle='#d8ef93';cinemaCtx.font='900 13px system-ui';cinemaCtx.fillText(speaker.toUpperCase()+' · STORY CINEMATIC',58,402);cinemaCtx.font='30px system-ui';cinemaCtx.fillText(emotion,58,453);cinemaCtx.fillStyle='#fff4dc';const visible=line.slice(0,Math.floor(cutscene.shown)),words=visible.split(/\s+/),rows=[];let current='';cinemaCtx.font='700 16px system-ui';for(const word of words){const test=current?current+' '+word:word;if(current&&cinemaCtx.measureText(test).width>770){rows.push(current);current=word;}else current=test;}if(current)rows.push(current);for(let i=0;i<Math.min(3,rows.length);i++)cinemaCtx.fillText(rows[i],108,430+i*21,770);cinemaCtx.fillStyle='#b9c9b0';cinemaCtx.font='600 11px system-ui';cinemaCtx.fillText('AUTO PLAY · CLICK / SPACE TO FINISH LINE OR SKIP',58,500);cinemaCtx.restore();}
 
 const animationLoops=Object.freeze({idle:(tick,x)=>Math.sin(tick*.12+x*.017)*.45,look:(tick,phase=0)=>Math.sin(tick*.17+phase)*5,spray:(tick,phase=0)=>Math.sin(tick*.17+phase)*.72});
 const player={x:170,y:365,r:13,speed:3.65,face:1};
+// Kwame's stable identity: dark-skinned African boy, round head, close-cropped hair, white vest, blue denim and fine gold chain. Ama is his cousin in the story canon.
 const kwame={x:390,y:360},ama={x:740,y:310},ball={x:575,y:375,taken:false};
 let homeBrother={x:-90,y:360,active:false,phase:0};
 let ageFourMode=false,ageFourPhase=0,ageFourBall={x:760,y:385},ageFourBike={x:690,y:430};
@@ -619,6 +626,7 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
   px(5,3,14,5,outline);px(6,2,12,4,wardrobe==='rider'?'#244d35':'#252d3b');px(5,5,14,3,wardrobe==='rider'?'#173322':'#a34a50');
  }else{
   if(wardrobe==='older-brother'){px(5,3,14,5,outline);px(6,2,12,4,'#171819');px(5,5,14,3,'#242726');px(7,9,10,2,'#302b28');}
+  else if(wardrobe==='kwame-summer'){px(5,3,14,5,outline);px(6,2,12,3,'#171514');px(5,5,14,2,'#211d1b');px(7,4,10,1,'#302722');}
   else if(curl){px(5,3,14,5,outline);px(6,2,3,4,hair);px(10,1,4,5,hair);px(15,2,4,4,hair);px(4,5,3,4,hair);px(18,5,3,4,hair);px(7,4,11,3,hair);}
   else{px(5,3,14,5,outline);px(6,2,12,4,hair);px(5,5,4,5,hair);px(9,4,4,3,hair);px(14,5,5,3,hair);}
  }
@@ -628,7 +636,8 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
 function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false,masked=false){
  let wardrobe='street';
  if(isPlayer)wardrobe=scene===4?'mohammad-winter':'mohammad-core';
- else if(label==='Kwame')wardrobe=scene===4?'kwame-winter':'kwame-summer';
+ else if(label==='Kwame')wardrobe='kwame-summer';
+ if(label==='Kwame'){skin='#563326';hair='#171514';curl=false;}
  else if(label==='Kwame’s older brother')wardrobe='older-brother';
  else if(label&&label.indexOf('Ama')===0)wardrobe=scene===4?'ama-winter':'ama';
  else if(label==='Kwame’s mother')wardrobe='mother';
@@ -876,8 +885,8 @@ function draw(){
     ctx.restore();
    }
    for(const p of sprayFx){ctx.save();ctx.globalAlpha=Math.min(.62,p.life/24);ctx.fillStyle=p.color||'#65d879';ctx.beginPath();ctx.ellipse(p.x,p.y,p.size||2,(p.size||2)*.62,0,0,Math.PI*2);ctx.fill();ctx.restore();}
-   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.17;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){ctx.save();const px=policeChase?720:720+(1-policeArrival)*245;ctx.fillStyle='#171d25';ctx.fillRect(px,358,214,53);ctx.fillStyle='#f1eee4';ctx.fillRect(px+18,358,76,53);ctx.fillStyle='#b9d8db';ctx.fillRect(px+24,365,54,22);ctx.fillRect(px+101,365,54,22);ctx.fillStyle='#ef414c';ctx.fillRect(px+66,349,26,8);ctx.fillStyle='#367bdb';ctx.fillRect(px+94,349,26,8);ctx.fillStyle='#f0e5c7';ctx.fillRect(px+4,386,10,7);ctx.fillRect(px+199,386,10,7);ctx.fillStyle='#17212a';ctx.font='900 8px system-ui';ctx.fillText('IRPD',px+43,400);ctx.fillStyle='#63c98b';ctx.fillRect(px+20,384,74,3);ctx.fillStyle='#b8c8c1';ctx.fillRect(px+20,389,74,1);ctx.strokeStyle='#c4a24e';ctx.lineWidth=1.5;ctx.beginPath();ctx.arc(px+55,375,7,0,Math.PI*2);ctx.stroke();ctx.restore();}}
-   if(policeOfficer){ctx.save();ctx.translate(Math.round(policeOfficer.x),Math.round(policeOfficer.y));ctx.fillStyle='#172638';ctx.fillRect(-9,-36,18,29);ctx.fillStyle='#bd896b';ctx.fillRect(-7,-48,14,13);ctx.fillStyle='#101820';ctx.fillRect(-8,-52,16,5);ctx.fillStyle='#172638';ctx.fillRect(-8,-8,6,14);ctx.fillRect(2,-8,6,14);ctx.fillStyle='#d9e3eb';ctx.fillRect(-12,-34,3,7);ctx.fillRect(9,-34,3,7);if(policeArrest?.phase==='cooldown'){ctx.strokeStyle='#f4df91';ctx.lineWidth=1.6;ctx.beginPath();ctx.arc(0,-57,11,Math.PI*1.05,Math.PI*1.95);ctx.stroke();ctx.fillStyle='#f4df91';for(let i=0;i<3;i++){const a=frame*.12+i*Math.PI*2/3;ctx.fillRect(Math.cos(a)*14-1,Math.sin(a)*5-62,3,3);}}ctx.restore();}
+   if(policeFlash){const blink=Math.floor(frame/7)%2;ctx.save();ctx.globalAlpha=.13;ctx.fillStyle=blink?'#ef3340':'#2878ff';ctx.fillRect(blink?0:W-90,105,90,190);ctx.fillStyle=blink?'#2878ff':'#ef3340';ctx.fillRect(blink?W-90:0,105,90,190);ctx.restore();if(policeArrival>.12){const px=policeChase?Math.max(540,policeOfficer?.x-210||690):720+(1-policeArrival)*245;drawPolicePatrolCar(px,350);}}
+   drawPoliceOfficer();
    if(policeArrest&&policeArrest.phase==='escort'){ctx.save();ctx.strokeStyle='#e9d49b';ctx.lineWidth=2;ctx.setLineDash([7,5]);ctx.beginPath();ctx.ellipse(policeOfficer.x,policeOfficer.y+10,82,28,0,0,Math.PI*2);ctx.stroke();ctx.setLineDash([]);ctx.restore();ctx.save();ctx.fillStyle='#101722dd';ctx.beginPath();ctx.roundRect(280,420,400,48,10);ctx.fill();ctx.fillStyle='#fff0d4';ctx.font='900 13px system-ui';ctx.fillText('ENTER RING · TAP ACTION / SPACE  '+(policeArrest.taps||0)+'/5',296,439);ctx.fillStyle='#3c4a49';ctx.fillRect(296,447,366,8);ctx.fillStyle='#7ce29a';ctx.fillRect(296,447,366*(policeArrest.meter||0),8);ctx.restore();}
   }
  // Mohammad: Iranian child, warm olive complexion and dark Persian hair; no selection ring.
@@ -901,10 +910,11 @@ function draw(){
  if(paused){ctx.fillStyle='#151720bb';ctx.fillRect(0,0,W,H);text('PAUSED · PRESS P TO RESUME',310,270,24,'#fff')}
 }
 let policeArrival=0;
+const policeUnitRoster=[{id:'irpd-officer-a',gender:'man',uniform:'pistachio-highway'},{id:'irpd-officer-b',gender:'woman',uniform:'pistachio-highway'}];
 function policeTargets(){return [{name:'Mohammad',ref:player},{name:'Kwame',ref:kwame},{name:'Ama',ref:ama}].filter(t=>t.ref&&policeOutcomes[t.name]==='active'&&t.ref.x>40&&t.ref.x<940);}
-function selectPoliceTarget(){const candidates=policeTargets();if(!candidates.length){policeArrest=null;return false;}const weighted=candidates.map(t=>{const d=Math.hypot(t.ref.x-policeOfficer.x,t.ref.y-policeOfficer.y);let weight=1/Math.pow(d+70,1.15);if(t.name===policeLastTarget)weight*=.42;return {t,weight};});const total=weighted.reduce((n,x)=>n+x.weight,0);let roll=Math.random()*total,next=weighted[weighted.length-1].t;for(const item of weighted){roll-=item.weight;if(roll<=0){next=item.t;break;}}policeLastTarget=next.name;policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0,retarget:42};return true;}
+function selectPoliceTarget(){const candidates=policeTargets();if(!candidates.length){policeArrest=null;return false;}const weighted=candidates.map(t=>{const d=Math.hypot(t.ref.x-policeOfficer.x,t.ref.y-policeOfficer.y);let weight=1/Math.pow(d+70,1.15);if(t.name===policeLastTarget)weight*=.78;return {t,weight};});const total=weighted.reduce((n,x)=>n+x.weight,0);let roll=Math.random()*total,next=weighted[weighted.length-1].t;for(const item of weighted){roll-=item.weight;if(roll<=0){next=item.t;break;}}policeLastTarget=next.name;policeArrest={target:next.name,name:next.name,ref:next.ref,phase:'approach',taps:0,cooldown:0,retarget:26+Math.random()*12};return true;}
 function beginPoliceArrestCheck(){
- policeAvoided=new Set();policeGroupWait=false;policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};policeOfficer={x:900,y:390};selectPoliceTarget();sfx(510,.32);say('IRPD PURSUIT · Stay together and reach the alley.');
+ policeAvoided=new Set();policeGroupWait=false;policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'};const unit=policeUnitRoster[Math.floor(Math.random()*policeUnitRoster.length)];policeOfficer={x:900,y:390,vx:0,vy:0,gender:unit.gender,unitId:unit.id,uniform:unit.uniform};selectPoliceTarget();sfx(510,.32);say('IRPD PURSUIT · Stay together and reach the alley.');
 }
 function recoverFromPoliceBoundary(){
  // Soft boundary recovery: no death, damage, reload or mission-failed state. The player can turn back.
@@ -922,11 +932,17 @@ function updatePoliceArrest(dt){
   if(policeArrest.cooldown<=0){selectPoliceTarget();if(policeArrest)say('IRPD regroups and resumes the pursuit.');}
   return;
  }
+ if(policeArrest.phase==='approach'){
+  policeArrest.retarget=(policeArrest.retarget||0)-dt;
+  if(policeArrest.retarget<=0){selectPoliceTarget();if(!policeArrest)return;}
+ }
  const target=policeArrest.ref,carX=720,carY=385,renderOffset=scene===4&&target!==player?70:0;
  if(!target){policeArrest.phase='cooldown';policeArrest.cooldown=60;return;}
  if(policeArrest.phase==='approach'){
-  const dx=target.x+renderOffset-policeOfficer.x,dy=target.y-policeOfficer.y,d=Math.hypot(dx,dy)||1;
-  policeOfficer.x+=dx/d*3.25*dt;policeOfficer.y+=dy/d*1.45*dt;
+  const aimX=target.x+renderOffset,aimY=target.y,dx=aimX-policeOfficer.x,dy=aimY-policeOfficer.y,d=Math.hypot(dx,dy)||1;
+  const speed=3.15+Math.min(1.05,policeChaseTime*.012),desiredVx=dx/d*speed,desiredVy=dy/d*speed*.72;
+  policeOfficer.vx+=(desiredVx-(policeOfficer.vx||0))*.16*dt;policeOfficer.vy+=(desiredVy-(policeOfficer.vy||0))*.16*dt;
+  policeOfficer.x+=(policeOfficer.vx||desiredVx)*dt;policeOfficer.y+=(policeOfficer.vy||desiredVy)*dt;
   if(d<28){if(Math.random()<.42){policeArrest.phase='escort';policeArrest.taps=0;sfx(360,.12);say('The officer catches '+policeArrest.name+'. Tap ACTION to break free!');}else{policeLastTarget=policeArrest.name;target.x=Math.min(925,target.x+38);policeArrest.phase='cooldown';policeArrest.cooldown=38;say(policeArrest.name+' narrowly avoids the officer.');}}
  }else if(policeArrest.phase==='escort'){
   // The two free companions run into the capture ring to assist; Mohammad remains player-controlled.
