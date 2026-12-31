@@ -1,7 +1,7 @@
 # M-S.S — Mohammad Street Stars
 
 **Product ID:** NUGS-GAME-MSS-001  
-**Prototype:** 0.3 · **Status:** Articulated locomotion and street-detail pass integrated / art review pending / browser QA pending  
+**Prototype:** 0.3.1 · **Status:** Enemy-facing and frame-time animation fixes integrated / art review pending / browser QA pending  
 **Canonical game source:** this folder in [S.S](https://github.com/mobinabinshun-beep/S.S/tree/main/m-ss)  
 **Playable route:** [M-S.S on GitHub Pages](https://mobinabinshun-beep.github.io/S.S/m-ss/)
 
@@ -15,7 +15,7 @@ M-S.S is the adult-Mohammad 2D street beat-'em-up prototype. The current build i
 - Health, score, level progression (1,000 points per level), defeat and restart.
 - Pause/resume, visibility/blur pause and optional synthesized sound.
 - One Canvas and one RAF loop; pause/hidden states cancel the active RAF.
-- Adult Mohammad and challengers now use articulated alternating leg strides and counter-swinging arms; street façades, windows, lamps and pavement detail have a bounded pixel-art enhancement pass.
+- Adult Mohammad and challengers use articulated alternating leg strides and counter-swinging arms; animation phase now advances by the capped frame delta rather than one step per rendered frame. Enemy sprites receive a valid facing direction and can spawn on either side of the player. Street façades, windows, lamps and pavement detail have a bounded pixel-art enhancement pass.
 - Adult Mohammad's procedural sprite blockout now includes quiff, full beard/moustache, hoodie/hood, undershirt, separate provisional-color scarf, necklace, loose trousers, boots, gloves, red left armband and green right wristband.
 
 ## Controls
@@ -51,4 +51,4 @@ M-S.S is the adult-Mohammad 2D street beat-'em-up prototype. The current build i
 
 ## Verification
 
-The source has been read back from `main`; V8 compile-only validation passed after the current character blockout update. Browser/device QA, mobile playthrough, performance profiling, Human QA and owner approval remain pending. No final release or visual acceptance is claimed.
+The source has been read back from `main`; JavaScript compile-only validation passed for both S.S and M-S.S after the latest code pass, and both pages have no duplicate HTML IDs. This is static validation only: browser/device QA, mobile playthrough, performance profiling, Human QA and owner approval remain pending. No final release or visual acceptance is claimed.
