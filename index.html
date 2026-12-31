@@ -65,6 +65,8 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 #vitals-panel.oxygen-low #oxygen-fill{background:linear-gradient(90deg,#d58c45,#e65e58)}
 #vitals-panel.fatigue-high #energy-value{color:#ff9c78}
 #vitals-panel.oxygen-low{border-color:#e9a15a!important}
+#vitals-panel.panting #lung-pair{transform-box:fill-box;transform-origin:center;animation:panting-breath .48s ease-in-out infinite alternate}
+@keyframes panting-breath{from{transform:scale(.9)}to{transform:scale(1.16)}}
 #damage-lightning{position:absolute;inset:0;width:100%;height:100%;z-index:4;pointer-events:none;opacity:0}
 #game-stage.damage-hit{animation:impact-shake .22s steps(2,end)}
 #game-stage.damage-hit #damage-lightning{animation:anime-lightning .22s steps(2,end)}
@@ -236,9 +238,10 @@ function restoreGraffitiCheckpoint(){try{const raw=localStorage.getItem(GRAFFITI
 function failMission(reason='MISSION FAILED',dead=false){
  if(missionFailed)return;
  missionFailed=true;physiology.dead=!!dead;started=false;paused=true;policeChase=false;policeArrest=null;policeOfficer=null;policeEscapeRoute=null;policeFlash=false;policeArrival=0;cutscene=null;graffitiAction=null;graffitiNpcActions.length=0;sprayFx.length=0;moveTarget=null;autoInteract=false;selectedTarget=null;
- if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();cinemaCtx.clearRect(0,0,W,H);document.documentElement.classList.add('ss-render-suspended');
- const restartOnly=/EXHAUSTED|OXYGEN RESERVE/.test(reason);const overlay=$('overlay');overlay.innerHTML='<div class="panel"><div class="kicker">STREET STARS · MISSION ENDED</div><h1>GAME<br>OVER</h1><p><b>MISSION FAILED</b></p><p>'+reason+'</p><p class="small">'+(restartOnly?'Rest, recover and try the story again from the beginning.':'The story checkpoint is preserved. You may retry the police escape or restart the story.')+'</p>'+(restartOnly?'':'<button class="btn" id="retry-mission">RETRY POLICE CHASE ↻</button>')+'<button class="btn" id="restart-story" style="margin-left:8px;background:#2a3440;color:#fff">RESTART STORY</button></div>';
- overlay.classList.remove('hide');
+ if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};releaseAudio();cinemaCtx.clearRect(0,0,W,H);
+ const restartOnly=/EXHAUSTED|OXYGEN RESERVE/.test(reason);if(restartOnly){draw();$('vitals-panel').classList.add('panting');}
+ document.documentElement.classList.add('ss-render-suspended');const overlay=$('overlay');overlay.innerHTML='<div class="panel"><div class="kicker">STREET STARS · MISSION ENDED</div><h1>GAME<br>OVER</h1><p><b>MISSION FAILED</b></p><p>'+reason+'</p><p class="small">'+(restartOnly?'Rest, recover and try the story again from the beginning.':'The story checkpoint is preserved. You may retry the police escape or restart the story.')+'</p>'+(restartOnly?'':'<button class="btn" id="retry-mission">RETRY POLICE CHASE ↻</button>')+'<button class="btn" id="restart-story" style="margin-left:8px;background:#2a3440;color:#fff">RESTART STORY</button></div>';
+ overlay.style.background=restartOnly?'rgba(12,16,22,.68)':'';overlay.classList.remove('hide');
  if(!restartOnly)$('retry-mission').onclick=retryMission;
  $('restart-story').onclick=()=>{try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY);}catch(e){}location.reload();};
 }
@@ -359,7 +362,7 @@ function updatePhysiology(dt){
  $('oxygen-value').textContent=Math.round(respiration.spo2Sim)+'%';
  $('breath-value').textContent=Math.round(respiration.breathsPerMinute);
  $('energy-value').textContent=Math.round(respiration.energy)+'%';
- $('oxygen-fill').style.width=respiration.energy+'%';
+ $('oxygen-fill').style.width=respiration.oxygenReserve+'%';
  $('vitals-panel').classList.toggle('oxygen-low',respiration.oxygenReserve<25);
  $('vitals-panel').classList.toggle('fatigue-high',respiration.energy<25);
  const panel=$('vitals-panel'),adrenaline=physiology.adrenaline,stress=physiology.stress,boost=physiology.speedMultiplier;
@@ -404,7 +407,7 @@ function togglePause(){paused=!paused;$('pause').textContent=paused?'▶ RESUME'
 $('pause').onclick=togglePause;
 function near(a,b,d=58){return Math.hypot(a.x-b.x,a.y-b.y)<d}
 function addStar(){stars=Math.min(5,stars+1);$('score').textContent='STARS '+stars+' / 5';sfx(760,.16)}
-function next(n){disposeSceneTransientWork();ballPlayReady=false;ballPlayTouches=0;ballPlayTarget=null;ageFourMode=false;ageFourPhase=0;scene=n;if(n!==4){policeCatchCooldown=0;policeArrest=null;policeOfficer=null;}if(n===1){openingKwameDeparture=false;openingRiders.length=0;kwame.x=390;kwame.y=360;ballChase=false;ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}];}if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiMarks.length=0;graffitiNpcQueue.length=0;graffitiMode=false;}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=n===2?470:130;player.y=n===2?260:380;if(n===2)homeBrother={x:-90,y:360,active:true,phase:0};fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=true;player.x=470;player.y=260;bgCacheValid=false;say('Move around the room. Speak with Kwame’s mother when you are ready.');}else say(scenes[n].hint);});}
+function next(n){playerFallen=false;disposeSceneTransientWork();ballPlayReady=false;ballPlayTouches=0;ballPlayTarget=null;ageFourMode=false;ageFourPhase=0;scene=n;if(n!==4){policeCatchCooldown=0;policeArrest=null;policeOfficer=null;}if(n===1){openingKwameDeparture=false;openingRiders.length=0;kwame.x=390;kwame.y=360;ballChase=false;ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}];}if(n===4){kwame.x=390;kwame.y=360;ama.x=740;ama.y=310;graffitiMarks.length=0;graffitiNpcQueue.length=0;graffitiMode=false;}homeInterior=n===2;bgCacheValid=false;moveTarget=null;autoInteract=false;selectedTarget=null;if(n!==4){graffitiMode=false;graffitiMarks.length=0;sprayFx.length=0;policeFlash=false;policeChase=false;policeChaseTime=0;}player.x=n===2?470:130;player.y=n===2?260:380;if(n===2)homeBrother={x:-90,y:360,active:true,phase:0};fade=1;$('chapter').textContent=scenes[n].name;say(scenes[n].hint);sfx(430,.2);beginCutscene(chapterCutscenes[n]||[],()=>{if(n===2){homeInterior=true;player.x=470;player.y=260;bgCacheValid=false;say('Move around the room. Speak with Kwame’s mother when you are ready.');}else say(scenes[n].hint);});}
 function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
   if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
@@ -749,7 +752,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const gait=moving?(Math.floor(gaitClock/3)%2+1):0,bob=moving?Math.abs(Math.sin(gaitClock*.52))*1.4:animationLoops.idle(frame,x);
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait,wardrobe);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
- const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36,sh=isPlayer?54*childScale:adultBrother?64:54;ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);ctx.restore();
+ const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36,sh=isPlayer?54*childScale:adultBrother?64:54;if(isPlayer&&playerFallen){ctx.translate(Math.round(x),Math.round(y+8));ctx.rotate(Math.PI/2);ctx.drawImage(sprite,Math.round(-sh/2),Math.round(-sw/2),sh,sw);}else{ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);}ctx.restore();
  if(masked||(scene===4&&(isPlayer||label==='Kwame'||label==='Ama'))){ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#176d38';ctx.fillRect(Math.round(x-13),Math.round(y-24),26,9);ctx.fillStyle='#39a94d';ctx.fillRect(Math.round(x-11),Math.round(y-23),20,3);ctx.fillStyle='#155b38';ctx.fillRect(Math.round(x-13),Math.round(y-15),26,2);ctx.fillRect(Math.round(x+10),Math.round(y-22),7,3);ctx.fillRect(Math.round(x-16),Math.round(y-20),4,3);ctx.fillStyle='#8bdd68';ctx.fillRect(Math.round(x-8),Math.round(y-21),5,1);ctx.restore();}
  if(label&&label.indexOf('Lower-street')===0){const crewIndex=Number(label.slice(-1))||1;const band=['#a53f4b','#d0a34c','#426b9b'][(crewIndex-1)%3];ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle=crewIndex===2?'#202a3a':'#26202a';ctx.fillRect(Math.round(x-12),Math.round(y-41),24,6);ctx.fillRect(Math.round(x-8),Math.round(y-45),17,6);ctx.fillStyle=band;ctx.fillRect(Math.round(x+1),Math.round(y-35),13,3);ctx.fillRect(Math.round(x-8),Math.round(y-9),17,4);ctx.fillRect(Math.round(x+6),Math.round(y-5),4,7);ctx.strokeStyle='#d9b66d';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-5,y-17);ctx.lineTo(x+4,y-10);ctx.lineTo(x+8,y-17);ctx.stroke();ctx.fillStyle='#e7e0d1';ctx.fillRect(Math.round(x-12),Math.round(y+10),8,2);ctx.fillRect(Math.round(x+5),Math.round(y+10),8,2);ctx.restore();}
  if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);ctx.restore();}
