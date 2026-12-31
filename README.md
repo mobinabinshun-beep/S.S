@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.27 · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
+**Build:** 0.10.28 · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -24,7 +24,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, playable objectives and machine/human acceptance.
-- Build 0.10.27: the age-four empty-lot beat is playable within the existing S.S scene/runtime; bicycle pedal animation is gated by rider movement; the opening scene has a visual collision cue, warm noon grade and a narrow far-horizon Milad Tower silhouette. Inline JavaScript compile-only validation passes and the 29 HTML IDs are unique; browser/device and human visual QA remain pending.
+- Build 0.10.28: the age-four empty-lot beat remains playable; G.S wall choreography and arm-silhouette correction are integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
 
 ## Current story coverage
 
@@ -55,7 +55,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Finished cells remain occupied. A final overlap guard prevents painting over an existing decal; each completed G.S mark is revealed as a small die-cut sticker on the plaster.
 - The existing 3+3+3 / 9-mark gameplay adaptation and police dispatch gate remain: IRPD pursuit begins only after all nine marks are complete.
 - Wall reservations, bounded spray particles, the cached background, two on-screen canvases (game and cinematic overlay), one offscreen background cache, and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
-- Artist animation now includes a left/right lookout, back-to-camera wall-facing pose, fast circular spray-arm motion, bounded green aerosol between artist and wall, and delayed G.S reveal after the cloud clears.
+- Build 0.10.28 adds the owner-directed G.S choreography on the existing actor/render clock: 5 FPS wall-facing lookout (left 1s / forward 3s / right 1s), 8 FPS spray performance for 8s with eight directional spark beats and an orbiting hand/can, a 1s hold, a 0.6s turn back to camera, input unlock, then a 1s drifting green aerosol reveal. The back-view replacement masks the base sprite during the gesture so the artist has exactly two visible arms; the nine decals are staggered across three vertical rows to prevent visual overlap.
 - Scripted NPC approach now animates a two-step gait; bicycle wheel spokes and crank rotate with the existing scene clock. Full rider knee/hip pedaling sync remains a later animation task.
 - NPC wall selection evaluates up to three unreserved wall plans with seeded variation; the current wall reservation still prevents competing artists from sharing a wall.
 - The winter-night pass adds cached-neighborhood grading, three streetlamp pools and the creator-signature Milad Tower silhouette; IRPD vehicle branding and same-position dizzy cooldown are visualized.
