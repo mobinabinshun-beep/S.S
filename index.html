@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.36</title>
+<title>S.S — Street Stars | Story Build 0.10.37</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -484,7 +484,7 @@ function action(){
  if(scene===3&&ageFourMode){
    if(ageFourPhase===0&&near(player,ageFourBall,72)){ageFourPhase=1;ageFourBall.x=846;ageFourBall.y=370;runners.forEach((r,i)=>{r.x=650+i*58;r.y=350+(i%2)*28;});say('The lower-street children pass the ball away. Follow it and bring it back.');sfx(610,.1);return;}
    if(ageFourPhase===1&&near(player,ageFourBall,78)){ageFourPhase=2;addStar();say('Ball recovered. Ama calls out as the children move toward the bicycles.');return;}
-   if(ageFourPhase===2&&near(player,ageFourBike,82)){ageFourPhase=3;kwame.x=440;kwame.y=382;player.x=540;player.y=430;say('Kwame confronts the bicycle thieves. Mohammad is knocked down, then gets back up — keep going.');sfx(230,.12);return;}
+   if(ageFourPhase===2&&near(player,ageFourBike,82)){ageFourPhase=3;kwame.x=440;kwame.y=382;player.x=540;player.y=430;applyDamage(18,'bicycle-side collision');say('Kwame confronts the bicycle thieves. The collision knocks Mohammad down; he gets back up and can keep going.');sfx(230,.12);return;}
    if(ageFourPhase===3&&near(player,kwame,86)){ageFourPhase=4;addStar();say('You regroup with Kwame, Ama and your friends. Head together toward the parents at the edge of the lot.');runners.forEach((r,i)=>{r.x=700+i*45;r.y=345+(i%2)*24;});return;}
    if(selectedTarget?.person){say('You call to '+selectedTarget.name+'. Stay with the group.');selectedTarget=null;return;}
    say('Move closer to the highlighted story objective.');return;
