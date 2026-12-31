@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.44</title>
+<title>S.S — Street Stars | Story Build 0.10.45</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -188,7 +188,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  #vitals-panel.boost-2 .adrenaline-track:after,#vitals-panel.boost-3 .adrenaline-track:after{animation:none!important;opacity:.65}
 }
 
-</style></head>
+.performance-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 1px 3px;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#bdcbc8}.performance-row strong{font-size:10px;color:#fff1d8}.performance-row span:last-child{color:#b9e7c8}.performance-track{height:5px;border-radius:5px;overflow:hidden;background:#303b42}.performance-track i{display:block;width:100%;height:100%;border-radius:5px;background:linear-gradient(90deg,#74d69b,#f1c66a,#e96b63);transition:width .18s linear}</style></head>
 <body>
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
@@ -197,14 +197,13 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <div class="vitals-head">
   <svg id="vitals-ecg" viewBox="0 0 160 34" aria-hidden="true"><path d="M0 18H24L31 17 38 18 46 5 53 29 61 12 68 18H86L93 17 100 18 108 5 115 29 123 12 130 18H160"/></svg>
  </div>
- <div class="vitals-heart-wrap"><svg id="vitals-heart" viewBox="0 0 1200 1200" aria-hidden="true" role="presentation"></svg>
- <svg id="vitals-lungs" viewBox="0 0 100 72" role="img" aria-label="Animated breathing lungs"><g id="lung-pair"><path d="M48 8V31M52 8V31" fill="none" stroke="#e8d7c4" stroke-width="4" stroke-linecap="round"/><path d="M46 24C37 18 28 21 23 31C16 44 17 62 28 65C39 68 45 55 47 42Z" fill="#b85d68" stroke="#f1b2a8" stroke-width="2"/><path d="M54 24C63 18 72 21 77 31C84 44 83 62 72 65C61 68 55 55 53 42Z" fill="#b85d68" stroke="#f1b2a8" stroke-width="2"/><path d="M48 29L38 39M52 29L62 39" stroke="#f5d1c0" stroke-width="2" stroke-linecap="round"/></g></svg></div>
+ <div class="vitals-heart-wrap"><svg id="vitals-heart" viewBox="0 0 1200 1200" aria-hidden="true" role="presentation"></svg></div>
  <div class="vitals-readouts"><div class="vitals-bpm"><span id="bpm-value">94</span><small>BPM · SIM</small></div><div class="vitals-adrenaline">ADRENALINE <strong id="adrenaline-value">0%</strong><span id="speed-value">1×</span></div></div>
  <div class="adrenaline-track"><span id="adrenaline-fill"></span></div>
  <div class="tension-track"><span class="tension-zone"></span><span class="tension-zone"></span><span class="tension-zone"></span><i id="tension-marker"></i></div>
  <div class="zone-labels"><span>RESIST</span><span>ESCAPE</span><span>DANGER</span></div>
- <div id="vitals-respiration"><span>O₂ <b id="oxygen-value">98%</b></span><span>BREATH <b id="breath-value">16</b>/MIN</span><span>ENERGY <b id="energy-value">100%</b></span></div>
- <div class="oxygen-track"><span id="oxygen-fill"></span></div>
+ <div class="performance-row"><span>PERFORMANCE</span><strong id="performance-value">100%</strong><span id="performance-label">CLEAR</span></div>
+ <div class="performance-track"><i id="performance-fill"></i></div>
  <div class="vitals-foot">GAME SIMULATION · NOT MEDICAL DATA</div>
 </div></div>
  <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas><svg id="damage-lightning" viewBox="0 0 960 540" aria-hidden="true"><path d="M560 0L492 188H554L438 430L470 245H408Z" fill="#fff3a1" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/><path d="M720 35L670 160H715L642 300L663 190H628Z" fill="#fff" stroke="#fff3a1" stroke-width="5"/></svg></div>
@@ -305,24 +304,32 @@ const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=Object.freeze({
- version:'1.3.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
- createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,stressZone:'resist',mode:0,modeCandidate:0,modeHold:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1};},
+ version:'1.4.0',enduranceCeiling:33.3,escapeFloor:33.4,dangerFloor:66.7,
+ createState(){return {adrenaline:1,heartRate:94,damage:0,stress:0,stressZone:'resist',mode:0,modeCandidate:0,modeHold:0,criticalSeconds:0,beatClock:0,beatPulse:0,dead:false,speedMultiplier:1,strain:0,focus:100,control:100,performance:100};},
  applyDamage(state,amount){state.damage=clamp(state.damage+Math.max(0,amount),0,100);return state.damage;},
  update(state,dt,context={}){
-  const step=clamp(Number(dt)||0,0,2),seconds=step/60,combat=!!context.combat,running=!!context.running,critical=!!context.critical;
-  const desiredMode=critical?3:combat?2:running?1:0;
+  const step=clamp(Number(dt)||0,0,2),seconds=step/60;
+  const threat=clamp(context.threat??(context.critical?96:context.combat?56:0),0,100);
+  const physicalLoad=clamp(context.physicalLoad??(context.running?72:context.combat?28:0),0,100);
+  const socialPressure=clamp(context.socialPressure||0,0,100);
+  const excitement=clamp(context.excitement||0,0,100);
+  const impact=clamp(context.impact||0,0,100);
+  const fatigue=clamp(context.fatigue||0,0,100);
+  const desiredMode=threat>=85?3:threat>=48||socialPressure>=55?2:physicalLoad>=48||excitement>=35?1:0;
   if(desiredMode>=state.mode){state.mode=desiredMode;state.modeCandidate=desiredMode;state.modeHold=0;}
   else if(desiredMode!==state.modeCandidate){state.modeCandidate=desiredMode;state.modeHold=0;}
-  else{state.modeHold+=step;if(state.modeHold>=18){state.mode=desiredMode;state.modeHold=0;}}
-  const mode=state.mode,adrenalineTarget=[1,28,42,72][mode];
+  else{state.modeHold+=step;if(state.modeHold>=24){state.mode=desiredMode;state.modeHold=0;}}
+  const adrenalineTarget=clamp(1+threat*.58+physicalLoad*.14+socialPressure*.12+excitement*.16+impact*.12,1,92);
   const adrenalineRate=adrenalineTarget>state.adrenaline?.075:.035;
-  state.adrenaline+=(adrenalineTarget-state.adrenaline)*(1-Math.exp(-adrenalineRate*step));
-  state.adrenaline=clamp(state.adrenaline,0,100);
+  state.adrenaline=clamp(state.adrenaline+(adrenalineTarget-state.adrenaline)*(1-Math.exp(-adrenalineRate*step)),0,100);
   state.speedMultiplier=state.adrenaline>=50?3:state.adrenaline>=25?2:1;
-  const tensionTarget=[0,24,42,84][mode];
-  if(mode===3)state.criticalSeconds+=seconds;else state.criticalSeconds=0;
-  const stressRate=tensionTarget>state.stress?.055:.028;
-  state.stress=clamp(state.stress+(tensionTarget-state.stress)*(1-Math.exp(-stressRate*step)),0,100);
+  const stressTarget=clamp(threat*.66+socialPressure*.2+physicalLoad*.12+impact*.22+excitement*.08,0,100);
+  if(threat>=85)state.criticalSeconds+=seconds;else state.criticalSeconds=0;
+  const stressRate=stressTarget>state.stress?.055:.028;
+  state.stress=clamp(state.stress+(stressTarget-state.stress)*(1-Math.exp(-stressRate*step)),0,100);
+  const strainTarget=clamp(Math.max(0,state.stress-58)*1.25,0,55);
+  const strainRate=strainTarget>state.strain?.11:.24;
+  state.strain=clamp(state.strain+(strainTarget-state.strain)*(1-Math.exp(-strainRate*seconds)),0,55);
   if(state.stressZone==='danger'){
    if(state.stress<63.7)state.stressZone=state.stress<30.4?'resist':'escape';
   }else if(state.stressZone==='escape'){
@@ -330,7 +337,12 @@ const StressEngine=Object.freeze({
    else if(state.stress<30.4)state.stressZone='resist';
   }else if(state.stress>=66.7)state.stressZone='danger';
   else if(state.stress>=33.4)state.stressZone='escape';
-  const hrTarget=clamp(94+state.adrenaline*.65+state.stress*.2+(mode===1?8:0),90,178);
+  const focusPenalty=Math.max(0,state.stress-32)*.62+state.strain*.24+fatigue*.18;
+  const controlPenalty=Math.max(0,state.stress-42)*.58+physicalLoad*.16+state.strain*.2+fatigue*.22;
+  state.focus=clamp(100-focusPenalty,20,100);
+  state.control=clamp(100-controlPenalty,15,100);
+  state.performance=clamp(state.focus*.55+state.control*.45,15,100);
+  const hrTarget=clamp(94+state.adrenaline*.5+state.stress*.22+physicalLoad*.08+excitement*.04,90,178);
   state.heartRate+=(hrTarget-state.heartRate)*(1-Math.exp(-.035*step));
   state.beatPulse=Math.max(0,state.beatPulse-step*.12);state.beatClock+=seconds*1000;
   const beatMs=60000/Math.max(1,state.heartRate);if(state.beatClock>=beatMs){state.beatClock%=beatMs;state.beatPulse=1;}
@@ -340,7 +352,7 @@ const StressEngine=Object.freeze({
 const physiology=StressEngine.createState();
 const respiration=window.NUGSRespirationOxygenEngine.createState();
 let impactFlashT=0,impactShakeT=0,playerFallen=false;
-window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])})});
+window.NUGSStressEngine=Object.freeze({version:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])}),performanceFields:Object.freeze(['focus','control','performance','strain'])});
 function applyDamage(amount,source='impact'){
  if(missionFailed||!started)return physiology.damage;
  const damage=StressEngine.applyDamage(physiology,amount);
@@ -354,17 +366,15 @@ function applyRivalDamage(index,amount,x,y){if(index<0||index>=rivalDamage.lengt
 function updatePhysiology(dt){
  const running=!!(held('shift')&&(held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')));
  const combat=(!cutscene&&scene===3&&!collected.goal)||ballChase;
- StressEngine.update(physiology,dt,{combat,running,critical:policeChase});
  const moving=running||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||!!moveTarget;
+ const threat=policeChase?96:openingFallPose?68:combat?56:0;
+ const physicalLoad=running?78:moving?22:0;
+ const socialPressure=scene===3&&combat?24:0;
+ const excitement=scene===1&&ballPlayReady?28:0;
+ const impact=openingFallPose?42:impactFlashT>0?18:0;
+ StressEngine.update(physiology,dt,{combat,running,critical:policeChase,threat,physicalLoad,socialPressure,excitement,impact,fatigue:100-respiration.energy});
  const beatMsNow=60000/Math.max(1,physiology.heartRate),beatPhaseNow=clamp(physiology.beatClock/beatMsNow,0,.999);
  window.NUGSRespirationOxygenEngine.update(respiration,dt,{moving,sprinting:running,combat,critical:policeChase,stress:physiology.stress,adrenaline:physiology.adrenaline,heartRate:physiology.heartRate,beatPhase:beatPhaseNow,hypoxiaLoad:respiration.hypoxiaLoad||0});
- const lungPair=$('lung-pair');if(lungPair){const phase=respiration.breathPhase,shape=phase<.42?Math.sin(phase/.42*Math.PI):Math.sin((phase-.42)/.58*Math.PI),scale=1+respiration.tidalVolumeIndex*.12*shape;lungPair.setAttribute('transform','translate(50 36) scale('+scale+' '+(1+respiration.tidalVolumeIndex*.1*shape)+') translate(-50 -36)');}
- $('oxygen-value').textContent=Math.round(respiration.spo2Sim)+'%';
- $('breath-value').textContent=Math.round(respiration.breathsPerMinute);
- $('energy-value').textContent=Math.round(respiration.energy)+'%';
- $('oxygen-fill').style.width=respiration.oxygenReserve+'%';
- $('vitals-panel').classList.toggle('oxygen-low',respiration.oxygenReserve<25);
- $('vitals-panel').classList.toggle('fatigue-high',respiration.energy<25);
  const panel=$('vitals-panel'),adrenaline=physiology.adrenaline,stress=physiology.stress,boost=physiology.speedMultiplier;
  const beatMs=60000/Math.max(1,physiology.heartRate),beatPhase=clamp(physiology.beatClock/beatMs,0,.999);
  const reducedVisuals=lowPowerMode||reducedMotion,heartPhase=reducedVisuals?0:Math.min(3,Math.floor(beatPhase*4));
@@ -374,7 +384,9 @@ function updatePhysiology(dt){
  panel.style.setProperty('--stress-glow-blur',(3+stress01*24+pulse*5).toFixed(1)+'px');
  panel.style.setProperty('--stress-glow-alpha',(0.035+stress01*.22+pulse*.11).toFixed(3));
  panel.style.borderColor='rgba(255, '+Math.round(115-stress01*75)+', '+Math.round(125-stress01*80)+', '+(0.28+stress01*.62).toFixed(2)+')';
- panel.setAttribute('aria-label','Game simulation. '+Math.round(physiology.heartRate)+' beats per minute. '+Math.round(stress)+' percent stress. Zone '+physiology.stressZone+'.');
+ const performance=Math.round(physiology.performance),performanceLabel=performance>=80?'CLEAR':performance>=60?'UNDER PRESSURE':'STRUGGLING';
+ panel.setAttribute('aria-label','Game simulation. '+Math.round(physiology.heartRate)+' beats per minute. '+Math.round(stress)+' percent stress. Zone '+physiology.stressZone+'. Performance '+performance+' percent.');
+ $('performance-value').textContent=performance+'%';$('performance-label').textContent=performanceLabel;$('performance-fill').style.width=performance+'%';
  $('bpm-value').textContent=Math.round(physiology.heartRate);
  $('adrenaline-value').textContent=Math.round(adrenaline)+'%';
  $('speed-value').textContent=boost+'×';
@@ -1221,7 +1233,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.44',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.45',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
