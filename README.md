@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.19 · **Status:** Three-wall concurrent graffiti / sticker reveal integrated  
+**Build:** 0.10.20 · **Status:** Rear-facing spray animation, winter-night lighting and IRPD cooldown visual pass integrated  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -37,7 +37,7 @@ The Milad Tower silhouette is an intentional Iranian-creator visual joke/easter 
 
 The story is narrated in first person. Cutscene narration now preserves Mohammad’s “I” voice while the camera remains third-person and the player controls Mohammad; this is a deliberate game POV combination. The source text contains an upper/lower-street inconsistency in one age-three exchange. The original dialogue is preserved; only NPC/UI labels use “rival street” rather than silently choosing one side. The age-four source explicitly says Lower Street.
 
-## Graffiti mission (build 0.10.19)
+## Graffiti mission (build 0.10.20)
 
 - Three physical villa walls each contain three separated decal cells; each wall is reserved by at most one active artist at a time.
 - Mohammad chooses any available wall by clicking it; his decal placement is randomized within his free cell and always requires direct player input.
@@ -45,6 +45,8 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 - Finished cells remain occupied. A final overlap guard prevents painting over an existing decal; each completed G.S mark is revealed as a small die-cut sticker on the plaster.
 - The existing 3+3+3 / 9-mark gameplay adaptation and police dispatch gate remain: IRPD pursuit begins only after all nine marks are complete.
 - Wall reservations, bounded spray particles, the cached background, one Canvas and one demand-driven RAF are reused; no parallel renderer or per-wall loop is created.
+- Artist animation now includes a left/right lookout, back-to-camera wall-facing pose, fast circular spray-arm motion, bounded green aerosol between artist and wall, and delayed G.S reveal after the cloud clears.
+- The winter-night pass adds cached-neighborhood grading, three streetlamp pools and the creator-signature Milad Tower silhouette; IRPD vehicle branding and same-position dizzy cooldown are visualized.
 - G.S uses the original path-based Wildstyle SVG. Diploma Regular is not embedded: its font file and license have not been verified.
 
 ## NUGS excitement / stress / adrenaline / cardiac response engine
