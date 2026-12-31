@@ -115,7 +115,7 @@ Source read-back and V8 inline-script compile-only check: PASS. Browser/mobile p
 
 - [S.S / M-S.S baseline audit and staged execution register](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — next gate S0-R; no runtime change was made in the documentation batch.
 
-- [Strategic Operational Roadmap — v1.0.158](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0-R–S9 acceptance checklists. The next authorized gate is S0-R browser/device baseline; no feature expansion is accepted before it.
+- [Strategic Operational Roadmap — v1.0.159](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical S.S/M-S.S dossier, source/canon audit, render lifecycle, map contracts, localization, G.S graffiti and ordered S0-R–S9 acceptance checklists. The next authorized gate is S0-R browser/device baseline; no feature expansion is accepted before it.
 - [NPC & Graffiti Execution Specification — v1.2.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-NPC-GRAFFITI-EXEC-SPEC-001-fa.md)
 - [Story-to-Production Traceability Matrix — v0.8.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md)
 - [S.S childhood story](https://medium.com/@The.World.of.Xbinshun.TWoXbi/s-s-1-c-street-stars-421fba9bd9aa)
@@ -157,6 +157,6 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 ## Operational references — canonical production dossier
 
 - [Strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — the single canonical staged plan for S.S and M-S.S.
-- [Current baseline audit v1.0.2](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
+- [Current baseline audit v1.0.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — source SHAs, canon and visual references, governance rules, and S0-R acceptance checklist.
 - [S.S cinematic story execution](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — scene-by-scene staging and playable objectives.
 - [Story-to-gameplay traceability](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md) — canonical story locators and implementation coverage.
