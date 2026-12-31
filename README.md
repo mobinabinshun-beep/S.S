@@ -18,7 +18,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.199, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.200, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.41).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.2).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
@@ -89,7 +89,7 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## Excitement & Stress Engine — reuse-first contract
 
-- Display name: **NUGS Excitement & Stress Engine** (موتور هیجان و استرس); existing technical identifier `StressEngine 1.3.0` remains unchanged.
+- Display name: **NUGS Excitement & Stress Engine** (موتور هیجان و استرس); existing technical identifier `StressEngine 1.4.0` remains unchanged.
 - Excitement/arousal, stress, adrenaline load and heart rate are dimensions/outputs of one engine; adrenaline is not a second engine.
 - Extend the existing StressEngine state and vitals HUD. Blind replacement, a second engine/HUD/renderer/RAF, or rewriting without audit is prohibited by [NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-EXISTING-SUBSYSTEM-EXTENSION-NO-BLIND-REPLACEMENT-001-fa.md).
 
@@ -102,17 +102,17 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 ## NUGS Excitement & Stress Engine — canonical cross-project dossier
 
 - The independent engine identity, search aliases, architecture, subsystem/asset boundaries and NUGS repository responsibilities are maintained in [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
-- S.S is the current development and test bench. The existing `StressEngine 1.3.0` remains the sole physiology runtime; heart SVG is a presentation asset/adapter, not a second engine.
+- S.S is the current development and test bench. The existing `StressEngine 1.4.0` remains the sole physiology runtime; heart SVG is a presentation asset/adapter, not a second engine.
 - Product-specific runtime evidence remains in [SS-ADRENALINE-HEART-INTEGRATION-001](./docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md); reusable technical constraints remain in [Motor Reservoir](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md).
 
 ## Stress monitor visual contract (specification 1.0.3)
 
-- The current `StressEngine 1.3.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
+- The current `StressEngine 1.4.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
 - The next visual pass is specified in [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md): four synchronized layers (anatomical heart, square translucent black frame with red beat pulse, BPM, top ECG trace) plus the lower loading bar.
 - The red frame glow scales from faint edge-only RESIST through stronger ESCAPE to high-coverage DANGER; pulse remains synchronized to the existing beat state.
 - S.S uses the owner-directed mission-scoped failure/death/Game Over contract; death is not added to story canon without an explicit source locator. Older generic no-fail statements are superseded. The generic engine may support `FATAL_CRITICAL` for a product that explicitly approves it; it is not enabled for S.S by this documentation.
-- **Anatomical heart runtime:** S.S product asset [ADRENALINE-HEART-SVG-CANDIDATE-002.svg](./docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg) v2.0.1 is embedded in the single visual-adapter file [`engine/adrenaline-heart-engine.js`](./engine/adrenaline-heart-engine.js). Its artwork derives from the frozen upstream candidate in Motor Reservoir. The adapter mounts it into the existing `#vitals-heart` and maps four visual phases from the existing `StressEngine 1.3.0` beat clock; it is not a second physiology engine. Anatomical review, visual acceptance, filter-cost review and browser QA remain pending.
-- **Status:** the anatomical SVG runtime adapter is now source-integrated in the S.S mainline. The existing StressEngine 1.3.0 and single HUD/RAF are reused; the monitor retains its responsive dock, stress/beat-driven red glow, BPM, beat-clock-driven ECG trace and three-zone stress/adrenaline bars. The original inline placeholder has been replaced by the embedded SVG 2.0.1.
+- **Anatomical heart runtime:** S.S product asset [ADRENALINE-HEART-SVG-CANDIDATE-002.svg](./docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg) v2.0.1 is embedded in the single visual-adapter file [`engine/adrenaline-heart-engine.js`](./engine/adrenaline-heart-engine.js). Its artwork derives from the frozen upstream candidate in Motor Reservoir. The adapter mounts it into the existing `#vitals-heart` and maps four visual phases from the existing `StressEngine 1.4.0` beat clock; it is not a second physiology engine. Anatomical review, visual acceptance, filter-cost review and browser QA remain pending.
+- **Status:** the anatomical SVG runtime adapter is now source-integrated in the S.S mainline. The existing StressEngine 1.4.0 and single HUD/RAF are reused; the monitor retains its responsive dock, stress/beat-driven red glow, BPM, beat-clock-driven ECG trace and three-zone stress/adrenaline bars. The original inline placeholder has been replaced by the embedded SVG 2.0.1.
 - The frame glow reads normalized stress and beatPulse from the existing engine; heart phase and ECG dash offset read the same beatClock. The single SVG adapter adds no timer, RAF, canvas, physiology state, or parallel renderer. Existing 33.4/66.7 zone thresholds and hysteresis remain unchanged.
 - The monitor remains in its dedicated dock outside the game Canvas. Desktop and mobile responsive layouts, 16:9 game frame, safe-area behavior and user zoom remain unchanged. Low-power and reduced-motion tiers hold the heart at phase P00 and suppress animated transitions. The embedded SVG is a vector illustration, not a clinically validated model; provenance/license review, anatomical review and owner visual approval remain open.
 - **QA:** GitHub source read-back and V8 compile-only checks passed for the new adapter and updated game script. Browser/device visual QA, SVG filter-cost review, playtest, accessibility review, frame-time/heap benchmark and owner visual approval remain pending; do not treat the integration as final art acceptance.
@@ -244,7 +244,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 ## Current source reconciliation — 2027-01-01
 
 - The runtime title in this file's sibling index.html identifies S.S Build 0.10.45. This README is aligned to that source build; the documentation-only update does not change runtime code.
-- The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.199. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
+- The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.200. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
 - S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
 - Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
 - The five S.S scene entries are not five complete story episodes. Age-six club invitation remains a documented future story beat.
