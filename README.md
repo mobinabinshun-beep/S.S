@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.26 (source title) · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
+**Build:** 0.10.27 · **Status:** baseline audit SS-MSS-BASELINE-AUDIT-20261231-001 recorded; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -19,12 +19,12 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, playable objectives and machine/human acceptance.
-- Build 0.10.26: bicycle pedal animation is gated by rider movement; the opening scene has a visual collision cue, warm noon grade and a narrow far-horizon Milad Tower silhouette. Browser and human visual QA remain pending.
+- Build 0.10.27: the age-four empty-lot beat is playable within the existing S.S scene/runtime; bicycle pedal animation is gated by rider movement; the opening scene has a visual collision cue, warm noon grade and a narrow far-horizon Milad Tower silhouette. Browser and human visual QA remain pending.
 
 ## Current story coverage
 
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
-- Age 4: the empty-lot playground, ball/bicycle conflict and group response are currently compressed into cutscene material; a dedicated playable episode is still required.
+- Age 4: the empty-lot playground is now a playable no-fail sequence: recover the ball, follow it when the lower-street children pass it away, check the bicycles after Ama's cue, regroup with Kwame after the staged fall/recovery, then lead the group toward the parents. This is a gameplay adaptation of the recorded story beats; browser/device QA and human acceptance remain pending.
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
 - Age 6: the aunt's club invitation, Ama's follow-up and registration remain canonical and are deferred to a later episode—not removed from the story.
  
