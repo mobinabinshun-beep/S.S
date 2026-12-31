@@ -361,7 +361,7 @@ function bindPointAndClick(){
    if(!slot){say('Your mark on this wall is already complete. Choose another wall.');return;}
    // Player input selects the actual plaster point; clamp away from wall edges and openings.
    const paintX=Math.max(wall.left+68,Math.min(wall.right-78,x));
-   const desiredY=Math.max(wall.top+22,Math.min(wall.bottom-22,y));
+   const desiredY=Math.max(wall.bottom-60,Math.min(wall.bottom-22,y));
    const yCandidates=[desiredY,desiredY-28,desiredY+28,desiredY-52,desiredY+52].map(v=>Math.max(wall.top+18,Math.min(wall.bottom-18,v)));
    const occupied=graffitiMarks.filter(m=>m.wallId===wall.id).concat(graffitiNpcActions.filter(a=>a.wallId===wall.id));
    const paintY=yCandidates.find(py=>!occupied.some(m=>Math.abs(m.x-paintX)<64&&Math.abs(m.y-py)<24));
@@ -460,9 +460,9 @@ const graffitiWalls=[
  {id:2,left:690,right:925,top:124,bottom:270}
 ];
 const graffitiSlots=[
- {id:'m1',owner:'Mohammad',wallId:0,x:150,y:145,section:0},{id:'k1',owner:'Kwame',wallId:0,x:150,y:195,section:0},{id:'a1',owner:'Ama',wallId:0,x:150,y:245,section:0},
- {id:'m2',owner:'Mohammad',wallId:1,x:477,y:145,section:1},{id:'k2',owner:'Kwame',wallId:1,x:477,y:195,section:1},{id:'a2',owner:'Ama',wallId:1,x:477,y:245,section:1},
- {id:'m3',owner:'Mohammad',wallId:2,x:807,y:145,section:2},{id:'k3',owner:'Kwame',wallId:2,x:807,y:195,section:2},{id:'a3',owner:'Ama',wallId:2,x:807,y:245,section:2}
+ {id:'m1',owner:'Mohammad',wallId:0,x:165,y:230,section:0},{id:'k1',owner:'Kwame',wallId:0,x:90,y:230,section:0},{id:'a1',owner:'Ama',wallId:0,x:235,y:230,section:0},
+ {id:'m2',owner:'Mohammad',wallId:1,x:495,y:230,section:1},{id:'k2',owner:'Kwame',wallId:1,x:420,y:230,section:1},{id:'a2',owner:'Ama',wallId:1,x:565,y:230,section:1},
+ {id:'m3',owner:'Mohammad',wallId:2,x:820,y:230,section:2},{id:'k3',owner:'Kwame',wallId:2,x:745,y:230,section:2},{id:'a3',owner:'Ama',wallId:2,x:900,y:230,section:2}
 ];
 let graffitiRng=0x53534753;
 function graffitiRandom(){graffitiRng=(Math.imul(graffitiRng,1664525)+1013904223)>>>0;return graffitiRng/4294967296;}
@@ -478,7 +478,7 @@ function graffitiClearY(wall,x,preferred){
 function makeGraffitiAction(slot,performer){
  const x=slot.x,y=slot.y,actorX=performer==='Mohammad'?player.x:performer==='Kwame'?kwame.x+70:ama.x;
  const face=x>=actorX?1:-1,actorOffset=performer==='Kwame'?70:0;
- return {x,y,section:slot.section,slotId:slot.id,wallId:slot.wallId,phase:0,elapsed:0,scale:.9+graffitiRandom()*.18,performer,face,standX:Math.max(36,Math.min(W-36,x-face*42))-actorOffset,standY:Math.max(292,Math.min(340,y+68))};
+ return {x,y,section:slot.section,slotId:slot.id,wallId:slot.wallId,phase:0,elapsed:0,scale:.9+graffitiRandom()*.18,performer,face,standX:Math.max(36,Math.min(W-36,x-face*42))-actorOffset,standY:Math.max(292,Math.min(320,y+48))};
 }
 function chooseNpcGraffitiAction(performer){
  const actorX=performer==='Kwame'?kwame.x+70:ama.x,actorY=performer==='Kwame'?kwame.y:ama.y;
@@ -971,7 +971,7 @@ function drawGraffitiPerformer(a){
  const y=a.performer==='Mohammad'?player.y:a.performer==='Kwame'?kwame.y:ama.y;
  const face=a.face||1,jacket=a.performer==='Kwame'?'#237a43':a.performer==='Ama'?'#a94f83':'#252a30';
  const reach=a.phase===1?.58:a.phase===2?1:a.phase===3?.78:.22;
- const wristX=face*(8+32*reach),wristY=-3-39*reach,elbowX=face*(7+15*reach),elbowY=-8-20*reach;
+ const wristX=face*(8+32*reach),targetWristY=a.y-(y-24),wristY=targetWristY*reach,elbowX=face*(7+15*reach),elbowY=(-25+(wristY+25)*.52);
  ctx.save();ctx.translate(Math.round(x),Math.round(y));ctx.scale(face,1);
  ctx.lineCap='round';ctx.lineJoin='round';
  // Upper arm, elbow bend, and forearm are drawn over the existing character sprite.
