@@ -882,6 +882,7 @@ function updateSceneEffects(dt){
  }
  const advanceGraffitiAction=(a)=>{
   const actor=a.performer==='Mohammad'?player:a.performer==='Kwame'?kwame:ama;
+  const actorOffset=a.performer==='Kwame'?70:0;
   if(a.phase===0){
    const dx=a.standX-actor.x,dy=a.standY-actor.y,d=Math.hypot(dx,dy)||1,step=(a.performer==='Mohammad'?3.0:2.65)*dt;
    if(d<=step+1){actor.x=a.standX-actorOffset;actor.y=a.standY;a.phase=1;a.elapsed=0;}
