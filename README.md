@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.33 · **Status:** EP03-B01 collision/interaction canon-alignment implemented; browser/device visual QA and performance benchmark pending  
+**Build:** 0.10.34 · **Status:** EP03-B01 canon-aligned; police-chase mission failure/Game Over and checkpoint retry implemented; browser/device QA and performance benchmark pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -210,3 +210,13 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Canon/implementation record: [Roadmap section 73](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#73-اجرای-مرحله-اول-از-روی-canon--ep03-b01--2026-12-31) · [Screenplay SC00 v1.0.4](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) · [Traceability v0.9.5](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md#22-تطبیق-و-پیادهسازی-مرحله-اول--ep03-b01--2026-12-31).
 - V8 compile-only: PASS. Browser/device playthrough and measured performance: pending.
 - [Play the current S.S build](https://mobinabinshun-beep.github.io/S.S/).
+
+
+## Latest mission-failure implementation — 0.10.34 · SS-FAILURE-001
+
+- Police capture during the age-five graffiti chase now ends the attempt with GAME OVER if the player does not complete the break-free action before the officer reaches the patrol car.
+- RETRY restores the checkpoint saved at the start of the police chase; RESTART STORY clears the checkpoint.
+- The existing StressEngine damage state now has a 100-damage terminal path. A live collision/hazard caller is still pending; no damage-based death gameplay is claimed yet.
+- Roadmap §74 and story traceability §23 record the implementation and QA checklist.
+- V8 compile-only and static invariants: PASS. Browser/device playthrough, storage recovery, owner acceptance and performance benchmarks: pending.
+- Runtime commit: `359a5220c1dccf7b5721fdd9ec7d7cade5a429f7`.
