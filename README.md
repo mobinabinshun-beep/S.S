@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime commit `9dc4a49bdca2b5b41e00b6e84f2654abad58cdbc`; `index.html` Build 0.10.56; blob `51a425eea4bc0994f2a5a66a745c986065315c49`. Browser regression commit `0f427c5dda8fcb0f28d3401a00dd7f75a77fd1ea` checks skid and Kwame dismount progress. GitHub Actions #136 (`53083203025`) and #137 (`53083226327`) PASS. Pages deployment for Build 0.10.56 is not yet verified; manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `30bfda65ff4e8a488df01c99c9a683f0ac720655`; `index.html` Build 0.10.57; blob `1fe7aac4fa1d11b88ca45653f5dc5b19e2863cc0`. Browser regression commit `3861368b8db1c277c147f3c8d9652691ee0dc220` checks the safe Kwame stop, Ryder/Kwame argument, Sweet's return, Smoke's dialogue, rider cleanup, Kwame interaction and right exit. Build 0.10.57 Actions and Pages verification are pending; manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
