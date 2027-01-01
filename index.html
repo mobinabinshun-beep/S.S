@@ -219,7 +219,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <p>It is a hot summer midday. Three-year-old Mohammad has just tumbled into the path of a bicycle. Kwame stops. The neighborhood is waiting.</p>
  <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, family visits, the friends on the front steps and the winter wall-painting night.</p>
  <button class="btn" id="start">START AT NOON →</button>
- <p class="small">Click a person or object directly to approach and interact. Click the street to move. Advance story scenes with click, E or Space. WASD / arrows and touch controls remain available.</p>
+ <p class="small">The opening encounter is a cinematic and plays automatically. Gameplay controls become available after the opening story sequence.</p>
  </div></div>
 <script src="./engine/adrenaline-heart-engine.js"></script>
 <script src="./engine/nugs-stress-adrenaline-core.js"></script>
@@ -301,8 +301,8 @@ let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
 let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
 const rivalDamage=[0,0,0];
 let impactFx=[],kwameHitTimer=0,rivalHitTimers=[0,0,0];
-let openingRiders=[{id:'swift',x:-190,y:337,speed:5.5},{id:'rider',x:-350,y:365,speed:3.8},{id:'smoke',x:-455,y:365,speed:3.6}],openingKwameDeparture=false,openingFallPose=false,openingFallTimer=0,openingDepartureComplete=false,openingPhase='idle',openingTimer=0,openingHelpTimer=0,openingKwameTargetX=300;
-const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the bicycle accident.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
+let openingRiders=[{id:'swift',x:-190,y:337,speed:5.5},{id:'rider',x:-350,y:365,speed:3.8},{id:'smoke',x:-455,y:365,speed:3.6}],openingKwameDeparture=false,openingFallPose=false,openingFallTimer=0,openingDepartureComplete=false,openingPhase='idle',openingTimer=0,openingHelpTimer=0,openingKwameTargetX=300,openingCinematicActive=false;
+const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Watch the first neighborhood encounter unfold.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=window.NUGSStressAdrenalineCore;
@@ -389,7 +389,7 @@ function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
   if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
  if(scene===1&&ballPlayReady)return {x:ball.x,y:ball.y,label:'PLAY BALL WITH KWAME · '+ballPlayTouches+'/3',kind:'object'};
- if(scene===0&&openingPhase==='meet-kwame')return {x:kwame.x,y:kwame.y-12,label:'MEET KWAME',kind:'person'};if(scene===0&&openingPhase==='player-exit')return {x:910,y:410,label:'CONTINUE RIGHT',kind:'exit'};
+ /* Opening encounter is a non-interactive cinematic. */if(scene===0&&openingPhase==='player-exit')return {x:910,y:410,label:'CONTINUE RIGHT',kind:'exit'};
  if(scene===1)return {x:ball.x,y:ball.y,label:'FIND THE BALL',kind:'object'};
  if(scene===2&&homeInterior)return {x:460,y:310,label:'SPEAK WITH KWAME’S MOTHER',kind:'person'};
  if(scene===2&&!collected.snack)return {x:390,y:310,label:'MEET AMA AT TNS',kind:'person'};
@@ -416,6 +416,7 @@ function bindPointAndClick(){
  c.addEventListener('pointerdown',e=>{
   if(e.button!==undefined&&e.button!==0)return;
   if(!started||paused)return;
+  if(openingCinematicActive){if(cutscene){advanceCutscene();drawCutscene();}return;}
   if(graffitiAction?.lockInput){say('The wall-painting sequence is still playing.');return;}
   wakeLoop();
   const bounds=c.getBoundingClientRect();
@@ -470,6 +471,7 @@ function bindPointAndClick(){
 }
 bindPointAndClick();
 function action(){
+ if(openingCinematicActive)return;
  if(policeArrest&&policeArrest.phase==='escort'){
   if(!policeOfficer)return;
   if(Math.hypot(player.x-policeOfficer.x,player.y-policeOfficer.y)>78){moveTarget={x:policeOfficer.x-58,y:policeOfficer.y+12};say('Enter the police ring to help '+policeArrest.name+'.');return;}
@@ -489,7 +491,7 @@ function action(){
  }
  if(cutscene||graffitiAction?.lockInput)return;
  moveTarget=null;autoInteract=false;
- if(scene===0&&openingPhase==='meet-kwame'&&near(player,kwame)){openingFallPose=false;collected.friend=true;addStar();openingKwameDeparture=true;openingPhase='kwame-talk';beginCutscene(['Kwame: “Are you okay?” He apologizes and helps me understand what happened.','Kwame introduces himself. I tell him my name, and we get to know each other.','After we finish talking, Kwame gets back on his bicycle and rides away.'],()=>{if(scene===0){openingPhase='kwame-departure';openingKwameDeparture=true;kwame.x=Math.max(kwame.x,300);say('Kwame is riding away.');}});return}
+ /* Opening cinematic is scripted end-to-end; player interaction starts in the next scene. */
  if(scene===1&&ballPlayReady&&near(player,ball,54)){ballPlayTouches++;sfx(620+ballPlayTouches*90,.075);if(ballPlayTouches>=3){ballPlayReady=false;ballPlayTarget=null;beginCutscene(['We caught our breath after the chase.','Then Kwame and I passed the ball back and forth, playing together until the sun began to set.','Tired and happy, we headed toward home.'],()=>{if(scene===1)next(2)});}else{const passes=[{x:700,y:330},{x:390,y:420},{x:610,y:365}];ballPlayTarget=passes[ballPlayTouches-1];say('NICE PASS · '+ballPlayTouches+'/3 · Follow the ball and pass it back.');}return}
  if(scene===1&&!collected.ball&&near(player,ball)){collected.ball=true;ball.taken=true;addStar();beginCutscene(['Mohammad finds the ball.','Kwame: “Wanna play?”','Several children rush toward them, shouting.','Kwame: “We gotta run for now!”'],()=>{if(scene===1){ballChase=true;ballChasers=[{x:72,y:350},{x:96,y:390},{x:116,y:320}];say('CHASE · Run right through the alley and gardens!');}});return}
  if(scene===2&&homeInterior&&selectedTarget?.name==='Kwame’s mother'){beginCutscene(['The family visit comes to an end.','The next morning, Mohammad and Kwame go to Auntie’s store.'],()=>{homeInterior=false;homeBrother.active=false;bgCacheValid=false;player.x=130;player.y=380;selectedTarget=null;say('Morning · Visit Auntie at TNS. Ama is waiting inside.');});selectedTarget=null;return;}
@@ -520,7 +522,7 @@ window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
 window.addEventListener('pagehide',()=>{saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
-$('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else action()});
+$('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(cutscene)advanceCutscene();else if(!openingCinematicActive)action()});
 function startStory(e){
  if(started)return;
  if(e)e.preventDefault();
@@ -531,8 +533,8 @@ function startStory(e){
  $('overlay').classList.add('hide');started=true;
  player.x=335;player.y=365;player.face=1;kwame.x=-150;kwame.y=360;
  openingKwameDeparture=false;openingFallPose=false;openingFallTimer=0;openingDepartureComplete=false;
- openingPhase='ride-in';openingTimer=0;openingHelpTimer=0;openingKwameTargetX=300;
- openingRiders=[{id:'swift',x:-190,y:337,speed:5.5},{id:'rider',x:-350,y:365,speed:3.8},{id:'smoke',x:-455,y:365,speed:3.6}];
+ openingPhase='ride-in';openingTimer=0;openingHelpTimer=0;openingKwameTargetX=300;openingCinematicActive=true;
+ openingRiders=[{id:'companion-01',x:-190,y:337,speed:9.2},{id:'companion-02',x:-350,y:365,speed:3.8},{id:'companion-03',x:-455,y:365,speed:3.6}];
  walkCycle=0;moveTarget=null;autoInteract=false;
  say('Bicycle bells approach from the left.');last=performance.now();draw();wakeLoop();
 }
@@ -599,9 +601,9 @@ function disposeSceneTransientWork(){
 }
 // Stable green-friend identities; appearance and body language persist when bicycles are absent.
 const greenCyclistProfiles=[
- {id:'green_leader',label:'Swift',role:'Kwame companion helper 1',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
- {id:'green_arguer',label:'Rider',role:'Kwame companion helper 2',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
- {id:'green_calm',label:'Smoke',role:'Kwame companion helper 3',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
+ {id:'companion-01',label:'Cycling companion',role:'Kwame companion helper 1',build:'strong',shirt:'#278b49',cap:'green',glasses:'none',motion:'emphatic-nod',mood:'authoritative'},
+ {id:'companion-02',label:'Cycling companion',role:'Kwame companion helper 2',build:'slim',shirt:'#237b43',cap:'black',glasses:'dark',motion:'full-body-gesture',mood:'irritable'},
+ {id:'companion-03',label:'Cycling companion',role:'Kwame companion helper 3',build:'stout',shirt:'#3b9652',cap:'round-black',glasses:'clear',motion:'head-down',mood:'calm'}
 ];
 const horizonArt=new Image(),graffitiArt=new Image();
 [horizonArt,graffitiArt].forEach(img=>img.onload=()=>{bgCacheValid=false;if(started&&!paused&&viewportActive&&!document.hidden)draw();});
@@ -942,10 +944,10 @@ function draw(){
  ctx.save();ctx.strokeStyle='#5e5650';ctx.lineWidth=1.4;for(let i=0;i<3;i++){const bx=(frame*.8+i*92)%1040-40,by=94+(i%2)*23,w=4+Math.sin(frame*.2+i)*2;ctx.beginPath();ctx.moveTo(bx-w,by);ctx.quadraticCurveTo(bx,by-w,bx+w,by);ctx.stroke();}ctx.restore();
  }
  if(scene===0){
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x>-65&&rider.x<W+65)drawGreenFriend(greenCyclistProfiles[i],rider.x,rider.y,true,openingPhase==='ride-in'||openingPhase==='rider-warning'||openingPhase==='smoke-impact'||openingPhase==='group-departure',Math.max(.08,rider.speed*.036));}
-  const kwamePedaling=openingPhase==='ride-in'||openingPhase==='rider-warning'||openingPhase==='smoke-impact'||openingPhase==='kwame-arrival'||openingPhase==='kwame-departure';if(openingPhase==='kwame-help')bike(kwame.x-42,kwame.y-5,false);else bike(kwame.x-35,kwame.y-12,kwamePedaling,openingPhase==='kwame-departure'?.15:.17);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
+  for(let i=0;i<openingRiders.length;i++){const companion=openingRiders[i];if(companion.x>-65&&companion.x<W+65)drawGreenFriend(greenCyclistProfiles[i],companion.x,companion.y,true,openingPhase==='ride-in'||openingPhase==='rider-warning'||openingPhase==='stumble'||openingPhase==='kwame-arrival'||openingPhase==='group-departure',Math.max(.08,companion.speed*.036));}
+  const kwamePedaling=openingPhase==='ride-in'||openingPhase==='rider-warning'||openingPhase==='stumble'||openingPhase==='kwame-arrival'||openingPhase==='kwame-departure';if(openingPhase==='kwame-help')bike(kwame.x-42,kwame.y-5,false);else bike(kwame.x-35,kwame.y-12,kwamePedaling,openingPhase==='kwame-departure'?.15:.17);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);
   if(openingPhase==='kwame-help'){const reach=clamp(openingHelpTimer/24,0,1),elbowX=kwame.x-8+(player.x-kwame.x)*.45,elbowY=kwame.y-17-10*Math.sin(reach*Math.PI);ctx.save();ctx.strokeStyle='#bd805c';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(kwame.x-8,kwame.y-17);ctx.quadraticCurveTo(elbowX,elbowY,player.x+7,player.y-15);ctx.stroke();ctx.restore();}
-  if(openingPhase==='smoke-impact'||openingPhase==='kwame-arrival'){const impactX=player.x+18,impactY=player.y+2,pulse=.55+Math.sin(frame*.42)*.18;ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#f4d48a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(impactX-20,impactY-22);ctx.lineTo(impactX-8,impactY-8);ctx.moveTo(impactX+20,impactY-22);ctx.lineTo(impactX+8,impactY-8);ctx.moveTo(impactX,impactY-30);ctx.lineTo(impactX,impactY-12);ctx.stroke();ctx.globalAlpha=pulse;ctx.fillStyle='#f5b45e';ctx.beginPath();ctx.arc(impactX,impactY-13,8,0,Math.PI*2);ctx.fill();ctx.restore();}
+  if(openingPhase==='stumble'||openingPhase==='kwame-arrival'){const impactX=player.x+18,impactY=player.y+2,pulse=.55+Math.sin(frame*.42)*.18;ctx.save();ctx.globalAlpha=.72;ctx.strokeStyle='#f4d48a';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(impactX-20,impactY-22);ctx.lineTo(impactX-8,impactY-8);ctx.moveTo(impactX+20,impactY-22);ctx.lineTo(impactX+8,impactY-8);ctx.moveTo(impactX,impactY-30);ctx.lineTo(impactX,impactY-12);ctx.stroke();ctx.globalAlpha=pulse;ctx.fillStyle='#f5b45e';ctx.beginPath();ctx.arc(impactX,impactY-13,8,0,Math.PI*2);ctx.fill();ctx.restore();}
  }
  if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<ballChasers.length;i++){const r=ballChasers[i];person(r.x,r.y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2&&homeInterior){
@@ -1229,10 +1231,10 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   say('Catch your breath and keep moving toward the alley.');
  }
  // Free-roam is intentionally non-blocking: Mohammad can pass through people and props.
- let dx=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
+ let dx=(cutscene||openingCinematicActive||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||openingCinematicActive||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  const controlFactor=.82+.18*clamp(physiology.control,0,100)/100;let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*controlFactor*dt;
  if(dx||dy){if(scene===0&&!['kwame-arrival','kwame-argument','group-departure','kwame-help'].includes(openingPhase))openingFallPose=false;moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
- else if(moveTarget&&! (policeEscapeRoute?.name==='Mohammad')){
+ else if(moveTarget&&!openingCinematicActive&&! (policeEscapeRoute?.name==='Mohammad')){
   if(scene===0&&!['kwame-arrival','kwame-argument','group-departure','kwame-help'].includes(openingPhase))openingFallPose=false;
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
   if(dist<Math.max(5,speed+2)){
@@ -1240,7 +1242,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
    if(doAction)action();
   }else{player.x+=vx/dist*speed;player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+vy/dist*speed));player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
  }
- if(scene===0&&openingPhase==='ride-in'){const swift=openingRiders[0],rider=openingRiders[1],smoke=openingRiders[2];swift.x=Math.min(820,swift.x+swift.speed*dt);rider.x+=rider.speed*dt;smoke.x+=smoke.speed*dt;if(rider.x>=player.x-145){openingPhase='rider-warning';openingTimer=0;say('Rider: “Move aside!”');sfx(1850,.055);sfx(1250,.075);}}else if(scene===0&&openingPhase==='rider-warning'){openingTimer+=dt;openingRiders[0].x=Math.min(820,openingRiders[0].x+openingRiders[0].speed*dt);for(let i=1;i<3;i++)openingRiders[i].x+=openingRiders[i].speed*dt;if(openingRiders[1].x>=player.x+78&&openingTimer>=24){openingPhase='smoke-impact';}}else if(scene===0&&openingPhase==='smoke-impact'){openingRiders[0].x=Math.min(820,openingRiders[0].x+openingRiders[0].speed*dt);const smoke=openingRiders[2],previousX=smoke.x;smoke.x+=smoke.speed*dt;const crossedPlayer=previousX<=player.x+18&&smoke.x>=player.x-22,alignedWithPlayer=Math.abs(smoke.y-player.y)<=24;if(crossedPlayer&&alignedWithPlayer){openingFallPose=true;openingFallTimer=0;openingPhase='kwame-arrival';openingTimer=0;openingKwameTargetX=Math.max(180,player.x-78);player.x=clamp(player.x-5,28,W-28);impactFx.push({x:player.x,y:player.y-20,vx:-1.2,vy:-2.2,life:18});say('Smoke hits Mohammad. Keep moving while he is down.');sfx(115,.12);}}else if(scene===0&&openingPhase==='kwame-arrival'){openingTimer+=dt;openingFallTimer+=dt;const swift=openingRiders[0],rider=openingRiders[1],smoke=openingRiders[2];swift.x=Math.min(820,swift.x+swift.speed*dt);rider.x=Math.min(690,rider.x+2.8*dt);smoke.x=Math.min(620,smoke.x+2.8*dt);kwame.x=Math.min(openingKwameTargetX,kwame.x+3.7*dt);if(kwame.x>=openingKwameTargetX){openingPhase='kwame-argument';kwame.x=openingKwameTargetX;beginCutscene(['Kwame: “Why did you hit him?”','Rider: “Watch where you are going.” Kwame argues with Rider about what happened.','Smoke: “See you.” Swift does not turn back. The three friends ride away together.'],()=>{if(scene===0){openingPhase='group-departure';say('The three friends ride away together.');}});}}else if(scene===0&&openingPhase==='group-departure'){for(const rider of openingRiders)rider.x+=3.7*dt;if(openingRiders.every(r=>r.x>W+75)){openingRiders.length=0;openingPhase='kwame-help';openingHelpTimer=0;kwame.x=330;say('Kwame gets off his bicycle and helps Mohammad up.');}}else if(scene===0&&openingPhase==='kwame-help'){openingHelpTimer+=dt;openingFallTimer+=dt;if(openingHelpTimer>=72){openingFallPose=false;openingFallTimer=0;openingPhase='meet-kwame';say('Move close to Kwame to meet him.');}}else if(scene===0&&openingPhase==='kwame-departure'){kwame.x=Math.min(W+100,kwame.x+3.2*dt);if(kwame.x>W+75){openingKwameDeparture=false;openingPhase='player-exit';openingDepartureComplete=true;say('Mohammad is alone. Continue to the right.');}}if(scene===0&&openingPhase==='kwame-departure')player.x=Math.min(850,player.x);if(scene===0&&openingPhase==='player-exit'&&player.x>=900){openingDepartureComplete=false;openingPhase='complete';next(1);}
+ if(scene===0&&openingPhase==='ride-in'){const first=openingRiders[0],second=openingRiders[1],third=openingRiders[2];first.x+=first.speed*dt;second.x+=second.speed*dt;third.x+=third.speed*dt;if(second.x>=player.x-145){openingPhase='rider-warning';openingTimer=0;say('A cyclist calls out to warn Mohammad.');sfx(1850,.055);sfx(1250,.075);}}else if(scene===0&&openingPhase==='rider-warning'){openingTimer+=dt;const first=openingRiders[0],second=openingRiders[1],third=openingRiders[2];first.x+=first.speed*dt;second.x+=second.speed*dt;third.x+=third.speed*dt;if(second.x>=player.x+78&&openingTimer>=24){openingPhase='stumble';openingTimer=0;openingFallPose=true;openingFallTimer=0;player.x=clamp(player.x-18,28,W-28);say('Mohammad steps back in surprise and stumbles clear of the passing bicycles.');}}else if(scene===0&&openingPhase==='stumble'){openingTimer+=dt;for(const companion of openingRiders)companion.x+=companion.speed*dt;if(openingTimer>=28){openingPhase='kwame-arrival';openingTimer=0;openingKwameTargetX=Math.max(180,player.x-78);}}else if(scene===0&&openingPhase==='kwame-arrival'){openingTimer+=dt;openingFallTimer+=dt;const first=openingRiders[0],second=openingRiders[1],third=openingRiders[2];first.x+=first.speed*dt;second.x=Math.min(690,second.x+2.8*dt);third.x=Math.min(620,third.x+2.8*dt);kwame.x=Math.min(openingKwameTargetX,kwame.x+3.7*dt);if(kwame.x>=openingKwameTargetX){openingPhase='kwame-argument';kwame.x=openingKwameTargetX;beginCutscene(['Kwame: “Are you alright? They should have been more careful.”','A cyclist answers briefly. Kwame makes sure Mohammad is safe.','The three cyclists continue down the street and leave the scene.'],()=>{if(scene===0){openingPhase='group-departure';say('The cyclists ride away together and do not return.');}});}}else if(scene===0&&openingPhase==='group-departure'){for(const companion of openingRiders)companion.x+=3.7*dt;if(openingRiders.every(r=>r.x>W+75)){openingRiders.length=0;openingPhase='kwame-help';openingHelpTimer=0;kwame.x=330;say('Kwame gets off his bicycle and helps Mohammad up.');}}else if(scene===0&&openingPhase==='kwame-help'){openingHelpTimer+=dt;openingFallTimer+=dt;if(openingHelpTimer>=72){openingFallPose=false;openingFallTimer=0;openingPhase='kwame-talk';beginCutscene(['Kwame checks that Mohammad is alright and helps him stand.','They introduce themselves and begin their friendship.','Kwame gets back on his bicycle and rides away.'],()=>{if(scene===0){openingPhase='kwame-departure';openingKwameDeparture=true;kwame.x=Math.max(kwame.x,300);}});}}else if(scene===0&&openingPhase==='kwame-departure'){kwame.x+=3.8*dt;if(kwame.x>W+75){openingKwameDeparture=false;openingPhase='player-exit';openingDepartureComplete=true;}}if(scene===0&&openingPhase==='player-exit'){player.x+=3.8*dt;player.face=1;if(player.x>=W+35){openingDepartureComplete=false;openingPhase='complete';openingCinematicActive=false;keys={};touch={};moveTarget=null;autoInteract=false;next(1);}}
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
  if(scene===3&&ageFourMode&&ageFourPhase===4){for(const r of runners){r.x=Math.min(940,r.x+1.7*dt);}kwame.x=Math.min(880,kwame.x+1.4*dt);ama.x=Math.min(860,ama.x+1.5*dt);}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballPlayReady&&ballPlayTarget){const dx=ballPlayTarget.x-ball.x,dy=ballPlayTarget.y-ball.y,d=Math.hypot(dx,dy);if(d<3){ball.x=ballPlayTarget.x;ball.y=ballPlayTarget.y;ballPlayTarget=null;}else{const step=Math.min(d,3.2*dt);ball.x+=dx/d*step;ball.y+=dy/d*step;}}
