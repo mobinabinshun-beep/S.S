@@ -1366,6 +1366,13 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
 }
  if(scene===3&&ageFourMode&&ageFourPhase===4&&player.x>=900){ageFourPhase=5;ageFourMode=false;beginCutscene(['We regrouped and chased the children back toward their parents. Their parents called us uncivilized; we did not understand the words, but we understood the insult in their tone and laughed.','Later, they tore our balls and punctured our bicycle tires.'],()=>{if(scene===3)next(4)});}
  if(scene===4&&started&&!paused&&!policeChase){checkpointClock+=dt;if(checkpointClock>=60){checkpointClock=0;saveGraffitiCheckpoint();}}
+ // Hard fallback for the opening handoff: never let a cosmetic blink transition strand the player.
+ if(scene===0&&openingPhase==='bicycle-pass-clear'&&openingHandoffT>=24){
+  transitionFade=null;openingPhase='investigate-glint';openingCinematicActive=false;
+  player.x=132;player.y=430;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;
+  selectedTarget=null;openingGlintT=0;openingHandoffStartedAt=0;
+  say('Move toward the glint. Use E / Space or tap the target to react.');
+ }
  const activeMotion=!!((scene===0&&['bicycle-pass','bicycle-pass-clear','rider-approach','kwame-arrival','kwame-dismount','sweet-return','group-departure','kwame-introduction','kwame-mounting','kwame-departure'].includes(openingPhase))||moveTarget||held('arrowleft')||held('arrowright')||held('arrowup')||held('arrowdown')||held('a')||held('d')||held('w')||held('s')||(scene===2&&homeInterior&&homeBrother.active)||graffitiAction||graffitiNpcActions.length||graffitiMarks.some(mark=>(mark.reveal||0)<1)||sprayFx.length||policeChase||policeFlash||policeArrest||ballChase||Math.abs(physiology.heartRate-94)>3||physiology.adrenaline>2||physiology.stress>2);
   const ambientMotion=scene===0&&openingPhase==='investigate-glint';
   const hasWork=activeMotion||ambientMotion||!!cutscene||!!transitionFade||openingHelpActive||toastT>0||fade>0||impactFx.length>0||impactFlashT>0;
