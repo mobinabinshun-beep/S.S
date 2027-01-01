@@ -32,7 +32,7 @@
     host.setAttribute('data-nugs-asset', 'adrenaline-heart');
     host.setAttribute('data-version', '2.0.1');
     host.setAttribute('data-product', 'S.S');
-    host.setAttribute('data-engine', 'StressEngine-1.3.0');
+    host.setAttribute('data-engine', 'StressEngine-1.4.0-core-1.1.0');
     host.setAttribute('data-phase-source', 'physiology.beatClock / beatMs');
     host.setAttribute('data-source-sha', 'a38f909b3859f10e7211c18e8be26e56e202a1b1');
     host.setAttribute('data-status', 'runtime-integrated');
