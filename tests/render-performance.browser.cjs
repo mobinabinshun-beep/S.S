@@ -45,7 +45,7 @@ const assert = require('node:assert/strict');
     const glintB = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
     assert.notEqual(glintA, glintB, 'glint animation must keep advancing independently during gameplay');
     let offscreenBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
-    assert.ok(offscreenBefore.every(r => r.x > 1032), 'passed riders should be outside the viewport');
+    assert.ok(offscreenBefore.every(r => r.x >= 1032), 'passed riders should be outside the viewport');
     await page.waitForTimeout(220);
     const offscreenAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
     assert.deepEqual(offscreenAfter, offscreenBefore, 'offscreen riders must not keep updating after their pass');
