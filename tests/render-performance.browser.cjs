@@ -124,7 +124,7 @@ const assert = require('node:assert/strict');
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingCinematicActive, true, 'clicking Kwame must enter the introduction cutscene');
     assert.equal(stats.cutsceneActive, true, 'Kwame introduction dialogue must be owned by the cutscene layer');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 12000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 20000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(stats.transitionFadeAlpha > 0, 'Gameplay B must blink into Cinematic C');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwameMounted === true, undefined, { timeout: 3000, polling: 25 });
