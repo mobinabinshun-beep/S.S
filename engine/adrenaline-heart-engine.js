@@ -1,7 +1,7 @@
 /*!
  * S.S Adrenaline Heart Runtime — 1.0.0
  * This is a visual adapter, NOT a second physiology engine.
- * The only physiology/state/clock owner remains StressEngine 1.3.0 in index.html.
+ * The only physiology/state/clock owner remains the portable Stress & Adrenaline Core 1.1.0, exposed through the S.S StressEngine 1.4.0 compatibility facade.
  * Embedded visual source: docs/ADRENALINE-HEART-SVG-CANDIDATE-002.svg
  * Embedded source blob SHA: a38f909b3859f10e7211c18e8be26e56e202a1b1
  */
