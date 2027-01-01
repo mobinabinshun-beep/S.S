@@ -34,19 +34,31 @@ const assert = require('node:assert/strict');
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // EP03 opening: Sweet rides with the bicycle group -> player investigates the glint -> rider skid -> Kwame interaction -> right exit.
+    // EP03 opening: Sweet/Ryder/Smoke ride together -> glint -> safe Kwame stop -> Ryder/Kwame argument -> Sweet returns -> Smoke dialogue -> Kwame interaction -> right exit.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 8000 });
     const canvas = page.locator('#game');
     let bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'crash-skid' && window.__SS_RENDER_STATS__?.openingSkidT > 0, undefined, { timeout: 8000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-argument', undefined, { timeout: 16000, polling: 25 });
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(cinematicStats.openingSkidT > 0, 'the separate rider must visibly decelerate through a skid phase');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-dismount' && window.__SS_RENDER_STATS__?.openingKwameDismountT > 0, undefined, { timeout: 14000, polling: 25 });
+    assert.deepEqual(cinematicStats.openingCastIds, ['sweet', 'ryder', 'smoke'], 'opening cast identities must remain stable');
+    assert.deepEqual([...cinematicStats.openingRiderIds].sort(), ['ryder', 'smoke', 'sweet'], 'Ryder and Smoke stop with Kwame while Sweet remains available to return');
+    assert.equal(cinematicStats.openingFallPose, false, 'Mohammad must not be knocked down by a false collision');
+    assert.equal(cinematicStats.playerFallen, false, 'the corrected opening has no rider impact or fall');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 10000, polling: 25 });
+    const sweetBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-mediation', undefined, { timeout: 10000, polling: 25 });
+    const sweetAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
+    assert.ok(sweetAfter < sweetBefore, 'Sweet must return from ahead of the group');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Same old story'), undefined, { timeout: 5000 });
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(cinematicStats.openingKwameDismountT > 0, 'Kwame must visibly progress through a distinct dismount transition before helping');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 5000 });
+    assert.match(cinematicStats.cutsceneLine, /^Smoke:/, 'Smoke must explain that this is a recurring argument to Sweet');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('See you, Kwame'), undefined, { timeout: 5000 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'group-departure', undefined, { timeout: 5000 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 12000 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.deepEqual(stats.openingRiderIds, [], 'the three riders must be removed after leaving the viewport');
+    assert.equal(stats.openingFallPose, false, 'Mohammad remains standing through the encounter');
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 12000 });
