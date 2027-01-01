@@ -1264,6 +1264,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   const updateMs=profileEnabled?performance.now()-profileStart:0;let didDraw=false,drawMs=0;if(!lastRender||t-lastRender>=renderInterval){const drawStart=profileEnabled?performance.now():0;draw();drawCutscene();lastRender=t;didDraw=true;if(profileEnabled)drawMs=performance.now()-drawStart;}recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInterval,activeMotion);
   if(started&&!paused){if(hasWork)rafId=requestAnimationFrame(loop);else{rafId=0;document.documentElement.classList.add('ss-render-suspended');releaseAudio();}}}
 // Initial title composition is deferred until the game stage is actually visible.
-if(!restoreGraffitiCheckpoint()&&viewportActive)draw();
+// A page reload starts a fresh story; checkpoint restoration is reserved for the in-page RETRY POLICE CHASE action.
+if(viewportActive)draw();
 })();
 </script></body></html>
