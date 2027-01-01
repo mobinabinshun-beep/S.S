@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">Street Stars — summer neighborhood title art</title>
+<desc id="desc">A warm summer-noon street with colorful neighborhood homes, palm silhouettes, pavement, a bicycle and a small glint of light.</desc>
+<defs>
+ <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6c77f"/><stop offset=".62" stop-color="#f0a77d"/><stop offset="1" stop-color="#d77e69"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#68716b"/><stop offset="1" stop-color="#343d40"/></linearGradient>
+ <pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M2 7h2M17 19h3M23 4h1M8 25h2" stroke="#fff3d0" stroke-opacity=".16" stroke-width="2"/></pattern>
+</defs>
+<rect width="1200" height="480" fill="url(#sky)"/>
+<circle cx="960" cy="95" r="54" fill="#ffe9a2" opacity=".92"/>
+<circle cx="960" cy="95" r="72" fill="#ffe9a2" opacity=".16"/>
+<path d="M0 250 110 204 205 244 322 186 425 242 548 198 650 242 765 184 875 238 1000 196 1100 230 1200 190V310H0Z" fill="#b86f62" opacity=".38"/>
+<!-- distant, geographically neutral neighborhood -->
+<g stroke="#5a4a49" stroke-width="7" stroke-linejoin="miter">
+ <path d="M0 258V170l82-54 83 54v88Z" fill="#d79c70"/>
+ <path d="M160 258V152l90-58 90 58v106Z" fill="#e6b77e"/>
+ <path d="M335 258V176l92-55 92 55v82Z" fill="#bd7968"/>
+ <path d="M510 258V145l92-60 92 60v113Z" fill="#e1a978"/>
+ <path d="M690 258V174l85-55 85 55v84Z" fill="#c9856c"/>
+ <path d="M855 258V148l96-62 96 62v110Z" fill="#e6b77e"/>
+ <path d="M1040 258V180l80-50 80 50v78Z" fill="#c17b68"/>
+</g>
+<g fill="#f7d7a3" stroke="#694f48" stroke-width="5">
+ <path d="M28 181h38v52H28zM101 181h38v52h-38zM194 165h40v58h-40zM267 165h40v58h-40zM367 190h40v44h-40zM444 190h40v44h-40zM544 160h40v58h-40zM620 160h40v58h-40zM722 188h38v45h-38zM793 188h38v45h-38zM889 162h40v62h-40zM974 162h40v62h-40zM1062 193h35v42h-35zM1132 193h35v42h-35z"/>
+</g>
+<g fill="#668b83" stroke="#694f48" stroke-width="4">
+ <path d="M45 190h19v35H45zM117 190h19v35h-19zM207 175h22v40h-22zM280 175h22v40h-22zM380 198h20v29h-20zM457 198h20v29h-20zM556 171h20v39h-20zM632 171h20v39h-20zM732 195h18v30h-18zM803 195h18v30h-18zM900 174h20v42h-20zM985 174h20v42h-20zM1070 200h18v28h-18zM1140 200h18v28h-18z"/>
+</g>
+<!-- palms -->
+<g fill="none" stroke-linecap="square">
+ <path d="M92 292Q72 220 86 140" stroke="#725448" stroke-width="13"/>
+ <path d="M86 145Q36 101 16 130M86 145Q39 135 31 168M86 145Q79 91 100 67M86 145Q126 101 151 113M86 145Q132 151 158 176" stroke="#47765b" stroke-width="12"/>
+ <path d="M1100 294Q1122 215 1109 128" stroke="#725448" stroke-width="13"/>
+ <path d="M1109 133Q1061 91 1038 118M1109 133Q1064 125 1050 158M1109 133Q1100 79 1121 55M1109 133Q1152 88 1176 103M1109 133Q1155 141 1184 166" stroke="#47765b" stroke-width="12"/>
+</g>
+<!-- sidewalk and street -->
+<path d="M0 270H1200V323H0Z" fill="#d5b58e"/>
+<path d="M0 278H1200M0 316H1200" stroke="#f2d8af" stroke-width="7"/>
+<path d="M0 323H1200V480H0Z" fill="url(#road)"/>
+<path d="M0 338H1200" stroke="#899083" stroke-width="4" opacity=".75"/>
+<path d="M90 405h115M340 405h115M590 405h115M840 405h115M1090 405h80" stroke="#e5d0a7" stroke-width="9" opacity=".72"/>
+<path d="M0 463H1200" stroke="#1f2c30" stroke-width="9" opacity=".6"/>
+<!-- a bicycle silhouette as a story cue, not a character redesign -->
+<g fill="none" stroke="#202c31" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
+ <circle cx="820" cy="367" r="39"/><circle cx="930" cy="367" r="39"/>
+ <path d="M820 367 866 310 895 367H820L850 330 930 367 895 367 884 305H910"/>
+ <path d="M845 305h32M875 299h28M861 310l-8-11M915 305h18"/>
+</g>
+<g fill="#f1e4c2"><circle cx="820" cy="367" r="4"/><circle cx="930" cy="367" r="4"/></g>
+<!-- pavement glint from the opening beat -->
+<path d="m520 350 10-22 10 22 22 10-22 10-10 22-10-22-22-10Z" fill="#fff3b4"/>
+<path d="m520 350 10-13 10 13 13 10-13 8-10 13-10-13-13-8Z" fill="#fffdf0"/>
+<path d="M478 360h-22M582 360h-22M530 308v-17M530 429v-17" stroke="#fff1b2" stroke-width="4" opacity=".85"/>
+<rect width="1200" height="480" fill="url(#grain)"/>
+<path d="M0 0H1200V480H0Z" fill="none" stroke="#1e292b" stroke-width="16"/>
+<path d="M20 20H1180V460H20Z" fill="none" stroke="#fff0c3" stroke-opacity=".45" stroke-width="3"/>
+</svg>
