@@ -58,7 +58,19 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => {
       const s = window.__SS_RENDER_STATS__;
       return s?.scene === 0 && s.openingPhase === 'investigate-glint';
-    }, undefined, { timeout: 30000, polling: 25 });
+    }, undefined, { timeout: 30000, polling: 25 }).catch(async error => {
+      const state = await page.evaluate(() => ({
+        started: window.__SS_RENDER_STATS__?.started,
+        scene: window.__SS_RENDER_STATS__?.scene,
+        phase: window.__SS_RENDER_STATS__?.openingPhase,
+        rider: window.__SS_RENDER_STATS__?.openingRiderPositions,
+        x: window.__SS_RENDER_STATS__?.playerX,
+        y: window.__SS_RENDER_STATS__?.playerY,
+        viewportActive: window.__SS_RENDER_STATS__?.viewportActive,
+        raf: window.__SS_RENDER_STATS__?.rafScheduled
+      }));
+      throw new Error(error.message + ' opening-state=' + JSON.stringify(state));
+    });
     const before = await page.evaluate(() => ({
       scene: window.__SS_RENDER_STATS__.scene,
       phase: window.__SS_RENDER_STATS__.openingPhase,
