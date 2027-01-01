@@ -12,7 +12,7 @@
 })(typeof globalThis !== 'undefined' ? globalThis : this, function () {
   'use strict';
   const clamp = (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0));
-  const DEFAULT_PROFILE = Object.freeze({
+  const DEFAULT_PROFILE = freeze({
     id: 'nugs.default.gameplay', version: '1.0.0', maxDeltaFrames: 2,
     zones: { resistMax: 33.3, escapeMin: 33.4, dangerMin: 66.7, dangerExit: 63.7, escapeExit: 30.4 },
     modes: { criticalThreat: 85, combatThreat: 48, socialPressure: 55, physicalLoad: 48, excitement: 35, releaseFrames: 24 },
