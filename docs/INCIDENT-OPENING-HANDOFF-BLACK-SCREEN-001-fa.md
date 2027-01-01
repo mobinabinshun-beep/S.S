@@ -31,7 +31,7 @@ The watchdog is deliberately independent of the simulation's low-power dt cap. T
 
 Cutscene text previously typed itself but never advanced to the next line or invoked its completion callback without Space/E. This contradicted screenplay §10.13.12, which requires timed automatic progression. Each fully revealed line now receives a short readable hold and then advances automatically; manual Space/E and hold-to-fast-forward remain available.
 
-The decisive browser diagnostic showed the RAF callback chain stopped after a mobile viewport resize while the page remained visible and unpaused. The viewport observer was one suspension path; it is removed as a simulation gate. A resize/orientation event now cancels any stale RAF identifier, resets the frame clock, and explicitly restarts the loop. Page visibility explicitly cancels/restarts RAF, and blur only clears held inputs. This prevents stale RAF IDs and stranded simulation after viewport changes.
+The decisive exception was `Cannot set properties of null (setting 'textContent')`: `say()` wrote to `#hint`, but the page has no element with that ID. The thrown exception stopped the RAF callback when the opening handoff attempted to announce the glint objective. The stale DOM write is removed; the existing canvas toast handles messages. The RAF handoff also has an independent timer fallback, and resize/orientation and visibility changes explicitly restart the loop. The viewport observer is no longer a simulation gate.
 
 ## Regression coverage added
 
@@ -44,6 +44,7 @@ The decisive browser diagnostic showed the RAF callback chain stopped after a mo
 - A synthetic `window.blur` must not pause or stop canvas motion.
 - Simulated document hide/show must cancel and restart the RAF loop without leaving gameplay paused.
 - Mobile portrait-to-landscape viewport changes must not suspend the simulation or strand the opening handoff; resize must restart a stale RAF chain.
+- The first handoff must call `say()` without throwing, and all browser tests must report no page errors.
 
 ## Verification gate
 
