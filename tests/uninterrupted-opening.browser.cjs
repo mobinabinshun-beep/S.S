@@ -47,6 +47,17 @@ const assert = require('node:assert/strict');
       assert.equal(handoff.moveTargetActive, true, profile.name + ': glint objective must start automatically');
       await page.waitForFunction(() => {
         const s = window.__SS_RENDER_STATS__;
+        return s?.scene === 0 && s.openingPhase === 'rider-approach';
+      }, undefined, { timeout: 20000, polling: 25 });
+      const arrival = await page.evaluate(() => ({
+        x: window.__SS_RENDER_STATS__?.playerX,
+        y: window.__SS_RENDER_STATS__?.playerY
+      }));
+      assert.ok(Math.abs(arrival.x - 480) <= 2, profile.name + ': Mohammad must reach the glint X coordinate');
+      assert.ok(Math.abs(arrival.y - 350) <= 2, profile.name + ': Mohammad must reach the glint Y coordinate');
+
+      await page.waitForFunction(() => {
+        const s = window.__SS_RENDER_STATS__;
         return s?.scene === 0 && s.openingCollisionTriggered === true;
       }, undefined, { timeout: 20000, polling: 25 });
       const progressed = await page.evaluate(() => ({
