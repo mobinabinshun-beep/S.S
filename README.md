@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.56 · **Status:** EP03-B01 cinematic choreography correction implemented; Actions #136/#137 browser CI PASS; Pages deployment not yet verified; manual visual/device QA pending  
+**Build:** 0.10.58 · **Status:** EP03-B01 six-beat owner sequence implemented; CI/Pages verification pending; manual visual/audio/device QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,12 +16,12 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime commit `30bfda65ff4e8a488df01c99c9a683f0ac720655`; `index.html` Build 0.10.57; blob `1fe7aac4fa1d11b88ca45653f5dc5b19e2863cc0`. Browser regression commit `3861368b8db1c277c147f3c8d9652691ee0dc220` checks the safe Kwame stop, Ryder/Kwame argument, Sweet's return, Smoke's dialogue, rider cleanup, Kwame interaction and right exit. Build 0.10.57 Actions and Pages verification are pending; manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `62305af621c29b35c2c5e42495343e67dca28083`; `index.html` Build 0.10.58; blob `9689dba41ceb87149f600230a42c157e84f38aeb`. Browser regression commit `317c05542dc74f0b7277e0f40d1665f90fab59a6` checks all six beats, the glint loop, Smoke collision/fall, Ryder/Kwame argument, Sweet's return, Smoke's lines, rider cleanup, Kwame recovery/click interaction, mounting/departure and solo right exit. Build 0.10.58 Actions and Pages verification are pending; manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.216, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.57).
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.217, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.58).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.11).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
@@ -266,7 +266,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - [S.S engine integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
 
 
-## Latest opening cinematic refinement — EP03-B01 · Build 0.10.47
+## Historical opening cinematic refinement — EP03-B01 · Build 0.10.47
 
 - Refined the first bicycle-impact sequence: precise swept collision window, bounded recoil, eased fall and get-up motion.
 - Kwame's help pose now has a timed reaching gesture; his bicycle is parked beside him instead of remaining under his body.
