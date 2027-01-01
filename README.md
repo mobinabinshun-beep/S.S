@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime commit `62305af621c29b35c2c5e42495343e67dca28083`; `index.html` Build 0.10.58; blob `9689dba41ceb87149f600230a42c157e84f38aeb`. Browser regression commit `317c05542dc74f0b7277e0f40d1665f90fab59a6` checks all six beats, the glint loop, Smoke collision/fall, Ryder/Kwame argument, Sweet's return, Smoke's lines, rider cleanup, Kwame recovery/click interaction, mounting/departure and solo right exit. Build 0.10.58 Actions and Pages verification are pending; manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `0d16e44ed4d0c2e351dcd52b82decb3ba40dfc15`; `index.html` Build 0.10.58; blob `6ac8c8e6f07f52e862302d7d56e5afc93a3a9e6c`. Browser regression commit `32fc5237d36660875df6cecc8d77de9cc23dd8cf` checks all six beats, the glint loop, Smoke collision/fall and regrouping beside Kwame, Ryder/Kwame argument, Sweet's return, Smoke's lines, rider cleanup, Kwame recovery and gameplay introduction, mounting/departure, blink handoffs and solo right exit. Run #177/Pages #829 passed for the preceding snapshot; latest run #178/#179 verification is pending; manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
