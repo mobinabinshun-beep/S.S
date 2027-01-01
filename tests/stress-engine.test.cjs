@@ -160,5 +160,7 @@ test('browser integration loads portable core and bridge before the host runtime
   assert.match(html, /const StressEngine=window\.NUGSStressAdrenalineCore/);
   assert.match(html, /physiologyInterop\.register\(/);
   assert.match(html, /physiologyInterop\.update\(dt,/);
+  assert.match(html, /respirationEngine\?physiologyInterop\.register\(/);
+  assert.match(html, /energy:100,hypoxiaLoad:0,exhausted:false/);
   assert.doesNotMatch(html, /const StressEngine=Object\.freeze\(/);
 });
