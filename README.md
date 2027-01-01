@@ -20,8 +20,8 @@ Current source baseline: runtime commit `30bfda65ff4e8a488df01c99c9a683f0ac72065
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.214, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.54).
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.216, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.57).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.11).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
