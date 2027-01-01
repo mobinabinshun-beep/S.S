@@ -46,6 +46,7 @@ const assert = require('node:assert/strict');
     assert.notEqual(glintA, glintB, 'glint animation must keep advancing independently during gameplay');
     let bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 3000, polling: 20 });
 
     // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
@@ -53,7 +54,6 @@ const assert = require('node:assert/strict');
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
     assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
-    assert.ok(cinematicStats.samples.some(sample => sample.transitionFadeAlpha > 0), 'cutscene/gameplay handoffs must use the soft blink transition');
     assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
 
     // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
@@ -72,6 +72,7 @@ const assert = require('node:assert/strict');
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingHelpActive, true, 'Kwame recovery must run as its own gameplay beat');
     assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
+    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic B must blink into Gameplay B');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 8000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingCinematicActive, false, 'gameplay must own input after Kwame finishes helping');
@@ -87,8 +88,12 @@ const assert = require('node:assert/strict');
     assert.equal(stats.openingCinematicActive, false, 'Kwame introduction must remain a gameplay interaction, not a cutscene');
     assert.equal(stats.cutsceneActive, false, 'gameplay dialogue must not take ownership of the cinematic layer');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 12000, polling: 25 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.ok(stats.transitionFadeAlpha > 0, 'Gameplay B must blink into Cinematic C');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic C must blink into Gameplay C');
 
     // 6) Gameplay: Mohammad is alone and exits right into the neighborhood.
     await page.keyboard.down('ArrowRight');
