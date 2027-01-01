@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.58 · **Status:** EP03-B01 six-beat owner sequence implemented; CI/Pages verification pending; manual visual/audio/device QA pending  
+**Build:** 0.10.58 · **Status:** EP03-B01 six-beat owner sequence implemented; Actions #179 and Pages #831 PASS; README-only verification #180/#832 pending; manual visual/audio/device QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,13 +16,13 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime commit `0d16e44ed4d0c2e351dcd52b82decb3ba40dfc15`; `index.html` Build 0.10.58; blob `6ac8c8e6f07f52e862302d7d56e5afc93a3a9e6c`. Browser regression commit `32fc5237d36660875df6cecc8d77de9cc23dd8cf` checks all six beats, the glint loop, Smoke collision/fall and regrouping beside Kwame, Ryder/Kwame argument, Sweet's return, Smoke's lines, rider cleanup, Kwame recovery and gameplay introduction, mounting/departure, blink handoffs and solo right exit. Run #177/Pages #829 passed for the preceding snapshot; latest run #178/#179 verification is pending; manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `0d16e44ed4d0c2e351dcd52b82decb3ba40dfc15`; `index.html` Build 0.10.58; blob `6ac8c8e6f07f52e862302d7d56e5afc93a3a9e6c`. Browser regression commit `32fc5237d36660875df6cecc8d77de9cc23dd8cf` checks all six beats, the glint loop, Smoke collision/fall and regrouping beside Kwame, Ryder/Kwame argument, Sweet's return, Smoke's lines, rider cleanup, Kwame recovery and gameplay introduction, mounting/departure, blink handoffs and solo right exit. Actions #179 PASS and Pages #831 PASS on the runtime/test snapshot; the latest S.S commit is README-only and its Actions #180 / Pages #832 checks are pending. Manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.217, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.58).
-- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.11).
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.219, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.60).
+- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.16).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
 
