@@ -25,7 +25,7 @@ const assert = require('node:assert/strict');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.rafCallbacks <= 65, 'low-power simulation should not update at 60Hz');
     assert.ok(stats.rafCallbacks >= 15, 'low-power simulation should remain responsive');
-    assert.equal(stats.samples.at(-1).renderIntervalMs, 33.34, 'low-power rendering should target ~30fps');
+    const activeSamples = stats.samples.filter(sample => sample.activeMotion);\n    assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');\n    assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
     assert.deepEqual(errors, [], 'no browser runtime errors');
     console.log('PASS: low-power simulation pacing and browser runtime');
     await context.close();
