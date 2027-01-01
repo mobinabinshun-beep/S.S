@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(150);
 
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.build, '0.10.62');
+    assert.equal(stats.build, '0.10.63');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
     assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
