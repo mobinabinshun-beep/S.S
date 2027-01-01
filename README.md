@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.51 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; automated runtime validation and desktop/mobile start regression PASS; manual device QA and measured performance pending  
+**Build:** 0.10.52 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; automated runtime validation and desktop/mobile start regression PASS; manual device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -19,8 +19,8 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 Current source baseline: commit `a1ca0d07b67f210beea335636a6e4558431d1133`; S.S root runtime `index.html` Build 0.10.51; blob `a26e433c1c4e424d150f20287e1413a5b1168c86`. Automated desktop/mobile start regression and Pages deployment pass; manual device QA and performance profiling remain pending.\n\n## Canonical development control
 
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.210, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.49).
-- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.7).
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.50).
+- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.8).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
 
@@ -34,7 +34,7 @@ Current source baseline: commit `a1ca0d07b67f210beea335636a6e4558431d1133`; S.S 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, non-interactive opening cinematic and machine/human acceptance.
 - Build 0.10.51: EP03-B01 opening cinematic is non-interactive and uses non-contact stumble choreography; G.S wall choreography and arm-silhouette correction remain integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
 
-## Current story coverage
+## Performance / low-power behavior\n\n- Build 0.10.52 keeps the existing single RAF and caps simulation updates at approximately 30Hz on detected low-power / Save-Data devices; active rendering targets approximately 30fps there, while the normal tier retains the 60fps target.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; CI result pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
 
 - **EP03-B01 / opening cutscene (Build 0.10.51):** the entire opening encounter is a non-interactive scripted cinematic; player input is locked until the next playable scene. Three green-clad companions pass from left to right. Mohammad steps back in surprise and stumbles only after the bicycles have cleared him; no bicycle/body collision or hit effect is used. The first cyclist crosses the full frame quickly and never returns; all companions leave to the right. Kwame stops safely, helps Mohammad stand, they are introduced in the cinematic, Kwame rides out, and Mohammad exits right before the runtime transitions to B02. Companion code identifiers are neutral and contain no borrowed character aliases. Browser/device and human visual QA are still pending.
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
