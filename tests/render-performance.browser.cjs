@@ -15,6 +15,10 @@ const assert = require('node:assert/strict');
     await page.addInitScript(() => {
       Object.defineProperty(navigator, 'hardwareConcurrency', { configurable: true, get: () => 2 });
       Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 2 });
+      window.__SS_LIFECYCLE_EVENTS__ = [];
+      window.addEventListener('blur', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'blur',at:performance.now()}));
+      window.addEventListener('focus', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'focus',at:performance.now()}));
+      document.addEventListener('visibilitychange', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'visibilitychange',hidden:document.hidden,at:performance.now()}));
     });
     await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
     assert.ok(await page.locator('.controller-guide').isVisible(), 'entry screen must explain keyboard, mouse and touch controls before play');
@@ -60,7 +64,7 @@ const assert = require('node:assert/strict');
       return s?.scene === 0 && s.openingHandoffCompleted === true &&
         s.openingPhase === 'investigate-glint' && s.transitionFadePhase === null;
     }, undefined, { timeout: 30000, polling: 25 }).catch(async error => {
-      const state = await page.evaluate(() => window.__SS_RENDER_STATS__);
+      const state = await page.evaluate(() => ({stats:window.__SS_RENDER_STATS__,lifecycle:window.__SS_LIFECYCLE_EVENTS__,hidden:document.hidden,hasFocus:document.hasFocus()}));
       throw new Error(error.message + ' handoff-state=' + JSON.stringify(state));
     });
     const handoffVisual = await page.evaluate(() => {
