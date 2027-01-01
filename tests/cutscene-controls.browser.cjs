@@ -44,6 +44,12 @@ async function holdPointer(page, pointerType) {
       await page.locator('#start').click();
       // Opening gameplay must start automatically after the fade; no glint click is required.
       await waitForCutscene(page);
+      const firstLineIndex = await page.evaluate(() => window.__SS_RENDER_STATS__?.cutsceneIndex ?? -1);
+      await page.waitForFunction(index => {
+        const s = window.__SS_RENDER_STATS__;
+        return !!s?.cutsceneActive && s.cutsceneIndex > index;
+      }, firstLineIndex, { timeout: 12000, polling: 50 });
+      await waitForCutscene(page);
       assert.equal(await page.locator('#cutscene-next').count(), 0, mode.name + ': no on-screen next button');
       assert.equal(await page.locator('#cutscene-speed').count(), 0, mode.name + ': no on-screen speed button');
       assert.equal(await page.locator('#cutscene-skip').count(), 0, mode.name + ': no on-screen skip button');
