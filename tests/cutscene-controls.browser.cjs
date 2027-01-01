@@ -21,9 +21,9 @@ async function holdPointer(page, pointerType) {
     canvas.dispatchEvent(event('pointerdown'));
   }, pointerType);
   await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 4, undefined, { timeout: 1500 });
-  await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerup', {
+  await page.evaluate(type => window.dispatchEvent(new PointerEvent('pointerup', {
     bubbles: true, pointerId: 71, pointerType: type, isPrimary: true, button: 0
-  })));
+  })), pointerType);
   await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 1, undefined, { timeout: 1500 });
 }
 
