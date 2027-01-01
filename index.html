@@ -574,7 +574,8 @@ document.addEventListener('visibilitychange',()=>{if(document.hidden){if(started
 window.addEventListener('blur',()=>{keys={};touch={};cancelCutsceneHold();});
 window.addEventListener('focus',()=>{if(started&&!paused)wakeLoop();});
 // Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
-window.addEventListener('pagehide',()=>{saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
+window.addEventListener('pagehide',e=>{window.__SS_PAGEHIDE_TRACE__={at:performance.now(),persisted:!!e.persisted,started,paused,viewportActive,documentHidden:document.hidden};saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
+window.addEventListener('pageshow',e=>{if(e.persisted&&started){paused=false;$('pause').textContent='Ⅱ PAUSE';document.documentElement.classList.toggle('ss-render-suspended',!viewportActive||document.hidden);wakeLoop();}});
 function bind(id,k){const el=$(id);el.addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();touch[k]=true});['pointerup','pointerleave','pointercancel'].forEach(v=>el.addEventListener(v,()=>touch[k]=false))}
 [['up','arrowup'],['down','arrowdown'],['left','arrowleft'],['right','arrowright'],['run','shift']].forEach(x=>bind(...x));
 $('act').addEventListener('pointerdown',e=>{e.preventDefault();wakeLoop();if(transitionFade)return;if(cutscene)return;else if(!openingCinematicActive&&!openingHelpActive)action()});
