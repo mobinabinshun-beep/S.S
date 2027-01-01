@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.55 · **Status:** EP03-B01 opening identity correction: Sweet is explicitly represented as a named bicyclist in the opening group; regression updated; Sweet identity/age-tier and pedaling sync updated; new CI pending; Pages deployment not yet verified; manual device QA and measured performance pending  
+**Build:** 0.10.56 · **Status:** EP03-B01 cinematic choreography correction coded: time-based bicycle cadence, gradual skid, distinct anonymous incident rider, Kwame dismount/help animation; browser regression updated; CI and Pages deployment pending; manual visual/device QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime correction commit `bd01d1821d95aabe354290e9a1c0262bef8df0e1`; S.S root runtime `index.html` Build 0.10.55; blob `2469dd1366dcfef477a61d22b107ec95f5eb7ff0`. Browser regression update commit `1d13a16f25d39c1d714a6db2557420b763c40d2d` asserts Sweet's opening identity and older-child age tier. CI for Build 0.10.55 is pending; prior Actions #122 (`53081811926`) PASS applies to Build 0.10.54 only. Pages deployment for this correction is not yet verified. Previous Pages PASS #768 applies to Build 0.10.53 only. Manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `a6c03a91a0caddacfe956c5a18d9fd08486cac52`; `index.html` Build 0.10.56; blob `9671b433381f2a5b16e85e92b2e651afaceadd8a`. Animation refinement follow-up commit `4d7896f77c7ce192af7eced80ef739ca55c7e92b`; final rider-profile/cutscene commit `a6c03a91a0caddacfe956c5a18d9fd08486cac52`. Browser regression commit `d6b88d4429eb862644b1958ae5c6ad06c5965901` checks skid and Kwame dismount phases. CI and Pages deployment for Build 0.10.56 are pending; manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
@@ -34,7 +34,7 @@ Current source baseline: runtime correction commit `bd01d1821d95aabe354290e9a1c0
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, opening cutscenes, two gameplay handoffs and machine/human acceptance.
-- Build 0.10.55: EP03-B01 keeps the two-gameplay structure; Sweet is a named bicyclist with the documented older-child tier and stable identity across scenes. His stronger silhouette and pedaling leg cycle are synchronized with bicycle cadence. The word “swift” is not used as a substitute for Sweet’s identity. The separate post-glint skid rider remains a distinct adaptation actor until the story locator establishes otherwise.
+- Build 0.10.56: EP03-B01 keeps the documented two-gameplay structure. Sweet remains a named opening bicyclist with the older-child tier; the other two opening companions remain unnamed. Bicycle wheel and leg cadence now use simulation time. The post-glint skid rider has a separate neutral profile; skid deceleration, smoke trail, fall, Kwame dismount, and help/recovery choreography are distinct states.
 
 ## Performance / low-power behavior\n\n- Build 0.10.55 retains the existing single RAF and low-power pacing contract; no new renderer, scheduler or particle system was added.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; now asserts the named Sweet bicyclist is in the opening roster. Build 0.10.54 CI #122 passed; the additional Build 0.10.55 age-tier regression is pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
 
