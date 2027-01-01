@@ -46,6 +46,12 @@ async function waitForCanvasMotion(page) {
       await page.addInitScript(() => { window.__SS_TEST_ERRORS__ = []; window.addEventListener('error', e => window.__SS_TEST_ERRORS__.push(e.message)); window.addEventListener('unhandledrejection', e => window.__SS_TEST_ERRORS__.push(String(e.reason))); });
       await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
       await page.locator('#start').waitFor({ state: 'visible' });
+      assert.equal(await page.locator('#start').evaluate(el => !!el.closest('.title-banner')), true,
+        mode.name + ': START must be hosted by the title banner');
+      assert.ok(await page.locator('.title-banner').isVisible(), mode.name + ': title banner must be visible');
+      assert.ok(await page.locator('.title-banner-art').evaluate(img => img.complete && img.naturalWidth >= 1200),
+        mode.name + ': handcrafted banner asset must load before start');
+
       if (mode.touch) await page.locator('#start').tap();
       else await page.locator('#start').click();
       try {
