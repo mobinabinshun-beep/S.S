@@ -1,0 +1,61 @@
+{
+  "schema": "NUGS-PHYSIOLOGY-ENGINE-MANIFEST/1",
+  "engineId": "NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001",
+  "core": {
+    "id": "nugs.stress-adrenaline-core",
+    "file": "engine/nugs-stress-adrenaline-core.js",
+    "apiVersion": "1.1.0",
+    "modelVersion": "1.4.0",
+    "contract": "NUGS-STRESS-ADRENALINE-CORE/1",
+    "runtimeDependencies": [],
+    "clockOwner": "host",
+    "standalone": true,
+    "exports": ["createState", "update", "applyDamage"]
+  },
+  "interop": {
+    "id": "nugs.physiology-interop",
+    "file": "engine/physiology-interop.js",
+    "apiVersion": "1.0.0",
+    "contract": "NUGS-PHYSIOLOGY-INTEROP/1",
+    "clockOwner": "host",
+    "ownsPhysiology": false,
+    "ownsRenderer": false,
+    "ownsTimers": false
+  },
+  "modules": [
+    {
+      "id": "nugs.respiration-oxygen",
+      "file": "engine/respiration-oxygen-engine.js",
+      "version": "0.1.1",
+      "required": false,
+      "role": "supporting-gameplay-simulation",
+      "inputs": ["moving", "sprinting", "combat", "critical", "stress", "adrenaline", "heartRate", "beatPhase", "hypoxiaLoad"],
+      "outputs": ["breathPhase", "breathsPerMinute", "energy", "oxygenReserve", "fatigue", "perfusionIndex", "oxygenDeliveryIndex"],
+      "clockOwner": "host"
+    },
+    {
+      "id": "nugs.ss-anatomical-heart-visual",
+      "file": "engine/adrenaline-heart-engine.js",
+      "version": "2.0.1",
+      "required": false,
+      "role": "presentation-only",
+      "ownsPhysiology": false,
+      "ownsClock": false
+    }
+  ],
+  "products": {
+    "S.S": {
+      "build": "0.10.47",
+      "stressEngineCompatibilityFacade": "1.4.0",
+      "coreApiVersion": "1.1.0",
+      "interopApiVersion": "1.0.0"
+    }
+  },
+  "rules": [
+    "One authoritative physiology state/clock owner per domain per product.",
+    "Core runs without optional modules.",
+    "All adapters consume host delta; no parallel RAF/timer/clock.",
+    "Adapter updates are synchronous and deterministic.",
+    "Medical validity is not implied by gameplay simulation values."
+  ]
+}
