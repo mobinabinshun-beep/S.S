@@ -60,6 +60,9 @@ async function waitForCanvasMotion(page) {
         throw error;
       }
       assert.equal(await page.locator('#overlay').evaluate(el => getComputedStyle(el).display), 'none');
+      // A transient focus loss must not silently pause the game or strand a black frame.
+      await page.evaluate(() => window.dispatchEvent(new Event('blur')));
+      await waitForCanvasMotion(page);
       await context.close();
       console.log('PASS: ' + mode.name);
     }
