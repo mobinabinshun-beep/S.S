@@ -57,6 +57,8 @@ const assert = require('node:assert/strict');
       }));
       assert.equal(progressed.scene, 0, profile.name + ': opening must remain in scene zero');
       assert.equal(progressed.collision, true, profile.name + ': automatic story progression must reach the collision beat');
+      assert.ok(Math.abs(progressed.playerX - 480) <= 2, profile.name + ': Mohammad must reach the glint X coordinate before the collision beat');
+      assert.ok(Math.abs(progressed.playerY - 350) <= 2, profile.name + ': Mohammad must reach the glint Y coordinate before the collision beat');
       assert.deepEqual(progressed.inputs, [], profile.name + ': no input is required for automatic opening progression');
 
       console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + handoff.build);
