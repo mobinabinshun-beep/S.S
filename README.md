@@ -20,6 +20,8 @@ Current source baseline: `index.html` Build 0.10.59, latest runtime commit `5e0f
 
 ## Canonical development control
 
+- [Initial operational reconciliation and staged checklist](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-INITIAL-OPERATIONAL-RECONCILIATION-20270101-001-fa.md) — current source/governance reconciliation; the strategic roadmap remains the only canonical roadmap.
+
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.219, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.60).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.17).
