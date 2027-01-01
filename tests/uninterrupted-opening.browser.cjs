@@ -23,8 +23,6 @@ const assert = require('node:assert/strict');
       await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
       await page.locator('#start').waitFor({ state: 'visible' });
 
-      // The only deliberate input in this test is START. All subsequent story
-      // and gameplay-to-cinematic handoffs must complete without player input.
       if (profile.touch) await page.locator('#start').tap();
       else await page.locator('#start').click();
       await page.waitForFunction(
@@ -39,20 +37,31 @@ const assert = require('node:assert/strict');
         }
       });
       await page.waitForFunction(
-        () => window.__SS_RENDER_STATS__?.scene === 1,
+        () => window.__SS_RENDER_STATS__?.cutsceneActive &&
+          window.__SS_RENDER_STATS__?.cutsceneLineLength > 0 &&
+          window.__SS_RENDER_STATS__?.cutsceneShown >= window.__SS_RENDER_STATS__?.cutsceneLineLength,
         undefined,
         { timeout: 120000, polling: 50 }
       );
-      const result = await page.evaluate(() => ({
+      const before = await page.evaluate(() => ({
         scene: window.__SS_RENDER_STATS__?.scene,
-        build: window.__SS_RENDER_STATS__?.build,
-        inputs: window.__SS_TEST_INPUTS__ || [],
-        cutsceneActive: !!window.__SS_RENDER_STATS__?.cutsceneActive
+        line: window.__SS_RENDER_STATS__?.cutsceneIndex,
+        build: window.__SS_RENDER_STATS__?.build
       }));
-      assert.equal(result.scene, 1, profile.name + ': opening must hand off to the next playable scene');
-      assert.deepEqual(result.inputs, [], profile.name + ': no input is allowed after START');
+      await page.waitForTimeout(3000);
+      const after = await page.evaluate(() => ({
+        scene: window.__SS_RENDER_STATS__?.scene,
+        line: window.__SS_RENDER_STATS__?.cutsceneIndex,
+        cutsceneActive: !!window.__SS_RENDER_STATS__?.cutsceneActive,
+        inputs: window.__SS_TEST_INPUTS__ || []
+      }));
+      assert.equal(before.scene, 0, profile.name + ': opening must remain in scene zero until player input');
+      assert.equal(after.scene, before.scene, profile.name + ': scene must not auto-advance');
+      assert.equal(after.line, before.line, profile.name + ': completed dialogue must wait for player input');
+      assert.equal(after.cutsceneActive, true, profile.name + ': dialogue must remain active');
+      assert.deepEqual(after.inputs, [], profile.name + ': no input is allowed after START');
       assert.deepEqual(errors, [], profile.name + ': browser runtime must remain error-free');
-      console.log('PASS: uninterrupted no-input opening — ' + profile.name + ' — build ' + result.build);
+      console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + before.build);
       await context.close();
     }
   } finally {
