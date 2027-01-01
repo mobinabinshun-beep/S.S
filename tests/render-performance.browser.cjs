@@ -19,6 +19,7 @@ const assert = require('node:assert/strict');
     await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
     assert.ok(await page.locator('.controller-guide').isVisible(), 'entry screen must explain keyboard, mouse and touch controls before play');
     assert.match(await page.locator('.controller-guide').textContent(), /PHONE · TOUCH/);
+    assert.doesNotMatch(await page.locator('#overlay').textContent(), /click Kwame|lead Mohammad to the right/i, 'entry instructions must not advertise removed manual handoff gates');
     await page.locator('#start').tap();
     await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'));
     assert.ok(await page.locator('#rotate-prompt').isVisible(), 'portrait phone may show a non-blocking optional landscape hint');
