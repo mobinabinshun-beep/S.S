@@ -141,6 +141,27 @@ test('one failing adapter does not stop other physiology adapters', () => {
   assert.equal(bridge.list()[0].status, 'error');
 });
 
+test('adapter reset, unregister and dispose follow the host lifecycle', () => {
+  const bridge = interop.create();
+  let disposed = false;
+  const engineWithLifecycle = {
+    version: 'lifecycle-1',
+    createState: () => ({ ticks: 0 }),
+    update: state => { state.ticks++; },
+    dispose: () => { disposed = true; }
+  };
+  const state = bridge.register({ id: 'lifecycle', engine: engineWithLifecycle });
+  bridge.update(1, {});
+  assert.equal(state.ticks, 1);
+  assert.equal(bridge.reset('lifecycle'), true);
+  assert.equal(state.ticks, 0);
+  assert.equal(bridge.unregister('lifecycle'), true);
+  assert.equal(disposed, true);
+  assert.equal(bridge.unregister('lifecycle'), false);
+  bridge.dispose();
+  assert.throws(() => bridge.register({ id: 'late', engine: engineWithLifecycle }), /disposed/);
+});
+
 test('existing respiration simulator plugs into the same bridge', () => {
   const sandbox = { window: {} };
   const respirationSource = fs.readFileSync(path.join(__dirname, '..', 'engine/respiration-oxygen-engine.js'), 'utf8');
