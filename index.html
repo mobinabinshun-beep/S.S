@@ -1300,6 +1300,16 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){window._
  let dx=(cutscene||transitionFade||openingCinematicActive||openingHelpActive||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowright')||held('d')?1:0)-(held('arrowleft')||held('a')?1:0)),dy=(cutscene||transitionFade||openingCinematicActive||openingHelpActive||graffitiAction?.lockInput||policeEscapeRoute?.name==='Mohammad')?0:((held('arrowdown')||held('s')?1:0)-(held('arrowup')||held('w')?1:0));
  const controlFactor=.82+.18*clamp(physiology.control,0,100)/100;let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*controlFactor*dt;
  if(dx||dy){if(scene===0&&!['kwame-arrival','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-dismount'].includes(openingPhase))openingFallPose=false;moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
+ else if(openingHandoffCompleted&&scene===0&&openingPhase==='investigate-glint'&&moveTarget&&!openingCinematicActive&&!openingHelpActive&&!transitionFade){
+  // Dedicated, bounded approach for the opening glint. Isolated from free-roam movement.
+  const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
+  const safeMultiplier=Number.isFinite(physiology.speedMultiplier)?clamp(physiology.speedMultiplier,.8,3):1;
+  const autoStep=Math.max(.1,player.speed*safeMultiplier*controlFactor*Math.max(.25,Math.min(2,dt)));
+  if(!Number.isFinite(dist)||dist<=Math.max(5,autoStep+2)){
+   player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
+   if(doAction)action();
+  }else{const step=Math.min(dist,autoStep);player.x+=vx/dist*step;player.y=Math.max(285,Math.min(490,player.y+vy/dist*step));player.face=Math.sign(vx)||player.face;walkCycle+=dt;}
+ }
  else if(moveTarget&&!openingCinematicActive&&!openingHelpActive&&!transitionFade&&! (policeEscapeRoute?.name==='Mohammad')){
   if(scene===0&&!['kwame-arrival','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-dismount'].includes(openingPhase))openingFallPose=false;
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
