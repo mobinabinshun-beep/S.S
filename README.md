@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.61 · **Status:** saddle alignment and click-free blink handoff committed; validation pending  
+**Build:** 0.10.66 · **Status:** optional orientation and automatic opening handoffs implemented; CI validation pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -15,8 +15,9 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Pause: P or the on-screen button.
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
+- Phone rotation is optional: portrait remains playable; landscape layout adapts automatically when the user rotates the device.
 
-Current source baseline: `index.html` Build 0.10.61, latest runtime commit `3695ed66b519e58f5fb39190c68725023c1519e4`; browser regression commit `ef98fa8b39e368d4f6eac97934c1f4dfa9cc818d`. The corrected owner sequence is documented in [§10.13.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10133-اصلاح-الزامآور-خطاهای-اجرای-مرحله-یک--build-01059): Sweet alone crosses; blink automatically hands off to Gameplay A; Mohammad follows the glint; Ryder warns and Smoke collides; Kwame arrives mounted, pedals, brakes and dismounts; he helps while standing beside the parked bicycle; Sweet, Ryder and Smoke leave in order; clicking Kwame opens the introduction cutscene; Kwame mounts, delivers the farewell and pedals away. Actions #53097186798 and Pages #53097185780 PASS; manual visual/audio/touch QA and measured performance remain pending.
+Current source baseline: `index.html` Build 0.10.66, latest runtime commit `7c14fecf8fabea26d6b1d541b2eeebf1bd18d968`, runtime blob `2a38f012c9144c01daa6ab5363bbff4cf7e69ac2`; browser regression commit `c26a93055b7ba1fdd126d69c0a7602d315bea3a2`, blob `5b1c2fbdfa97988cf1f9fe433b93c7699af281d6`. The opening story now automatically guides Mohammad to the glint, starts the Kwame introduction without a click, and guides the farewell exit into Scene 1; manual input can take over at any time. Portrait/landscape selection remains the player's choice. CI run #262 is pending final read-back; device visual/touch QA and Pages verification remain pending. See [§10.13.12](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#101312-چرخش-اختیاری-و-گذار-خودکار-روایت-آغازین-build-01066) and [operation record](https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2027-01-01/SS-AUTO-CINEMATIC-HANDOFF-01066-OWNER-DIRECTIVE-fa.md).
 
 ## Latest owner correction — EP03-B01 / Build 0.10.60
 
