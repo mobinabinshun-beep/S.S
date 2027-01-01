@@ -503,6 +503,8 @@ function action(){
  if(cutscene||graffitiAction?.lockInput)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:480,y:350},62)){
+  // Settle the short click-to-interact approach exactly on the raised collision mark, clear of the dialogue panel.
+  player.x=480;player.y=350;
   openingPhase='rider-approach';openingCinematicActive=true;openingFallPose=false;openingFallT=0;playerFallen=false;openingCollisionTriggered=false;
   // Ryder and Smoke enter only for the collision beat; neither is present in Sweet's first pass.
   openingRiders=[{id:'sweet',x:W+90,y:337,speed:0},{id:'ryder',x:-150,y:player.y-34,speed:12.2},{id:'smoke',x:-265,y:player.y+8,speed:10.4}];
