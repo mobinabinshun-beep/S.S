@@ -58,6 +58,10 @@ const assert = require('node:assert/strict');
 
     // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-arrival', undefined, { timeout: 5000, polling: 25 });
+    let arrivalStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(arrivalStats.kwameMounted, true, 'Kwame must arrive mounted on the bicycle');
+    assert.equal(arrivalStats.kwamePedaling, true, 'Kwame must visibly pedal while riding into the collision scene');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-dismount', undefined, { timeout: 16000, polling: 25 });
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(cinematicStats.playerX >= 440 && cinematicStats.playerX <= 520, 'collision must stay near the horizontal center');
