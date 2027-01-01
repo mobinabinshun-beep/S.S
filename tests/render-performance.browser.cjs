@@ -17,8 +17,23 @@ const assert = require('node:assert/strict');
       Object.defineProperty(navigator, 'deviceMemory', { configurable: true, get: () => 2 });
     });
     await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
+    assert.ok(await page.locator('.controller-guide').isVisible(), 'entry screen must explain keyboard, mouse and touch controls before play');
+    assert.match(await page.locator('.controller-guide').textContent(), /PHONE · TOUCH/);
     await page.locator('#start').tap();
     await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'));
+    assert.ok(await page.locator('#rotate-prompt').isVisible(), 'portrait phone gameplay must prompt the player to rotate to landscape');
+    await page.setViewportSize({ width: 844, height: 390 });
+    await page.waitForTimeout(100);
+    const mobileLandscape = await page.evaluate(() => {
+      const stage = document.querySelector('#game-stage').getBoundingClientRect();
+      const controls = getComputedStyle(document.querySelector('#controls'));
+      return { stageWidth: stage.width, stageHeight: stage.height, topDisplay: getComputedStyle(document.querySelector('#top')).display, controlsDisplay: controls.display };
+    });
+    assert.ok(mobileLandscape.stageHeight >= 380, 'landscape game stage should use almost the full phone height');
+    assert.ok(mobileLandscape.stageWidth >= 670, 'landscape game stage should retain a wide 16:9 play area');
+    assert.equal(mobileLandscape.topDisplay, 'none', 'nonessential header must not consume landscape play space');
+    assert.equal(mobileLandscape.controlsDisplay, 'flex', 'touch controller must remain available in landscape');
+
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.samples?.length >= 12, undefined, { timeout: 5000 });
     await page.keyboard.down('ArrowRight');
     await page.waitForTimeout(500);
@@ -26,7 +41,7 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(150);
 
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.build, '0.10.64');
+    assert.equal(stats.build, '0.10.65');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
     assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
