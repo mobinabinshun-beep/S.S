@@ -95,6 +95,9 @@ const assert = require('node:assert/strict');
     assert.ok(cinematicStats.bicycleAnimationClock > clockBeforeNoClick, 'actor animation clocks must continue without dialogue clicks');
     assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'a click on the dialogue panel must not force a cutscene transition');
     assert.equal(cinematicStats.cutsceneActive, true, 'the cutscene must remain active until its automatic timed progression completes');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.startsWith('Kwame:'), undefined, { timeout: 7000, polling: 25 });
+    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(cinematicStats.activeSpeakerId, 'kwame', 'Kwame body gesture must follow Kwame dialogue');
 
     // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 12000, polling: 25 });
