@@ -53,3 +53,11 @@ The render lifecycle initializes `viewportActive` to `false` whenever `Intersect
 
 ### Regression coverage added
 A Playwright browser test now exercises desktop click and mobile tap, asserts the overlay closes, and checks that the canvas actually changes over time. The runtime workflow installs Chromium and runs this test. Until that workflow is green, the finding remains provisional and this incident remains open.
+
+
+### Historical introduction point
+The render-lifecycle regression was introduced in commit `c93047ec6dc7` on **2026-12-29 05:09:59 UTC** (message: “S.S: suspend render lifecycle outside active viewport”). That commit changed `viewportActive` to initialize as false when `IntersectionObserver` is available, added the visibility gate to `wakeLoop()`, and deferred the initial title composition until the observer reported the stage visible. Commit `1b784d391a44` at **05:10:12 UTC** tightened the observer root margin from 64px to 0px. The original start handler did not force viewport activation. This is the earliest identifiable introduction of the lifecycle dependency in the repository history.
+
+The regression was therefore introduced by the repository change on 2026-12-29, not by the corrective edits made on 2027-01-01. The 2027-01-01 repair attempts were mine and did not initially add browser-level verification; that was an error in the debugging/release process.
+
+The Playwright regression suite now also delays the observer callback for five seconds and clicks START before it fires. This directly exercises the race condition described above.
