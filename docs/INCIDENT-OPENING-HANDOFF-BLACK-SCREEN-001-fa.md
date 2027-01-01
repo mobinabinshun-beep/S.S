@@ -31,7 +31,7 @@ The watchdog is deliberately independent of the simulation's low-power dt cap. T
 
 Cutscene text previously typed itself but never advanced to the next line or invoked its completion callback without Space/E. This contradicted screenplay §10.13.12, which requires timed automatic progression. Each fully revealed line now receives a short readable hold and then advances automatically; manual Space/E and hold-to-fast-forward remain available.
 
-A separate lifecycle trap was also identified in the source: `window.blur` called `togglePause()`. A transient loss of window focus could therefore stop the RAF loop even while the document remained visible; the scheduled RAF identifier then became stale and the scene appeared frozen. Since `visibilitychange` already pauses when the tab is actually hidden, blur now only clears held inputs and cancels cutscene hold state. A focus event wakes the loop if necessary.
+A separate lifecycle trap was also identified in the source: `window.blur` called `togglePause()`. A transient loss of window focus could therefore stop the RAF loop even while the document remained visible. Blur now only clears held inputs and cancels cutscene hold state. When the document is actually hidden, the RAF is explicitly cancelled and the ID reset; when it becomes visible, the loop is restarted unless the player had manually paused. This prevents stale RAF IDs and a permanent paused state after returning to the game.
 
 ## Regression coverage added
 
@@ -42,6 +42,7 @@ A separate lifecycle trap was also identified in the source: `window.blur` calle
 - The opening must progress into the next cinematic beat without player input.
 - Cutscene lines must auto-advance without player input; keyboard/touch controls remain available and are tested after automatic opening progression.
 - A synthetic `window.blur` must not pause or stop canvas motion.
+- Simulated document hide/show must cancel and restart the RAF loop without leaving gameplay paused.
 
 ## Verification gate
 
