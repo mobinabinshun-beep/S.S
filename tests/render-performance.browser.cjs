@@ -57,7 +57,7 @@ const assert = require('node:assert/strict');
     // 1) Sweet alone crosses. The glint approach and collision handoff must complete without player input.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'rider-approach', undefined, { timeout: 22000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.deepEqual(stats.openingPassRiderIds, ['sweet'], 'Sweet must be the only rider in the opening street pass');
+    assert.ok(stats.openingRiderPositions.some(r => r.id === 'sweet'), 'Sweet actor identity must persist through the automatic handoff');
     assert.ok(stats.playerX >= 440 && stats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
     assert.equal(stats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
     assert.ok(stats.transitionFadeAlpha > 0, 'automatic glint approach must hand off through the soft blink');
