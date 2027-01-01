@@ -1,8 +1,8 @@
 # قرارداد یکپارچگی موتور آدرنالین و SVG قلب — S.S
 
 - **شناسه:** SS-ADRENALINE-HEART-INTEGRATION-001
-- **نسخه:** 1.3.2
-- **وضعیت:** RUNTIME-INTEGRATED / STRESSENGINE-1.4.0 / PERFORMANCE-MODEL-INTEGRATED / BACKGROUND-RESPIRATION-ONLY / AUTOMATED-VALIDATION-PASS / BROWSER-QA-PENDING
+- **نسخه:** 1.4.0
+- **وضعیت:** RUNTIME-INTEGRATED / PORTABLE-CORE-1.1.0 / INTEROP-BRIDGE-1.0.0 / RESPIRATION-ADAPTER-INTEGRATED / AUTOMATED-VALIDATION-PENDING / BROWSER-QA-PENDING
 - **محصول:** S.S — Street Stars (بازی کودکی محمد)
 - **شاخه:** `main`
 - **مرجع اجرایی محصول:** `index.html`
@@ -10,7 +10,7 @@
 
 ## ارجاع به پروندهٔ مستقل موتور NUGS
 
-هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.8](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
+هویت جامع، واژگان جست‌وجو، مرزبندی موتور و asset، نقش مخازن و مسیر استفادهٔ مجدد در [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.2.9](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) ثبت شده است. این سند همچنان قرارداد اتصال مختص S.S است؛ S.S میز توسعه و آزمون فعلی است، نه مالک انحصاری تعریف موتور.
 
 ## ارجاعات انتقال دانش و بازیابی
 
@@ -123,7 +123,7 @@
 
 ## 9. StressEngine 1.4.0 — مدل عملکرد بازی
 
-- **Runtime source:** فقط بلوک StressEngine داخل index.html؛ فایل engine/adrenaline-heart-engine.js همچنان adapter بصری است.
+- **Runtime source:** هستهٔ مستقل `engine/nugs-stress-adrenaline-core.js` (API 1.1.0؛ model 1.4.0)؛ facade سازگار `window.NUGSStressEngine` در index.html نسخهٔ 1.4.0 را حفظ می‌کند. فایل `engine/adrenaline-heart-engine.js` همچنان adapter بصری است.
 - **ورودی‌های بازی:** threat، physicalLoad، socialPressure، excitement، impact و fatigue. ورودی‌های قدیمی combat، running و critical برای سازگاری حفظ شده‌اند.
 - **خروجی‌های بازی:** stress، adrenaline، heartRate، strain، focus، control و performance. فشار پایدار به‌تدریج strain را بالا می‌برد؛ تمرکز/کنترل را پایین می‌آورد؛ و با کاهش تهدید، بازیابی آغاز می‌شود.
 - **زون‌ها:** مرزهای RESIST / ESCAPE / DANGER و hysteresis قبلی بدون تغییر باقی مانده‌اند.
@@ -138,3 +138,18 @@
 **Change record — 1.3.1 — 2027-01-01:** اتصال control به سرعت حرکت محمد با ضریب محدود 0.82 تا 1.0؛ در وضعیت عادی سرعت تغییری نمی‌کند و کاهش control فقط هنگام فشار بالا اثر می‌گذارد. آزمون ایستا برای اتصال gameplay افزوده شد.
 
 **Change record — 1.3.2 — 2027-01-01:** Build 0.10.46؛ تثبیت ضریب control در مسیر حرکت و نسخهٔ build؛ GitHub Actions run 53050364317 روی commit bd071c00a9a10b9ad9727154e160f1b82c2cbce6 با موفقیت کامل شد؛ syntax و هر شش آزمون رفتاری PASS شدند.
+
+
+## 10. Portable core and physiology interoperability
+
+- **Portable core:** `engine/nugs-stress-adrenaline-core.js`; UMD/CommonJS، بدون DOM، Canvas، window، RAF، timer، network یا dependency خارجی. API version 1.1.0؛ gameplay model compatibility version 1.4.0.
+- **Compatibility facade:** `window.NUGSStressEngine.version` همچنان `1.4.0` است؛ `coreVersion` نسخهٔ core را جداگانه ارائه می‌کند.
+- **Host-clock bridge:** `engine/physiology-interop.js`، API 1.0.0؛ ثبت/حذف adapter، state snapshot، reset/dispose، خطای ایزوله و عبور یک delta واحد میزبان.
+- **Optional module:** `NUGSRespirationOxygenEngine` از طریق adapter با شناسهٔ `nugs.respiration-oxygen` ثبت می‌شود. اگر این module بارگذاری یا ثبت نشود، core مستقل اجرا می‌شود.
+- **Product profiles:** پروفایل versioned با `createState({profile:{id,version,...}})` قابل تعریف است؛ default profile همان ضرایب، zoneها و hysteresis فعلی S.S را نگه می‌دارد. ترتیب مرزها و محدودهٔ HR اعتبارسنجی می‌شوند.
+- **Interop determinism:** همهٔ adapterها delta یکسان می‌گیرند؛ mapping از host snapshot و module snapshots ابتدای tick ساخته می‌شود. اتصال ماژول‌ها به خروجی tick قبلی محدود است تا نتیجه به ترتیب اجرای adapterها وابسته نشود.
+- **Machine-readable manifest:** `engine/physiology-engine-manifest.json`.
+- **Contract:** [NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001 v1.0.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md).
+- **Build:** 0.10.47 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Model facade:** StressEngine 1.4.0. CI برای commit نهایی باید همهٔ فایل‌های engine را syntax-check و آزمون‌های core/interop را اجرا کند؛ browser/device QA و benchmark همچنان جدا هستند.
+
+**Change record — 1.4.0 — 2027-01-01:** استخراج core مستقل، افزودن پروفایل‌های versioned و پل adapter با clock میزبان، اتصال موتور تنفس موجود از bridge و حفظ facade نسخهٔ 1.4.0؛ بدون ساخت physiology state یا clock موازی.
