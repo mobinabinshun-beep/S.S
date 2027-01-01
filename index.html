@@ -536,7 +536,8 @@ function startStory(e){
  say('Bicycle bells approach from the left.');last=performance.now();draw();wakeLoop();
 }
 const startButton=$('start');
-startButton.addEventListener('pointerup',startStory);
+// Use the native click activation path for mouse, touch, and assistive input.
+// A separate pointerup handler can hide the overlay before the browser dispatches click.
 startButton.addEventListener('click',startStory);
 function held(k){return !!(keys[k]||touch[k])}
 function rect(x,y,w,h,col){ctx.fillStyle=col;ctx.fillRect(x,y,w,h)}
