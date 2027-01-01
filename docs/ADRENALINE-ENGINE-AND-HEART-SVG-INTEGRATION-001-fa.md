@@ -144,7 +144,7 @@
 
 - **Portable core:** `engine/nugs-stress-adrenaline-core.js`; UMD/CommonJS، بدون DOM، Canvas، window، RAF، timer، network یا dependency خارجی. API version 1.1.0؛ gameplay model compatibility version 1.4.0.
 - **Compatibility facade:** `window.NUGSStressEngine.version` همچنان `1.4.0` است؛ `coreVersion` نسخهٔ core را جداگانه ارائه می‌کند.
-- **Host-clock bridge:** `engine/physiology-interop.js`، API 1.0.0؛ ثبت/حذف adapter، state snapshot، reset/dispose، خطای ایزوله و عبور یک delta واحد میزبان.
+- **Host-clock bridge:** `engine/physiology-interop.js`، API 1.0.0؛ ثبت/حذف adapter، domain ownership guard، state snapshot، reset/dispose، خطای ایزوله و عبور یک delta واحد میزبان.
 - **Optional module:** `NUGSRespirationOxygenEngine` از طریق adapter با شناسهٔ `nugs.respiration-oxygen` ثبت می‌شود. اگر این module بارگذاری یا ثبت نشود، core مستقل اجرا می‌شود.
 - **Product profiles:** پروفایل versioned با `createState({profile:{id,version,...}})` قابل تعریف است؛ default profile همان ضرایب، zoneها و hysteresis فعلی S.S را نگه می‌دارد. ترتیب مرزها و محدودهٔ HR اعتبارسنجی می‌شوند.
 - **Interop determinism:** همهٔ adapterها delta یکسان می‌گیرند؛ mapping از host snapshot و module snapshots ابتدای tick ساخته می‌شود. اتصال ماژول‌ها به خروجی tick قبلی محدود است تا نتیجه به ترتیب اجرای adapterها وابسته نشود.
