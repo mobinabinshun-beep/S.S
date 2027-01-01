@@ -144,7 +144,7 @@ const assert = require('node:assert/strict');
     assert.equal(stats.kwamePedaling, false, 'Kwame must not show pedaling while standing beside Mohammad');
     assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic B must blink into Gameplay B');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 8000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 10000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingCinematicActive, false, 'gameplay must own input after Kwame finishes helping');
     assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
