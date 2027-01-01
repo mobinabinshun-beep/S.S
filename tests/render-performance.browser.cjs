@@ -60,6 +60,8 @@ const assert = require('node:assert/strict');
     assert.ok(stats.openingRiderPositions.some(r => r.id === 'sweet'), 'Sweet actor identity must persist through the automatic handoff');
     assert.ok(stats.playerX >= 440 && stats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
     assert.equal(stats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 2500, polling: 20 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(stats.transitionFadeAlpha > 0, 'automatic glint approach must hand off through the soft blink');
     const canvas = page.locator('#game');
     const sweetOffscreen = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet'));
