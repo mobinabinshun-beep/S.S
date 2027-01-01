@@ -295,3 +295,14 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Graphic-animation backlog A1–A5 is recorded in screenplay §10.13.7: bicycle rig, mount/dismount keyframes, walk/run and facial/gesture polish, pixel-art impact/wheel details, and device QA/benchmark.
 - Runtime commit: `3695ed66b519e58f5fb39190c68725023c1519e4`; regression commit: `ef98fa8b39e368d4f6eac97934c1f4dfa9cc818d`. CI/Pages and human visual/touch QA pending.
 - [Owner correction §10.13.7](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10137-اصلاح-مالک--نشستن-دقیق-روی-زین-handoff-بدون-کلیک-و-امضای-پلک-nugs-build-01061).
+
+
+## Latest owner correction — Build 0.10.62
+
+- Active dialogue speaker now drives the matching actor's gesture and mouth beat; non-speakers remain in listening poses.
+- Ryder and Smoke decelerate in response to Kwame's brake cue and only enter the argument after both have stopped. Their bicycle/actor footprints are spaced to prevent silhouette and wheel/head overlap.
+- The opening cast (Mohammad, Kwame, Sweet, Ryder, Smoke) is rendered by ground-anchor depth: smaller Y is farther back, larger Y is foreground. Actor+bicycle render as one owned group.
+- Diagnostics expose rider position, braking, stop cause, active speaker and depth order. Browser regression covers these assertions.
+- Runtime commit: `4e5db7d12913cfbe67763bc7bb2ce5ba04aab512`; regression commit: `6bc4036b511d35f6dacb2da0288927a1ff0d359e`.
+- Shared NUGS contract: [Visual Layering & Motion Loops §15](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md#15-هویت-مستقل-اشیا-عدم‌تداخل-و-عمق-فضایی-قابل‌اعتماد).
+- Full multi-scene footprint collision/pathfinding remains a broader engineering rollout; no claim is made that every NUGS project has already implemented it.
