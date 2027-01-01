@@ -32,3 +32,14 @@ jobs:
           for file in engine/*.js; do node --check "$file"; done
       - name: Run StressEngine and interoperability tests
         run: node --test tests/stress-engine.test.cjs
+
+      - name: Install browser test dependency
+        run: |
+          npm install --no-save playwright
+          npx playwright install --with-deps chromium
+      - name: Verify title-screen start in desktop and mobile browsers
+        run: |
+          python3 -m http.server 4173 >/tmp/ss-http.log 2>&1 &
+          SERVER_PID=$!
+          trap "kill $SERVER_PID" EXIT
+          node tests/start-button.browser.cjs
