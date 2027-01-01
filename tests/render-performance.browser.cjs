@@ -24,53 +24,74 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(500);
     await page.keyboard.up('ArrowRight');
     await page.waitForTimeout(150);
+
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(stats.build, '0.10.58');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
-    assert.ok(stats.openingRiderIds?.includes('sweet'), 'Sweet must be a named member of the opening bicycle group');
-    assert.ok(stats.openingRiderAgeTiers?.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
+    assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
+    assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
     assert.ok(stats.rafCallbacks <= 65, 'low-power simulation should not update at 60Hz');
     assert.ok(stats.rafCallbacks >= 15, 'low-power simulation should remain responsive');
-    let activeSamples = stats.samples.filter(sample => sample.activeMotion);
+    const activeSamples = stats.samples.filter(sample => sample.activeMotion);
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // EP03 opening: Sweet/Ryder/Smoke ride together -> glint -> safe Kwame stop -> Ryder/Kwame argument -> Sweet returns -> Smoke dialogue -> Kwame interaction -> right exit.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 8000 });
+    // 1) Cinematic: Sweet, Ryder and Smoke cross the street.
+    // 2) Gameplay: Mohammad follows the two-repeat, four-frame glint animation.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 12000, polling: 25 });
     const canvas = page.locator('#game');
+    const glintA = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
+    await page.waitForTimeout(180);
+    const glintB = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
+    assert.notEqual(glintA, glintB, 'glint animation must keep advancing independently during gameplay');
     let bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-arrival', undefined, { timeout: 10000, polling: 25 });
-    let arrivalStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.match(arrivalStats.cutsceneLine, /safe distance.*not collide/i, 'Kwame must stop safely before reaching Mohammad');
+
+    // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-argument', undefined, { timeout: 16000, polling: 25 });
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.deepEqual(cinematicStats.openingCastIds, ['sweet', 'ryder', 'smoke'], 'opening cast identities must remain stable');
-    assert.deepEqual([...cinematicStats.openingRiderIds].sort(), ['ryder', 'smoke', 'sweet'], 'Ryder and Smoke stop with Kwame while Sweet remains available to return');
-    assert.equal(cinematicStats.openingFallPose, false, 'Mohammad must not be knocked down by a false collision');
-    assert.equal(cinematicStats.playerFallen, false, 'the corrected opening has no rider impact or fall');
+    assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
+    assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
+    assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
+
+    // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 12000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-mediation', undefined, { timeout: 25000, polling: 25 });
     const sweetAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
-    assert.ok(sweetAfter < 960, 'Sweet must return from ahead of the group into the visible scene');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Same old story'), undefined, { timeout: 5000 });
+    assert.ok(sweetAfter < 960, 'the same Sweet actor must return from ahead into the visible scene');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Same old story'), undefined, { timeout: 6000 });
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.match(cinematicStats.cutsceneLine, /^Smoke:/, 'Smoke must explain that this is a recurring argument to Sweet');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('See you, Kwame'), undefined, { timeout: 5000 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'group-departure', undefined, { timeout: 5000 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 12000 });
+    assert.match(cinematicStats.cutsceneLine, /^Smoke:/, 'Smoke must say the recurring-story line');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('See you, Kwame'), undefined, { timeout: 6000 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'group-departure', undefined, { timeout: 8000 });
+
+    // 4) Gameplay: the group leaves; Kwame helps Mohammad stand, then becomes clickable.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-help-gameplay', undefined, { timeout: 20000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.deepEqual(stats.openingRiderIds, [], 'the three riders must be removed after leaving the viewport');
-    assert.equal(stats.openingFallPose, false, 'Mohammad remains standing through the encounter');
+    assert.equal(stats.openingHelpActive, true, 'Kwame recovery must run as its own gameplay beat');
+    assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 8000, polling: 25 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
+    assert.equal(stats.playerFallen, false, 'Kwame must finish the stand-up recovery');
+    assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
+
+    // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 12000 });
-    await page.keyboard.down('ArrowRight');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 7000 });
-    await page.keyboard.up('ArrowRight');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 7000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
 
+    // 6) Gameplay: Mohammad is alone and exits right into the neighborhood.
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 9000, polling: 25 });
+    await page.keyboard.up('ArrowRight');
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.scene, 1, 'the right-side exit should advance into the next story scene');
+    assert.equal(stats.scene, 1, 'the right-side exit should advance into the neighborhood');
     assert.deepEqual(errors, [], 'no browser runtime errors');
-    console.log('PASS: low-power pacing and EP03 opening two-gameplay sequence');
+    console.log('PASS: low-power pacing and six-beat EP03 stage-one sequence');
     await context.close();
   } finally {
     await browser.close();
