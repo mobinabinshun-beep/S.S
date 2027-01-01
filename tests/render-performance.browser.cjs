@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(150);
 
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.build, '0.10.63');
+    assert.equal(stats.build, '0.10.64');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
     assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
@@ -87,17 +87,29 @@ const assert = require('node:assert/strict');
     assert.equal(smokeBesideKwame.stopCause, 'kwame-braked', 'Smoke must stop in response to Kwame braking, not by an unexplained snap');
     assert.equal(ryderBesideKwame.stopCause, 'kwame-braked', 'Ryder must stop in response to Kwame braking, not by an unexplained snap');
     assert.deepEqual(cinematicStats.openingDepthOrder.slice(-4), ['ryder','kwame','mohammad','smoke'], 'actors must composite from rear to front by their ground-depth anchors');
-    const clockBeforeNoClick = cinematicStats.bicycleAnimationClock;
-    bounds = await canvas.boundingBox();
-    await page.mouse.click(bounds.x + 900 * bounds.width / 960, bounds.y + 520 * bounds.height / 540);
-    await page.waitForTimeout(220);
+    assert.equal(cinematicStats.cutsceneSpeed, 1, 'each new cutscene must start at normal speed');
+    const lineIndexBefore = cinematicStats.cutsceneIndex;
+    await page.locator('#cutscene-speed').tap();
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(cinematicStats.bicycleAnimationClock > clockBeforeNoClick, 'actor animation clocks must continue without dialogue clicks');
-    assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'a click on the dialogue panel must not force a cutscene transition');
-    assert.equal(cinematicStats.cutsceneActive, true, 'the cutscene must remain active until its automatic timed progression completes');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.startsWith('Kwame:'), undefined, { timeout: 7000, polling: 25 });
+    assert.equal(cinematicStats.cutsceneSpeed, 2, 'speed control must switch the whole cinematic simulation to 2x');
+    assert.match(await page.locator('#cutscene-speed').textContent(), /2×/, 'speed button must expose the active playback rate');
+    await page.locator('#cutscene-next').tap();
+    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'advancing dialogue must not change the choreography phase');
+    assert.equal(cinematicStats.cutsceneActive, true, 'next-line control must keep the cutscene active');
+    if (cinematicStats.cutsceneIndex === lineIndexBefore) {
+      assert.equal(cinematicStats.cutsceneShown, cinematicStats.cutsceneLineLength, 'first advance reveals the current line without skipping its text');
+      await page.locator('#cutscene-next').tap();
+    }
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.startsWith('Kwame:'), undefined, { timeout: 5000, polling: 25 });
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.activeSpeakerId, 'kwame', 'Kwame body gesture must follow Kwame dialogue');
+    await page.locator('#cutscene-skip').tap();
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return' && window.__SS_RENDER_STATS__?.cutsceneActive === false, undefined, { timeout: 3000, polling: 25 });
+    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(cinematicStats.openingPhase, 'sweet-return', 'skip scene must invoke the original continuation exactly once');
+    assert.equal(cinematicStats.cutsceneActive, false, 'skip scene must close the dialogue overlay');
+
 
     // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 12000, polling: 25 });
