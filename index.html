@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.51</title>
+<title>S.S — Street Stars | Story Build 0.10.52</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -188,7 +188,8 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  #vitals-panel.boost-2 .adrenaline-track:after,#vitals-panel.boost-3 .adrenaline-track:after{animation:none!important;opacity:.65}
 }
 
-.performance-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 1px 3px;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#bdcbc8}.performance-row strong{font-size:10px;color:#fff1d8}.performance-row span:last-child{color:#b9e7c8}.performance-track{height:5px;border-radius:5px;overflow:hidden;background:#303b42}.performance-track i{display:block;width:100%;height:100%;border-radius:5px;background:linear-gradient(90deg,#74d69b,#f1c66a,#e96b63);transition:width .18s linear}</style></head>
+.performance-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 1px 3px;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#bdcbc8}.performance-row strong{font-size:10px;color:#fff1d8}.performance-row span:last-child{color:#b9e7c8}.performance-track{height:5px;border-radius:5px;overflow:hidden;background:#303b42}.performance-track i{display:block;width:100%;height:100%;border-radius:5px;background:linear-gradient(90deg,#74d69b,#f1c66a,#e96b63);transition:width .18s linear}html.ss-low-power #overlay,html.ss-low-power #top,html.ss-low-power #vitals-panel,html.ss-low-power .touch,html.ss-low-power #chapter,html.ss-low-power #score{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.ss-low-power #vitals-panel.low-power .adrenaline-track:after,html.ss-low-power #vitals-panel.low-power #lung-pair{animation:none!important}html.ss-low-power #vitals-panel{box-shadow:0 4px 12px #0006,inset 0 1px #ffffff12!important}html.ss-low-power .panel{box-shadow:0 14px 38px #0008!important}
+</style></head>
 <body>
 <div id="wrap">
  <div id="top"><div class="brand">S.S / STREET STARS</div><a class="product-link" href="./m-ss/">PLAY M-S.S ↗</a><div id="chapter">CHAPTER 01 · THE NEW NEIGHBOR</div><div style="display:flex;align-items:center;gap:8px"><div id="score">STARS 0 / 5</div><button id="sound" class="sound" type="button" aria-label="Toggle sound">♫ SOUND ON</button><button id="pause" class="sound" type="button" aria-label="Pause game">Ⅱ PAUSE</button></div></div>
@@ -252,7 +253,8 @@ function retryMission(){
  started=true;paused=false;policeChase=true;policeFlash=true;policeArrival=1;moveTarget=null;autoInteract=false;selectedTarget=null;$('overlay').classList.add('hide');$('pause').textContent='Ⅱ PAUSE';document.documentElement.classList.remove('ss-render-suspended');last=performance.now();wakeLoop();
 }
 
- const lowPowerMode=(navigator.hardwareConcurrency||8)<=4||(navigator.deviceMemory||8)<=4;
+ const lowPowerMode=(navigator.hardwareConcurrency||4)<=4||(navigator.deviceMemory||4)<=4||(navigator.connection&&navigator.connection.saveData===true);
+document.documentElement.classList.toggle('ss-low-power',lowPowerMode);
  const profileEnabled=new URLSearchParams(location.search).get('profile')==='1';
  const profileSamples=[];let profileFrameCount=0,profileDrawCount=0;
  const reducedMotion=!!(window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches);
@@ -1218,9 +1220,9 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.51',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.52',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
-function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
+function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const updateInterval=lowPowerMode?33.34:16.67;if(t-last<updateInterval){rafId=requestAnimationFrame(loop);return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
