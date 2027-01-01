@@ -29,6 +29,8 @@ The opening handoff now has a watchdog in the main RAF loop, driven by the RAF t
 
 The watchdog is deliberately independent of the simulation's low-power dt cap. The fade is presentation only; it cannot hold the game state hostage.
 
+Cutscene text previously typed itself but never advanced to the next line or invoked its completion callback without Space/E. This contradicted screenplay §10.13.12, which requires timed automatic progression. Each fully revealed line now receives a short readable hold and then advances automatically; manual Space/E and hold-to-fast-forward remain available.
+
 ## Regression coverage added
 
 - Low-power mobile and desktop must reach the completed handoff.
@@ -36,7 +38,7 @@ The watchdog is deliberately independent of the simulation's low-power dt cap. T
 - The cinematic overlay canvas must be transparent and fade alpha zero after handoff.
 - The glint objective must start automatically without a click.
 - The opening must progress into the next cinematic beat without player input.
-- Cutscene keyboard/touch controls are tested after automatic opening progression.
+- Cutscene lines must auto-advance without player input; keyboard/touch controls remain available and are tested after automatic opening progression.
 
 ## Verification gate
 
