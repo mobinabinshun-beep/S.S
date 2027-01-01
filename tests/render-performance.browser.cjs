@@ -41,6 +41,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 12000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.deepEqual(stats.openingPassRiderIds, ['sweet'], 'Sweet must be the only rider in the opening street pass');
+    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic A must hand off to Gameplay A through the soft blink');
     const canvas = page.locator('#game');
     const glintA = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
     await page.waitForTimeout(180);
@@ -60,6 +61,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-argument', undefined, { timeout: 16000, polling: 25 });
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
+    assert.equal(cinematicStats.openingKwameBrakePlayed, true, 'Kwame must complete the audible hard-brake stop before the argument');
     assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
     assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
     const smokeBesideKwame = cinematicStats.openingRiderPositions.find(r => r.id === 'smoke')?.x;
@@ -96,6 +98,7 @@ const assert = require('node:assert/strict');
     assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
     assert.equal(stats.playerFallen, false, 'Kwame must finish the stand-up recovery');
     assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
+    assert.deepEqual(stats.openingDepartureOrder, ['sweet','ryder','smoke'], 'the three friends must leave in the owner-approved order');
 
     // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
     bounds = await canvas.boundingBox();
