@@ -41,12 +41,19 @@ async function waitForCanvasMotion(page) {
           };
         });
       }
-      page.on('pageerror', error => failures.push(mode.name + ': ' + error.message));
+      page.on('pageerror', error => { failures.push(mode.name + ': ' + error.message); console.error('PAGEERROR ' + mode.name + ': ' + error.stack); });
+      page.on('console', msg => { if (msg.type() === 'error') console.error('CONSOLE ' + mode.name + ': ' + msg.text()); });
+      await page.addInitScript(() => { window.__SS_TEST_ERRORS__ = []; window.addEventListener('error', e => window.__SS_TEST_ERRORS__.push(e.message)); window.addEventListener('unhandledrejection', e => window.__SS_TEST_ERRORS__.push(String(e.reason))); });
       await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
       await page.locator('#start').waitFor({ state: 'visible' });
       if (mode.touch) await page.locator('#start').tap();
       else await page.locator('#start').click();
-      await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'), { timeout: 3000 });
+      try {
+        await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'), { timeout: 3000 });
+      } catch (error) {
+        console.error('START_DIAGNOSTICS ' + mode.name + ': ' + JSON.stringify(await page.evaluate(() => ({ errors: window.__SS_TEST_ERRORS__, overlayClass: document.querySelector('#overlay')?.className, startedFlag: window.started, button: document.querySelector('#start')?.outerHTML }))));
+        throw error;
+      }
       await waitForCanvasMotion(page);
       assert.equal(await page.locator('#overlay').evaluate(el => getComputedStyle(el).display), 'none');
       await context.close();
