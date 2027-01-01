@@ -53,6 +53,7 @@ const assert = require('node:assert/strict');
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
     assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
+    assert.ok(cinematicStats.samples.some(sample => sample.transitionFadeAlpha > 0), 'cutscene/gameplay handoffs must use the soft blink transition');
     assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
 
     // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
@@ -81,6 +82,10 @@ const assert = require('node:assert/strict');
     // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 4000, polling: 25 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(stats.openingCinematicActive, false, 'Kwame introduction must remain a gameplay interaction, not a cutscene');
+    assert.equal(stats.cutsceneActive, false, 'gameplay dialogue must not take ownership of the cinematic layer');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 12000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
