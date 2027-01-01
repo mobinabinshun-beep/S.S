@@ -73,6 +73,7 @@ const assert = require('node:assert/strict');
     assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 8000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(stats.openingCinematicActive, false, 'gameplay must own input after Kwame finishes helping');
     assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
     assert.equal(stats.playerFallen, false, 'Kwame must finish the stand-up recovery');
     assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
@@ -80,6 +81,9 @@ const assert = require('node:assert/strict');
     // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
+    await page.waitForTimeout(250);
+    const kwameClickState = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    console.log('KWAME_CLICK_STATE', JSON.stringify({phase:kwameClickState.openingPhase,selected:kwameClickState.selectedTargetName,cinematic:kwameClickState.openingCinematicActive,help:kwameClickState.openingHelpActive,fade:kwameClickState.transitionFadeAlpha,playerX:kwameClickState.playerX,kwameX:kwameClickState.kwameX,move:kwameClickState.moveTargetActive}));
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 7000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
