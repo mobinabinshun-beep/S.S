@@ -44,3 +44,4 @@ jobs:
           trap "kill $SERVER_PID" EXIT
           node tests/start-button.browser.cjs
           node tests/render-performance.browser.cjs
+          node tests/uninterrupted-opening.browser.cjs
