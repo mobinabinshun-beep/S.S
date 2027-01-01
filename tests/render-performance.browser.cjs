@@ -60,6 +60,8 @@ const assert = require('node:assert/strict');
     assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
     assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
     assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
+    const smokeBesideKwame = cinematicStats.openingRiderPositions.find(r => r.id === 'smoke')?.x;
+    assert.ok(Math.abs(smokeBesideKwame - cinematicStats.kwameX) < 20, 'Smoke must regroup beside Kwame for the argument');
     const clockBeforeSkip = cinematicStats.bicycleAnimationClock;
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 900 * bounds.width / 960, bounds.y + 520 * bounds.height / 540);
