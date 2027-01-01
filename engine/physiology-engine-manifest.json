@@ -19,7 +19,8 @@
       "browser-umd",
       "node-commonjs"
     ],
-    "nativeBindings": []
+    "nativeBindings": [],
+    "domain": "stress-adrenaline-cardiac"
   },
   "interop": {
     "id": "nugs.physiology-interop",
@@ -34,7 +35,8 @@
       "browser-umd",
       "node-commonjs"
     ],
-    "nativeBindings": []
+    "nativeBindings": [],
+    "domain": "host-adapter-registry"
   },
   "modules": [
     {
@@ -63,7 +65,8 @@
         "perfusionIndex",
         "oxygenDeliveryIndex"
       ],
-      "clockOwner": "host"
+      "clockOwner": "host",
+      "domain": "respiration-oxygen"
     },
     {
       "id": "nugs.ss-anatomical-heart-visual",
