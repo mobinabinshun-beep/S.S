@@ -141,6 +141,15 @@ test('one failing adapter does not stop other physiology adapters', () => {
   assert.equal(bridge.list()[0].status, 'error');
 });
 
+test('interop enforces one owner per physiology domain', () => {
+  const bridge = interop.create({ ownedDomains: ['stress-adrenaline-cardiac'] });
+  const plugin = { version: 'domain-1', createState: () => ({}), update: () => {} };
+  bridge.register({ id: 'resp-a', domain: 'respiration-oxygen', engine: plugin });
+  assert.throws(() => bridge.register({ id: 'resp-b', domain: 'respiration-oxygen', engine: plugin }), /Duplicate physiology domain/);
+  assert.throws(() => bridge.register({ id: 'heart-b', domain: 'stress-adrenaline-cardiac', engine: plugin }), /already has a host owner/);
+  assert.equal(bridge.list()[0].domain, 'respiration-oxygen');
+});
+
 test('adapter reset, unregister and dispose follow the host lifecycle', () => {
   const bridge = interop.create();
   let disposed = false;
