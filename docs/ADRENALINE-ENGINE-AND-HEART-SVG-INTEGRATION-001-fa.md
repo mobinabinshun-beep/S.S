@@ -2,7 +2,7 @@
 
 - **شناسه:** SS-ADRENALINE-HEART-INTEGRATION-001
 - **نسخه:** 1.4.0
-- **وضعیت:** RUNTIME-INTEGRATED / PORTABLE-CORE-1.1.0 / INTEROP-BRIDGE-1.0.0 / RESPIRATION-ADAPTER-INTEGRATED / AUTOMATED-VALIDATION-PENDING / BROWSER-QA-PENDING
+- **وضعیت:** RUNTIME-INTEGRATED / PORTABLE-CORE-1.1.0 / INTEROP-BRIDGE-1.0.0 / RESPIRATION-ADAPTER-INTEGRATED / AUTOMATED-VALIDATION-PASS / PAGES-DEPLOYED / BROWSER-QA-PENDING
 - **محصول:** S.S — Street Stars (بازی کودکی محمد)
 - **شاخه:** `main`
 - **مرجع اجرایی محصول:** `index.html`
@@ -131,7 +131,7 @@
 - **سازگاری:** stateهای checkpoint قدیمی که فیلدهای strain/focus/control/performance ندارند، در اولین update مقدار اولیهٔ امن دریافت می‌کنند.
 - **ایمنی/دامنه:** این خروجی‌ها شاخص‌های gameplay هستند، نه دادهٔ واقعی یا تشخیص پزشکی. پروفایل STORY_NON_FATAL و منطق موجود پایان مأموریت تغییر نکرده است؛ هیچ پیامد پزشکی terminal جدیدی افزوده نشده است.
 - **اعتبارسنجی خودکار:** tests/stress-engine.test.cjs و .github/workflows/runtime-validation.yml؛ آزمون‌های هیجان بازی، فشار پایدار، بازیابی، سازگاری save قدیمی و ثابت‌ماندن آستانه‌ها را پوشش می‌دهند.
-- **Build:** 0.10.46 · **StressEngine:** 1.4.0 · **Runtime commit:** bd071c00a9a10b9ad9727154e160f1b82c2cbce6؛ آزمون CI در run 53050364317 روی commit bd071c00a9a10b9ad9727154e160f1b82c2cbce6 با موفقیت کامل شد؛ بررسی syntax و شش آزمون رفتاری PASS شدند. Browser/device QA و benchmark همچنان بازند.
+- **Build:** 0.10.47 · **StressEngine facade:** 1.4.0 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Source index commit:** 0b03cd460149b9cb129ecfef054bf56892b6709c؛ GitHub Actions run 53066034934، syntax همهٔ engineها و 13/13 آزمون PASS؛ Pages deployment run 53066033125 PASS. Browser/device QA و benchmark همچنان بازند.
 
 **Change record — 1.3.0 — 2027-01-01:** توسعهٔ StressEngine 1.4.0 در همان state/clock، افزودن مدل strain و عملکرد، ساده‌سازی HUD به یک مانیتور و انتقال نمایش محاسبات تنفس/انرژی به پس‌زمینه؛ آستانه‌ها و رفتار terminal موجود تغییر نکردند.
 
@@ -152,4 +152,4 @@
 - **Contract:** [NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001 v1.0.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md).
 - **Build:** 0.10.47 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Model facade:** StressEngine 1.4.0. CI برای commit نهایی باید همهٔ فایل‌های engine را syntax-check و آزمون‌های core/interop را اجرا کند؛ browser/device QA و benchmark همچنان جدا هستند.
 
-**Change record — 1.4.0 — 2027-01-01:** استخراج core مستقل، افزودن پروفایل‌های versioned و پل adapter با clock میزبان، اتصال موتور تنفس موجود از bridge و حفظ facade نسخهٔ 1.4.0؛ بدون ساخت physiology state یا clock موازی.
+**Change record — 1.4.0 — 2027-01-01:** استخراج core مستقل، افزودن پروفایل‌های versioned و پل adapter با clock میزبان، اتصال موتور تنفس موجود از bridge و حفظ facade نسخهٔ 1.4.0؛ CI 13/13 و Pages deploy PASS؛ بدون ساخت physiology state یا clock موازی.
