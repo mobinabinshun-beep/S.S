@@ -44,6 +44,11 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(180);
     const glintB = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
     assert.notEqual(glintA, glintB, 'glint animation must keep advancing independently during gameplay');
+    let offscreenBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
+    assert.ok(offscreenBefore.every(r => r.x > 1032), 'passed riders should be outside the viewport');
+    await page.waitForTimeout(220);
+    const offscreenAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
+    assert.deepEqual(offscreenAfter, offscreenBefore, 'offscreen riders must not keep updating after their pass');
     let bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 3000, polling: 20 });
@@ -55,6 +60,13 @@ const assert = require('node:assert/strict');
     assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
     assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
     assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
+    const clockBeforeSkip = cinematicStats.bicycleAnimationClock;
+    bounds = await canvas.boundingBox();
+    await page.mouse.click(bounds.x + 900 * bounds.width / 960, bounds.y + 520 * bounds.height / 540);
+    await page.waitForTimeout(220);
+    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.ok(cinematicStats.bicycleAnimationClock > clockBeforeSkip, 'skipping/revealing a dialogue line must not freeze actor animation clocks');
+    assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'dialogue skip must not change the cinematic phase');
 
     // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 12000, polling: 25 });
