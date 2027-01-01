@@ -71,6 +71,22 @@ test('portable core loads without browser globals and runs independently', () =>
   assert.ok(state.stress > 0);
 });
 
+test('versioned product profiles can adapt zone and heart-rate ranges', () => {
+  const state = engine.createState({ profile: {
+    id: 'another-game', version: '2.0.0',
+    zones: { resistMax: 29, escapeMin: 30, dangerMin: 60, dangerExit: 55, escapeExit: 25 },
+    heartRate: { baseline: 70, min: 60, max: 150 }
+  }});
+  assert.equal(state.profileId, 'another-game');
+  assert.equal(state.profileVersion, '2.0.0');
+  for (let i = 0; i < 900; i++) engine.update(state, 1, { threat: 90 });
+  assert.equal(state.stressZone, 'danger');
+  assert.ok(state.heartRate <= 150);
+  assert.throws(() => engine.createState({ profile: {
+    zones: { resistMax: 40, escapeMin: 30, dangerMin: 60 }
+  }}), /Invalid profile zone thresholds/);
+});
+
 test('interop is optional and never owns a clock', () => {
   const bridge = interop.create();
   assert.equal(bridge.clockOwner, 'host');
