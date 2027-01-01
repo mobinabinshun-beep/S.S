@@ -303,6 +303,6 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Ryder and Smoke decelerate in response to Kwame's brake cue and only enter the argument after both have stopped. Their bicycle/actor footprints are spaced to prevent silhouette and wheel/head overlap.
 - The opening cast (Mohammad, Kwame, Sweet, Ryder, Smoke) is rendered by ground-anchor depth: smaller Y is farther back, larger Y is foreground. Actor+bicycle render as one owned group.
 - Diagnostics expose rider position, braking, stop cause, active speaker and depth order. Browser regression covers these assertions.
-- Runtime commit: `4e5db7d12913cfbe67763bc7bb2ce5ba04aab512`; regression commit: `6bc4036b511d35f6dacb2da0288927a1ff0d359e`.
+- Runtime commit: `3c0e28c07aa7be4d5ba741e4709275530697d052`; regression commit: `3c76b24d12ac39efc5bdbce9d7c69a1bd4117bd0`.
 - Shared NUGS contract: [Visual Layering & Motion Loops §15](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md#15-هویت-مستقل-اشیا-عدم‌تداخل-و-عمق-فضایی-قابل‌اعتماد).
 - Full multi-scene footprint collision/pathfinding remains a broader engineering rollout; no claim is made that every NUGS project has already implemented it.
