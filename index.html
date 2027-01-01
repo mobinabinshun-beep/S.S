@@ -36,8 +36,8 @@ html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}
 .touch{border:1px solid #ffffff66;background:#202630dc;color:white;border-radius:16px;font-size:18px;font-weight:900;touch-action:none;box-shadow:0 8px 24px #0005;backdrop-filter:blur(10px)}.touch:active{transform:scale(.94);background:#56634b}
 #up{grid-column:2}#left{grid-column:1;grid-row:2}#down{grid-column:2;grid-row:2}#right{grid-column:3;grid-row:2}
 @media(pointer:coarse){#controls{display:flex}#below{font-size:10px}#game-stage{max-height:calc(100vh - 180px);border-radius:13px}}
-#overlay{position:fixed;inset:0;background:linear-gradient(135deg,#141923ef,#242a35ef);display:flex;align-items:center;justify-content:center;padding:18px;z-index:5;backdrop-filter:blur(12px)}
-.panel{width:min(590px,100%);background:linear-gradient(145deg,#303846,#202630);border:1px solid #ffffff35;border-radius:26px;padding:clamp(22px,4vw,36px);box-shadow:0 28px 100px #000b;position:relative;overflow:hidden}
+#overlay{position:fixed;inset:0;background:linear-gradient(135deg,#141923f2,#242a35f2);display:flex;align-items:center;justify-content:center;padding:14px;z-index:5;backdrop-filter:blur(12px);overflow-y:auto;overscroll-behavior:contain}
+.panel{width:min(760px,100%);max-height:calc(100dvh - 28px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;background:linear-gradient(145deg,#303846,#202630);border:1px solid #ffffff35;border-radius:24px;padding:clamp(12px,2.2vw,20px);box-shadow:0 28px 100px #000b;position:relative}.title-banner{position:relative;isolation:isolate;display:flex;align-items:center;width:100%;min-height:250px;aspect-ratio:2.5/1;overflow:hidden;border:1px solid #ffe7ad77;border-radius:17px;background:#bd7968;box-shadow:0 12px 28px #0006}.title-banner-art{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2}.title-banner:after{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(90deg,#18242be8 0%,#18242bbd 45%,#18242b22 78%),linear-gradient(0deg,#18242b99,transparent 48%);pointer-events:none}.title-banner-content{position:relative;z-index:1;width:min(67%,520px);padding:clamp(15px,3vw,30px)}.title-banner h1{font-size:clamp(38px,7vw,72px);line-height:.78;margin:10px 0 12px;color:#e7f77d;letter-spacing:-.075em;text-shadow:0 4px 0 #34452c,0 8px 18px #101820b8}.title-banner .kicker{color:#ffd39b}.title-tagline{margin:0 0 17px;color:#fff3d5;font-size:clamp(11px,1.5vw,15px);line-height:1.4;font-weight:800;text-shadow:0 2px 8px #111}.title-mark{position:absolute;right:2.5%;bottom:4%;width:clamp(88px,17%,150px);filter:drop-shadow(0 5px 8px #17251caa)}.title-mark img{display:block;width:100%;height:auto}.title-banner .btn{min-height:46px;padding:12px 20px;border-radius:11px;font-size:13px;touch-action:manipulation}.title-banner .btn:focus-visible{outline:3px solid #fff4c8;outline-offset:4px}.entry-story{margin:12px 4px 7px;font-size:13px;line-height:1.5}.entry-note{margin:4px 4px 8px}.panel>.controller-guide{margin:10px 0;padding:10px}.panel>.small:last-child{margin:7px 4px 2px}@media(max-width:560px){#overlay{padding:8px;align-items:flex-start}.panel{max-height:calc(100dvh - 16px);padding:9px;border-radius:17px}.title-banner{min-height:224px;aspect-ratio:1.48/1;border-radius:12px}.title-banner-content{width:82%;padding:14px}.title-banner h1{font-size:clamp(38px,11vw,54px)}.title-tagline{max-width:250px;margin-bottom:13px;font-size:11px}.title-mark{width:92px;right:2%;bottom:2%}.entry-story{font-size:12px;margin:9px 3px 5px}.panel>.controller-guide{gap:6px;padding:8px;margin:8px 0}.panel>.controller-guide span{font-size:9px}.panel>.controller-guide strong{font-size:9px}.title-banner .btn{min-height:44px;padding:11px 14px;font-size:12px}}@media(prefers-reduced-motion:reduce){.title-banner .btn{transition:none}}
 .panel:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;right:-95px;top:-105px;background:radial-gradient(circle,#d8f36a22,transparent 70%);pointer-events:none}
 h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(--lime);letter-spacing:-.065em;text-shadow:0 5px 0 #82934a55}
 .kicker{font-size:10px;letter-spacing:.23em;color:#ffad98;font-weight:950}p{color:#e0d9ca;line-height:1.6}
@@ -240,15 +240,23 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <div class="actions"><button class="touch" id="act">E / ✦</button><button class="touch" id="run">RUN</button></div>
 </div>
 <div id="overlay"><div class="panel">
- <div class="kicker">N.U · INTERACTIVE STORY PROTOTYPE</div><h1>STREET<br>STARS</h1>
- <p><b>One neighborhood. One new friend. A thousand little adventures.</b></p>
- <p>It is a hot summer midday. Sweet rides with two cycling companions through the street. A small glint catches Mohammad’s eye; he follows it toward the street, where a rider skids and Kwame stops to help.</p>
- <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, family visits, the friends on the front steps and the winter wall-painting night.</p>
+ <section class="title-banner" aria-label="Street Stars game entrance banner">
+  <img class="title-banner-art" src="./assets/ss-title-banner.svg" alt="" fetchpriority="high">
+  <div class="title-banner-content">
+   <div class="kicker">N.U · INTERACTIVE STORY PROTOTYPE</div>
+   <h1>STREET<br>STARS</h1>
+   <p class="title-tagline">One neighborhood. One new friend. A thousand little adventures.</p>
+   <button class="btn" id="start" type="button">START AT NOON →</button>
+  </div>
+  <div class="title-mark"><img src="./assets/ss-graffiti-street-stars.svg" alt="G.S — Street Stars signature"></div>
+ </section>
+ <p class="entry-story">It is a hot summer midday. Sweet rides with two cycling companions through the street. A small glint catches Mohammad’s eye; he follows it toward the street, where a rider skids and Kwame stops to help.</p>
+ <p class="small entry-note">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, family visits, the friends on the front steps and the winter wall-painting night.</p>
  <div class="controller-guide" aria-label="Game controls">
- <section><strong>KEYBOARD</strong><span>WASD / Arrow keys · Move</span><span>E / Space · Interact</span><span>Shift · Run · P · Pause</span></section>
- <section><strong>MOUSE</strong><span>Click the street · Move</span><span>Click a person or object · Approach / interact</span></section>
- <section class="guide-touch"><strong>PHONE · TOUCH</strong><span>Landscape is recommended but optional. Rotate whenever you prefer; portrait remains playable. Use the compact direction pad and ACT / RUN buttons at the screen edges.</span></section>
-</div><button class="btn" id="start">START AT NOON →</button>
+  <section><strong>KEYBOARD</strong><span>WASD / Arrow keys · Move</span><span>E / Space · Interact</span><span>Shift · Run · P · Pause</span></section>
+  <section><strong>MOUSE</strong><span>Click the street · Move</span><span>Click a person or object · Approach / interact</span></section>
+  <section class="guide-touch"><strong>PHONE · TOUCH</strong><span>Landscape is recommended but optional. Rotate whenever you prefer; portrait remains playable. Use the compact direction pad and ACT / RUN buttons at the screen edges.</span></section>
+ </div>
  <p class="small">Advance each dialogue with a short tap or E / Space. Hold to fast-forward. Gameplay moves only when you control Mohammad.</p>
  </div></div>
 <div id="rotate-prompt" role="status" aria-live="polite"><span>LANDSCAPE RECOMMENDED · OPTIONAL — rotate whenever you prefer; portrait play remains available.</span></div>
