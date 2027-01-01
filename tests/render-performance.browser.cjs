@@ -21,6 +21,8 @@ const assert = require('node:assert/strict');
       document.addEventListener('visibilitychange', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'visibilitychange',hidden:document.hidden,at:performance.now()}));
       window.addEventListener('pagehide', e => window.__SS_LIFECYCLE_EVENTS__.push({type:'pagehide',persisted:e.persisted,at:performance.now()}));
       window.addEventListener('pageshow', e => window.__SS_LIFECYCLE_EVENTS__.push({type:'pageshow',persisted:e.persisted,at:performance.now()}));
+      window.addEventListener('resize', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'resize',at:performance.now()}));
+      window.addEventListener('orientationchange', () => window.__SS_LIFECYCLE_EVENTS__.push({type:'orientationchange',at:performance.now()}));
     });
     await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
     assert.ok(await page.locator('.controller-guide').isVisible(), 'entry screen must explain keyboard, mouse and touch controls before play');
