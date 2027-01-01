@@ -25,10 +25,22 @@ async function waitForCanvasMotion(page) {
   try {
     for (const mode of [
       { name: 'desktop click', viewport: { width: 1280, height: 800 }, touch: false },
-      { name: 'mobile tap', viewport: { width: 390, height: 844 }, touch: true }
+      { name: 'mobile tap', viewport: { width: 390, height: 844 }, touch: true },
+      { name: 'click before visibility observer callback', viewport: { width: 1280, height: 800 }, touch: false, delayObserver: true }
     ]) {
       const context = await browser.newContext({ viewport: mode.viewport, hasTouch: mode.touch, isMobile: mode.touch });
       const page = await context.newPage();
+      if (mode.delayObserver) {
+        await page.addInitScript(() => {
+          window.IntersectionObserver = class {
+            constructor(callback) { this.callback = callback; this.timer = null; }
+            observe(target) {
+              this.timer = setTimeout(() => this.callback([{ target, isIntersecting: true, intersectionRatio: 1 }]), 5000);
+            }
+            disconnect() { clearTimeout(this.timer); }
+          };
+        });
+      }
       page.on('pageerror', error => failures.push(mode.name + ': ' + error.message));
       await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
       await page.locator('#start').waitFor({ state: 'visible' });
