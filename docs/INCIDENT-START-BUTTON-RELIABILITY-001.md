@@ -39,3 +39,17 @@ These are hypotheses, not confirmed root causes.
 
 ## Prevention / release gate
 Do not mark this incident resolved based only on static checks, runtime scripts, or Pages deployment. Require a recorded manual browser/device smoke test for pointer, touch, and keyboard start paths after changes to title-screen events, overlays, or render/viewport lifecycle code. Keep this report linked from future fixes and update it with the verified root cause and test evidence before closing.
+
+
+## Follow-up debugging — 2027-01-01
+
+### Code-level finding
+The render lifecycle initializes `viewportActive` to `false` whenever `IntersectionObserver` exists. The frame scheduler `wakeLoop()` refuses to schedule animation while `viewportActive` is false. The initial title-screen click handler set `started=true` but did not force the viewport active. This creates a startup race: if activation occurs before the observer's first positive visibility callback (or if that callback reports the stage as not intersecting), the game state can enter "started" without starting its animation loop. This is the leading code-level cause found; a real-browser reproduction is still required to call it the confirmed incident root cause.
+
+### Corrective change
+- The start transition now explicitly marks the viewport active and disconnects the observer after the player deliberately starts the story, so a later stale visibility callback cannot suspend the opening.
+- The button now uses the browser's native `click` activation path only. A separate `pointerup` listener was removed because changing the overlay during pointer-up can interfere with the browser's subsequent synthesized click targeting.
+- Enter and Space keyboard activation remains supported.
+
+### Regression coverage added
+A Playwright browser test now exercises desktop click and mobile tap, asserts the overlay closes, and checks that the canvas actually changes over time. The runtime workflow installs Chromium and runs this test. Until that workflow is green, the finding remains provisional and this incident remains open.
