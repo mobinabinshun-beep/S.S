@@ -368,6 +368,7 @@ function updatePhysiology(dt){
 
 }
 function say(t){toast=t;toastT=230;$('hint').textContent=t;wakeLoop()}
+function brakeSfx(){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();o.type='sawtooth';o.frequency.setValueAtTime(1250,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(170,audioCtx.currentTime+.34);filter.type='lowpass';filter.frequency.value=2600;filter.Q.value=1.1;g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.085,audioCtx.currentTime+.025);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+.36);o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+.38)}catch(e){}}
 function sfx(freq=620,duration=.12){if(!soundOn)return;const AC=window.AudioContext||window.webkitAudioContext;if(!AC)return;try{audioCtx=audioCtx||new AC();if(audioCtx.state==='suspended')audioCtx.resume();const o=audioCtx.createOscillator(),g=audioCtx.createGain(),filter=audioCtx.createBiquadFilter();filter.type='lowpass';filter.frequency.value=18000-Math.max(0,physiology.stress-35)*145;filter.Q.value=.45;o.type='triangle';o.frequency.setValueAtTime(freq,audioCtx.currentTime);o.frequency.exponentialRampToValueAtTime(freq*1.45,audioCtx.currentTime+duration);g.gain.setValueAtTime(.0001,audioCtx.currentTime);g.gain.exponentialRampToValueAtTime(.07,audioCtx.currentTime+.012);g.gain.exponentialRampToValueAtTime(.0001,audioCtx.currentTime+duration);o.connect(filter);filter.connect(g);g.connect(audioCtx.destination);o.start();o.stop(audioCtx.currentTime+duration+.02)}catch(e){}}
 $('sound').onclick=()=>{soundOn=!soundOn;$('sound').textContent=soundOn?'♫ SOUND ON':'♫ SOUND OFF';if(soundOn)sfx(540,.1)};
 function releaseAudio(){if(audioCtx){const active=audioCtx;audioCtx=null;try{active.close();}catch(e){}}}
@@ -505,7 +506,7 @@ function action(){
   openingPhase='rider-approach';openingCinematicActive=true;openingFallPose=false;openingFallT=0;playerFallen=false;openingCollisionTriggered=false;
   // Ryder and Smoke enter only for the collision beat; neither is present in Sweet's first pass.
   openingRiders=[{id:'sweet',x:W+90,y:337,speed:0},{id:'ryder',x:-150,y:player.y-34,speed:12.2},{id:'smoke',x:-265,y:player.y+8,speed:10.4}];
-  sfx(310,.16);sfx(245,.12);beginBlinkTransition(()=>beginCutscene(['Ryder: “Heads up! Coming through!”','Smoke’s bicycle strikes Mohammad; Mohammad falls.'],()=>{if(scene!==0)return;openingPhase='kwame-arrival';kwame.x=-92;kwame.y=player.y-5;openingKwameTargetX=player.x+92;},false));return;
+  sfx(310,.16);sfx(245,.12);beginBlinkTransition(()=>beginCutscene(['Ryder: “Heads up! Coming through!”','Smoke’s bicycle strikes Mohammad; Mohammad falls.'],()=>{if(scene!==0)return;},false));return;
  }
  if(scene===0&&openingPhase==='meet-kwame'&&selectedTarget?.name==='Kwame'&&near(player,kwame,92)){
   openingPhase='kwame-introduction';openingIntroIndex=0;openingIntroT=0;selectedTarget=null;openingCinematicActive=true;beginCutscene(['Kwame: “Are you alright? I’m sorry about what happened.”','Kwame: “I’m Kwame. What’s your name?”','Mohammad: “I’m Mohammad.”','Kwame: “Welcome, Mohammad. Maybe we can play together another time.”'],()=>{if(scene===0){openingCinematicActive=false;openingIntroIndex=-1;beginBlinkTransition(()=>{if(scene===0){openingPhase='kwame-mounting';openingMountT=0;openingKwameDeparture=true;}});}},false);return;
@@ -551,9 +552,9 @@ function startStory(e){
  if(gameViewportObserver)gameViewportObserver.disconnect();
  document.documentElement.classList.remove('ss-render-suspended');
  $('overlay').classList.add('hide');started=true;
- player.x=335;player.y=365;player.face=1;kwame.x=-150;kwame.y=360;
+ player.x=132;player.y=468;player.face=1;kwame.x=-150;kwame.y=360;
  openingKwameDeparture=false;openingFallPose=false;openingFallTimer=0;openingDepartureComplete=false;
- openingPhase='bicycle-pass';openingTimer=0;openingHelpTimer=0;openingSkidT=0;openingKwameDismountT=0;openingKwameTargetX=300;openingCinematicActive=true;openingFallT=0;openingHelpT=0;openingHelpActive=false;openingGlintT=0;openingIntroT=0;openingIntroIndex=-1;openingMountT=0;openingDepartureDialogueStarted=false;openingDepartureDialogueDone=false;openingCollisionTriggered=false;transitionFade=null;
+ openingPhase='bicycle-pass';openingTimer=0;openingHelpTimer=0;openingSkidT=0;openingKwameDismountT=0;openingKwameTargetX=300;openingCinematicActive=true;openingFallT=0;openingHelpT=0;openingHelpActive=false;openingGlintT=0;openingIntroT=0;openingIntroIndex=-1;openingMountT=0;openingDepartureDialogueStarted=false;openingDepartureDialogueDone=false;openingCollisionTriggered=false;openingKwameBrakePlayed=false;transitionFade=null;
  openingRiders=[{id:'sweet',x:-190,y:337,speed:12.4}];
  // Owner-locked opening: Sweet alone crosses before Gameplay A.
  cutscene=null;cinemaDirty=true;walkCycle=0;moveTarget=null;autoInteract=false;openingSmokeT=0;
@@ -1276,10 +1277,10 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  else if(scene===0&&openingPhase==='rider-approach'){
   const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
   if(ryder&&ryder.speed){ryder.x+=ryder.speed*dt;if(ryder.x>=player.x+64){ryder.x=player.x+64;ryder.speed=0;}}
-  if(smoke&&smoke.speed){smoke.x+=smoke.speed*dt;if(smoke.x>=player.x-8){smoke.x=player.x+14;smoke.speed=0;}}if(smoke&&!openingCollisionTriggered&&cutscene&&cutscene.index>=1&&smoke.x>=player.x+14){openingCollisionTriggered=true;openingFallPose=true;openingFallT=0;playerFallen=true;openingPhase='impact-dialogue';sfx(360,.12);sfx(520,.08);}
+  if(smoke&&smoke.speed){smoke.x+=smoke.speed*dt;if(smoke.x>=player.x-8){smoke.x=player.x+14;smoke.speed=0;}}if(smoke&&!openingCollisionTriggered&&cutscene&&cutscene.index>=1&&smoke.x>=player.x+14){openingCollisionTriggered=true;openingFallPose=true;openingFallT=0;playerFallen=true;openingPhase='kwame-arrival';kwame.x=-92;kwame.y=player.y-5;openingKwameTargetX=player.x+92;openingKwameBrakePlayed=false;sfx(360,.12);sfx(520,.08);}
  }else if(scene===0&&openingPhase==='impact-dialogue')openingFallT=Math.min(1,openingFallT+dt/10);
  else if(scene===0&&openingPhase==='kwame-arrival'){
-  kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
+  const arrivalRemaining=Math.max(0,openingKwameTargetX-kwame.x);kwame.x=Math.min(openingKwameTargetX,kwame.x+Math.max(.6,Math.min(8,arrivalRemaining*.22))*dt);if(kwame.x>=openingKwameTargetX&&!openingKwameBrakePlayed){openingKwameBrakePlayed=true;brakeSfx();}const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
   if(ryder&&ryder.x<openingKwameTargetX+78){ryder.x=Math.min(openingKwameTargetX+78,ryder.x+Math.max(2.8,ryder.speed||3.8)*dt);if(ryder.x>=openingKwameTargetX+78)ryder.speed=0;}
   if(smoke&&smoke.x<openingKwameTargetX-10){smoke.x=Math.min(openingKwameTargetX-10,smoke.x+3.8*dt);if(smoke.x>=openingKwameTargetX-10)smoke.speed=0;}
   if(!cutscene&&!transitionFade&&kwame.x>=openingKwameTargetX&&ryder&&ryder.x>=openingKwameTargetX+78&&smoke&&smoke.x>=openingKwameTargetX-10){openingPhase='kwame-argument';beginCutscene(['Ryder: “You always stop for strangers, Kwame.”','Kwame: “I am not leaving Mohammad on the ground.”','Ryder: “You make everything difficult.”'],()=>{if(scene!==0)return;openingPhase='sweet-return';const sweet=openingRiders.find(r=>r.id==='sweet');if(sweet){sweet.x=W+60;sweet.speed=-5.2;}},false);}
