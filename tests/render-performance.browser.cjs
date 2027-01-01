@@ -24,15 +24,32 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(500);
     await page.keyboard.up('ArrowRight');
     await page.waitForTimeout(150);
-    const stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.rafCallbacks <= 65, 'low-power simulation should not update at 60Hz');
     assert.ok(stats.rafCallbacks >= 15, 'low-power simulation should remain responsive');
-    const activeSamples = stats.samples.filter(sample => sample.activeMotion);
+    let activeSamples = stats.samples.filter(sample => sample.activeMotion);
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
+
+    // EP03 opening: swift pass -> player investigates the glint -> rider skid -> Kwame interaction -> right exit.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 8000 });
+    const canvas = page.locator('#game');
+    let bounds = await canvas.boundingBox();
+    await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 14000 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    bounds = await canvas.boundingBox();
+    await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + (stats.playerY - 5) * bounds.height / 540);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 10000 });
+    await page.keyboard.down('ArrowRight');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 7000 });
+    await page.keyboard.up('ArrowRight');
+
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(stats.scene, 1, 'the right-side exit should advance into the next story scene');
     assert.deepEqual(errors, [], 'no browser runtime errors');
-    console.log('PASS: low-power simulation pacing and browser runtime');
+    console.log('PASS: low-power pacing and EP03 opening two-gameplay sequence');
     await context.close();
   } finally {
     await browser.close();
