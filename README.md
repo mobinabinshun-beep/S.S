@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.46 · **Status:** StressEngine 1.4.0 gameplay performance model; single Stress & Adrenaline monitor; EP03-B01/B02 playable; automated runtime validation PASS; browser/device QA and measured performance pending  
+**Build:** 0.10.47 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; host-clock physiology adapters; single Stress & Adrenaline monitor; EP03-B01/B02 playable; automated runtime validation PASS; browser/device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -73,7 +73,8 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 
 ## NUGS excitement / stress / adrenaline / cardiac response engine
 
-- Current product runtime: `StressEngine 1.4.0` in `index.html`; the anatomical heart SVG adapter is presentation-only and consumes the existing beat clock.
+- Current product facade: `StressEngine 1.4.0` in `index.html`; portable core: `engine/nugs-stress-adrenaline-core.js` (API 1.1.0); optional modules connect through `engine/physiology-interop.js` (API 1.0.0). The anatomical heart SVG adapter is presentation-only and consumes the existing beat clock.
+- [Portable physiology interoperability contract](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md) · [Machine-readable engine manifest](engine/physiology-engine-manifest.json).
 - [Canonical engine dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md) · [Comparative audit and completion roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-ENGINE-AUDIT-001-fa.md) · [S.S integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
 - The pixel-heart pipeline under `m-ss/` belongs to the separate M-S.S product lineage; its source and assets are preserved in a separate [cold snapshot](https://github.com/mobinabinshun-beep/N.U-Game-Studio-Archive/tree/main/04-RECOVERED-SOURCES/MSS-ADRENALINE-HEART-PIXEL-PIPELINE-002). It is not connected to this S.S runtime.
 
@@ -102,12 +103,12 @@ The story is narrated in first person. Cutscene narration now preserves Mohammad
 ## NUGS Excitement & Stress Engine — canonical cross-project dossier
 
 - The independent engine identity, search aliases, architecture, subsystem/asset boundaries and NUGS repository responsibilities are maintained in [NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001 v0.1.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-EXCITEMENT-STRESS-ADRENALINE-HEART-ENGINE-001-fa.md).
-- S.S is the current development and test bench. The existing `StressEngine 1.4.0` remains the sole physiology runtime; heart SVG is a presentation asset/adapter, not a second engine.
+- S.S is the current development and test bench. The existing `StressEngine 1.4.0` facade runs on the product-neutral core; optional physiology modules attach through the host-clock bridge. Heart SVG is a presentation asset/adapter, not a second engine.
 - Product-specific runtime evidence remains in [SS-ADRENALINE-HEART-INTEGRATION-001](./docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md); reusable technical constraints remain in [Motor Reservoir](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md).
 
 ## Stress monitor visual contract (specification 1.0.3)
 
-- The current `StressEngine 1.4.0` and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
+- The current `StressEngine 1.4.0` facade, portable core 1.1.0 and vitals HUD are the canonical base: stress/adrenaline/zone, BPM, beat phase, ECG trace and lower tension bar already exist.
 - The next visual pass is specified in [NUGS-STRESS-MONITOR-VISUAL-CONTRACT-001](https://github.com/mobinabinshun-beep/NU-Motor-Reservoir-NUGS/blob/main/docs/STRESS-MONITOR-VISUAL-CONTRACT-001-fa.md): four synchronized layers (anatomical heart, square translucent black frame with red beat pulse, BPM, top ECG trace) plus the lower loading bar.
 - The red frame glow scales from faint edge-only RESIST through stronger ESCAPE to high-coverage DANGER; pulse remains synchronized to the existing beat state.
 - S.S uses the owner-directed mission-scoped failure/death/Game Over contract; death is not added to story canon without an explicit source locator. Older generic no-fail statements are superseded. The generic engine may support `FATAL_CRITICAL` for a product that explicitly approves it; it is not enabled for S.S by this documentation.
@@ -243,7 +244,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Current source reconciliation — 2027-01-01
 
-- The runtime title in this file's sibling index.html identifies S.S Build 0.10.46. This README is aligned to that source build; the documentation-only update does not change runtime code.
+- The runtime title in this file's sibling index.html identifies S.S Build 0.10.46. This README is aligned to that source build; portable core and adapter interoperability are integrated.
 - The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.200. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
 - S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
 - Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
