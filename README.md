@@ -311,3 +311,11 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Pages deployment run `53102229489` (#881): **PASS** for mainline `d4df4bcd3a1eb020bc91af36da0af3d61b3f3031`. Runtime browser validation #228/#229 was still in progress at last read-back; human visual/touch QA remains pending.
 
 - Final choreography pacing refinement: runtime commit `9cdd6bf012a36c3055dbfdf66621e11c91dacc64` synchronizes companion roll-in/deceleration with Kwame's approach and braking cue; fresh runtime validation pending.
+
+
+## Focused opening corrections — Build 0.10.63
+- Sweet's pass now hands control directly to gameplay after the soft blink; approaching the glint triggers the next beat automatically, without a click-to-advance gate.
+- Kwame's mount interpolation is anchored to the bicycle seat rather than the wheel area.
+- Sweet, Ryder and Smoke's existing visual identity profiles are frozen without changing their established palette, cap, glasses, build or role markers.
+- Runtime commit: `feb5e6a0a7be62ac3343a1a3ea47085533cb3597`.
+- The canonical story and NUGS protocol receive additive clarifications; prior sections remain intact.
