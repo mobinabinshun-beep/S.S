@@ -38,7 +38,7 @@
       if (!state || typeof state !== 'object') throw new TypeError('Adapter createState() must return an object');
       const record = {
         id: adapter.id, version: String(engine.version || 'unversioned'),
-        contract: adapter.contract || CONTRACT, engine, state,
+        contract: adapter.contract || CONTRACT, engine, state, config: adapter.config || {},
         mapInput: typeof adapter.mapInput === 'function' ? adapter.mapInput : (host => host),
         status: 'ready', lastError: null
       };
@@ -89,7 +89,7 @@
       const record = modules.get(id);
       if (!record) return false;
       if (typeof record.engine.reset === 'function') record.engine.reset(record.state);
-      else record.state = record.engine.createState(record.config || {});
+      else { const fresh = record.engine.createState(record.config || {}); Object.keys(record.state).forEach(key => delete record.state[key]); Object.assign(record.state, fresh); }
       record.status = 'ready'; record.lastError = null;
       return true;
     }
