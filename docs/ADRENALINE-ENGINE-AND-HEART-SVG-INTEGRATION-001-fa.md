@@ -149,7 +149,7 @@
 - **Product profiles:** پروفایل versioned با `createState({profile:{id,version,...}})` قابل تعریف است؛ default profile همان ضرایب، zoneها و hysteresis فعلی S.S را نگه می‌دارد. ترتیب مرزها و محدودهٔ HR اعتبارسنجی می‌شوند.
 - **Interop determinism:** همهٔ adapterها delta یکسان می‌گیرند؛ mapping از host snapshot و module snapshots ابتدای tick ساخته می‌شود. اتصال ماژول‌ها به خروجی tick قبلی محدود است تا نتیجه به ترتیب اجرای adapterها وابسته نشود.
 - **Machine-readable manifest:** `engine/physiology-engine-manifest.json`.
-- **Contract:** [NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001 v1.0.0](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md).
+- **Contract:** [NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001 v1.0.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md).
 - **Build:** 0.10.47 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Model facade:** StressEngine 1.4.0. CI برای commit نهایی باید همهٔ فایل‌های engine را syntax-check و آزمون‌های core/interop را اجرا کند؛ browser/device QA و benchmark همچنان جدا هستند.
 
 **Change record — 1.4.0 — 2027-01-01:** استخراج core مستقل، افزودن پروفایل‌های versioned و پل adapter با clock میزبان، اتصال موتور تنفس موجود از bridge و حفظ facade نسخهٔ 1.4.0؛ CI 13/13 و Pages deploy PASS؛ بدون ساخت physiology state یا clock موازی.
