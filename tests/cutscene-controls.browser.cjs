@@ -22,7 +22,7 @@ async function holdPointer(page, pointerType) {
   }, pointerType);
   await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 4, undefined, { timeout: 1500 });
   await page.evaluate(() => window.dispatchEvent(new PointerEvent('pointerup', {
-    bubbles: true, pointerId: 71, pointerType: 'mouse', isPrimary: true, button: 0
+    bubbles: true, pointerId: 71, pointerType: type, isPrimary: true, button: 0
   })));
   await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 1, undefined, { timeout: 1500 });
 }
@@ -61,6 +61,10 @@ async function holdPointer(page, pointerType) {
       await page.keyboard.up('e');
       await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 1, undefined, { timeout: 1500 });
 
+      // Reload for a fresh cutscene so the keyboard fast-forward above cannot finish it before the pointer test.
+      await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
+      await page.locator('#start').click();
+      await waitForCutscene(page);
       // A held mouse/touch press uses the same fast-forward contract.
       await holdPointer(page, mode.pointer);
       assert.deepEqual(errors, [], mode.name + ': no runtime errors');
