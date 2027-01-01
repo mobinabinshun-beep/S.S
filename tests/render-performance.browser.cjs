@@ -26,13 +26,14 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(150);
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
+    assert.ok(stats.openingRiderIds?.includes('sweet'), 'Sweet must be a named member of the opening bicycle group');
     assert.ok(stats.rafCallbacks <= 65, 'low-power simulation should not update at 60Hz');
     assert.ok(stats.rafCallbacks >= 15, 'low-power simulation should remain responsive');
     let activeSamples = stats.samples.filter(sample => sample.activeMotion);
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // EP03 opening: swift pass -> player investigates the glint -> rider skid -> Kwame interaction -> right exit.
+    // EP03 opening: Sweet rides with the bicycle group -> player investigates the glint -> rider skid -> Kwame interaction -> right exit.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 8000 });
     const canvas = page.locator('#game');
     let bounds = await canvas.boundingBox();
