@@ -26,7 +26,7 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(150);
 
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.build, '0.10.58');
+    assert.equal(stats.build, '0.10.59');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
     assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
@@ -36,9 +36,11 @@ const assert = require('node:assert/strict');
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // 1) Cinematic: Sweet, Ryder and Smoke cross the street.
-    // 2) Gameplay: Mohammad follows the two-repeat, four-frame glint animation.
+    // 1) Cinematic A: Sweet alone crosses; no player click is needed to reach Gameplay A.
+    // 2) Gameplay A: Mohammad follows the glint after a soft blink handoff.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 12000, polling: 25 });
+    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.deepEqual(stats.openingPassRiderIds, ['sweet'], 'Sweet must be the only rider in the opening street pass');
     const canvas = page.locator('#game');
     const glintA = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
     await page.waitForTimeout(180);
@@ -85,6 +87,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-help-gameplay', undefined, { timeout: 20000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingHelpActive, true, 'Kwame recovery must run as its own gameplay beat');
+    assert.equal(stats.kwameMounted, true, 'Kwame must remain mounted on his bicycle while helping Mohammad');
     assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic B must blink into Gameplay B');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'meet-kwame', undefined, { timeout: 8000, polling: 25 });
@@ -99,8 +102,8 @@ const assert = require('node:assert/strict');
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 4000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.openingCinematicActive, false, 'Kwame introduction must remain a gameplay interaction, not a cutscene');
-    assert.equal(stats.cutsceneActive, false, 'gameplay dialogue must not take ownership of the cinematic layer');
+    assert.equal(stats.openingCinematicActive, true, 'clicking Kwame must enter the introduction cutscene');
+    assert.equal(stats.cutsceneActive, true, 'Kwame introduction dialogue must be owned by the cutscene layer');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 12000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(stats.transitionFadeAlpha > 0, 'Gameplay B must blink into Cinematic C');
