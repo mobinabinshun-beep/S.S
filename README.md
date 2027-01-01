@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.59 · **Status:** owner-directed EP03-B01 choreography patched; latest runtime/browser validation pending; manual visual/audio/touch QA pending  
+**Build:** 0.10.59 · **Status:** owner-directed EP03-B01 sequence implemented; Actions #196 and Pages #848 PASS; manual visual/audio/touch QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
