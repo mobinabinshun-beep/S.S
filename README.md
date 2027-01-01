@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.52 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; automated runtime validation and desktop/mobile start regression PASS; manual device QA and measured performance pending  
+**Build:** 0.10.52 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; syntax and StressEngine tests PASS; low-power browser regression in CI; manual device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: commit `a1ca0d07b67f210beea335636a6e4558431d1133`; S.S root runtime `index.html` Build 0.10.51; blob `a26e433c1c4e424d150f20287e1413a5b1168c86`. Automated desktop/mobile start regression and Pages deployment pass; manual device QA and performance profiling remain pending.\n\n## Canonical development control
+Current source baseline: commit `dc9101fb2cf9ba2ad563b6c08e079b77467a3699`; S.S root runtime `index.html` Build 0.10.52; blob `2e71692666d9046631c3b3f884dcaf3dcd01e61b`. Automated syntax and StressEngine tests pass; low-power browser regression is in CI. Manual device QA and measured performance remain pending.\n\n## Canonical development control
 
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.210, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.50).
