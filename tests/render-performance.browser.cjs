@@ -106,6 +106,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic C must blink into Gameplay C');
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 3000, polling: 20 });
 
     // 6) Gameplay: Mohammad is alone and exits right into the neighborhood.
     await page.keyboard.down('ArrowRight');
