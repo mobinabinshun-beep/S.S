@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.59 · **Status:** owner-directed EP03-B01 sequence implemented; Actions #196 and Pages #848 PASS; manual visual/audio/touch QA pending  
+**Build:** 0.10.60 · **Status:** owner-directed EP03-B01 sequence implemented; Actions #196 and Pages #848 PASS; manual visual/audio/touch QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,14 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: `index.html` Build 0.10.59, latest runtime commit `5e0f3ae5045511aa32aafa50cca661e5a31f251f`; browser regression commit `4cbe0abf670a2d3fb130f6b28420cc3fce587867`. The corrected owner sequence is documented in [§10.13.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10133-اصلاح-الزامآور-خطاهای-اجرای-مرحله-یک--build-01059): Sweet alone crosses; blink automatically hands off to Gameplay A; Mohammad follows the glint; Ryder warns and Smoke collides; Kwame arrives mounted, brakes and helps while mounted; Sweet, Ryder and Smoke leave in order; clicking Kwame opens the introduction cutscene; Kwame mounts, delivers the farewell and pedals away. CI/Pages for this revision are pending; manual visual/audio/touch QA and measured performance remain pending.
+Current source baseline: `index.html` Build 0.10.60, latest runtime commit `5e0f3ae5045511aa32aafa50cca661e5a31f251f`; browser regression commit `4cbe0abf670a2d3fb130f6b28420cc3fce587867`. The corrected owner sequence is documented in [§10.13.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10133-اصلاح-الزامآور-خطاهای-اجرای-مرحله-یک--build-01059): Sweet alone crosses; blink automatically hands off to Gameplay A; Mohammad follows the glint; Ryder warns and Smoke collides; Kwame arrives mounted, brakes and helps while mounted; Sweet, Ryder and Smoke leave in order; clicking Kwame opens the introduction cutscene; Kwame mounts, delivers the farewell and pedals away. CI/Pages for this revision are pending; manual visual/audio/touch QA and measured performance remain pending.
+
+## Latest owner correction — EP03-B01 / Build 0.10.60
+
+- Collision/glint anchor moved to `(480, 350)` so Mohammad remains above the dialogue panel; the glint is now a restrained, tiny pavement reflection.
+- Bicycle rider cadence follows the existing dt clock. Kwame now brakes, dismounts and stands beside the parked bicycle for dialogue/help; he mounts again for the farewell and pedals away only after the dialogue ends.
+- Regression assertions cover collision framing, mounted/pedaling state and dismount. CI/Pages and human visual/touch QA for this revision are pending.
+- [Owner acceptance amendment §10.13.5](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10135-اصلاح-تکمیلی-مالک--قاب-برخورد-چرخه-دوچرخه-و-cue-ظریف-درخشش-build-01060).
 
 ## Canonical development control
 
