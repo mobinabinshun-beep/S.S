@@ -2,14 +2,12 @@
 const test = require('node:test');
 const assert = require('node:assert/strict');
 const fs = require('node:fs');
+const path = require('node:path');
 const vm = require('node:vm');
 
-const html = fs.readFileSync(require('node:path').join(__dirname, '..', 'index.html'), 'utf8');
-const match = html.match(/const StressEngine=Object\.freeze\(\{[\s\S]*?\n\}\);/);
-if (!match) throw new Error('StressEngine source block not found');
-const sandbox = { clamp: (value, min, max) => Math.max(min, Math.min(max, Number(value) || 0)) };
-vm.runInNewContext(match[0] + '\n;globalThis.engine = StressEngine;', sandbox);
-const engine = sandbox.engine;
+const html = fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8');
+const engine = require('../engine/nugs-stress-adrenaline-core.js');
+const interop = require('../engine/physiology-interop.js');
 
 test('play excitement raises readiness without entering danger', () => {
   const state = engine.createState();
@@ -63,4 +61,88 @@ test('damage remains bounded and existing thresholds remain stable', () => {
 test('reduced control is connected to player movement speed', () => {
   assert.match(html, /const controlFactor=\.82\+\.18\*clamp\(physiology\.control,0,100\)\/100/);
   assert.match(html, /\*controlFactor\*dt/);
+});
+
+test('portable core loads without browser globals and runs independently', () => {
+  assert.equal(typeof global.window, 'undefined');
+  assert.equal(engine.contract, 'NUGS-STRESS-ADRENALINE-CORE/1');
+  const state = engine.createState();
+  engine.update(state, 1, { threat: 60 });
+  assert.ok(state.stress > 0);
+});
+
+test('interop is optional and never owns a clock', () => {
+  const bridge = interop.create();
+  assert.equal(bridge.clockOwner, 'host');
+  assert.deepEqual(bridge.update(1, {}), []);
+  assert.deepEqual(bridge.list(), []);
+  bridge.dispose();
+});
+
+test('all adapters receive the same bounded host delta and read-only prior snapshots', () => {
+  const bridge = interop.create({ maxDeltaFrames: 2 });
+  const seen = [];
+  const plugin = {
+    version: 'test-1',
+    createState: () => ({ ticks: 0 }),
+    update: (state, dt, input) => { state.ticks += dt; state.input = input.value; }
+  };
+  const state = bridge.register({
+    id: 'test.adapter', engine: plugin,
+    mapInput: (host, snapshots) => {
+      seen.push({ hostFrozen: Object.isFrozen(host), snapshotsFrozen: Object.isFrozen(snapshots) });
+      return { value: host.value + (snapshots['test.adapter']?.ticks || 0) };
+    }
+  });
+  bridge.update(8, { value: 3 });
+  assert.equal(state.ticks, 2);
+  assert.equal(state.input, 3);
+  assert.deepEqual(seen[0], { hostFrozen: true, snapshotsFrozen: true });
+  const snapshot = bridge.getSnapshot('test.adapter');
+  assert.equal(Object.isFrozen(snapshot), true);
+  assert.equal(snapshot.ticks, 2);
+  assert.throws(() => { snapshot.ticks = 99; }, TypeError);
+  bridge.update(1, { value: 3 });
+  assert.equal(state.input, 5); // Previous-frame snapshot: deterministic, order-independent coupling.
+  assert.equal(bridge.list()[0].status, 'ready');
+});
+
+test('one failing adapter does not stop other physiology adapters', () => {
+  const bridge = interop.create();
+  bridge.register({ id: 'broken', engine: {
+    version: 'x', createState: () => ({}), update: () => { throw new Error('fixture failure'); }
+  }});
+  const goodState = bridge.register({ id: 'healthy', engine: {
+    version: 'y', createState: () => ({ n: 0 }), update: (state) => { state.n++; }
+  }});
+  const results = bridge.update(1, {});
+  assert.equal(results[0].status, 'error');
+  assert.equal(results[1].status, 'updated');
+  assert.equal(goodState.n, 1);
+  assert.equal(bridge.list()[0].status, 'error');
+});
+
+test('existing respiration simulator plugs into the same bridge', () => {
+  const sandbox = { window: {} };
+  const respirationSource = fs.readFileSync(path.join(__dirname, '..', 'engine/respiration-oxygen-engine.js'), 'utf8');
+  vm.runInNewContext(respirationSource, sandbox);
+  const respirationEngine = sandbox.window.NUGSRespirationOxygenEngine;
+  const bridge = interop.create();
+  const state = bridge.register({
+    id: 'nugs.respiration-oxygen', engine: respirationEngine,
+    mapInput: host => host
+  });
+  for (let i = 0; i < 120; i++) bridge.update(1, { moving: true, sprinting: true, stress: 70, adrenaline: 60, heartRate: 140 });
+  assert.ok(state.exertion > 0);
+  assert.ok(state.breathsPerMinute > 16);
+  assert.equal(bridge.list()[0].status, 'ready');
+});
+
+test('browser integration loads portable core and bridge before the host runtime', () => {
+  assert.match(html, /<script src="\.\/engine\/nugs-stress-adrenaline-core\.js"><\/script>/);
+  assert.match(html, /<script src="\.\/engine\/physiology-interop\.js"><\/script>/);
+  assert.match(html, /const StressEngine=window\.NUGSStressAdrenalineCore/);
+  assert.match(html, /physiologyInterop\.register\(/);
+  assert.match(html, /physiologyInterop\.update\(dt,/);
+  assert.doesNotMatch(html, /const StressEngine=Object\.freeze\(/);
 });
