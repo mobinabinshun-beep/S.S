@@ -43,6 +43,9 @@ async function holdPointer(page, pointerType) {
       await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
       await page.locator('#start').click();
       await waitForCutscene(page);
+      assert.equal(await page.locator('#cutscene-next').count(), 0, mode.name + ': no on-screen next button');
+      assert.equal(await page.locator('#cutscene-speed').count(), 0, mode.name + ': no on-screen speed button');
+      assert.equal(await page.locator('#cutscene-skip').count(), 0, mode.name + ': no on-screen skip button');
 
       // A short Space press advances the current line; holding E fast-forwards.
       await page.keyboard.press('Space');
