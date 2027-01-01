@@ -18,7 +18,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.202, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.203, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.41).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.2).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
@@ -244,7 +244,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 
 ## Current source reconciliation — 2027-01-01
 
-- The runtime title in this file's sibling index.html identifies S.S Build 0.10.46. This README is aligned to that source build; portable core and adapter interoperability are integrated.
+- Current release record: S.S Build 0.10.47; portable core 1.1.0 and host-clock interop bridge 1.0.0 are integrated.
 - The current canonical plan is Documentation / MSS-STRATEGIC-OPERATIONAL-ROADMAP-001 v1.0.200. The current evidence ledger is SS-MSS-BASELINE-AUDIT-20261231-001 v1.0.41.
 - S.S remains the childhood game in this repository root. Adult M-S.S remains the separate product in m-ss/; the two products share narrative continuity, not runtime, age-specific assets or gameplay loops.
 - Both products already support mouse click-to-move to a walkable point. Keyboard and touch controls remain available.
