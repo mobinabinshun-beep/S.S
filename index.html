@@ -1288,7 +1288,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);
   if(kwame.x>=openingKwameTargetX){openingPhase='kwame-dismount';openingKwameDismountT=0;openingFallPose=true;}
  }else if(scene===0&&openingPhase==='kwame-dismount'){
-  openingKwameDismountT+=dt;if(openingKwameDismountT>=12){openingPhase='kwame-help';openingHelpTimer=0;openingFallPose=true;}
+  openingKwameDismountT+=dt;if(openingKwameDismountT>=24){openingPhase='kwame-help';openingHelpTimer=0;openingFallPose=true;}
  }else if(scene===0&&openingPhase==='kwame-help'){
   openingHelpTimer+=dt;openingFallTimer+=dt;
   if(openingHelpTimer>=48){openingFallPose=false;openingFallTimer=0;openingPhase='meet-kwame';openingCinematicActive=false;kwame.x=openingKwameTargetX;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to talk and introduce yourself.');}
