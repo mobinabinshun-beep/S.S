@@ -71,6 +71,18 @@ const assert = require('node:assert/strict');
       }));
       throw new Error(error.message + ' opening-state=' + JSON.stringify(state));
     });
+    const handoffVisual = await page.evaluate(() => {
+      const game = document.querySelector('#game').getContext('2d').getImageData(0, 0, 960, 540).data;
+      const cinema = document.querySelector('#cinema').getContext('2d').getImageData(0, 0, 960, 540).data;
+      let visiblePixels = 0, samples = 0, overlayPixels = 0;
+      for (let i = 0; i < game.length; i += 4 * 97) { samples++; if (game[i] + game[i + 1] + game[i + 2] > 45) visiblePixels++; }
+      for (let i = 3; i < cinema.length; i += 4 * 97) if (cinema[i] > 8) overlayPixels++;
+      return { visibleRatio: visiblePixels / samples, overlayPixels, stats: window.__SS_RENDER_STATS__ };
+    });
+    assert.ok(handoffVisual.visibleRatio > 0.45, 'gameplay canvas must remain visibly rendered after opening handoff');
+    assert.equal(handoffVisual.overlayPixels, 0, 'cinematic fade canvas must be fully transparent after handoff');
+    assert.equal(handoffVisual.stats.transitionFadeAlpha, 0, 'fade alpha must be zero after handoff');
+    assert.equal(handoffVisual.stats.transitionFadePhase, null, 'no transition phase may remain after handoff');
     const before = await page.evaluate(() => ({
       scene: window.__SS_RENDER_STATS__.scene,
       phase: window.__SS_RENDER_STATS__.openingPhase,
