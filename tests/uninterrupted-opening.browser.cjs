@@ -37,28 +37,36 @@ const assert = require('node:assert/strict');
         }
       });
       await page.waitForFunction(
-        () => window.__SS_RENDER_STATS__?.cutsceneActive &&
-          window.__SS_RENDER_STATS__?.cutsceneLineLength > 0 &&
-          window.__SS_RENDER_STATS__?.cutsceneShown >= window.__SS_RENDER_STATS__?.cutsceneLineLength,
+        () => window.__SS_RENDER_STATS__?.scene === 0 &&
+          window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint',
         undefined,
-        { timeout: 120000, polling: 50 }
+        { timeout: 30000, polling: 50 }
       );
       const before = await page.evaluate(() => ({
         scene: window.__SS_RENDER_STATS__?.scene,
-        line: window.__SS_RENDER_STATS__?.cutsceneIndex,
+        phase: window.__SS_RENDER_STATS__?.openingPhase,
+        x: window.__SS_RENDER_STATS__?.playerX,
+        y: window.__SS_RENDER_STATS__?.playerY,
+        moving: window.__SS_RENDER_STATS__?.moveTargetActive,
         build: window.__SS_RENDER_STATS__?.build
       }));
       await page.waitForTimeout(3000);
       const after = await page.evaluate(() => ({
         scene: window.__SS_RENDER_STATS__?.scene,
-        line: window.__SS_RENDER_STATS__?.cutsceneIndex,
+        phase: window.__SS_RENDER_STATS__?.openingPhase,
+        x: window.__SS_RENDER_STATS__?.playerX,
+        y: window.__SS_RENDER_STATS__?.playerY,
+        moving: window.__SS_RENDER_STATS__?.moveTargetActive,
         cutsceneActive: !!window.__SS_RENDER_STATS__?.cutsceneActive,
         inputs: window.__SS_TEST_INPUTS__ || []
       }));
-      assert.equal(before.scene, 0, profile.name + ': opening must remain in scene zero until player input');
+      assert.equal(before.scene, 0, profile.name + ': opening must remain in scene zero');
       assert.equal(after.scene, before.scene, profile.name + ': scene must not auto-advance');
-      assert.equal(after.line, before.line, profile.name + ': completed dialogue must wait for player input');
-      assert.equal(after.cutsceneActive, true, profile.name + ': dialogue must remain active');
+      assert.equal(after.phase, 'investigate-glint', profile.name + ': opening must wait at the glint objective');
+      assert.equal(after.x, before.x, profile.name + ': player position must not be auto-guided');
+      assert.equal(after.y, before.y, profile.name + ': player position must not be auto-guided');
+      assert.equal(after.moving, false, profile.name + ': no automatic move target may be active');
+      assert.equal(after.cutsceneActive, false, profile.name + ': no dialogue should trigger without interaction');
       assert.deepEqual(after.inputs, [], profile.name + ': no input is allowed after START');
       assert.deepEqual(errors, [], profile.name + ': browser runtime must remain error-free');
       console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + before.build);
