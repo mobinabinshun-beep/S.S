@@ -498,9 +498,10 @@ function action(){
  if(cutscene||graffitiAction?.lockInput)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:520,y:390},54)){
-  openingPhase='crash-rider';openingCinematicActive=true;openingTimer=0;openingSkidT=0;openingSmokeT=0;
-  openingRiders=[{id:'scene-rider',x:-105,y:player.y-8,speed:10.8}];
-  beginCutscene(['A separate cyclist enters the street. Tires scrape as the rider brakes hard.']);sfx(980,.07);return;
+  openingPhase='kwame-arrival';openingCinematicActive=true;openingTimer=0;openingFallPose=false;playerFallen=false;
+  kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(190,player.x-74);
+  openingRiders=[{id:'ryder',x:-195,y:player.y-30,speed:0},{id:'smoke',x:-285,y:player.y-8,speed:0},{id:'sweet',x:W+86,y:player.y-48,speed:0}];
+  beginCutscene(['Kwame brakes and stops a safe distance away so he will not collide with Mohammad. Ryder and Smoke stop beside him.']);return;
  }
  if(scene===0&&openingPhase==='meet-kwame'&&selectedTarget?.name==='Kwame'&&near(player,kwame,76)){
   beginCutscene(['Kwame: “Are you alright? I’m Kwame. What’s your name?”','Mohammad: “I’m Mohammad. Thanks for stopping to help me.”'],()=>{
