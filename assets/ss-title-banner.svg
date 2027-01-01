@@ -1,57 +1,62 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
-<title id="title">Street Stars — summer neighborhood title art</title>
-<desc id="desc">A warm summer-noon street with colorful neighborhood homes, palm silhouettes, pavement, a bicycle and a small glint of light.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" width="1200" height="480" viewBox="0 0 1200 480" role="img" aria-labelledby="title desc" shape-rendering="crispEdges">
+<title id="title">Street Stars — Mohammad’s first meeting with Kwame</title>
+<desc id="desc">The S.S opening neighborhood at a warm summer afternoon: three green-shirted cyclists pass, three-year-old Mohammad notices a tiny sunlit glint, and Kwame stops beside his bicycle to help.</desc>
 <defs>
- <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#f6c77f"/><stop offset=".62" stop-color="#f0a77d"/><stop offset="1" stop-color="#d77e69"/></linearGradient>
- <linearGradient id="road" x2="0" y2="1"><stop stop-color="#68716b"/><stop offset="1" stop-color="#343d40"/></linearGradient>
- <pattern id="grain" width="28" height="28" patternUnits="userSpaceOnUse"><path d="M2 7h2M17 19h3M23 4h1M8 25h2" stroke="#fff3d0" stroke-opacity=".16" stroke-width="2"/></pattern>
+ <linearGradient id="noon" x2="0" y2="1"><stop stop-color="#ff9d4c" stop-opacity=".18"/><stop offset=".72" stop-color="#f5ad5e" stop-opacity=".10"/><stop offset="1" stop-color="#ffc478" stop-opacity=".04"/></linearGradient>
+ <linearGradient id="road" x2="0" y2="1"><stop stop-color="#656c65"/><stop offset="1" stop-color="#4c5553"/></linearGradient>
+ <linearGradient id="shade" x2="0" y2="1"><stop stop-color="#1b292c" stop-opacity="0"/><stop offset="1" stop-color="#1b292c" stop-opacity=".25"/></linearGradient>
 </defs>
-<rect width="1200" height="480" fill="url(#sky)"/>
-<circle cx="960" cy="95" r="54" fill="#ffe9a2" opacity=".92"/>
-<circle cx="960" cy="95" r="72" fill="#ffe9a2" opacity=".16"/>
-<path d="M0 250 110 204 205 244 322 186 425 242 548 198 650 242 765 184 875 238 1000 196 1100 230 1200 190V310H0Z" fill="#b86f62" opacity=".38"/>
-<!-- distant, geographically neutral neighborhood -->
-<g stroke="#5a4a49" stroke-width="7" stroke-linejoin="miter">
- <path d="M0 258V170l82-54 83 54v88Z" fill="#d79c70"/>
- <path d="M160 258V152l90-58 90 58v106Z" fill="#e6b77e"/>
- <path d="M335 258V176l92-55 92 55v82Z" fill="#bd7968"/>
- <path d="M510 258V145l92-60 92 60v113Z" fill="#e1a978"/>
- <path d="M690 258V174l85-55 85 55v84Z" fill="#c9856c"/>
- <path d="M855 258V148l96-62 96 62v110Z" fill="#e6b77e"/>
- <path d="M1040 258V180l80-50 80 50v78Z" fill="#c17b68"/>
+<!-- Reuse the exact in-game neighborhood horizon asset, including its approved distant skyline easter egg. -->
+<image xlink:href="./ss-neighborhood-horizon.svg" href="./ss-neighborhood-horizon.svg" x="0" y="0" width="1200" height="325" preserveAspectRatio="none"/>
+<rect width="1200" height="325" fill="url(#noon)"/>
+<!-- Opening-scene sidewalk, curb and hot asphalt; dimensions follow the 960x540 game scene. -->
+<rect x="0" y="322" width="1200" height="45" fill="#cbb18c"/><rect x="0" y="322" width="1200" height="5" fill="#ead8b8"/>
+<path d="M0 336H1200M0 364H1200" stroke="#b89d7c" stroke-width="3"/>
+<g fill="#b89d7c"><path d="M80 330h4v34h-4zM140 330h4v34h-4zM200 330h4v34h-4zM260 330h4v34h-4zM320 330h4v34h-4zM380 330h4v34h-4zM440 330h4v34h-4zM500 330h4v34h-4zM560 330h4v34h-4zM620 330h4v34h-4zM680 330h4v34h-4zM740 330h4v34h-4zM800 330h4v34h-4zM860 330h4v34h-4zM920 330h4v34h-4zM980 330h4v34h-4zM1040 330h4v34h-4zM1100 330h4v34h-4z"/></g>
+<rect x="0" y="367" width="1200" height="113" fill="url(#road)"/><rect x="0" y="367" width="1200" height="4" fill="#d7c6a7"/>
+<g fill="#eee0c4" opacity=".72"><path d="M55 384h58v3H55zM220 384h58v3h-58zM385 384h58v3h-58zM550 384h58v3h-58zM715 384h58v3h-58zM880 384h58v3h-58zM1045 384h58v3h-58z"/></g>
+<!-- Three named green-shirted riders, with the distinct caps/glasses used by the in-game profiles. -->
+<g transform="translate(575 354) scale(.84)">
+ <ellipse cx="0" cy="35" rx="52" ry="6" fill="#283331" opacity=".32"/>
+ <g fill="none" stroke="#252a31" stroke-width="4"><circle cx="-22" cy="24" r="17"/><circle cx="26" cy="24" r="17"/><path d="M-22 24 0 -2 10 24H-22L-5 7 26 24 10 24 -1 -5H14"/></g>
+ <g fill="#28252a"><path d="M-12 -34h25v23h-25zM-16 -11h33v21h-33zM-12 9h12v16h-12zM4 9h12v16H4z"/></g>
+ <path d="M-14 -31h29v18h-29z" fill="#278b49"/><path d="M-11 -35h23v6h-23z" fill="#176b37"/><path d="M-11 -8h11v16h-11zM3 -8h11v16H3z" fill="#354d43"/>
+ <path d="M-13 -33h25v-5h-25z" fill="#176b37"/><path d="M-17 -31h33v4h-33z" fill="#111317"/>
 </g>
-<g fill="#f7d7a3" stroke="#694f48" stroke-width="5">
- <path d="M28 181h38v52H28zM101 181h38v52h-38zM194 165h40v58h-40zM267 165h40v58h-40zM367 190h40v44h-40zM444 190h40v44h-40zM544 160h40v58h-40zM620 160h40v58h-40zM722 188h38v45h-38zM793 188h38v45h-38zM889 162h40v62h-40zM974 162h40v62h-40zM1062 193h35v42h-35zM1132 193h35v42h-35z"/>
+<g transform="translate(690 366) scale(.72)">
+ <ellipse cx="0" cy="35" rx="52" ry="6" fill="#283331" opacity=".32"/>
+ <g fill="none" stroke="#252a31" stroke-width="4"><circle cx="-22" cy="24" r="17"/><circle cx="26" cy="24" r="17"/><path d="M-22 24 0 -2 10 24H-22L-5 7 26 24 10 24 -1 -5H14"/></g>
+ <g fill="#28252a"><path d="M-12 -34h25v23h-25zM-16 -11h33v21h-33zM-12 9h12v16h-12zM4 9h12v16H4z"/></g>
+ <path d="M-14 -31h29v18h-29z" fill="#237b43"/><path d="M-11 -35h23v6h-23z" fill="#15191d"/><path d="M-17 -31h33v4h-33z" fill="#111317"/>
+ <path d="M-8 -27h5v4h-5zM4 -27h5v4H4z" fill="#20272b" stroke="#d9e3df" stroke-width="1"/><path d="M-11 -8h11v16h-11zM3 -8h11v16H3z" fill="#354d43"/>
 </g>
-<g fill="#668b83" stroke="#694f48" stroke-width="4">
- <path d="M45 190h19v35H45zM117 190h19v35h-19zM207 175h22v40h-22zM280 175h22v40h-22zM380 198h20v29h-20zM457 198h20v29h-20zM556 171h20v39h-20zM632 171h20v39h-20zM732 195h18v30h-18zM803 195h18v30h-18zM900 174h20v42h-20zM985 174h20v42h-20zM1070 200h18v28h-18zM1140 200h18v28h-18z"/>
+<g transform="translate(790 358) scale(.78)">
+ <ellipse cx="0" cy="35" rx="52" ry="6" fill="#283331" opacity=".32"/>
+ <g fill="none" stroke="#252a31" stroke-width="4"><circle cx="-22" cy="24" r="17"/><circle cx="26" cy="24" r="17"/><path d="M-22 24 0 -2 10 24H-22L-5 7 26 24 10 24 -1 -5H14"/></g>
+ <g fill="#28252a"><path d="M-12 -34h25v23h-25zM-16 -11h33v21h-33zM-12 9h12v16h-12zM4 9h12v16H4z"/></g>
+ <path d="M-14 -31h29v18h-29z" fill="#3b9652"/><path d="M-11 -35h23v6h-23z" fill="#111317"/><path d="M-17 -31h33v4h-33z" fill="#111317"/>
+ <path d="M-8 -27h4v3h-4zM4 -27h4v3H4z" fill="#fff"/><path d="M-11 -8h11v16h-11zM3 -8h11v16H3z" fill="#354d43"/>
 </g>
-<!-- palms -->
-<g fill="none" stroke-linecap="square">
- <path d="M92 292Q72 220 86 140" stroke="#725448" stroke-width="13"/>
- <path d="M86 145Q36 101 16 130M86 145Q39 135 31 168M86 145Q79 91 100 67M86 145Q126 101 151 113M86 145Q132 151 158 176" stroke="#47765b" stroke-width="12"/>
- <path d="M1100 294Q1122 215 1109 128" stroke="#725448" stroke-width="13"/>
- <path d="M1109 133Q1061 91 1038 118M1109 133Q1064 125 1050 158M1109 133Q1100 79 1121 55M1109 133Q1152 88 1176 103M1109 133Q1155 141 1184 166" stroke="#47765b" stroke-width="12"/>
+<!-- Mohammad, age three: the dark-teal top, muted trousers and child proportions of the runtime sprite. -->
+<g transform="translate(900 356) scale(1.18)">
+ <ellipse cx="0" cy="37" rx="23" ry="5" fill="#283331" opacity=".34"/>
+ <path d="M-10 20h8v14h-8zM3 20h8v14H3z" fill="#28252a"/><path d="M-9 21h6v12h-6zM4 21h6v12H4z" fill="#34443e"/>
+ <path d="M-12 33h10v3h-10zM2 33h10v3H2z" fill="#302a28"/><path d="M-13 -1h26v23h-26z" fill="#173e3d"/>
+ <path d="M-17 1h5v15h-5zM12 1h5v15h-5z" fill="#173e3d"/><path d="M-8 -22h16v20H-8z" fill="#bd805c"/>
+ <path d="M-10 -22h20v7H-10zM-8 -27h16v6H-8zM-12 -19h4v9h-4zM8 -19h4v9H8z" fill="#171719"/>
+ <path d="M-5 -14h3v2h-3zM3 -14h3v2H3z" fill="#211b1b"/><path d="M-2 -8h5v2h-5z" fill="#75472f"/>
 </g>
-<!-- sidewalk and street -->
-<path d="M0 270H1200V323H0Z" fill="#d5b58e"/>
-<path d="M0 278H1200M0 316H1200" stroke="#f2d8af" stroke-width="7"/>
-<path d="M0 323H1200V480H0Z" fill="url(#road)"/>
-<path d="M0 338H1200" stroke="#899083" stroke-width="4" opacity=".75"/>
-<path d="M90 405h115M340 405h115M590 405h115M840 405h115M1090 405h80" stroke="#e5d0a7" stroke-width="9" opacity=".72"/>
-<path d="M0 463H1200" stroke="#1f2c30" stroke-width="9" opacity=".6"/>
-<!-- a bicycle silhouette as a story cue, not a character redesign -->
-<g fill="none" stroke="#202c31" stroke-width="8" stroke-linecap="round" stroke-linejoin="round">
- <circle cx="820" cy="367" r="39"/><circle cx="930" cy="367" r="39"/>
- <path d="M820 367 866 310 895 367H820L850 330 930 367 895 367 884 305H910"/>
- <path d="M845 305h32M875 299h28M861 310l-8-11M915 305h18"/>
+<!-- Kwame stops to help: canon white vest, blue denim and gold chain; the bicycle is stationary. -->
+<g transform="translate(1040 358) scale(1.05)">
+ <ellipse cx="0" cy="37" rx="49" ry="6" fill="#283331" opacity=".34"/>
+ <g fill="none" stroke="#252a31" stroke-width="4"><circle cx="-25" cy="24" r="18"/><circle cx="25" cy="24" r="18"/><path d="M-25 24 0 -4 9 24H-25L-7 5 25 24 9 24 -1 -7H14"/></g>
+ <path d="M-13 -31h26v19h-26z" fill="#75452f"/><path d="M-15 -31h30v5h-30zM-10 -36h20v6h-20z" fill="#211b1b"/>
+ <path d="M-13 -11h26v19h-26z" fill="#f8f6e9"/><path d="M-7 -8 0 1 7 -8" fill="none" stroke="#c8a76a" stroke-width="2"/>
+ <path d="M-12 7h10v19h-10zM2 7h10v19H2z" fill="#31577b"/><path d="M-14 24h13v4h-13zM2 24h13v4H2z" fill="#28252a"/>
+ <path d="M-18 -7h5v14h-5zM13 -7h5v14h-5z" fill="#75452f"/>
 </g>
-<g fill="#f1e4c2"><circle cx="820" cy="367" r="4"/><circle cx="930" cy="367" r="4"/></g>
-<!-- pavement glint from the opening beat -->
-<path d="m520 350 10-22 10 22 22 10-22 10-10 22-10-22-22-10Z" fill="#fff3b4"/>
-<path d="m520 350 10-13 10 13 13 10-13 8-10 13-10-13-13-8Z" fill="#fffdf0"/>
-<path d="M478 360h-22M582 360h-22M530 308v-17M530 429v-17" stroke="#fff1b2" stroke-width="4" opacity=".85"/>
-<rect width="1200" height="480" fill="url(#grain)"/>
-<path d="M0 0H1200V480H0Z" fill="none" stroke="#1e292b" stroke-width="16"/>
-<path d="M20 20H1180V460H20Z" fill="none" stroke="#fff0c3" stroke-opacity=".45" stroke-width="3"/>
+<!-- A restrained, tiny pavement reflection from the opening beat. -->
+<g transform="translate(965 418)"><path d="M0 -8v16M-8 0h16" stroke="#fff7b8" stroke-width="2"/><path d="M0 -3v6M-3 0h6" stroke="#fff" stroke-width="2"/><rect x="-1" y="-1" width="2" height="2" fill="#f6d66d"/></g>
+<rect width="1200" height="480" fill="url(#shade)"/><rect x="0" y="0" width="1200" height="480" fill="none" stroke="#1e292b" stroke-width="14"/>
+<path d="M16 16H1184V464H16Z" fill="none" stroke="#fff0c3" stroke-opacity=".42" stroke-width="3"/>
 </svg>
