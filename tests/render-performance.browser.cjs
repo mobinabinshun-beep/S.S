@@ -39,7 +39,7 @@ const assert = require('node:assert/strict');
     const canvas = page.locator('#game');
     let bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + 520 * bounds.width / 960, bounds.y + 390 * bounds.height / 540);
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'crash-skid', undefined, { timeout: 8000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'crash-skid' && window.__SS_RENDER_STATS__?.openingSkidT > 0, undefined, { timeout: 8000, polling: 25 });
     let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(cinematicStats.openingSkidT > 0, 'the separate rider must visibly decelerate through a skid phase');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-dismount', undefined, { timeout: 14000, polling: 25 });
