@@ -327,7 +327,7 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - **SKIP SCENE:** skips only the current cutscene and invokes its original continuation/transition once. It does not auto-complete the next gameplay objective.
 - **SPEED 1× / 2×:** accelerates dialogue reveal, dwell, actor choreography and the active transition together. Every new cutscene resets to 1×.
 - Keyboard shortcuts: Space/Enter/E = next line; S/Escape = skip scene; F = toggle 2×. Player movement remains locked during cutscenes; autoplay remains available without interaction.
-- Runtime: dcb64c27ad622958741ad96275066d7f3c95cd92; browser regression: 62c263218b68a1e0ba858029999f9760eacc1a22.
+- Initial runtime: dcb64c27ad622958741ad96275066d7f3c95cd92; latest runtime visibility-sync fix: 84bd341772954cf435447e3beb9fbe551e9f3063; latest browser regression: 6a01c8d319d2c704962720c2dcd06aebe41a7c64.
 - Story dossier: [§10.13.10](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#101310-کنترل-اختیاری-دیالوگ-و-شتاب-کاتسین-build-01064).
 - Shared NUGS contract: [Visual Layering & Motion Loops §17](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md#17-قرارداد-کنترل-دیالوگ-skip-کاتسین-و-شتاب-timeline).
 - CI, Pages and manual visual/touch QA are pending until their corresponding evidence is recorded.
