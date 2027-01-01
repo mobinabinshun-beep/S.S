@@ -331,3 +331,5 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Story dossier: [§10.13.10](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#101310-کنترل-اختیاری-دیالوگ-و-شتاب-کاتسین-build-01064).
 - Shared NUGS contract: [Visual Layering & Motion Loops §17](https://github.com/mobinabinshun-beep/Repository-of-protocols-principles-norms-manifestos-and-rules-for-the-Game-N.U-Studio-project./blob/main/01-PROTOCOL-REGISTRY/NUGS-VISUAL-LAYERING-AND-MOTION-LOOPS-001-fa.md#17-قرارداد-کنترل-دیالوگ-skip-کاتسین-و-شتاب-timeline).
 - CI, Pages and manual visual/touch QA are pending until their corresponding evidence is recorded.
+
+- Operation dossier: [SS-DIALOGUE-CUTSCENE-CONTROLS-01064-OWNER-DIRECTIVE](https://github.com/mobinabinshun-beep/Repository/blob/main/Operations/2027-01-01/SS-DIALOGUE-CUTSCENE-CONTROLS-01064-OWNER-DIRECTIVE-fa.md). CI runs #236/#237 failed on test mismatches; #239/#240 are the active revalidation snapshots at the time of this record.
