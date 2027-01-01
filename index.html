@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.64</title>
+<title>S.S — Street Stars | Story Build 0.10.65</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -189,6 +189,32 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 }
 
 .performance-row{display:flex;align-items:center;justify-content:space-between;gap:6px;margin:6px 1px 3px;font:800 7px/1.2 system-ui,sans-serif;letter-spacing:.07em;color:#bdcbc8}.performance-row strong{font-size:10px;color:#fff1d8}.performance-row span:last-child{color:#b9e7c8}.performance-track{height:5px;border-radius:5px;overflow:hidden;background:#303b42}.performance-track i{display:block;width:100%;height:100%;border-radius:5px;background:linear-gradient(90deg,#74d69b,#f1c66a,#e96b63);transition:width .18s linear}html.ss-low-power #overlay,html.ss-low-power #top,html.ss-low-power #vitals-panel,html.ss-low-power .touch,html.ss-low-power #chapter,html.ss-low-power #score{backdrop-filter:none!important;-webkit-backdrop-filter:none!important}html.ss-low-power #vitals-panel.low-power .adrenaline-track:after,html.ss-low-power #vitals-panel.low-power #lung-pair{animation:none!important}html.ss-low-power #vitals-panel{box-shadow:0 4px 12px #0006,inset 0 1px #ffffff12!important}html.ss-low-power .panel{box-shadow:0 14px 38px #0008!important}
+
+/* NUGS mobile landscape play-space + entry controller guide · S.S 0.10.65 */
+.controller-guide{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 16px;padding:12px;border:1px solid #ffffff24;border-radius:14px;background:#10172088}
+.controller-guide section{min-width:0}.controller-guide strong{display:block;margin-bottom:5px;color:#e4f477;font-size:10px;letter-spacing:.1em}
+.controller-guide span{display:block;color:#e3dfd3;font-size:11px;line-height:1.5}
+.controller-guide .guide-touch{grid-column:1/-1;padding-top:8px;border-top:1px solid #ffffff1b}
+#rotate-prompt{display:none;position:fixed;inset:0;z-index:8;align-items:center;justify-content:center;padding:24px;text-align:center;background:#101720ed;color:#fff5df;font:900 16px/1.6 system-ui,sans-serif;pointer-events:none}
+#rotate-prompt span{display:block;max-width:290px}
+@media(max-width:520px){.controller-guide{gap:7px;padding:10px}.controller-guide span{font-size:10px}}
+@media(pointer:coarse) and (orientation:portrait){
+ #overlay.hide~#rotate-prompt{display:flex}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:600px){
+ html,body{width:100%;height:100%;overflow:hidden}
+ #wrap{width:100vw;height:100dvh;min-height:0;margin:0;padding:0;gap:0;justify-content:center;align-items:center}
+ #top,#monitor-dock,#below{display:none!important}
+ #game-stage{flex:0 0 auto;width:min(100vw,177.7778dvh);height:auto;max-height:100dvh;aspect-ratio:16/9;min-height:0;border:0;border-radius:0;box-shadow:none}
+ #game,#cinema{width:100%;height:100%}
+ #controls{display:flex;position:fixed;inset:0;padding:max(8px,env(safe-area-inset-top)) max(9px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(9px,env(safe-area-inset-left));align-items:flex-end}
+ .pad{grid-template-columns:40px 40px 40px;grid-template-rows:40px 40px;gap:4px}
+ .actions{grid-template-columns:46px 46px;gap:4px}
+ .touch{min-width:0;min-height:0;border-radius:11px;font-size:14px;opacity:.78;backdrop-filter:none}
+ #cinematic-controls{right:50%;bottom:8px;transform:translateX(50%);gap:4px}
+ #cinematic-controls button{min-height:34px;padding:0 8px;font-size:8px}
+ #game-stage.cinematic-active #cinematic-controls{max-width:calc(100% - 190px)}
+}
 </style></head>
 <body>
 <div id="wrap">
@@ -219,9 +245,14 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <p><b>One neighborhood. One new friend. A thousand little adventures.</b></p>
  <p>It is a hot summer midday. Sweet rides with two cycling companions through the street. A small glint catches Mohammad’s eye; he follows it toward the street, where a rider skids and Kwame stops to help.</p>
  <p class="small">Chapter One · Childhood Origins follows Mohammad from the bicycle meeting with Kwame through neighborhood play, family visits, the friends on the front steps and the winter wall-painting night.</p>
- <button class="btn" id="start">START AT NOON →</button>
+ <div class="controller-guide" aria-label="Game controls">
+ <section><strong>KEYBOARD</strong><span>WASD / Arrow keys · Move</span><span>E / Space · Interact</span><span>Shift · Run · P · Pause</span></section>
+ <section><strong>MOUSE</strong><span>Click the street · Move</span><span>Click a person or object · Approach / interact</span></section>
+ <section class="guide-touch"><strong>PHONE · TOUCH</strong><span>Turn your phone sideways. Use the compact direction pad and ACT / RUN buttons at the screen edges; the game view expands to landscape.</span></section>
+</div><button class="btn" id="start">START AT NOON →</button>
  <p class="small">Watch Sweet and the cycling group pass, guide Mohammad to the sunlit glint, click Kwame to meet him, then lead Mohammad to the right to continue.</p>
  </div></div>
+<div id="rotate-prompt" role="status" aria-live="polite"><span>↻ لطفاً تلفن را افقی بچرخانید تا فضای کامل‌تری برای بازی و کنترل لمسی داشته باشید.</span></div>
 <script src="./engine/adrenaline-heart-engine.js"></script>
 <script src="./engine/nugs-stress-adrenaline-core.js"></script>
 <script src="./engine/physiology-interop.js"></script>
@@ -1256,7 +1287,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion,transitionFadeAlpha:transitionFade?.alpha??0};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.64',scene,openingPassRiderIds:['bicycle-pass','bicycle-pass-clear','investigate-glint'].includes(openingPhase)?openingRiders.filter(r=>r.id==='sweet').map(r=>r.id):[],kwameMounted:['kwame-arrival','kwame-departure'].includes(openingPhase)||(openingPhase==='kwame-mounting'&&openingMountT/30>=.72)||(openingPhase==='kwame-dismount'&&openingKwameDismountT/26<.28),kwamePedaling:(openingPhase==='kwame-arrival'&&!openingKwameBrakePlayed)||(openingPhase==='kwame-mounting'&&openingMountT/30>=.9)||(openingPhase==='kwame-departure'&&openingDepartureDialogueDone),openingSkidT,openingKwameDismountT,openingFallT,openingHelpT,openingHelpActive,openingGlintT,openingGlintAnchor:{x:480,y:350},openingCollisionTriggered,openingKwameBrakePlayed,openingKwameDismountT,openingDepartureOrder,transitionFadeAlpha:transitionFade?.alpha??0,transitionSpeed:transitionFade?.speed||0,bicycleAnimationClock,openingPhase,openingCastIds:openingRiderProfiles.map(p=>p.id),cutsceneLine:cutscene?.lines[cutscene.index]||'',cutsceneSpeed:cutscene?.speed||0,cutsceneIndex:cutscene?.index??-1,cutsceneShown:cutscene?.shown||0,cutsceneLineLength:(cutscene?.lines[cutscene.index]||'').length,openingRiderIds:openingRiders.map(r=>r.id),openingRiderPositions:openingRiders.map(r=>({id:r.id,x:Math.round(r.x),y:Math.round(r.y),speed:+r.speed.toFixed(2),brakeAmount:+(r.brakeAmount||0).toFixed(2),stopCause:r.stopCause||null})),openingDepthOrder:(scene===0?[...openingRiders.filter(r=>r.x>-70&&r.x<W+70).map(r=>({id:r.id,y:r.y})),...(['kwame-arrival','kwame-dismount','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-help-gameplay','meet-kwame','kwame-introduction','kwame-mounting','kwame-departure','player-exit'].includes(openingPhase)?[{id:'kwame',y:kwame.y}]:[]),{id:'mohammad',y:player.y}].sort((a,b)=>a.y-b.y).map(a=>a.id):[]),activeSpeakerId:(cutscene?.lines[cutscene.index]||'').split(':')[0].toLowerCase()||null,openingFallPose,playerFallen,openingRiderAgeTiers:openingRiders.map(r=>({id:r.id,ageTier:greenCyclistProfiles.find(p=>p.id===r.id)?.ageTier||'child'})),playerX:Math.round(player.x),playerY:Math.round(player.y),kwameX:Math.round(kwame.x),kwameY:Math.round(kwame.y),kwameSeatOffsetX:scene===0?Math.round((openingPhase==='kwame-mounting'?14*(1-Math.min(1,openingMountT/30)):openingPhase==='kwame-dismount'?14*Math.min(1,openingKwameDismountT/26):['kwame-arrival','kwame-departure'].includes(openingPhase)?0:14)*10)/10:null,kwameBikeSeat:{x:Math.round(kwame.x),y:Math.round(kwame.y-4)},cutsceneActive:!!cutscene,openingCinematicActive,selectedTargetName:selectedTarget?.name||null,moveTargetActive:!!moveTarget,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.65',scene,openingPassRiderIds:['bicycle-pass','bicycle-pass-clear','investigate-glint'].includes(openingPhase)?openingRiders.filter(r=>r.id==='sweet').map(r=>r.id):[],kwameMounted:['kwame-arrival','kwame-departure'].includes(openingPhase)||(openingPhase==='kwame-mounting'&&openingMountT/30>=.72)||(openingPhase==='kwame-dismount'&&openingKwameDismountT/26<.28),kwamePedaling:(openingPhase==='kwame-arrival'&&!openingKwameBrakePlayed)||(openingPhase==='kwame-mounting'&&openingMountT/30>=.9)||(openingPhase==='kwame-departure'&&openingDepartureDialogueDone),openingSkidT,openingKwameDismountT,openingFallT,openingHelpT,openingHelpActive,openingGlintT,openingGlintAnchor:{x:480,y:350},openingCollisionTriggered,openingKwameBrakePlayed,openingKwameDismountT,openingDepartureOrder,transitionFadeAlpha:transitionFade?.alpha??0,transitionSpeed:transitionFade?.speed||0,bicycleAnimationClock,openingPhase,openingCastIds:openingRiderProfiles.map(p=>p.id),cutsceneLine:cutscene?.lines[cutscene.index]||'',cutsceneSpeed:cutscene?.speed||0,cutsceneIndex:cutscene?.index??-1,cutsceneShown:cutscene?.shown||0,cutsceneLineLength:(cutscene?.lines[cutscene.index]||'').length,openingRiderIds:openingRiders.map(r=>r.id),openingRiderPositions:openingRiders.map(r=>({id:r.id,x:Math.round(r.x),y:Math.round(r.y),speed:+r.speed.toFixed(2),brakeAmount:+(r.brakeAmount||0).toFixed(2),stopCause:r.stopCause||null})),openingDepthOrder:(scene===0?[...openingRiders.filter(r=>r.x>-70&&r.x<W+70).map(r=>({id:r.id,y:r.y})),...(['kwame-arrival','kwame-dismount','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-help-gameplay','meet-kwame','kwame-introduction','kwame-mounting','kwame-departure','player-exit'].includes(openingPhase)?[{id:'kwame',y:kwame.y}]:[]),{id:'mohammad',y:player.y}].sort((a,b)=>a.y-b.y).map(a=>a.id):[]),activeSpeakerId:(cutscene?.lines[cutscene.index]||'').split(':')[0].toLowerCase()||null,openingFallPose,playerFallen,openingRiderAgeTiers:openingRiders.map(r=>({id:r.id,ageTier:greenCyclistProfiles.find(p=>p.id===r.id)?.ageTier||'child'})),playerX:Math.round(player.x),playerY:Math.round(player.y),kwameX:Math.round(kwame.x),kwameY:Math.round(kwame.y),kwameSeatOffsetX:scene===0?Math.round((openingPhase==='kwame-mounting'?14*(1-Math.min(1,openingMountT/30)):openingPhase==='kwame-dismount'?14*Math.min(1,openingKwameDismountT/26):['kwame-arrival','kwame-departure'].includes(openingPhase)?0:14)*10)/10:null,kwameBikeSeat:{x:Math.round(kwame.x),y:Math.round(kwame.y-4)},cutsceneActive:!!cutscene,openingCinematicActive,selectedTargetName:selectedTarget?.name||null,moveTargetActive:!!moveTarget,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const updateInterval=lowPowerMode?33.34:16.67;if(t-last<updateInterval){rafId=requestAnimationFrame(loop);return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);if(cutscene)dt*=cutscene.speed||1;last=t;frame++;bicycleAnimationClock+=dt;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateBlinkTransition(dt);updateCutscene(dt);
  if(!paused){
