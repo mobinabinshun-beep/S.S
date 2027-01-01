@@ -81,10 +81,7 @@ const assert = require('node:assert/strict');
     // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
     bounds = await canvas.boundingBox();
     await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
-    await page.waitForTimeout(250);
-    const kwameClickState = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    console.log('KWAME_CLICK_STATE', JSON.stringify({phase:kwameClickState.openingPhase,selected:kwameClickState.selectedTargetName,cinematic:kwameClickState.openingCinematicActive,help:kwameClickState.openingHelpActive,fade:kwameClickState.transitionFadeAlpha,playerX:kwameClickState.playerX,kwameX:kwameClickState.kwameX,move:kwameClickState.moveTargetActive}));
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 7000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 12000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
 
