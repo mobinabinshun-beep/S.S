@@ -1313,7 +1313,8 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   for(const rider of openingRiders){if(rider.delay>0){rider.delay=Math.max(0,rider.delay-dt);continue;}if(rider.x<=W+72)rider.x+=rider.speed*dt;}
   if(openingRiders.length&&openingRiders.every(r=>r.x>=W+72))openingPhase='bicycle-pass-clear';
  }else if(scene===0&&openingPhase==='bicycle-pass-clear'&&!cutscene&&!transitionFade){
-  beginBlinkTransition(()=>{if(scene!==0)return;openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=430;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;openingGlintT=0;say('Move toward the glint. Use E / Space or tap the target to react.');sfx(1320,.08);});
+  // Release player input immediately after the opening pass. Do not put the first playable state behind a fade callback.
+  openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=430;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;openingGlintT=0;say('Move toward the glint. Use E / Space or tap the target to react.');sfx(1320,.08);
  }else if(scene===0&&openingPhase==='investigate-glint')openingGlintT=(openingGlintT+dt*16.67)%1000;
  else if(scene===0&&openingPhase==='kwame-dismount'){
   openingKwameDismountT+=dt;
