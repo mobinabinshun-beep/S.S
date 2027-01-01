@@ -642,6 +642,9 @@ function makePixelSprite(shirt,pants,hair,skin,build,curl,gait=0,wardrobe='stree
  px(3+stride,35,8,1,wardrobe==='ama-winter'?'#25272a':'#403a37');px(13-stride,35,8,1,wardrobe==='ama-winter'?'#25272a':'#403a37');
  px(5+stride,25,7,9,outline);px(13-stride,25,7,9,outline);
  px(6+stride,26,5,7,pants);px(14-stride,26,5,7,pants);
+ // Two compact seated-pedaling silhouettes: alternating bent knees and forward shoes, not a walking gait.
+ if(gait===3){px(5,25,7,4,outline);px(6,26,5,2,pants);px(10,27,7,4,outline);px(11,28,5,2,pants);px(14,30,7,4,outline);px(15,31,5,2,'#403a37');px(3,30,7,4,outline);px(4,31,5,2,'#403a37');}
+ else if(gait===4){px(13,25,7,4,outline);px(14,26,5,2,pants);px(7,27,7,4,outline);px(8,28,5,2,pants);px(3,30,7,4,outline);px(4,31,5,2,'#403a37');px(14,30,7,4,outline);px(15,31,5,2,'#403a37');}
  px(6+stride,27,1,5,'#ffffff25');px(18-stride,27,1,5,shade);
  px(5,24,14,3,outline);px(6,24,12,2,pants);
  if(wardrobe==='mohammad-core'||wardrobe==='mohammad-winter'){
@@ -769,7 +772,7 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const scriptedWalk=!!(activeArtistAction&&activeArtistAction.phase===0);
  const moving=(isPlayer&&(!!moveTarget||held('arrowright')||held('arrowleft')||held('arrowup')||held('arrowdown')||held('w')||held('a')||held('s')||held('d')))||scriptedWalk||pedaling;
  const gaitClock=isPlayer?walkCycle:pedaling?bicycleAnimationClock*pedalCadence*2:frame*.34;
- const gait=moving?(Math.floor(gaitClock/3)%2+1):0,bob=moving?Math.abs(Math.sin(gaitClock*.52))*1.4:animationLoops.idle(frame,x);
+ const gait=moving?(pedaling?(Math.floor(gaitClock/2)%2+3):(Math.floor(gaitClock/3)%2+1)):0,bob=moving?Math.abs(Math.sin(gaitClock*.52))*1.1:animationLoops.idle(frame,x);
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait,wardrobe);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
  const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36*ageScale,sh=isPlayer?54*childScale:adultBrother?64:54*ageScale;if(isPlayer&&playerFallen){ctx.translate(Math.round(x),Math.round(y+8));ctx.rotate(Math.PI/2);ctx.drawImage(sprite,Math.round(-sh/2),Math.round(-sw/2),sh,sw);}else if(lean){ctx.translate(Math.round(x),Math.round(y));ctx.rotate(lean);ctx.drawImage(sprite,Math.round(-sw/2),Math.round(14-sh+bob),sw,sh);}else{ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);}ctx.restore();
