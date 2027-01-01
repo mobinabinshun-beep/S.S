@@ -21,7 +21,12 @@ const assert = require('node:assert/strict');
     assert.match(await page.locator('.controller-guide').textContent(), /PHONE · TOUCH/);
     await page.locator('#start').tap();
     await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'));
-    assert.ok(await page.locator('#rotate-prompt').isVisible(), 'portrait phone gameplay must prompt the player to rotate to landscape');
+    assert.ok(await page.locator('#rotate-prompt').isVisible(), 'portrait phone may show a non-blocking optional landscape hint');
+    const portraitHint = await page.locator('#rotate-prompt').evaluate(el => ({position:getComputedStyle(el).position, pointerEvents:getComputedStyle(el).pointerEvents, height:el.getBoundingClientRect().height, viewport:innerHeight}));
+    assert.equal(portraitHint.position, 'fixed');
+    assert.equal(portraitHint.pointerEvents, 'none', 'orientation hint must never capture input');
+    assert.ok(portraitHint.height < portraitHint.viewport / 5, 'orientation hint must not cover or block the game');
+    assert.match(await page.locator('#rotate-prompt').textContent(), /OPTIONAL/);
     await page.setViewportSize({ width: 844, height: 390 });
     await page.waitForTimeout(100);
     const mobileLandscape = await page.evaluate(() => {
@@ -35,13 +40,10 @@ const assert = require('node:assert/strict');
     assert.equal(mobileLandscape.controlsDisplay, 'flex', 'touch controller must remain available in landscape');
 
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.samples?.length >= 12, undefined, { timeout: 5000 });
-    await page.keyboard.down('ArrowRight');
-    await page.waitForTimeout(500);
-    await page.keyboard.up('ArrowRight');
     await page.waitForTimeout(150);
 
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.build, '0.10.65');
+    assert.equal(stats.build, '0.10.66');
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingCastIds.includes('sweet') && stats.openingCastIds.includes('ryder') && stats.openingCastIds.includes('smoke'), 'opening cast identities must remain stable');
     assert.ok(stats.openingRiderAgeTiers.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
@@ -67,8 +69,10 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(220);
     const offscreenAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
     assert.deepEqual(offscreenAfter, offscreenBefore, 'offscreen riders must not keep updating after their pass');
-    let bounds = await canvas.boundingBox();
-    await page.mouse.click(bounds.x + 480 * bounds.width / 960, bounds.y + 350 * bounds.height / 540);
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'rider-approach', undefined, { timeout: 12000, polling: 25 });
+    let autoStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.ok(autoStats.playerX >= 440 && autoStats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
+    assert.equal(autoStats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 3000, polling: 20 });
 
     // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
@@ -143,7 +147,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('See you, Kwame'), undefined, { timeout: 6000 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'group-departure', undefined, { timeout: 8000 });
 
-    // 4) Gameplay: the group leaves; Kwame helps Mohammad stand, then becomes clickable.
+    // 4) Gameplay-to-cinematic handoff is automatic: no click on Kwame is required.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-help-gameplay', undefined, { timeout: 20000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingHelpActive, true, 'Kwame recovery must run as its own gameplay beat');
@@ -159,10 +163,8 @@ const assert = require('node:assert/strict');
     assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
     assert.deepEqual(stats.openingDepartureOrder, ['sweet','ryder','smoke'], 'the three friends must leave in the owner-approved order');
 
-    // 5) Cinematic: Kwame mounts, speaks the final line and rides away.
-    bounds = await canvas.boundingBox();
-    await page.mouse.click(bounds.x + stats.kwameX * bounds.width / 960, bounds.y + stats.kwameY * bounds.height / 540);
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 4000, polling: 25 });
+    // 5) Cinematic: the game automatically approaches Kwame and starts the introduction.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 6000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.openingCinematicActive, true, 'clicking Kwame must enter the introduction cutscene');
     assert.equal(stats.cutsceneActive, true, 'Kwame introduction dialogue must be owned by the cutscene layer');
@@ -178,10 +180,8 @@ const assert = require('node:assert/strict');
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic C must blink into Gameplay C');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 3000, polling: 20 });
 
-    // 6) Gameplay: Mohammad is alone and exits right into the neighborhood.
-    await page.keyboard.down('ArrowRight');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 9000, polling: 25 });
-    await page.keyboard.up('ArrowRight');
+    // 6) The farewell handoff auto-guides Mohammad out; the player never needs a continuation click.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 12000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.scene, 1, 'the right-side exit should advance into the neighborhood');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneActive === true && window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 5000, polling: 25 });
