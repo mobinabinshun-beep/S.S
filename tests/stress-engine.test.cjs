@@ -85,6 +85,9 @@ test('versioned product profiles can adapt zone and heart-rate ranges', () => {
   assert.throws(() => engine.createState({ profile: {
     zones: { resistMax: 40, escapeMin: 30, dangerMin: 60 }
   }}), /Invalid profile zone thresholds/);
+  assert.throws(() => engine.createState({ profile: {
+    stress: { threat: -1 }
+  }}), /Invalid profile value: stress.threat/);
 });
 
 test('interop is optional and never owns a clock', () => {
