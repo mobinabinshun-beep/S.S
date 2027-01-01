@@ -306,7 +306,8 @@ const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Meet Kwame after the
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
 const StressEngine=window.NUGSStressAdrenalineCore;
-if(!StressEngine||StressEngine.version!=='1.0.0')throw new Error('NUGS Stress & Adrenaline Core failed to load');
+// Validate the required API contract, not an exact patch version: engine upgrades must not disable the game.
+if(!StressEngine||typeof StressEngine.createState!=='function'||typeof StressEngine.update!=='function'||typeof StressEngine.applyDamage!=='function')throw new Error('NUGS Stress & Adrenaline Core failed to load or expose its required API');
 const physiology=StressEngine.createState();
 const physiologyInterop=window.NUGSPhysiologyInterop.create({maxDeltaFrames:2,ownedDomains:['stress-adrenaline-cardiac']});
 const respirationEngine=window.NUGSRespirationOxygenEngine;
