@@ -16,7 +16,7 @@ async function waitForCanvasMotion(page) {
     const first = sample();
     await new Promise(resolve => setTimeout(resolve, 700));
     return sample() !== first;
-  }, { timeout: 8000 });
+  }, undefined, { timeout: 8000 });
 }
 
 (async () => {
@@ -49,12 +49,16 @@ async function waitForCanvasMotion(page) {
       if (mode.touch) await page.locator('#start').tap();
       else await page.locator('#start').click();
       try {
-        await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'), { timeout: 3000 });
+        await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'), undefined, { timeout: 3000 });
       } catch (error) {
         console.error('START_DIAGNOSTICS ' + mode.name + ': ' + JSON.stringify(await page.evaluate(() => ({ errors: window.__SS_TEST_ERRORS__, overlayClass: document.querySelector('#overlay')?.className, startedFlag: window.started, button: document.querySelector('#start')?.outerHTML }))));
         throw error;
       }
-      await waitForCanvasMotion(page);
+      try { await waitForCanvasMotion(page); }
+      catch (error) {
+        console.error('MOTION_DIAGNOSTICS ' + mode.name + ': ' + JSON.stringify(await page.evaluate(() => ({ errors: window.__SS_TEST_ERRORS__, overlayClass: document.querySelector('#overlay')?.className, canvasSize: [document.querySelector('#game')?.width, document.querySelector('#game')?.height] }))));
+        throw error;
+      }
       assert.equal(await page.locator('#overlay').evaluate(el => getComputedStyle(el).display), 'none');
       await context.close();
       console.log('PASS: ' + mode.name);
