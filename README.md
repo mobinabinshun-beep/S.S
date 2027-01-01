@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.60 · **Status:** Build 0.10.60 runtime validation #53097186798 PASS; Pages deployment #53097185780 PASS; manual visual/audio/touch QA pending  
+**Build:** 0.10.61 · **Status:** saddle alignment and click-free blink handoff committed; validation pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: `index.html` Build 0.10.60, latest runtime commit `d150ff5d4f4d1de4c022e1486545d571c459f2e3`; browser regression commit `9052f8f15efe0a73beb97f6e68b51dcc445190de`. The corrected owner sequence is documented in [§10.13.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10133-اصلاح-الزامآور-خطاهای-اجرای-مرحله-یک--build-01059): Sweet alone crosses; blink automatically hands off to Gameplay A; Mohammad follows the glint; Ryder warns and Smoke collides; Kwame arrives mounted, pedals, brakes and dismounts; he helps while standing beside the parked bicycle; Sweet, Ryder and Smoke leave in order; clicking Kwame opens the introduction cutscene; Kwame mounts, delivers the farewell and pedals away. Actions #53097186798 and Pages #53097185780 PASS; manual visual/audio/touch QA and measured performance remain pending.
+Current source baseline: `index.html` Build 0.10.61, latest runtime commit `82e9add26e3aa72882e0957797d6a88618b512db`; browser regression commit `c206a7cd17bfa749c80d4690303a454331ea2de7`. The corrected owner sequence is documented in [§10.13.3](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10133-اصلاح-الزامآور-خطاهای-اجرای-مرحله-یک--build-01059): Sweet alone crosses; blink automatically hands off to Gameplay A; Mohammad follows the glint; Ryder warns and Smoke collides; Kwame arrives mounted, pedals, brakes and dismounts; he helps while standing beside the parked bicycle; Sweet, Ryder and Smoke leave in order; clicking Kwame opens the introduction cutscene; Kwame mounts, delivers the farewell and pedals away. Actions #53097186798 and Pages #53097185780 PASS; manual visual/audio/touch QA and measured performance remain pending.
 
 ## Latest owner correction — EP03-B01 / Build 0.10.60
 
@@ -285,3 +285,13 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Story/acceptance record: [Traceability §29](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md); [baseline §15](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md); [execution control §22](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md).
 - Automated runtime validation PASS: run `53067244691`; GitHub Pages deployment PASS: run `53067243547`.
 - Browser/device visual acceptance and measured FPS/performance remain pending; no measured performance improvement is claimed.
+
+
+## Latest owner correction — Build 0.10.61
+
+- Kwame's bicycle is repositioned so his seated pelvis aligns with the saddle; standing/dismounted pose offsets away from the saddle. Regression diagnostics cover both states.
+- Cutscenes advance on their existing automatic dialogue clock. Click/tap/Space/E no longer skips dialogue or forces the handoff; story interaction to start a cutscene remains available.
+- The shared NUGS transition signature is a soft dark blink (eased fade-out, brief dark hold, eased fade-in) for Gameplay ↔ Cinematic handoffs. No parallel renderer, RAF or scheduler is introduced.
+- Graphic-animation backlog A1–A5 is recorded in screenplay §10.13.7: bicycle rig, mount/dismount keyframes, walk/run and facial/gesture polish, pixel-art impact/wheel details, and device QA/benchmark.
+- Runtime commit: `82e9add26e3aa72882e0957797d6a88618b512db`; regression commit: `c206a7cd17bfa749c80d4690303a454331ea2de7`. CI/Pages and human visual/touch QA pending.
+- [Owner correction §10.13.7](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md#10137-اصلاح-مالک--نشستن-دقیق-روی-زین-handoff-بدون-کلیک-و-امضای-پلک-nugs-build-01061).
