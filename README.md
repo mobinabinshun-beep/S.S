@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.50 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; automated runtime validation and desktop/mobile start regression PASS; manual device QA and measured performance pending  
+**Build:** 0.10.51 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; automated runtime validation and desktop/mobile start regression PASS; manual device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -31,12 +31,12 @@ Current source baseline: commit `77208dc29f67705bcce51c0e2f1a794261d8430e`; S.S 
 
 ## Cinematic execution reference
 
-- [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, playable objectives and machine/human acceptance.
-- Build 0.10.28: the age-four empty-lot beat remains playable; G.S wall choreography and arm-silhouette correction are integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
+- [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, non-interactive opening cinematic and machine/human acceptance.
+- Build 0.10.51: EP03-B01 opening cinematic is non-interactive and uses non-contact stumble choreography; G.S wall choreography and arm-silhouette correction remain integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
 
 ## Current story coverage
 
-- **EP03-B01 / opening cutscene:** three green-clad companions ride through; Mohammad stumbles and falls after the bicycle encounter; Kwame brakes and stops while the companions continue out of frame. The fallen pose persists into the player handoff and clears when Mohammad moves or interacts. The player approaches Kwame, completes the introduction, then Kwame rides away and the runtime transitions to B02. This follows the cinematic execution spec; the visual staging is an implementation, not extra canon dialogue. Browser/device and human visual QA are still pending.
+- **EP03-B01 / opening cutscene (Build 0.10.51):** the entire opening encounter is a non-interactive scripted cinematic; player input is locked until the next playable scene. Three green-clad companions pass from left to right. Mohammad steps back in surprise and stumbles only after the bicycles have cleared him; no bicycle/body collision or hit effect is used. The first cyclist crosses the full frame quickly and never returns; all companions leave to the right. Kwame stops safely, helps Mohammad stand, they are introduced in the cinematic, Kwame rides out, and Mohammad exits right before the runtime transitions to B02. Companion code identifiers are neutral and contain no borrowed character aliases. Browser/device and human visual QA are still pending.
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
 - Age 4: the empty-lot playground is a playable sequence (the previous general no-fail wording is superseded by the owner-directed mission-scoped failure/Game Over contract): recover the ball, follow it when the lower-street children pass it away, check the bicycles after Ama's cue, regroup with Kwame after the staged fall/recovery, then lead the group toward the parents. This is a gameplay adaptation of the recorded story beats; browser/device QA and human acceptance remain pending.
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
@@ -45,7 +45,7 @@ Current source baseline: commit `77208dc29f67705bcce51c0e2f1a794261d8430e`; S.S 
 ## Kwame's four-person cycling crew (build 0.10.12)
 
 - The opening crew is exactly four people: **Kwame + three green-clad friends**. It is not Kwame plus four additional riders.
-- The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps: green leader, green arguer and quiet green rider.
+- The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps; runtime identifiers remain neutral and are not character aliases.
 - Their silhouettes, green wardrobe, headwear/eyewear and body language are identity cues so players can recognize them as Kwame's helpers across stages.
 - These are companion/supporting NPCs; Mohammad remains player-controlled.
 
