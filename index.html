@@ -967,7 +967,7 @@ function draw(){
   }
   for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x>-70&&rider.x<W+70){const profile=rider.id==='scene-rider'?greenCyclistProfiles[0]:greenCyclistProfiles[i];drawGreenFriend(profile,rider.x,rider.y,true,true,Math.max(.08,rider.speed*.036));}}
   if(openingPhase==='crash-rider'||openingPhase==='crash-impact'||openingPhase==='rider-exit'){
-   const rider=openingRiders[0];if(rider){ctx.save();const puffCount=lowPowerMode?2:4;for(let i=0;i<puffCount;i++){const age=(i+1)*.22,px=rider.x-18-i*11,py=rider.y+5+Math.sin(frame*.18+i)*3;ctx.globalAlpha=Math.max(0,.22-age*.48)*(openingPhase==='crash-impact'?1.25:1);ctx.fillStyle=i%2?'#b8a99a':'#d4c5ad';ctx.beginPath();ctx.ellipse(px,py,5+i*2,3+i,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
+   const rider=openingRiders[0];if(rider){ctx.save();const puffCount=lowPowerMode?2:4;for(let i=0;i<puffCount;i++){const age=(i+1)*.22,px=rider.x-18-i*11,py=rider.y+5+Math.sin(frame*.18+i)*3;ctx.globalAlpha=clamp(openingSmokeT,0,1)*Math.max(.04,.24-i*.045)*(openingPhase==='crash-impact'?1.2:1);ctx.fillStyle=i%2?'#b8a99a':'#d4c5ad';ctx.beginPath();ctx.ellipse(px,py,5+i*2,3+i,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
   }
   const kwameVisible=['kwame-arrival','kwame-help','meet-kwame','kwame-departure'].includes(openingPhase);
   if(kwameVisible){const kwamePedaling=openingPhase==='kwame-departure';if(openingPhase==='kwame-help'||openingPhase==='meet-kwame')bike(kwame.x-42,kwame.y-5,false);else bike(kwame.x-35,kwame.y-12,kwamePedaling,.17);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);}
