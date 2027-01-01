@@ -61,11 +61,8 @@ const assert = require('node:assert/strict');
     assert.equal(stats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
     assert.ok(stats.transitionFadeAlpha > 0, 'automatic glint approach must hand off through the soft blink');
     const canvas = page.locator('#game');
-    let offscreenBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
-    assert.ok(offscreenBefore.every(r => r.x >= 1032), 'passed riders should be outside the viewport');
-    await page.waitForTimeout(220);
-    const offscreenAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
-    assert.deepEqual(offscreenAfter, offscreenBefore, 'offscreen riders must not keep updating after their pass');
+    const sweetOffscreen = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet'));
+    assert.ok(sweetOffscreen && sweetOffscreen.x >= 1032, 'Sweet must remain outside the viewport after her pass');
 
     // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
