@@ -131,7 +131,7 @@
 - **سازگاری:** stateهای checkpoint قدیمی که فیلدهای strain/focus/control/performance ندارند، در اولین update مقدار اولیهٔ امن دریافت می‌کنند.
 - **ایمنی/دامنه:** این خروجی‌ها شاخص‌های gameplay هستند، نه دادهٔ واقعی یا تشخیص پزشکی. پروفایل STORY_NON_FATAL و منطق موجود پایان مأموریت تغییر نکرده است؛ هیچ پیامد پزشکی terminal جدیدی افزوده نشده است.
 - **اعتبارسنجی خودکار:** tests/stress-engine.test.cjs و .github/workflows/runtime-validation.yml؛ آزمون‌های هیجان بازی، فشار پایدار، بازیابی، سازگاری save قدیمی و ثابت‌ماندن آستانه‌ها را پوشش می‌دهند.
-- **Build:** 0.10.47 · **StressEngine facade:** 1.4.0 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Source index commit:** 0b03cd460149b9cb129ecfef054bf56892b6709c؛ GitHub Actions run 53066034934، syntax همهٔ engineها و 13/13 آزمون PASS؛ Pages deployment run 53066033125 PASS. Browser/device QA و benchmark همچنان بازند.
+- **Build:** 0.10.47 · **StressEngine facade:** 1.4.0 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Source index commit:** 0b03cd460149b9cb129ecfef054bf56892b6709c؛ GitHub Actions run 53066923834، syntax همهٔ engineها و 15/15 آزمون PASS؛ Pages deployment جدید در انتظار تکمیل. Browser/device QA و benchmark همچنان بازند.
 
 **Change record — 1.3.0 — 2027-01-01:** توسعهٔ StressEngine 1.4.0 در همان state/clock، افزودن مدل strain و عملکرد، ساده‌سازی HUD به یک مانیتور و انتقال نمایش محاسبات تنفس/انرژی به پس‌زمینه؛ آستانه‌ها و رفتار terminal موجود تغییر نکردند.
 
