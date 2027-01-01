@@ -1300,7 +1300,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   if(openingDepartureDialogueDone&&kwame.x<=W+72)kwame.x+=3.8*dt;
   if(openingDepartureDialogueDone&&kwame.x>=W+72&&!transitionFade){openingKwameDeparture=false;beginBlinkTransition(()=>{if(scene!==0)return;openingPhase='player-exit';openingDepartureComplete=true;openingCinematicActive=false;moveTarget=null;autoInteract=false;selectedTarget=null;say('Kwame has ridden away. Guide Mohammad to the right to return to the neighborhood.');});}
  }
- if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:480,y:350},48))action();
+ if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:480,y:350},14))action();
  if(scene===0&&openingPhase==='player-exit'&&player.x>=W-44){openingDepartureComplete=false;openingPhase='complete';openingCinematicActive=true;keys={};touch={};moveTarget=null;autoInteract=false;beginBlinkTransition(()=>{if(scene===0){openingCinematicActive=false;next(1);}});}
  
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
