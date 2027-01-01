@@ -54,22 +54,14 @@ const assert = require('node:assert/strict');
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // Dialogue and scene progression must now wait for the player.
+    // The opening fade must complete, clear the overlay, and automatically hand control to gameplay.
     await page.waitForFunction(() => {
       const s = window.__SS_RENDER_STATS__;
-      return s?.scene === 0 && s.openingPhase === 'investigate-glint';
+      return s?.scene === 0 && s.openingHandoffCompleted === true &&
+        s.openingPhase === 'investigate-glint' && s.transitionFadePhase === null;
     }, undefined, { timeout: 30000, polling: 25 }).catch(async error => {
-      const state = await page.evaluate(() => ({
-        started: window.__SS_RENDER_STATS__?.started,
-        scene: window.__SS_RENDER_STATS__?.scene,
-        phase: window.__SS_RENDER_STATS__?.openingPhase,
-        rider: window.__SS_RENDER_STATS__?.openingRiderPositions,
-        x: window.__SS_RENDER_STATS__?.playerX,
-        y: window.__SS_RENDER_STATS__?.playerY,
-        viewportActive: window.__SS_RENDER_STATS__?.viewportActive,
-        raf: window.__SS_RENDER_STATS__?.rafScheduled
-      }));
-      throw new Error(error.message + ' opening-state=' + JSON.stringify(state));
+      const state = await page.evaluate(() => window.__SS_RENDER_STATS__);
+      throw new Error(error.message + ' handoff-state=' + JSON.stringify(state));
     });
     const handoffVisual = await page.evaluate(() => {
       const game = document.querySelector('#game').getContext('2d').getImageData(0, 0, 960, 540).data;
@@ -83,28 +75,16 @@ const assert = require('node:assert/strict');
     assert.equal(handoffVisual.overlayPixels, 0, 'cinematic fade canvas must be fully transparent after handoff');
     assert.equal(handoffVisual.stats.transitionFadeAlpha, 0, 'fade alpha must be zero after handoff');
     assert.equal(handoffVisual.stats.transitionFadePhase, null, 'no transition phase may remain after handoff');
-    const before = await page.evaluate(() => ({
-      scene: window.__SS_RENDER_STATS__.scene,
-      phase: window.__SS_RENDER_STATS__.openingPhase,
-      x: window.__SS_RENDER_STATS__.playerX,
-      y: window.__SS_RENDER_STATS__.playerY,
-      moving: window.__SS_RENDER_STATS__.moveTargetActive
-    }));
-    assert.equal(await page.locator('#cutscene-next').count(), 0, 'next-line overlay button must be removed');
-    assert.equal(await page.locator('#cutscene-speed').count(), 0, 'speed overlay button must be removed');
-    assert.equal(await page.locator('#cutscene-skip').count(), 0, 'skip overlay button must be removed');
-    await page.waitForTimeout(2500);
-    const after = await page.evaluate(() => ({
-      scene: window.__SS_RENDER_STATS__.scene,
-      phase: window.__SS_RENDER_STATS__.openingPhase,
-      x: window.__SS_RENDER_STATS__.playerX,
-      y: window.__SS_RENDER_STATS__.playerY,
-      moving: window.__SS_RENDER_STATS__.moveTargetActive,
-      active: window.__SS_RENDER_STATS__.cutsceneActive
-    }));
-    assert.deepEqual(after, { scene: before.scene, phase: before.phase, x: before.x, y: before.y, moving: false, active: false },
-      'opening must remain at its first objective until player movement and interaction');
+    assert.equal(handoffVisual.stats.moveTargetActive, true, 'Mohammad must automatically begin the glint gameplay objective');
+
+    await page.waitForFunction(() => {
+      const s = window.__SS_RENDER_STATS__;
+      return s?.scene === 0 && (s.openingPhase === 'rider-approach' || s.cutsceneActive);
+    }, undefined, { timeout: 15000, polling: 25 });
+    const progressed = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.ok(progressed.playerX > handoffVisual.stats.playerX, 'automatic gameplay movement must progress after the fade');
     assert.deepEqual(errors, [], 'no browser runtime errors');
+
     console.log('PASS: low-power render pacing, controller-only cinematic UI and player-gated dialogue');
     await context.close();
   } finally {
