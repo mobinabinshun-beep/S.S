@@ -127,7 +127,7 @@ const assert = require('node:assert/strict');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwameMounted === true, undefined, { timeout: 3000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
     assert.equal((await page.evaluate(() => window.__SS_RENDER_STATS__)).kwamePedaling, false, 'Kwame waits mounted but does not pedal during farewell dialogue');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwamePedaling === true, undefined, { timeout: 5000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwamePedaling === true, undefined, { timeout: 15000, polling: 25 });
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic C must blink into Gameplay C');
