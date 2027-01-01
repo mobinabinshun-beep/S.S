@@ -1,6 +1,6 @@
 # Incident Report: Title-screen START button does not launch the game
 
-**Status:** Fix committed; browser regression test pending. Keep issue open until the latest browser workflow and manual device QA pass.  
+**Status:** Code fix deployed; automated desktop/mobile browser regression passes. Keep issue open until manual device QA passes.  
 **Severity:** P1 — blocks first-time gameplay.  
 **Production URL:** https://mobinabinshun-beep.github.io/S.S/
 
@@ -39,3 +39,16 @@ Manual QA still required:
 - Confirm opening riders animate, no console errors occur, and pause/resume and tab visibility remain functional.
 
 Record browser, OS/device, viewport, reproduction steps, and console output. Close this incident only after the browser workflow and manual device checks pass.
+
+
+## Verification result — 2027-01-01 02:07 UTC
+
+- Fix: `4459eda547c88aa8cccbca1315565654a7b7a198` — API capability validation.
+- Browser workflow: **PASS** — https://github.com/mobinabinshun-beep/S.S/actions/runs/53073527555
+  - `PASS: desktop click`
+  - `PASS: mobile tap`
+  - `PASS: click before visibility observer callback`
+  - No uncaught page errors were reported.
+- GitHub Pages deployment: **PASS** — https://github.com/mobinabinshun-beep/S.S/actions/runs/53073525987
+
+The fix is deployed. This proves the page loads and the start transition works in automated Chromium desktop/mobile emulation, including the delayed-observer race. It does not replace hands-on testing on the user's actual device/browser, so keep the tracking issue open until that final check is recorded.
