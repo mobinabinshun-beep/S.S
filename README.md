@@ -19,8 +19,8 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 ## Canonical development control
 
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.203, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.41).
-- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.2).
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.42).
+- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.3).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
 
@@ -262,3 +262,14 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Automated checks: tests/stress-engine.test.cjs; .github/workflows/runtime-validation.yml.
 - Runtime source commit: bd071c00a9a10b9ad9727154e160f1b82c2cbce6. Latest validation run: 53050364317 on commit bd071c00a9a10b9ad9727154e160f1b82c2cbce6 (CI PASS).
 - [S.S engine integration contract](docs/ADRENALINE-ENGINE-AND-HEART-SVG-INTEGRATION-001-fa.md).
+
+
+## Latest opening cinematic refinement — EP03-B01 · Build 0.10.47
+
+- Refined the first bicycle-impact sequence: precise swept collision window, bounded recoil, eased fall and get-up motion.
+- Kwame's help pose now has a timed reaching gesture; his bicycle is parked beside him instead of remaining under his body.
+- Bicycle pedal cadence follows each companion's movement speed.
+- Existing canvas, renderer, RAF, clock and cache are reused; no parallel runtime was added.
+- Source commit: `4ef4a75ee09f66cdd341da9faddce61eb41f62f0`; `index.html` blob SHA: `7095cb1a23abf499ccf8397bf474cbc36fec4be8`.
+- Story/acceptance record: [Traceability §29](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md); [baseline §15](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md); [execution control §22](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md).
+- Automated validation and browser/device visual acceptance are pending; no measured FPS or performance improvement is claimed.
