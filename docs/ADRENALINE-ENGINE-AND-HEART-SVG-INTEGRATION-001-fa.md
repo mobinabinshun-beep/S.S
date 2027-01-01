@@ -147,7 +147,7 @@
 - **Host-clock bridge:** `engine/physiology-interop.js`، API 1.0.0؛ ثبت/حذف adapter، domain ownership guard، state snapshot، reset/dispose، خطای ایزوله و عبور یک delta واحد میزبان.
 - **Optional module:** `NUGSRespirationOxygenEngine` از طریق adapter با شناسهٔ `nugs.respiration-oxygen` ثبت می‌شود. اگر این module بارگذاری یا ثبت نشود، core مستقل اجرا می‌شود.
 - **Product profiles:** پروفایل versioned با `createState({profile:{id,version,...}})` قابل تعریف است؛ default profile همان ضرایب، zoneها و hysteresis فعلی S.S را نگه می‌دارد. ترتیب مرزها و محدودهٔ HR اعتبارسنجی می‌شوند.
-- **Interop determinism:** همهٔ adapterها delta یکسان می‌گیرند؛ mapping از host snapshot و module snapshots ابتدای tick ساخته می‌شود. اتصال ماژول‌ها به خروجی tick قبلی محدود است تا نتیجه به ترتیب اجرای adapterها وابسته نشود.
+- **Interop determinism:** همهٔ adapterها delta یکسان می‌گیرند؛ خروجی ماژول‌ها از snapshot read-only tick قبلی به ورودی core map می‌شود، سپس core و pluginها به ترتیب مشخص update می‌شوند. mapping از snapshot ابتدای tick ساخته می‌شود تا نتیجه به ترتیب اجرای adapterها وابسته نشود.
 - **Machine-readable manifest:** `engine/physiology-engine-manifest.json`.
 - **Contract:** [NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001 v1.0.1](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/NUGS-PHYSIOLOGY-INTEROPERABILITY-CONTRACT-001-fa.md).
 - **Build:** 0.10.47 · **Core API:** 1.1.0 · **Interop API:** 1.0.0 · **Model facade:** StressEngine 1.4.0. CI برای commit نهایی باید همهٔ فایل‌های engine را syntax-check و آزمون‌های core/interop را اجرا کند؛ browser/device QA و benchmark همچنان جدا هستند.
