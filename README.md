@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: commit `eb59d54a49d70dcd19ecb78ca545c6015d1d63ad`; S.S root runtime `index.html` Build 0.10.53; blob `9309697a8268e45f71799f7012040148cedca813`. Previous runtime CI run #98 passed; the new EP03 opening-flow regression is awaiting its run result. Manual device QA and measured performance remain pending.
+Current source baseline: commit `ac48eeb6ea1f7b443e84385b5cd62d3c8b3230e5`; S.S root runtime `index.html` Build 0.10.53; blob `bc4f84e4a73771951e6400b11deea8652a26da3f`. Full EP03 opening-flow browser regression passed in Actions #113 (`53079166981`); final smoke-fade polish awaits Actions #116. Manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
