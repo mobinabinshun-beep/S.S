@@ -309,10 +309,11 @@ const StressEngine=window.NUGSStressAdrenalineCore;
 if(!StressEngine||StressEngine.version!=='1.0.0')throw new Error('NUGS Stress & Adrenaline Core failed to load');
 const physiology=StressEngine.createState();
 const physiologyInterop=window.NUGSPhysiologyInterop.create({maxDeltaFrames:2});
-const respiration=physiologyInterop.register({
- id:'nugs.respiration-oxygen',engine:window.NUGSRespirationOxygenEngine,
+const respirationEngine=window.NUGSRespirationOxygenEngine;
+const respiration=respirationEngine?physiologyInterop.register({
+ id:'nugs.respiration-oxygen',engine:respirationEngine,
  mapInput:host=>({moving:host.moving,sprinting:host.sprinting,combat:host.combat,critical:host.critical,stress:host.stress,adrenaline:host.adrenaline,heartRate:host.heartRate,beatPhase:host.beatPhase,hypoxiaLoad:host.hypoxiaLoad})
-});
+}):{energy:100,hypoxiaLoad:0,exhausted:false};
 let impactFlashT=0,impactShakeT=0,playerFallen=false;
 window.NUGSStressEngine=Object.freeze({version:'1.4.0',coreVersion:StressEngine.version,createState:()=>StressEngine.createState(),update:(state,dt,context)=>StressEngine.update(state,dt,context),applyDamage:(state,amount)=>StressEngine.applyDamage(state,amount),thresholds:Object.freeze({resistMax:StressEngine.enduranceCeiling,escapeMin:StressEngine.escapeFloor,dangerMin:StressEngine.dangerFloor,speedTiers:Object.freeze([1,2,3])}),performanceFields:Object.freeze(['focus','control','performance','strain'])});
 function applyDamage(amount,source='impact'){
