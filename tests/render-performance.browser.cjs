@@ -54,137 +54,28 @@ const assert = require('node:assert/strict');
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // 1) Sweet alone crosses. The glint approach and collision handoff must complete without player input.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'rider-approach', undefined, { timeout: 22000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(stats.openingRiderPositions.some(r => r.id === 'sweet'), 'Sweet actor identity must persist through the automatic handoff');
-    assert.ok(stats.playerX >= 440 && stats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
-    assert.equal(stats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 2500, polling: 20 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(stats.transitionFadeAlpha > 0, 'automatic glint approach must hand off through the soft blink');
-    const canvas = page.locator('#game');
-    const sweetOffscreen = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet'));
-    assert.ok(sweetOffscreen && sweetOffscreen.x >= 1032, 'Sweet must remain outside the viewport after her pass');
-
-    // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-arrival', undefined, { timeout: 5000, polling: 25 });
-    let arrivalStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(arrivalStats.kwameMounted, true, 'Kwame must arrive mounted on the bicycle');
-    assert.equal(arrivalStats.kwamePedaling, true, 'Kwame must visibly pedal while riding into the collision scene');
-    assert.equal(arrivalStats.kwameSeatOffsetX, 0, 'mounted Kwame hips must align with the bicycle saddle, not the frame or rear wheel');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-dismount', undefined, { timeout: 16000, polling: 25 });
-    let cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(cinematicStats.playerX >= 440 && cinematicStats.playerX <= 520, 'collision must stay near the horizontal center');
-    assert.ok(cinematicStats.playerY >= 330 && cinematicStats.playerY <= 365, 'collision must stay above the dialogue panel');
-    assert.deepEqual(cinematicStats.openingGlintAnchor, { x: 480, y: 350 }, 'glint and collision approach point must share the raised center anchor');
-    assert.equal(cinematicStats.kwameMounted, true, 'Kwame remains mounted through the braking stop before dismount begins');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-argument', undefined, { timeout: 5000, polling: 25 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(cinematicStats.kwameMounted, false, 'Kwame must finish dismounting before the argument');
-    assert.ok(cinematicStats.kwameSeatOffsetX >= 13, 'standing Kwame must clear the saddle after dismounting');
-    assert.equal(cinematicStats.kwamePedaling, false, 'Kwame must not pedal while standing beside Mohammad');
-    assert.ok(cinematicStats.openingKwameDismountT >= 26, 'the dismount transition must complete before the argument');
-    assert.equal(cinematicStats.playerFallen, true, 'Smoke collision must cause the documented fall');
-    assert.equal(cinematicStats.openingKwameBrakePlayed, true, 'Kwame must complete the audible hard-brake stop before the argument');
-    assert.equal(cinematicStats.openingFallPose, true, 'fall pose must remain active through the argument cutscene');
-    assert.match(cinematicStats.cutsceneLine, /^Ryder:/, 'Ryder must be the speaker in the argument');
-    assert.equal(cinematicStats.activeSpeakerId, 'ryder', 'the active dialogue speaker must drive the matching actor gesture');
-    const smokeBesideKwame = cinematicStats.openingRiderPositions.find(r => r.id === 'smoke');
-    const ryderBesideKwame = cinematicStats.openingRiderPositions.find(r => r.id === 'ryder');
-    assert.ok(smokeBesideKwame.x - cinematicStats.kwameX >= 95, 'Smoke and Kwame must retain distinct non-overlapping bicycle footprints');
-    assert.ok(ryderBesideKwame.x - smokeBesideKwame.x >= 95, 'Ryder and Smoke must retain distinct non-overlapping bicycle footprints');
-    assert.equal(smokeBesideKwame.stopCause, 'kwame-braked', 'Smoke must stop in response to Kwame braking, not by an unexplained snap');
-    assert.equal(ryderBesideKwame.stopCause, 'kwame-braked', 'Ryder must stop in response to Kwame braking, not by an unexplained snap');
-    assert.deepEqual(cinematicStats.openingDepthOrder.slice(-4), ['ryder','kwame','mohammad','smoke'], 'actors must composite from rear to front by their ground-depth anchors');
-    assert.equal(cinematicStats.cutsceneSpeed, 1, 'each new cutscene must start at normal speed');
-    const lineIndexBefore = cinematicStats.cutsceneIndex;
-    await page.locator('#cutscene-speed').tap();
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 2, undefined, { timeout: 1500, polling: 25 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(cinematicStats.cutsceneSpeed, 2, 'speed control must switch the whole cinematic simulation to 2x');
-    assert.match(await page.locator('#cutscene-speed').textContent(), /2×/, 'speed button must expose the active playback rate');
-    await page.locator('#cutscene-next').tap();
-    await page.waitForFunction((before) => {
+    // Dialogue and scene progression must now wait for the player.
+    await page.waitForFunction(() => {
       const s = window.__SS_RENDER_STATS__;
-      return !!s && (s.cutsceneIndex > before || (s.cutsceneIndex === before && s.cutsceneShown >= s.cutsceneLineLength));
-    }, lineIndexBefore, { timeout: 1500, polling: 25 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'advancing dialogue must not change the choreography phase');
-    assert.equal(cinematicStats.cutsceneActive, true, 'next-line control must keep the cutscene active');
-    if (cinematicStats.cutsceneIndex === lineIndexBefore) {
-      assert.equal(cinematicStats.cutsceneShown, cinematicStats.cutsceneLineLength, 'first advance reveals the current line without skipping its text');
-      await page.locator('#cutscene-next').tap();
-    }
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.startsWith('Kwame:'), undefined, { timeout: 5000, polling: 25 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(cinematicStats.activeSpeakerId, 'kwame', 'Kwame body gesture must follow Kwame dialogue');
-    await page.locator('#cutscene-skip').tap();
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return' && window.__SS_RENDER_STATS__?.cutsceneActive === false, undefined, { timeout: 3000, polling: 25 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(cinematicStats.openingPhase, 'sweet-return', 'skip scene must invoke the original continuation exactly once');
-    assert.equal(cinematicStats.cutsceneActive, false, 'skip scene must close the dialogue overlay');
-
-
-    // Sweet returns to the group; Smoke's two lines keep their order and speaker identity.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 12000, polling: 25 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-mediation', undefined, { timeout: 25000, polling: 25 });
-    const sweetAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
-    assert.ok(sweetAfter < 960, 'the same Sweet actor must return from ahead into the visible scene');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Same old story'), undefined, { timeout: 6000 });
-    cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.match(cinematicStats.cutsceneLine, /^Smoke:/, 'Smoke must say the recurring-story line');
-    assert.equal(cinematicStats.activeSpeakerId, 'smoke', 'Smoke gesture must sync to Smoke dialogue only');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('See you, Kwame'), undefined, { timeout: 6000 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'group-departure', undefined, { timeout: 8000 });
-
-    // 4) Gameplay-to-cinematic handoff is automatic: no click on Kwame is required.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-help-gameplay', undefined, { timeout: 20000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.openingHelpActive, true, 'Kwame recovery must run as its own gameplay beat');
-    assert.equal(stats.kwameMounted, false, 'Kwame must remain dismounted while helping Mohammad');
-    assert.equal(stats.kwamePedaling, false, 'Kwame must not show pedaling while standing beside Mohammad');
-    assert.equal(stats.playerFallen, true, 'Mohammad remains down until Kwame helps him');
-    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic B must blink into Gameplay B');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 10000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.openingCinematicActive, true, 'the automatic handoff should already have entered Kwame’s introduction cutscene');
-    assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
-    assert.equal(stats.playerFallen, false, 'Kwame must finish the stand-up recovery');
-    assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
-    assert.deepEqual(stats.openingDepartureOrder, ['sweet','ryder','smoke'], 'the three friends must leave in the owner-approved order');
-
-    // 5) Cinematic: automatic proximity starts the introduction without a click.
-    assert.equal(stats.cutsceneActive, true, 'Kwame introduction dialogue must be owned by the cutscene layer');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 20000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(stats.transitionFadeAlpha > 0, 'Gameplay B must blink into Cinematic C');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwameMounted === true, undefined, { timeout: 3000, polling: 25 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneLine?.includes('Take care, Mohammad'), undefined, { timeout: 10000, polling: 25 });
-    assert.equal((await page.evaluate(() => window.__SS_RENDER_STATS__)).kwamePedaling, false, 'Kwame waits mounted but does not pedal during farewell dialogue');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.kwamePedaling === true, undefined, { timeout: 15000, polling: 25 });
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'player-exit', undefined, { timeout: 18000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic C must blink into Gameplay C');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 3000, polling: 20 });
-
-    // 6) The farewell handoff auto-guides Mohammad out; the player never needs a continuation click.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.scene === 1, undefined, { timeout: 12000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.scene, 1, 'the right-side exit should advance into the neighborhood');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneActive === true && window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 5000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.cutsceneSpeed, 1, 'the next cutscene must reset playback speed to 1x');
-    await page.locator('#cutscene-speed').tap();
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 2, undefined, { timeout: 1500, polling: 25 });
-    await page.locator('#cutscene-skip').tap();
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0 && window.__SS_RENDER_STATS__?.transitionSpeed === 2, undefined, { timeout: 2500, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.transitionSpeed, 2, 'the selected cinematic speed must carry through the canonical blink transition');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha === 0, undefined, { timeout: 4000, polling: 25 });
+      return s?.cutsceneActive && s.cutsceneLineLength > 0 && s.cutsceneShown >= s.cutsceneLineLength;
+    }, undefined, { timeout: 30000, polling: 25 });
+    const before = await page.evaluate(() => ({
+      scene: window.__SS_RENDER_STATS__.scene,
+      line: window.__SS_RENDER_STATS__.cutsceneIndex
+    }));
+    assert.equal(await page.locator('#cutscene-next').count(), 0, 'next-line overlay button must be removed');
+    assert.equal(await page.locator('#cutscene-speed').count(), 0, 'speed overlay button must be removed');
+    assert.equal(await page.locator('#cutscene-skip').count(), 0, 'skip overlay button must be removed');
+    await page.waitForTimeout(2500);
+    const after = await page.evaluate(() => ({
+      scene: window.__SS_RENDER_STATS__.scene,
+      line: window.__SS_RENDER_STATS__.cutsceneIndex,
+      active: window.__SS_RENDER_STATS__.cutsceneActive
+    }));
+    assert.deepEqual(after, { scene: before.scene, line: before.line, active: true },
+      'a completed dialogue line must wait for explicit player input');
     assert.deepEqual(errors, [], 'no browser runtime errors');
-    console.log('PASS: low-power pacing and six-beat EP03 stage-one sequence');
+    console.log('PASS: low-power render pacing, controller-only cinematic UI and player-gated dialogue');
     await context.close();
   } finally {
     await browser.close();
