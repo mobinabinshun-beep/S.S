@@ -1289,7 +1289,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   if(openingRiders.length&&openingRiders.every(r=>r.x>W+72)){openingRiders.length=0;openingPhase='kwame-help-gameplay';openingCinematicActive=false;openingHelpActive=true;openingHelpT=0;openingFallPose=true;openingFallT=1;playerFallen=true;kwame.x=player.x-110;kwame.y=player.y-4;moveTarget=null;autoInteract=false;selectedTarget=null;}
  }else if(scene===0&&openingPhase==='kwame-help-gameplay'){
   openingHelpT+=dt;const targetX=player.x-48;kwame.x+=(targetX-kwame.x)*Math.min(1,.12*dt);if(openingHelpT>18)openingFallT=Math.max(0,1-(openingHelpT-18)/48);
-  if(openingHelpT>=72){openingFallT=0;openingFallPose=false;playerFallen=false;openingHelpActive=false;openingPhase='meet-kwame';kwame.x=player.x-54;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to meet him.');}
+  if(openingHelpT>=72){openingFallT=0;openingFallPose=false;playerFallen=false;openingHelpActive=false;openingCinematicActive=false;openingPhase='meet-kwame';kwame.x=player.x-54;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to meet him.');}
  }else if(scene===0&&openingPhase==='kwame-mounting'){
   openingMountT+=dt;if(openingMountT>=30){openingPhase='kwame-departure';openingDepartureDialogueStarted=false;kwame.x=Math.max(kwame.x,player.x+42);}
  }else if(scene===0&&openingPhase==='kwame-departure'){
