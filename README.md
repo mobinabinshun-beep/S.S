@@ -21,7 +21,7 @@ Current source baseline: commit `dc9101fb2cf9ba2ad563b6c08e079b77467a3699`; S.S 
 ## Canonical development control
 
 - [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.212, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
-- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.51).
+- [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.53).
 - [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.9).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
@@ -33,7 +33,7 @@ Current source baseline: commit `dc9101fb2cf9ba2ad563b6c08e079b77467a3699`; S.S 
 
 ## Cinematic execution reference
 
-- [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, non-interactive opening cinematic and machine/human acceptance.
+- [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, opening cutscenes, two gameplay handoffs and machine/human acceptance.
 - Build 0.10.51: EP03-B01 opening cinematic is non-interactive and uses non-contact stumble choreography; G.S wall choreography and arm-silhouette correction remain integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
 
 ## Performance / low-power behavior\n\n- Build 0.10.52 keeps the existing single RAF and caps simulation updates at approximately 30Hz on detected low-power / Save-Data devices; active rendering targets approximately 30fps there, while the normal tier retains the 60fps target.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; CI result pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
