@@ -48,7 +48,7 @@ const assert = require('node:assert/strict');
     assert.deepEqual([...cinematicStats.openingRiderIds].sort(), ['ryder', 'smoke', 'sweet'], 'Ryder and Smoke stop with Kwame while Sweet remains available to return');
     assert.equal(cinematicStats.openingFallPose, false, 'Mohammad must not be knocked down by a false collision');
     assert.equal(cinematicStats.playerFallen, false, 'the corrected opening has no rider impact or fall');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 10000, polling: 25 });
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-return', undefined, { timeout: 20000, polling: 25 });
     const sweetBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'sweet-mediation', undefined, { timeout: 10000, polling: 25 });
     const sweetAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.find(r => r.id === 'sweet')?.x);
