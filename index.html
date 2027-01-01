@@ -1274,7 +1274,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
   if(ryder){ryder.x=Math.min(openingKwameTargetX-88,ryder.x+ryder.speed*dt);if(ryder.x>=openingKwameTargetX-88)ryder.speed=0;}
   if(smoke){smoke.x=Math.min(openingKwameTargetX-178,smoke.x+smoke.speed*dt);if(smoke.x>=openingKwameTargetX-178)smoke.speed=0;}
-  if(kwame.x>=openingKwameTargetX&&ryder&&smoke&&ryder.x>=openingKwameTargetX-88&&smoke.x>=openingKwameTargetX-178){
+  if(!cutscene&&kwame.x>=openingKwameTargetX&&ryder&&smoke&&ryder.x>=openingKwameTargetX-88&&smoke.x>=openingKwameTargetX-178){
    openingPhase='kwame-argument';
    beginCutscene(['Ryder: “Kwame, you always have to stop and get involved.”','Kwame: “I stopped so I would not run into Mohammad. What is your problem?”','Ryder: “You always have something to say.”'],()=>{if(scene!==0)return;openingPhase='sweet-return';const sweet=openingRiders.find(r=>r.id==='sweet');if(sweet){sweet.x=W+86;sweet.speed=-4.8;}});
   }
