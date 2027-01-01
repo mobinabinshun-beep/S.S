@@ -394,7 +394,7 @@ function next(n){playerFallen=false;disposeSceneTransientWork();ballPlayReady=fa
 function objectivePoint(){
  if(policeChase)return {x:62,y:410,label:'ESCAPE INTO THE ALLEY',kind:'exit'};
   if(ballChase)return {x:908,y:420,label:'ESCAPE THROUGH THE GARDENS',kind:'exit'};
- if(scene===0&&openingPhase==='investigate-glint')return {x:520,y:390,label:'FOLLOW THE SUNLIT GLINT',kind:'object'};
+ if(scene===0&&openingPhase==='investigate-glint')return {x:480,y:350,label:'FOLLOW THE SUNLIT GLINT',kind:'object'};
  if(scene===0&&openingPhase==='meet-kwame')return {x:kwame.x,y:kwame.y,label:'CLICK KWAME TO TALK',kind:'person'};
  if(scene===0&&openingPhase==='player-exit')return {x:910,y:420,label:'HEAD RIGHT TO CONTINUE',kind:'exit'};
  if(scene===1&&ballPlayReady)return {x:ball.x,y:ball.y,label:'PLAY BALL WITH KWAME · '+ballPlayTouches+'/3',kind:'object'};
