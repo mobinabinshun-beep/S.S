@@ -1269,26 +1269,24 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  }else if(scene===0&&openingPhase==='bicycle-pass-clear'&&!cutscene){
   openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=468;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;
   say('A tiny flash catches the sunlight farther up the street. Follow it from the curb.');sfx(1320,.08);
- }else if(scene===0&&openingPhase==='crash-rider'){
-  const rider=openingRiders[0];if(rider){rider.x+=rider.speed*dt;openingSmokeT=Math.min(1,openingSmokeT+dt*.055);if(rider.x>=player.x-330){openingPhase='crash-skid';openingTimer=0;openingSkidT=0;}}
- }else if(scene===0&&openingPhase==='crash-skid'){
-  const rider=openingRiders[0];openingTimer+=dt;openingSkidT=Math.min(1,openingTimer/48);openingSmokeT=Math.min(1,openingSmokeT+dt*.075);
-  if(rider){rider.speed=Math.max(.72,rider.speed-.21*dt);rider.x+=rider.speed*dt;}
-  if(openingTimer>=48){if(rider){rider.x=player.x-54;rider.speed=0;}openingPhase='crash-impact';openingTimer=0;openingFallPose=true;openingFallTimer=0;openingSmokeT=1;impactShakeT=5;sfx(190,.14);say('The bicycle skids to a stop. Mohammad stumbles and falls.');}
- }else if(scene===0&&openingPhase==='crash-impact'){
-  openingTimer+=dt;openingSmokeT=Math.max(0,openingSmokeT-dt*.018);
-  if(openingTimer>=22){openingPhase='rider-exit';openingTimer=0;if(openingRiders[0])openingRiders[0].speed=11.2;}
- }else if(scene===0&&openingPhase==='rider-exit'){
-  const rider=openingRiders[0];if(rider)rider.x+=rider.speed*dt;openingSmokeT=Math.max(0,openingSmokeT-dt*.055);
-  if(!rider||rider.x>W+72){openingRiders.length=0;openingPhase='kwame-arrival';openingTimer=0;openingKwameDismountT=0;kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(175,player.x-72);beginCutscene(['Kwame stops.']);}
  }else if(scene===0&&openingPhase==='kwame-arrival'){
   kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);
-  if(kwame.x>=openingKwameTargetX){openingPhase='kwame-dismount';openingKwameDismountT=0;openingFallPose=true;}
+  const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
+  if(ryder)ryder.x=Math.min(openingKwameTargetX-88,ryder.x+3.8*dt);
+  if(smoke)smoke.x=Math.min(openingKwameTargetX-178,smoke.x+3.8*dt);
+  if(kwame.x>=openingKwameTargetX&&ryder&&smoke&&ryder.x>=openingKwameTargetX-88&&smoke.x>=openingKwameTargetX-178){
+   openingPhase='kwame-argument';
+   beginCutscene(['Ryder: “Kwame, you always have to stop and get involved.”','Kwame: “I stopped so I would not run into Mohammad. What is your problem?”','Ryder: “You always have something to say.”'],()=>{if(scene!==0)return;openingPhase='sweet-return';const sweet=openingRiders.find(r=>r.id==='sweet');if(sweet){sweet.x=W+86;sweet.speed=-4.8;}});
+  }
+ }else if(scene===0&&openingPhase==='sweet-return'){
+  const sweet=openingRiders.find(r=>r.id==='sweet');
+  if(sweet){sweet.x+=sweet.speed*dt;if(sweet.x<=kwame.x+105){sweet.x=kwame.x+105;sweet.speed=0;openingPhase='sweet-mediation';beginCutscene(['Sweet: “What is going on here?”','Smoke: “Same old story, Sweet. This happens every time.”','Smoke: “See you, Kwame.”'],()=>{if(scene!==0)return;openingPhase='group-departure';for(const rider of openingRiders)rider.speed=7.2;});}}
+ }else if(scene===0&&openingPhase==='group-departure'){
+  for(const rider of openingRiders)rider.x+=rider.speed*dt;
+  if(openingRiders.length&&openingRiders.every(r=>r.x>W+72)){openingRiders.length=0;openingPhase='kwame-dismount';openingKwameDismountT=0;openingFallPose=false;beginCutscene(['Ryder, Smoke and Sweet ride on. Kwame stays with Mohammad.']);}
  }else if(scene===0&&openingPhase==='kwame-dismount'){
-  openingKwameDismountT+=dt;if(openingKwameDismountT>=24){openingPhase='kwame-help';openingHelpTimer=0;openingFallPose=true;}
- }else if(scene===0&&openingPhase==='kwame-help'){
-  openingHelpTimer+=dt;openingFallTimer+=dt;
-  if(openingHelpTimer>=48){openingFallPose=false;openingFallTimer=0;openingPhase='meet-kwame';openingCinematicActive=false;kwame.x=openingKwameTargetX;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to talk and introduce yourself.');}
+  if(!cutscene)openingKwameDismountT+=dt;
+  if(openingKwameDismountT>=24){openingFallPose=false;openingPhase='meet-kwame';openingCinematicActive=false;kwame.x=openingKwameTargetX;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to talk and introduce yourself.');}
  }else if(scene===0&&openingPhase==='kwame-departure'){
   kwame.x+=3.8*dt;
   if(kwame.x>W+72){openingKwameDeparture=false;openingPhase='player-exit';openingDepartureComplete=true;openingCinematicActive=false;moveTarget=null;autoInteract=false;selectedTarget=null;say('Kwame rides away. Move Mohammad to the right edge to continue.');}
