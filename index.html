@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.55</title>
+<title>S.S — Street Stars | Story Build 0.10.56</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -1242,7 +1242,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.55',scene,openingPhase,openingRiderIds:openingRiders.map(r=>r.id),openingRiderAgeTiers:openingRiders.map(r=>({id:r.id,ageTier:greenCyclistProfiles.find(p=>p.id===r.id)?.ageTier||'child'})),playerX:Math.round(player.x),playerY:Math.round(player.y),kwameX:Math.round(kwame.x),kwameY:Math.round(kwame.y),cutsceneActive:!!cutscene,openingCinematicActive,selectedTargetName:selectedTarget?.name||null,moveTargetActive:!!moveTarget,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.56',scene,openingSkidT,openingKwameDismountT,bicycleAnimationClock,openingPhase,openingRiderIds:openingRiders.map(r=>r.id),openingRiderAgeTiers:openingRiders.map(r=>({id:r.id,ageTier:greenCyclistProfiles.find(p=>p.id===r.id)?.ageTier||'child'})),playerX:Math.round(player.x),playerY:Math.round(player.y),kwameX:Math.round(kwame.x),kwameY:Math.round(kwame.y),cutsceneActive:!!cutscene,openingCinematicActive,selectedTargetName:selectedTarget?.name||null,moveTargetActive:!!moveTarget,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const updateInterval=lowPowerMode?33.34:16.67;if(t-last<updateInterval){rafId=requestAnimationFrame(loop);return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;bicycleAnimationClock+=dt;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
@@ -1283,7 +1283,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   if(openingTimer>=22){openingPhase='rider-exit';openingTimer=0;if(openingRiders[0])openingRiders[0].speed=11.2;}
  }else if(scene===0&&openingPhase==='rider-exit'){
   const rider=openingRiders[0];if(rider)rider.x+=rider.speed*dt;openingSmokeT=Math.max(0,openingSmokeT-dt*.055);
-  if(!rider||rider.x>W+72){openingRiders.length=0;openingPhase='kwame-arrival';openingTimer=0;openingKwameDismountT=0;kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(175,player.x-72);beginCutscene(['Kwame arrives, brakes, and gets off his bicycle to help Mohammad.']);}
+  if(!rider||rider.x>W+72){openingRiders.length=0;openingPhase='kwame-arrival';openingTimer=0;openingKwameDismountT=0;kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(175,player.x-72);beginCutscene(['Kwame stops.']);}
  }else if(scene===0&&openingPhase==='kwame-arrival'){
   kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);
   if(kwame.x>=openingKwameTargetX){openingPhase='kwame-dismount';openingKwameDismountT=0;openingFallPose=true;}
