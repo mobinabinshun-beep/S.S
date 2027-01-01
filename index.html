@@ -230,7 +230,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 (()=>{
 const c=document.getElementById('game'),cinema=document.getElementById('cinema');let ctx=c.getContext('2d'),cinemaCtx=cinema.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
-let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
+let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,bicycleAnimationClock=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
 let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'},policeLastTarget=null,policeEscapeRoute=null,checkpointClock=0;
 const GRAFFITI_CHECKPOINT_KEY='ss-graffiti-checkpoint-v1';
@@ -303,7 +303,7 @@ let collected={snack:false,ball:false,tag:false,friend:false,goal:false};
 let runners=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],ballChasers=[{x:700,y:330},{x:790,y:365},{x:860,y:310}],spark=[];
 const rivalDamage=[0,0,0];
 let impactFx=[],kwameHitTimer=0,rivalHitTimers=[0,0,0];
-let openingRiders=[{id:'sweet',x:-190,y:337,speed:12.4},{id:'companion-02',x:-350,y:365,speed:7.2},{id:'companion-03',x:-455,y:365,speed:6.8}],openingKwameDeparture=false,openingFallPose=false,openingFallTimer=0,openingDepartureComplete=false,openingPhase='idle',openingTimer=0,openingHelpTimer=0,openingKwameTargetX=300,openingCinematicActive=false,openingSmokeT=0;
+let openingRiders=[{id:'sweet',x:-190,y:337,speed:12.4},{id:'companion-02',x:-350,y:365,speed:7.2},{id:'companion-03',x:-455,y:365,speed:6.8}],openingKwameDeparture=false,openingFallPose=false,openingFallTimer=0,openingDepartureComplete=false,openingPhase='idle',openingTimer=0,openingHelpTimer=0,openingKwameTargetX=300,openingCinematicActive=false,openingSmokeT=0,openingSkidT=0,openingKwameDismountT=0;
 const scenes=[{name:'CHAPTER 01 · THE FIRST MEETING',hint:'Watch Sweet ride with the group, then follow the sunlit glint.'},{name:'CHAPTER 01 · THE BALL & THE CHASE',hint:'Meet Kwame again, then escape through alleys and gardens.'},{name:'CHAPTER 01 · HOME, THEN TNS',hint:'Share the family meal; the next day, visit Auntie’s store with Kwame.'},{name:'CHAPTER 01 · THE ALLEY & THE FRIENDS',hint:'Find the friends on the steps, help Kwame, and get medical supplies.'},{name:'CHAPTER 01 · WINTER NIGHT · AGE FIVE',hint:'Join Kwame and Ama, then make three separate marks on the wall.'}];
 const kwameInjury={damage:0,bleeding:false};
 function clamp(v,min,max){return Math.max(min,Math.min(max,v));}
@@ -498,13 +498,13 @@ function action(){
  if(cutscene||graffitiAction?.lockInput)return;
  moveTarget=null;autoInteract=false;
  if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:520,y:390},54)){
-  openingPhase='crash-rider';openingCinematicActive=true;openingTimer=0;openingSmokeT=0;
+  openingPhase='crash-rider';openingCinematicActive=true;openingTimer=0;openingSkidT=0;openingSmokeT=0;
   openingRiders=[{id:'scene-rider',x:-105,y:player.y-8,speed:10.8}];
-  say('A cyclist cuts into the street. Watch the skid!');sfx(980,.07);return;
+  beginCutscene(['A separate cyclist enters the street. Tires scrape as the rider brakes hard.']);sfx(980,.07);return;
  }
  if(scene===0&&openingPhase==='meet-kwame'&&selectedTarget?.name==='Kwame'&&near(player,kwame,76)){
   beginCutscene(['Kwame: “Are you alright? I’m Kwame. What’s your name?”','Mohammad: “I’m Mohammad. Thanks for stopping to help me.”'],()=>{
-   if(scene!==0)return;openingPhase='kwame-departure';openingCinematicActive=true;openingKwameDeparture=true;kwame.x=Math.max(kwame.x,300);say('Kwame gets back on his bicycle.');
+   if(scene!==0)return;openingPhase='kwame-departure';openingCinematicActive=true;openingKwameDeparture=true;kwame.x=Math.max(kwame.x,300);beginCutscene(['Kwame gets back on his bicycle and rides away.']);
   });selectedTarget=null;return;
  }
  if(scene===0&&openingPhase==='player-exit'&&player.x>W-105){openingPhase='complete';next(1);return;}
@@ -550,10 +550,10 @@ function startStory(e){
  $('overlay').classList.add('hide');started=true;
  player.x=335;player.y=365;player.face=1;kwame.x=-150;kwame.y=360;
  openingKwameDeparture=false;openingFallPose=false;openingFallTimer=0;openingDepartureComplete=false;
- openingPhase='bicycle-pass';openingTimer=0;openingHelpTimer=0;openingKwameTargetX=300;openingCinematicActive=true;
+ openingPhase='bicycle-pass';openingTimer=0;openingHelpTimer=0;openingSkidT=0;openingKwameDismountT=0;openingKwameTargetX=300;openingCinematicActive=true;
  openingRiders=[{id:'sweet',x:-190,y:337,speed:12.4},{id:'companion-02',x:-350,y:365,speed:7.2},{id:'companion-03',x:-455,y:365,speed:6.8}];
  walkCycle=0;moveTarget=null;autoInteract=false;openingSmokeT=0;
- beginCutscene(['Sweet and two cycling companions ride through the summer street.']);last=performance.now();draw();wakeLoop();
+ beginCutscene(['Sweet rides through the summer street with two cycling companions.']);last=performance.now();draw();wakeLoop();
 }
 const startButton=$('start');
 // Use the native click activation path for mouse, touch, and assistive input.
@@ -744,7 +744,7 @@ const SS_CHARACTER_VISUALS=Object.freeze({
  mother:Object.freeze({shirt:'#8050a0',pants:'#503c52',hair:'#171414',skin:'#70422e',build:'stout',curl:true}),
  olderBrother:Object.freeze({shirt:'#4b514c',pants:'#303633',hair:'#171719',skin:'#70452f',build:'strong',curl:false})
 });
-function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false,masked=false,ageScale=1,pedaling=false,pedalCadence=.18){
+function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build='slim',curl=false,masked=false,ageScale=1,pedaling=false,pedalCadence=.18,lean=0){
  let wardrobe='street';
  const greenProfile=greenCyclistProfiles.find(profile=>profile.label===label);
  let identity=null;
@@ -763,11 +763,11 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  const activeArtistAction=isPlayer?graffitiAction:graffitiNpcActions.find(a=>a.performer===label);
  const scriptedWalk=!!(activeArtistAction&&activeArtistAction.phase===0);
  const moving=(isPlayer&&(!!moveTarget||held('arrowright')||held('arrowleft')||held('arrowup')||held('arrowdown')||held('w')||held('a')||held('s')||held('d')))||scriptedWalk||pedaling;
- const gaitClock=isPlayer?walkCycle:pedaling?frame*pedalCadence*2:frame*.34;
+ const gaitClock=isPlayer?walkCycle:pedaling?bicycleAnimationClock*pedalCadence*2:frame*.34;
  const gait=moving?(Math.floor(gaitClock/3)%2+1):0,bob=moving?Math.abs(Math.sin(gaitClock*.52))*1.4:animationLoops.idle(frame,x);
  const sprite=makePixelSprite(shirt,shorts,hair,skin,build,curl,gait,wardrobe);
  ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#20262b58';ctx.beginPath();ctx.ellipse(Math.round(x),Math.round(y+15),build==='stout'?21:17,4,0,0,Math.PI*2);ctx.fill();
- const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36*ageScale,sh=isPlayer?54*childScale:adultBrother?64:54*ageScale;if(isPlayer&&playerFallen){ctx.translate(Math.round(x),Math.round(y+8));ctx.rotate(Math.PI/2);ctx.drawImage(sprite,Math.round(-sh/2),Math.round(-sw/2),sh,sw);}else{ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);}ctx.restore();
+ const spriteFace=isPlayer?player.face:activeArtistAction?.face||1;if(spriteFace<0){ctx.translate(Math.round(x*2),0);ctx.scale(-1,1);}const childScale=scene<=2?0.89:scene===3?0.93:0.96;const adultBrother=label==='Kwame’s older brother',sw=isPlayer?36*childScale:adultBrother?43:36*ageScale,sh=isPlayer?54*childScale:adultBrother?64:54*ageScale;if(isPlayer&&playerFallen){ctx.translate(Math.round(x),Math.round(y+8));ctx.rotate(Math.PI/2);ctx.drawImage(sprite,Math.round(-sh/2),Math.round(-sw/2),sh,sw);}else if(lean){ctx.translate(Math.round(x),Math.round(y));ctx.rotate(lean);ctx.drawImage(sprite,Math.round(-sw/2),Math.round(14-sh+bob),sw,sh);}else{ctx.drawImage(sprite,Math.round(x-sw/2),Math.round(y+14-sh+bob),sw,sh);}ctx.restore();
  if(masked||(scene===4&&(isPlayer||label==='Kwame'||label==='Ama'))){ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle='#176d38';ctx.fillRect(Math.round(x-13),Math.round(y-24),26,9);ctx.fillStyle='#39a94d';ctx.fillRect(Math.round(x-11),Math.round(y-23),20,3);ctx.fillStyle='#155b38';ctx.fillRect(Math.round(x-13),Math.round(y-15),26,2);ctx.fillRect(Math.round(x+10),Math.round(y-22),7,3);ctx.fillRect(Math.round(x-16),Math.round(y-20),4,3);ctx.fillStyle='#8bdd68';ctx.fillRect(Math.round(x-8),Math.round(y-21),5,1);ctx.restore();}
  if(label&&label.indexOf('Lower-street')===0){const crewIndex=Number(label.slice(-1))||1;const band=['#a53f4b','#d0a34c','#426b9b'][(crewIndex-1)%3];ctx.save();ctx.imageSmoothingEnabled=false;ctx.fillStyle=crewIndex===2?'#202a3a':'#26202a';ctx.fillRect(Math.round(x-12),Math.round(y-41),24,6);ctx.fillRect(Math.round(x-8),Math.round(y-45),17,6);ctx.fillStyle=band;ctx.fillRect(Math.round(x+1),Math.round(y-35),13,3);ctx.fillRect(Math.round(x-8),Math.round(y-9),17,4);ctx.fillRect(Math.round(x+6),Math.round(y-5),4,7);ctx.strokeStyle='#d9b66d';ctx.lineWidth=1.5;ctx.beginPath();ctx.moveTo(x-5,y-17);ctx.lineTo(x+4,y-10);ctx.lineTo(x+8,y-17);ctx.stroke();ctx.fillStyle='#e7e0d1';ctx.fillRect(Math.round(x-12),Math.round(y+10),8,2);ctx.fillRect(Math.round(x+5),Math.round(y+10),8,2);ctx.restore();}
  if(label==='Kwame'){ctx.save();ctx.strokeStyle='#e7c56e';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(x-7,y-20);ctx.quadraticCurveTo(x,y-13,x+7,y-20);ctx.stroke();ctx.fillStyle='#f6d77b';ctx.fillRect(x-1,y-15,3,4);ctx.restore();}
@@ -775,13 +775,13 @@ function person(x,y,shirt,shorts,hair,label,isPlayer=false,skin='#75472f',build=
  if(scene===4&&!isPlayer){ctx.fillStyle='#2e9a50';ctx.fillRect(Math.round(x-10),Math.round(y-37),20,4);ctx.fillStyle='#9be17c';ctx.fillRect(Math.round(x-6),Math.round(y-37),5,2);}
  if(label&&(label.indexOf('Lower-street')===0||label.indexOf('Upper-street')===0||label.indexOf('Rival-street')===0||label.indexOf('Chaser')===0))text(label.indexOf('Rival-street')===0?'RIVAL STREET':label.indexOf('Upper-street')===0?'UPPER STREET':label.indexOf('Chaser')===0?'BALL CHASER':'LOWER CREW',x-25,y+34,8,'#29252a','1000');else if(label)text(label,x-24,y+34,10,'#29252a','900');
 }
-function drawGreenFriend(profile,x,y,withBike=false,pedaling=false,pedalCadence=.18){
+function drawGreenFriend(profile,x,y,withBike=false,pedaling=false,pedalCadence=.18,lean=0){
  // Cull offscreen companion details before cap, glasses and gesture drawing.
  if(x < -64 || x > W+64 || y < -76 || y > H+76)return;
  const nod=profile.motion==='emphatic-nod'?Math.sin(frame*.095)*1.35:0;
  const headDown=profile.motion==='head-down'?2.2:0;
  if(withBike)bike(x,y+3,pedaling,pedalCadence);
- person(x,y-2+nod+headDown,profile.shirt,'#354d43','#201c1b',profile.label,false,'#75472f',profile.build,true,false,profile.ageScale||1,withBike&&pedaling,pedalCadence);
+ person(x,y-2+nod+headDown,profile.shirt,'#354d43','#201c1b',profile.label,false,'#75472f',profile.build,true,false,profile.ageScale||1,withBike&&pedaling,pedalCadence,lean);
  const hx=Math.round(x),hy=Math.round(y-31+nod+headDown);
  ctx.save();ctx.imageSmoothingEnabled=false;
  if(profile.cap==='round-black'){
@@ -805,7 +805,7 @@ function drawGreenFriend(profile,x,y,withBike=false,pedaling=false,pedalCadence=
  ctx.restore();
 }
 function cyclist(x,y,shirt='#65a84d',label='',masked=false,build='slim'){bike(x,y+3);person(x,y-2,shirt,'#354d43','#201c1b',label,false,'#75472f',build,true,masked)}
-function bike(x,y,pedaling=false,cadence=.18){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();const spin=pedaling?frame*cadence:0;ctx.save();ctx.strokeStyle='#b8c2b8';ctx.lineWidth=1.2;for(const wx of [x-20,x+23]){ctx.save();ctx.translate(wx,y);ctx.rotate(spin);for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-13);ctx.stroke();}ctx.restore();}ctx.restore();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke();ctx.save();ctx.translate(x+2,y-1);ctx.rotate(spin*1.7);ctx.strokeStyle='#c8a76a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.moveTo(0,0);ctx.lineTo(7,5);ctx.moveTo(0,0);ctx.lineTo(-7,-5);ctx.stroke();ctx.restore()}
+function bike(x,y,pedaling=false,cadence=.18){if(x < -70 || x > W+70 || y < -50 || y > H+50)return;groundShadow(x,y+15,43,5,.3);ctx.strokeStyle='#252a31';ctx.lineWidth=4;ctx.beginPath();ctx.arc(x-20,y,15,0,7);ctx.arc(x+23,y,15,0,7);ctx.moveTo(x-20,y);ctx.lineTo(x-4,y-22);ctx.lineTo(x+7,y);ctx.lineTo(x-20,y);ctx.lineTo(x+23,y);ctx.lineTo(x+7,y);ctx.stroke();const spin=pedaling?bicycleAnimationClock*cadence:0;ctx.save();ctx.strokeStyle='#b8c2b8';ctx.lineWidth=1.2;for(const wx of [x-20,x+23]){ctx.save();ctx.translate(wx,y);ctx.rotate(spin);for(let k=0;k<4;k++){ctx.rotate(Math.PI/2);ctx.beginPath();ctx.moveTo(0,0);ctx.lineTo(0,-13);ctx.stroke();}ctx.restore();}ctx.restore();ctx.strokeStyle='#f8e6bf';ctx.lineWidth=3;ctx.beginPath();ctx.moveTo(x-8,y-23);ctx.lineTo(x+2,y-23);ctx.stroke();ctx.save();ctx.translate(x+2,y-1);ctx.rotate(spin*1.7);ctx.strokeStyle='#c8a76a';ctx.lineWidth=2;ctx.beginPath();ctx.arc(0,0,5,0,Math.PI*2);ctx.moveTo(0,0);ctx.lineTo(7,5);ctx.moveTo(0,0);ctx.lineTo(-7,-5);ctx.stroke();ctx.restore()}
 function seatedFriend(x,y,shirt,shorts,hair,skin,label,index=0){
  const bob=Math.sin(frame*.045+index*1.7)*.8,yy=y+bob;
  groundShadow(x,y+5,18,4,.22);
@@ -966,12 +966,12 @@ function draw(){
    const pulse=.72+Math.sin(frame*.13)*.16;ctx.save();ctx.globalAlpha=pulse;ctx.fillStyle='#fff0a6';ctx.fillRect(511,387,18,3);ctx.fillRect(519,379,3,18);ctx.fillStyle='#fffbe0';ctx.fillRect(516,384,9,9);ctx.fillStyle='#d7b86e';ctx.fillRect(507,394,27,2);ctx.restore();
    ctx.save();ctx.strokeStyle='#fff1b5';ctx.lineWidth=1.5;ctx.globalAlpha=.65;ctx.beginPath();ctx.moveTo(520,368);ctx.lineTo(520,377);ctx.moveTo(496,390);ctx.lineTo(505,390);ctx.moveTo(535,390);ctx.lineTo(544,390);ctx.stroke();ctx.restore();
   }
-  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x>-70&&rider.x<W+70){const profile=rider.id==='scene-rider'?greenCyclistProfiles[1]:(openingRiderProfiles.find(p=>p.id===rider.id)||openingRiderProfiles[i]||greenCyclistProfiles[i]);drawGreenFriend(profile,rider.x,rider.y,true,true,Math.max(.08,rider.speed*.036));}}
-  if(openingPhase==='crash-rider'||openingPhase==='crash-impact'||openingPhase==='rider-exit'){
-   const rider=openingRiders[0];if(rider){ctx.save();const puffCount=lowPowerMode?2:4;for(let i=0;i<puffCount;i++){const age=(i+1)*.22,px=rider.x-18-i*11,py=rider.y+5+Math.sin(frame*.18+i)*3;ctx.globalAlpha=clamp(openingSmokeT,0,1)*Math.max(.04,.24-i*.045)*(openingPhase==='crash-impact'?1.2:1);ctx.fillStyle=i%2?'#b8a99a':'#d4c5ad';ctx.beginPath();ctx.ellipse(px,py,5+i*2,3+i,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
+  for(let i=0;i<openingRiders.length;i++){const rider=openingRiders[i];if(rider.x>-70&&rider.x<W+70){const profile=rider.id==='scene-rider'?greenCyclistProfiles[1]:(openingRiderProfiles.find(p=>p.id===rider.id)||openingRiderProfiles[i]||greenCyclistProfiles[i]);drawGreenFriend(profile,rider.x,rider.y,true,rider.speed>.1,Math.max(.08,rider.speed*.036),rider.id==='scene-rider'&&openingPhase==='crash-skid'?-0.18:0);}}
+  if(openingPhase==='crash-rider'||openingPhase==='crash-skid'||openingPhase==='crash-impact'||openingPhase==='rider-exit'){
+   const rider=openingRiders[0];if(rider){ctx.save();const puffCount=lowPowerMode?2:4;for(let i=0;i<puffCount;i++){const age=(i+1)*.22,px=rider.x-18-i*13-(bicycleAnimationClock%16)*.55,py=rider.y+5+Math.sin(bicycleAnimationClock*.18+i)*3;ctx.globalAlpha=clamp(openingSmokeT,0,1)*Math.max(.04,.24-i*.045)*(openingPhase==='crash-impact'?1.2:1);ctx.fillStyle=i%2?'#b8a99a':'#d4c5ad';ctx.beginPath();ctx.ellipse(px,py,5+i*2,3+i,0,0,Math.PI*2);ctx.fill();}ctx.restore();}
   }
-  const kwameVisible=['kwame-arrival','kwame-help','meet-kwame','kwame-departure'].includes(openingPhase);
-  if(kwameVisible){const kwamePedaling=openingPhase==='kwame-departure';if(openingPhase==='kwame-help'||openingPhase==='meet-kwame')bike(kwame.x-42,kwame.y-5,false);else bike(kwame.x-35,kwame.y-12,kwamePedaling,.17);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true);}
+  const kwameVisible=['kwame-arrival','kwame-dismount','kwame-help','meet-kwame','kwame-departure'].includes(openingPhase);
+  if(kwameVisible){const kwameRiding=openingPhase==='kwame-arrival'||openingPhase==='kwame-departure';const kwameLeaning=openingPhase==='kwame-dismount'?.12:openingPhase==='kwame-help'?.24:0;if(openingPhase==='kwame-help'||openingPhase==='kwame-dismount'||openingPhase==='meet-kwame')bike(kwame.x-42,kwame.y-5,false);else bike(kwame.x-35,kwame.y-12,kwameRiding,.17);person(kwame.x,kwame.y,'#f8f6e9','#31577b','#211b1b','Kwame',false,'#75452f','slim',true,false,1,kwameRiding,.17,kwameLeaning);}
   if(openingPhase==='kwame-help'){const reach=clamp(openingHelpTimer/24,0,1),elbowX=kwame.x-8+(player.x-kwame.x)*.45,elbowY=kwame.y-17-10*Math.sin(reach*Math.PI);ctx.save();ctx.strokeStyle='#bd805c';ctx.lineWidth=4;ctx.lineCap='round';ctx.beginPath();ctx.moveTo(kwame.x-8,kwame.y-17);ctx.quadraticCurveTo(elbowX,elbowY,player.x+7,player.y-15);ctx.stroke();ctx.restore();}
  } if(scene===1){person(kwame.x,kwame.y,scene===4?'#287c43':'#f8f6e9',scene===4?'#276b40':'#31577b','#28232a','Kwame');for(let i=0;i<ballChasers.length;i++){const r=ballChasers[i];person(r.x,r.y,['#7d3546','#243d59','#b47735'][i],['#30394b','#493b48','#36465a'][i],['#211a19','#30221e','#171719'][i],'Chaser '+(i+1),false,['#87563f','#70452f','#966044'][i],'slim',i!==1);}groundShadow(ball.x,ball.y+14,16,4,.32);ctx.fillStyle='#e6d15e';ctx.beginPath();ctx.arc(ball.x,ball.y,13,0,7);ctx.fill();ctx.strokeStyle='#8e6c39';ctx.lineWidth=2;ctx.stroke();text('BALL',ball.x-16,ball.y+31,10)}
  if(scene===2&&homeInterior){
@@ -1244,7 +1244,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
  window.__SS_RENDER_STATS__={build:'0.10.55',scene,openingPhase,openingRiderIds:openingRiders.map(r=>r.id),openingRiderAgeTiers:openingRiders.map(r=>({id:r.id,ageTier:greenCyclistProfiles.find(p=>p.id===r.id)?.ageTier||'child'})),playerX:Math.round(player.x),playerY:Math.round(player.y),kwameX:Math.round(kwame.x),kwameY:Math.round(kwame.y),cutsceneActive:!!cutscene,openingCinematicActive,selectedTargetName:selectedTarget?.name||null,moveTargetActive:!!moveTarget,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
-function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const updateInterval=lowPowerMode?33.34:16.67;if(t-last<updateInterval){rafId=requestAnimationFrame(loop);return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
+function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const updateInterval=lowPowerMode?33.34:16.67;if(t-last<updateInterval){rafId=requestAnimationFrame(loop);return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;bicycleAnimationClock+=dt;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
  if(policeChase)policeChaseTime+=dt;
  updatePhysiology(dt);if(!started)return;
@@ -1273,16 +1273,22 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=468;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;
   say('A tiny flash catches the sunlight farther up the street. Follow it from the curb.');sfx(1320,.08);
  }else if(scene===0&&openingPhase==='crash-rider'){
-  const rider=openingRiders[0];if(rider){rider.x+=rider.speed*dt;openingSmokeT=Math.min(1,openingSmokeT+dt*.08);if(rider.x>=player.x-28){rider.x=player.x-24;openingPhase='crash-impact';openingTimer=0;openingFallPose=true;openingFallTimer=0;openingSmokeT=1;impactShakeT=8;sfx(190,.14);say('The bicycle skids beside Mohammad. He loses his footing and falls.');}}
+  const rider=openingRiders[0];if(rider){rider.x+=rider.speed*dt;openingSmokeT=Math.min(1,openingSmokeT+dt*.055);if(rider.x>=player.x-330){openingPhase='crash-skid';openingTimer=0;openingSkidT=0;}}
+ }else if(scene===0&&openingPhase==='crash-skid'){
+  const rider=openingRiders[0];openingTimer+=dt;openingSkidT=Math.min(1,openingTimer/48);openingSmokeT=Math.min(1,openingSmokeT+dt*.075);
+  if(rider){rider.speed=Math.max(.72,rider.speed-.21*dt);rider.x+=rider.speed*dt;}
+  if(openingTimer>=48){if(rider){rider.x=player.x-54;rider.speed=0;}openingPhase='crash-impact';openingTimer=0;openingFallPose=true;openingFallTimer=0;openingSmokeT=1;impactShakeT=5;sfx(190,.14);say('The bicycle skids to a stop. Mohammad stumbles and falls.');}
  }else if(scene===0&&openingPhase==='crash-impact'){
-  openingTimer+=dt;openingSmokeT=Math.min(1,openingSmokeT+dt*.035);
+  openingTimer+=dt;openingSmokeT=Math.max(0,openingSmokeT-dt*.018);
   if(openingTimer>=22){openingPhase='rider-exit';openingTimer=0;if(openingRiders[0])openingRiders[0].speed=11.2;}
  }else if(scene===0&&openingPhase==='rider-exit'){
   const rider=openingRiders[0];if(rider)rider.x+=rider.speed*dt;openingSmokeT=Math.max(0,openingSmokeT-dt*.055);
-  if(!rider||rider.x>W+72){openingRiders.length=0;openingPhase='kwame-arrival';openingTimer=0;kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(175,player.x-72);say('Kwame stops and hurries over to help.');}
+  if(!rider||rider.x>W+72){openingRiders.length=0;openingPhase='kwame-arrival';openingTimer=0;openingKwameDismountT=0;kwame.x=-105;kwame.y=player.y-5;openingKwameTargetX=Math.max(175,player.x-72);beginCutscene(['Kwame arrives, brakes, and gets off his bicycle to help Mohammad.']);}
  }else if(scene===0&&openingPhase==='kwame-arrival'){
   kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);
-  if(kwame.x>=openingKwameTargetX){openingPhase='kwame-help';openingHelpTimer=0;openingFallPose=true;}
+  if(kwame.x>=openingKwameTargetX){openingPhase='kwame-dismount';openingKwameDismountT=0;openingFallPose=true;}
+ }else if(scene===0&&openingPhase==='kwame-dismount'){
+  openingKwameDismountT+=dt;if(openingKwameDismountT>=12){openingPhase='kwame-help';openingHelpTimer=0;openingFallPose=true;}
  }else if(scene===0&&openingPhase==='kwame-help'){
   openingHelpTimer+=dt;openingFallTimer+=dt;
   if(openingHelpTimer>=48){openingFallPose=false;openingFallTimer=0;openingPhase='meet-kwame';openingCinematicActive=false;kwame.x=openingKwameTargetX;moveTarget=null;autoInteract=false;selectedTarget=null;say('Click Kwame to talk and introduce yourself.');}
