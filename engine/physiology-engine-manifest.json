@@ -10,7 +10,16 @@
     "runtimeDependencies": [],
     "clockOwner": "host",
     "standalone": true,
-    "exports": ["createState", "update", "applyDamage"]
+    "exports": [
+      "createState",
+      "update",
+      "applyDamage"
+    ],
+    "runtimeTargets": [
+      "browser-umd",
+      "node-commonjs"
+    ],
+    "nativeBindings": []
   },
   "interop": {
     "id": "nugs.physiology-interop",
@@ -20,7 +29,12 @@
     "clockOwner": "host",
     "ownsPhysiology": false,
     "ownsRenderer": false,
-    "ownsTimers": false
+    "ownsTimers": false,
+    "runtimeTargets": [
+      "browser-umd",
+      "node-commonjs"
+    ],
+    "nativeBindings": []
   },
   "modules": [
     {
@@ -29,8 +43,26 @@
       "version": "0.1.1",
       "required": false,
       "role": "supporting-gameplay-simulation",
-      "inputs": ["moving", "sprinting", "combat", "critical", "stress", "adrenaline", "heartRate", "beatPhase", "hypoxiaLoad"],
-      "outputs": ["breathPhase", "breathsPerMinute", "energy", "oxygenReserve", "fatigue", "perfusionIndex", "oxygenDeliveryIndex"],
+      "inputs": [
+        "moving",
+        "sprinting",
+        "combat",
+        "critical",
+        "stress",
+        "adrenaline",
+        "heartRate",
+        "beatPhase",
+        "hypoxiaLoad"
+      ],
+      "outputs": [
+        "breathPhase",
+        "breathsPerMinute",
+        "energy",
+        "oxygenReserve",
+        "fatigue",
+        "perfusionIndex",
+        "oxygenDeliveryIndex"
+      ],
       "clockOwner": "host"
     },
     {
@@ -57,5 +89,11 @@
     "All adapters consume host delta; no parallel RAF/timer/clock.",
     "Adapter updates are synchronous and deterministic.",
     "Medical validity is not implied by gameplay simulation values."
-  ]
+  ],
+  "integrationStatus": {
+    "sS": "integrated",
+    "respirationAdapter": "integrated",
+    "secondProductPilot": "pending",
+    "unityGodotNativeBindings": "not-implemented"
+  }
 }
