@@ -57,11 +57,14 @@ const assert = require('node:assert/strict');
     // Dialogue and scene progression must now wait for the player.
     await page.waitForFunction(() => {
       const s = window.__SS_RENDER_STATS__;
-      return s?.cutsceneActive && s.cutsceneLineLength > 0 && s.cutsceneShown >= s.cutsceneLineLength;
+      return s?.scene === 0 && s.openingPhase === 'investigate-glint';
     }, undefined, { timeout: 30000, polling: 25 });
     const before = await page.evaluate(() => ({
       scene: window.__SS_RENDER_STATS__.scene,
-      line: window.__SS_RENDER_STATS__.cutsceneIndex
+      phase: window.__SS_RENDER_STATS__.openingPhase,
+      x: window.__SS_RENDER_STATS__.playerX,
+      y: window.__SS_RENDER_STATS__.playerY,
+      moving: window.__SS_RENDER_STATS__.moveTargetActive
     }));
     assert.equal(await page.locator('#cutscene-next').count(), 0, 'next-line overlay button must be removed');
     assert.equal(await page.locator('#cutscene-speed').count(), 0, 'speed overlay button must be removed');
@@ -69,11 +72,14 @@ const assert = require('node:assert/strict');
     await page.waitForTimeout(2500);
     const after = await page.evaluate(() => ({
       scene: window.__SS_RENDER_STATS__.scene,
-      line: window.__SS_RENDER_STATS__.cutsceneIndex,
+      phase: window.__SS_RENDER_STATS__.openingPhase,
+      x: window.__SS_RENDER_STATS__.playerX,
+      y: window.__SS_RENDER_STATS__.playerY,
+      moving: window.__SS_RENDER_STATS__.moveTargetActive,
       active: window.__SS_RENDER_STATS__.cutsceneActive
     }));
-    assert.deepEqual(after, { scene: before.scene, line: before.line, active: true },
-      'a completed dialogue line must wait for explicit player input');
+    assert.deepEqual(after, { scene: before.scene, phase: before.phase, x: before.x, y: before.y, moving: false, active: false },
+      'opening must remain at its first objective until player movement and interaction');
     assert.deepEqual(errors, [], 'no browser runtime errors');
     console.log('PASS: low-power render pacing, controller-only cinematic UI and player-gated dialogue');
     await context.close();
