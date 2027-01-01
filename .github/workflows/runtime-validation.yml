@@ -27,5 +27,8 @@ jobs:
           Path("/tmp/ss-game.js").write_text(scripts[0], encoding="utf-8")
           PY
           node --check /tmp/ss-game.js
-      - name: Run StressEngine behavior tests
+      - name: Check standalone engine and adapter syntax
+        run: |
+          for file in engine/*.js; do node --check "$file"; done
+      - name: Run StressEngine and interoperability tests
         run: node --test tests/stress-engine.test.cjs
