@@ -83,14 +83,26 @@ const assert = require('node:assert/strict');
     assert.equal(handoffVisual.overlayPixels, 0, 'cinematic fade canvas must be fully transparent after handoff');
     assert.equal(handoffVisual.stats.transitionFadeAlpha, 0, 'fade alpha must be zero after handoff');
     assert.equal(handoffVisual.stats.transitionFadePhase, null, 'no transition phase may remain after handoff');
-    assert.equal(handoffVisual.stats.moveTargetActive, true, 'Mohammad must automatically begin the glint gameplay objective');
+    assert.equal(handoffVisual.stats.moveTargetActive, false, 'Mohammad must wait for player input after the fade');
 
+    await page.waitForTimeout(1200);
+    const idle = await page.evaluate(() => window.__SS_RENDER_STATS__);
+    assert.equal(idle.openingPhase, 'investigate-glint', 'opening glint beat must remain available until player input');
+    assert.equal(idle.openingCollisionTriggered, false, 'bicycle collision must not start before player interaction');
+    assert.equal(idle.playerX, handoffVisual.stats.playerX, 'Mohammad must not move automatically after the fade');
+
+    const canvasBox = await page.locator('#game').boundingBox();
+    assert.ok(canvasBox, 'game canvas must remain available for touch input');
+    await page.touchscreen.tap(
+      canvasBox.x + canvasBox.width * (480 / 960),
+      canvasBox.y + canvasBox.height * (350 / 540)
+    );
     await page.waitForFunction(() => {
       const s = window.__SS_RENDER_STATS__;
       return s?.scene === 0 && (s.openingPhase === 'rider-approach' || s.cutsceneActive);
     }, undefined, { timeout: 15000, polling: 25 });
     const progressed = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(progressed.playerX > handoffVisual.stats.playerX, 'automatic gameplay movement must progress after the fade');
+    assert.ok(progressed.playerX > handoffVisual.stats.playerX, 'player-directed approach must move Mohammad toward the glint');
     assert.deepEqual(errors, [], 'no browser runtime errors');
 
     console.log('PASS: low-power render pacing, controller-only cinematic UI and player-gated dialogue');
