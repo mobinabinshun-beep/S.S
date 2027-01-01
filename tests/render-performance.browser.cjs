@@ -147,16 +147,13 @@ const assert = require('node:assert/strict');
     assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic B must blink into Gameplay B');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 10000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.openingCinematicActive, false, 'gameplay must own input after Kwame finishes helping');
+    assert.equal(stats.openingCinematicActive, true, 'the automatic handoff should already have entered Kwame’s introduction cutscene');
     assert.deepEqual(stats.openingRiderIds, [], 'riders must be removed from the active roster after leaving the viewport');
     assert.equal(stats.playerFallen, false, 'Kwame must finish the stand-up recovery');
     assert.equal(stats.openingHelpActive, false, 'gameplay input must return after the recovery');
     assert.deepEqual(stats.openingDepartureOrder, ['sweet','ryder','smoke'], 'the three friends must leave in the owner-approved order');
 
-    // 5) Cinematic: the game automatically approaches Kwame and starts the introduction.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-introduction', undefined, { timeout: 6000, polling: 25 });
-    stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.equal(stats.openingCinematicActive, true, 'clicking Kwame must enter the introduction cutscene');
+    // 5) Cinematic: automatic proximity starts the introduction without a click.
     assert.equal(stats.cutsceneActive, true, 'Kwame introduction dialogue must be owned by the cutscene layer');
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'kwame-mounting', undefined, { timeout: 20000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
