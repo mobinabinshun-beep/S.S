@@ -261,7 +261,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
 const c=document.getElementById('game'),cinema=document.getElementById('cinema');let ctx=c.getContext('2d'),cinemaCtx=cinema.getContext('2d');const mainCtx=ctx,bgCanvas=document.createElement('canvas');bgCanvas.width=960;bgCanvas.height=540;const bgCtx=bgCanvas.getContext('2d');mainCtx.imageSmoothingEnabled=false;bgCtx.imageSmoothingEnabled=false;let bgCacheValid=false,bgScene=-1;const W=960,H=540;
 const $=id=>document.getElementById(id);
 let scene=0,started=false,paused=false,viewportActive=typeof IntersectionObserver==='undefined',stars=0,toast='Click a destination. Mohammad will walk there.',toastT=0,frame=0,bicycleAnimationClock=0,keys={},touch={},last=0,fade=0,soundOn=true,audioCtx=null,moveTarget=null,autoInteract=false,walkCycle=0,rafId=0;
-let transitionFade=null,openingHandoffStarted=false,openingHandoffT=0;
+let transitionFade=null,openingHandoffStarted=false,openingHandoffT=0,openingHandoffStartedAt=0;
 let cutscene=null,graffitiAction=null,graffitiNpcActions=[],policeChase=false,policeChaseTime=0,cinemaDirty=false,lastRender=0,ballChase=false;
 let policeArrest=null,policeOfficer=null,policeAvoided=new Set(),policeCatchCooldown=0,policeGroupWait=false,policeOutcomes={Mohammad:'active',Kwame:'active',Ama:'active'},policeLastTarget=null,policeEscapeRoute=null,checkpointClock=0;
 const GRAFFITI_CHECKPOINT_KEY='ss-graffiti-checkpoint-v1';
@@ -593,7 +593,7 @@ function startStory(e){
  $('overlay').classList.add('hide');started=true;
  player.x=132;player.y=468;player.face=1;kwame.x=-150;kwame.y=360;
  openingKwameDeparture=false;openingFallPose=false;openingFallTimer=0;openingDepartureComplete=false;
- openingPhase='bicycle-pass';openingHandoffStarted=false;openingHandoffT=0;openingTimer=0;openingHelpTimer=0;openingSkidT=0;openingKwameDismountT=0;openingKwameTargetX=300;openingCinematicActive=true;openingFallT=0;openingHelpT=0;openingHelpActive=false;openingGlintT=0;openingIntroT=0;openingIntroIndex=-1;openingMountT=0;openingDepartureDialogueStarted=false;openingDepartureDialogueDone=false;openingCollisionTriggered=false;openingKwameBrakePlayed=false;openingDepartureOrder=[];transitionFade=null;
+ openingPhase='bicycle-pass';openingHandoffStarted=false;openingHandoffT=0;openingHandoffStartedAt=0;openingTimer=0;openingHelpTimer=0;openingSkidT=0;openingKwameDismountT=0;openingKwameTargetX=300;openingCinematicActive=true;openingFallT=0;openingHelpT=0;openingHelpActive=false;openingGlintT=0;openingIntroT=0;openingIntroIndex=-1;openingMountT=0;openingDepartureDialogueStarted=false;openingDepartureDialogueDone=false;openingCollisionTriggered=false;openingKwameBrakePlayed=false;openingDepartureOrder=[];transitionFade=null;
  openingRiders=[{id:'sweet',x:-190,y:337,speed:12.4}];
  // Owner-locked opening: Sweet alone crosses before Gameplay A.
  cutscene=null;syncCutsceneControls();cinemaDirty=true;walkCycle=0;moveTarget=null;autoInteract=false;openingSmokeT=0;
@@ -1313,11 +1313,11 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
   for(const rider of openingRiders){if(rider.delay>0){rider.delay=Math.max(0,rider.delay-dt);continue;}if(rider.x<=W+72)rider.x+=rider.speed*dt;}
   if(openingRiders.length&&openingRiders.every(r=>r.x>=W+72))openingPhase='bicycle-pass-clear';
  }else if(scene===0&&openingPhase==='bicycle-pass-clear'){
-  // Preserve the cinematic fade. A bounded watchdog prevents a stalled transition from trapping the player on black.
-  const finishOpeningHandoff=(force=false)=>{if(scene!==0||openingPhase!=='bicycle-pass-clear')return;if(force)transitionFade=null;openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=430;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;openingGlintT=0;say('Move toward the glint. Use E / Space or tap the target to react.');sfx(1320,.08);};
+  // The fade is cosmetic; gameplay handoff is wall-clock bounded so a paused/stalled fade cannot soft-lock the opening.
+  const finishOpeningHandoff=(force=false)=>{if(scene!==0||openingPhase!=='bicycle-pass-clear')return;if(force)transitionFade=null;openingPhase='investigate-glint';openingCinematicActive=false;player.x=132;player.y=430;player.face=1;kwame.x=-150;moveTarget=null;autoInteract=false;selectedTarget=null;openingGlintT=0;openingHandoffStartedAt=0;say('Move toward the glint. Use E / Space or tap the target to react.');sfx(1320,.08);};
   openingHandoffT+=dt;
-  if(!openingHandoffStarted){openingHandoffStarted=true;openingCinematicActive=true;beginBlinkTransition(finishOpeningHandoff);}
-  else if(openingHandoffT>=60)finishOpeningHandoff(true);
+  if(!openingHandoffStarted){openingHandoffStarted=true;openingHandoffStartedAt=performance.now();openingCinematicActive=true;beginBlinkTransition(finishOpeningHandoff);}
+  else if(openingHandoffStartedAt&&performance.now()-openingHandoffStartedAt>=1200)finishOpeningHandoff(true);
  }else if(scene===0&&openingPhase==='investigate-glint')openingGlintT=(openingGlintT+dt*16.67)%1000;
  else if(scene===0&&openingPhase==='kwame-dismount'){
   openingKwameDismountT+=dt;
