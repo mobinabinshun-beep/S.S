@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.46</title>
+<title>S.S — Street Stars | Story Build 0.10.47</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -963,7 +963,7 @@ function draw(){
   }
  // Mohammad: child protagonist. Specific facial/skin details remain a project visual baseline, not story-confirmed canon; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
- if(scene===0&&openingFallPose){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(-Math.PI/2*clamp(openingFallTimer/12,0,1));person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
+ if(scene===0&&openingFallPose){ctx.save();ctx.translate(player.x,player.y);ctx.rotate(-Math.PI/2*(openingPhase==='kwame-help'?1-clamp(openingHelpTimer/42,0,1):clamp(openingFallTimer/12,0,1)));person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
  if(scene===2&&homeInterior){ctx.save();ctx.fillStyle='#704d3a';ctx.fillRect(350,265,260,8);ctx.fillStyle='#c7a477';ctx.fillRect(350,261,260,4);ctx.restore();}
  // Subtle ground-only cues: a soft mission shadow and a small V-shaped movement shadow.
  const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:Math.max(285,Math.min(490,mission.y))}:null);
@@ -1197,7 +1197,7 @@ function recordRenderProfile(t,rafDeltaMs,dt,updateMs,drawMs,didDraw,renderInter
  profileFrameCount++;if(didDraw)profileDrawCount++;
  const sample={timeMs:Math.round(t),deltaMs:+rafDeltaMs.toFixed(2),updateMs:+updateMs.toFixed(3),drawMs:+drawMs.toFixed(3),drew:didDraw,renderIntervalMs:renderInterval,activeMotion};
  profileSamples.push(sample);if(profileSamples.length>180)profileSamples.shift();
- window.__SS_RENDER_STATS__={build:'0.10.46',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
+ window.__SS_RENDER_STATS__={build:'0.10.47',scene,lowPowerMode,ambientEffectsEnabled,viewportActive,rafCallbacks:profileFrameCount,drawCalls:profileDrawCount,backgroundCacheValid:bgCacheValid&&bgScene===scene,spriteCacheEntries:spriteCache.size,activeSprayParticles:sprayFx.length,graffitiMarks:graffitiMarks.length,pendingArrest:!!policeArrest,rafScheduled:rafId!==0,sampleWindow:profileSamples.length,samples:profileSamples};
 }
 function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;return;}const profileStart=profileEnabled?performance.now():0;const rafDeltaMs=t-last;let dt=Math.min(2,rafDeltaMs/16.67);last=t;frame++;updateSceneEffects(dt);updatePoliceArrest(dt);updatePoliceEscapeRoute(dt);updateVisualTimers(dt);updateCutscene(dt);
  if(!paused){
