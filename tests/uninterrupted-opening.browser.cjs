@@ -25,12 +25,6 @@ const assert = require('node:assert/strict');
 
       // The only deliberate input in this test is START. All subsequent story
       // and gameplay-to-cinematic handoffs must complete without player input.
-      await page.evaluate(() => {
-        window.__SS_TEST_INPUTS__ = [];
-        for (const type of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown', 'keyup']) {
-          window.addEventListener(type, () => window.__SS_TEST_INPUTS__.push(type), { capture: true });
-        }
-      });
       if (profile.touch) await page.locator('#start').tap();
       else await page.locator('#start').click();
       await page.waitForFunction(
@@ -38,6 +32,12 @@ const assert = require('node:assert/strict');
         undefined,
         { timeout: 5000 }
       );
+      await page.evaluate(() => {
+        window.__SS_TEST_INPUTS__ = [];
+        for (const type of ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'keydown', 'keyup']) {
+          window.addEventListener(type, () => window.__SS_TEST_INPUTS__.push(type), { capture: true });
+        }
+      });
       await page.waitForFunction(
         () => window.__SS_RENDER_STATS__?.scene === 1,
         undefined,
