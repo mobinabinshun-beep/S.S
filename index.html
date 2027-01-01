@@ -1276,8 +1276,9 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  else if(scene===0&&openingPhase==='rider-approach'){
   const ryder=openingRiders.find(r=>r.id==='ryder'),smoke=openingRiders.find(r=>r.id==='smoke');
   if(ryder&&ryder.speed){ryder.x+=ryder.speed*dt;if(ryder.x>=player.x+64){ryder.x=player.x+64;ryder.speed=0;}}
-  if(smoke&&smoke.speed){smoke.x+=smoke.speed*dt;if(smoke.x>=player.x-8&&!cutscene&&!transitionFade){smoke.x=player.x+14;smoke.speed=0;openingCollisionTriggered=true;openingFallPose=true;openingFallT=1;playerFallen=true;openingPhase='impact-dialogue';beginCutscene(['Smoke’s bicycle collides with Mohammad. Mohammad falls.'],()=>{if(scene!==0)return;openingPhase='kwame-arrival';kwame.x=-110;kwame.y=player.y-5;openingKwameTargetX=player.x+92;});}}
- }else if(scene===0&&openingPhase==='kwame-arrival'){
+  if(smoke&&smoke.speed){smoke.x+=smoke.speed*dt;if(smoke.x>=player.x-8){smoke.x=player.x+14;smoke.speed=0;}}if(smoke&&!openingCollisionTriggered&&!cutscene&&!transitionFade&&smoke.x>=player.x+14){openingCollisionTriggered=true;openingFallPose=true;openingFallT=0;playerFallen=true;openingPhase='impact-dialogue';sfx(360,.12);sfx(520,.08);beginCutscene(['Smoke’s bicycle collides with Mohammad. Mohammad falls.'],()=>{if(scene!==0)return;openingPhase='kwame-arrival';kwame.x=-110;kwame.y=player.y-5;openingKwameTargetX=player.x+92;});}
+ }else if(scene===0&&openingPhase==='impact-dialogue')openingFallT=Math.min(1,openingFallT+dt/10);
+ else if(scene===0&&openingPhase==='kwame-arrival'){
   kwame.x=Math.min(openingKwameTargetX,kwame.x+3.8*dt);const ryder=openingRiders.find(r=>r.id==='ryder');
   if(ryder&&ryder.x<openingKwameTargetX+78){ryder.x=Math.min(openingKwameTargetX+78,ryder.x+Math.max(2.8,ryder.speed||3.8)*dt);if(ryder.x>=openingKwameTargetX+78)ryder.speed=0;}
   if(!cutscene&&!transitionFade&&kwame.x>=openingKwameTargetX&&ryder&&ryder.x>=openingKwameTargetX+78){openingPhase='kwame-argument';beginCutscene(['Ryder: “You always stop for strangers, Kwame.”','Kwame: “I am not leaving Mohammad on the ground.”','Ryder: “You make everything difficult.”'],()=>{if(scene!==0)return;openingPhase='sweet-return';const sweet=openingRiders.find(r=>r.id==='sweet');if(sweet){sweet.x=W+88;sweet.speed=-5.2;}});}
