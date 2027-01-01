@@ -1,0 +1,47 @@
+const { chromium } = require('playwright');
+const assert = require('node:assert/strict');
+
+async function waitForCanvasMotion(page) {
+  return page.waitForFunction(async () => {
+    const canvas = document.querySelector('#game');
+    if (!canvas) return false;
+    const ctx = canvas.getContext('2d');
+    const sample = () => {
+      const w = Math.max(1, canvas.width), h = Math.max(1, canvas.height);
+      const d = ctx.getImageData(0, 0, w, h).data;
+      let hash = 2166136261;
+      for (let i = 0; i < d.length; i += 97) hash = Math.imul(hash ^ d[i], 16777619);
+      return hash >>> 0;
+    };
+    const first = sample();
+    await new Promise(resolve => setTimeout(resolve, 700));
+    return sample() !== first;
+  }, { timeout: 8000 });
+}
+
+(async () => {
+  const browser = await chromium.launch({ headless: true });
+  const failures = [];
+  try {
+    for (const mode of [
+      { name: 'desktop click', viewport: { width: 1280, height: 800 }, touch: false },
+      { name: 'mobile tap', viewport: { width: 390, height: 844 }, touch: true }
+    ]) {
+      const context = await browser.newContext({ viewport: mode.viewport, hasTouch: mode.touch, isMobile: mode.touch });
+      const page = await context.newPage();
+      page.on('pageerror', error => failures.push(mode.name + ': ' + error.message));
+      await page.goto('http://127.0.0.1:4173/', { waitUntil: 'networkidle' });
+      await page.locator('#start').waitFor({ state: 'visible' });
+      if (mode.touch) await page.locator('#start').tap();
+      else await page.locator('#start').click();
+      await page.waitForFunction(() => document.querySelector('#overlay')?.classList.contains('hide'), { timeout: 3000 });
+      await waitForCanvasMotion(page);
+      assert.equal(await page.locator('#overlay').evaluate(el => getComputedStyle(el).display), 'none');
+      await context.close();
+      console.log('PASS: ' + mode.name);
+    }
+    assert.deepEqual(failures, [], 'Browser JavaScript errors');
+  } finally {
+    await browser.close();
+  }
+})().catch(error => { console.error(error); process.exit(1); });
