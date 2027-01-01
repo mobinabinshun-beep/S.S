@@ -1005,7 +1005,7 @@ function draw(){
   }
  // Mohammad: child protagonist. Specific facial/skin details remain a project visual baseline, not story-confirmed canon; no selection ring.
  groundShadow(player.x,player.y+15,17,5,.32);
- if(scene===0&&openingFallPose){ctx.save();ctx.translate(player.x,player.y);const fallProgress=openingPhase==='kwame-help'?1-clamp(openingHelpTimer/48,0,1):1;ctx.rotate(-Math.PI/2*fallProgress);person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
+ if(scene===0&&openingFallPose){ctx.save();ctx.translate(player.x,player.y);const fallProgress=1;ctx.rotate(-Math.PI/2*fallProgress);person(0,0,'#173e3d','#34443e','#171719','Mohammad',true,'#bd805c','slim',false);ctx.restore();}else person(player.x,player.y,scene===4?'#15181d':'#173e3d',scene===4?'#343b3c':'#34443e','#171719','Mohammad',true,'#bd805c','slim',false);if(graffitiAction)drawGraffitiPerformer(graffitiAction);for(const npcAction of graffitiNpcActions)drawGraffitiPerformer(npcAction);
  if(scene===2&&homeInterior){ctx.save();ctx.fillStyle='#704d3a';ctx.fillRect(350,265,260,8);ctx.fillStyle='#c7a477';ctx.fillRect(350,261,260,4);ctx.restore();}
  // Subtle ground-only cues: a soft mission shadow and a small V-shaped movement shadow.
  const mission=objectivePoint(),marker=moveTarget||(mission?{x:mission.x,y:Math.max(285,Math.min(490,mission.y))}:null);
@@ -1256,7 +1256,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  const controlFactor=.82+.18*clamp(physiology.control,0,100)/100;let speed=player.speed*Math.min(3,physiology.speedMultiplier*(held('shift')?1.45:1))*controlFactor*dt;
  if(dx||dy){if(scene===0&&!['kwame-arrival','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-dismount'].includes(openingPhase))openingFallPose=false;moveTarget=null;autoInteract=false;const mag=Math.hypot(dx,dy);player.x=Math.max(28,Math.min(W-28,player.x+dx/mag*speed));player.y=Math.max(homeInterior?245:285,Math.min(490,player.y+dy/mag*speed));if(dx)player.face=Math.sign(dx);walkCycle+=dt;}
  else if(moveTarget&&!openingCinematicActive&&! (policeEscapeRoute?.name==='Mohammad')){
-  if(scene===0&&!['kwame-arrival','kwame-argument','group-departure','kwame-help'].includes(openingPhase))openingFallPose=false;
+  if(scene===0&&!['kwame-arrival','kwame-argument','sweet-return','sweet-mediation','group-departure','kwame-dismount'].includes(openingPhase))openingFallPose=false;
   const vx=moveTarget.x-player.x,vy=moveTarget.y-player.y,dist=Math.hypot(vx,vy);
   if(dist<Math.max(5,speed+2)){
    player.x=moveTarget.x;player.y=moveTarget.y;const doAction=autoInteract;moveTarget=null;autoInteract=false;
@@ -1293,7 +1293,7 @@ function loop(t){if(!started||paused||!viewportActive||document.hidden){rafId=0;
  }
  if(scene===0&&openingPhase==='investigate-glint'&&near(player,{x:520,y:390},48))action();
  if(scene===0&&openingPhase==='player-exit'&&player.x>=W-44){openingDepartureComplete=false;openingPhase='complete';openingCinematicActive=false;keys={};touch={};moveTarget=null;autoInteract=false;next(1);}
- if(scene===0)openingSmokeT=Math.max(0,openingSmokeT-dt*.012);
+ 
  if(scene===3&&!ageFourMode){runners.forEach((r,i)=>{r.x+=Math.sin(frame*.025+i)*.45*dt;r.y+=Math.cos(frame*.022+i)*.35*dt})}
  if(scene===3&&ageFourMode&&ageFourPhase===4){for(const r of runners){r.x=Math.min(940,r.x+1.7*dt);}kwame.x=Math.min(880,kwame.x+1.4*dt);ama.x=Math.min(860,ama.x+1.5*dt);}if(ballChase&&!cutscene){for(const r of ballChasers){const vx=player.x-r.x,vy=player.y-r.y,d=Math.hypot(vx,vy)||1;r.x+=vx/d*1.55*dt;r.y+=vy/d*1.1*dt;}}
  if(ballPlayReady&&ballPlayTarget){const dx=ballPlayTarget.x-ball.x,dy=ballPlayTarget.y-ball.y,d=Math.hypot(dx,dy);if(d<3){ball.x=ballPlayTarget.x;ball.y=ballPlayTarget.y;ballPlayTarget=null;}else{const step=Math.min(d,3.2*dt);ball.x+=dx/d*step;ball.y+=dy/d*step;}}
