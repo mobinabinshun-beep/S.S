@@ -42,6 +42,10 @@ async function holdPointer(page, pointerType) {
       page.on('pageerror', error => errors.push(error.message));
       await page.goto('http://127.0.0.1:4173/?profile=1', { waitUntil: 'networkidle' });
       await page.locator('#start').click();
+      await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 30000, polling: 50 });
+      // The player deliberately selects the glint; the game must not walk there by itself.
+      if (mode.touch) await page.locator('#game').tap({ position: { x: 520, y: 390 } });
+      else await page.locator('#game').click({ position: { x: 520, y: 390 } });
       await waitForCutscene(page);
       assert.equal(await page.locator('#cutscene-next').count(), 0, mode.name + ': no on-screen next button');
       assert.equal(await page.locator('#cutscene-speed').count(), 0, mode.name + ': no on-screen speed button');
