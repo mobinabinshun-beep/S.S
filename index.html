@@ -234,7 +234,7 @@ h1{font-size:clamp(34px,7vw,58px);line-height:.86;margin:12px 0 14px;color:var(-
  <div class="vitals-foot">GAME SIMULATION · NOT MEDICAL DATA</div>
 </div></div>
  <div id="game-stage"><canvas id="game" width="960" height="540" aria-label="Street Stars playable game"></canvas><canvas id="cinema" width="960" height="540" aria-hidden="true"></canvas><div id="cinematic-controls" aria-label="Cinematic controls"><button type="button" id="cutscene-next">NEXT LINE</button><button type="button" id="cutscene-speed">SPEED 1×</button><button type="button" id="cutscene-skip">SKIP SCENE</button></div><svg id="damage-lightning" viewBox="0 0 960 540" aria-hidden="true"><path d="M560 0L492 188H554L438 430L470 245H408Z" fill="#fff3a1" stroke="#fff" stroke-width="8" stroke-linejoin="bevel"/><path d="M720 35L670 160H715L642 300L663 190H628Z" fill="#fff" stroke="#fff3a1" stroke-width="5"/></svg></div>
- <div id="below"><span id="hint">Click a person or object to walk to it and interact · Click the street to move.</span><span>CLICK TO MOVE · WASD / ARROWS · E / SPACE · P</span></div>
+ <div id="below"><span id="hint">Click a person or object to walk to it and interact · Click the street to move.</span><span>CLICK / TAP: MOVE OR INTERACT · ← / → OR A / D: MOVE · E / SPACE: ACTION · P: PAUSE</span></div>
 </div>
 <div id="controls">
  <div class="pad"><button class="touch" id="up">▲</button><button class="touch" id="left">◀</button><button class="touch" id="down">▼</button><button class="touch" id="right">▶</button></div>
@@ -471,7 +471,7 @@ function bindPointAndClick(){
   if(!bounds.width||!bounds.height)return;
   const x=(e.clientX-bounds.left)*W/bounds.width;
   const y=(e.clientY-bounds.top)*H/bounds.height;
-  if(cutscene){advanceCutscene();return;}
+  if(cutscene){beginCutsceneHold('pointer',e.pointerId);return;}
   if(policeArrest&&policeArrest.phase==='escort'){action();draw();return;}
   if(scene===4&&graffitiMode&&y>=118&&y<=280){
    if(graffitiAction){say('Finish Mohammad’s current wall first.');return;}
@@ -573,8 +573,13 @@ function action(){
  say('Not quite close enough. Explore the street and look around.');
 }
 function finish(){try{localStorage.removeItem(GRAFFITI_CHECKPOINT_KEY)}catch(e){}disposeSceneTransientWork();started=false;paused=true;cancelAnimationFrame(rafId);releaseAudio();rafId=0;keys={};touch={};document.documentElement.classList.add('ss-render-suspended');cinemaCtx.clearRect(0,0,W,H);$('overlay').classList.remove('hide');$('overlay').innerHTML='<div class="panel"><div class="kicker">PLAYABLE SLICE COMPLETE · AGE FIVE</div><h1>STREET<br>STARS.</h1><p>I meet Kwame at age three. We become friends through play, family visits, neighborhood trouble and the moments when we look after one another.</p><p>At five, Kwame, Ama and I paint the winter-night walls and run from the police. The canonical age-six neighborhood-club event remains the next story beat, outside this current playable slice.</p><p class="small">Chapter One · Childhood Origins</p><button class="btn" onclick="location.reload()">PLAY AGAIN ↻</button></div>'}
-function down(e){const key=e.key.toLowerCase();if(!started&&!$('overlay').classList.contains('hide')&&(key==='enter'||key===' ')){if(e.repeat)return;startStory(e);return;}if(transitionFade)return;wakeLoop();if(cutscene){if(e.repeat)return;if(key===' '||key==='enter'||key==='e'){advanceCutscene();e.preventDefault();}else if(key==='s'||key==='escape'){skipCutscene();e.preventDefault();}else if(key==='f'){toggleCutsceneSpeed();e.preventDefault();}return;}keys[key]=true;if(policeArrest&&policeArrest.phase==='escort'&&(key===' '||key==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();if(key===' '||key==='e'){if(!openingHelpActive)action();}if(key==='p')togglePause();if(key==='m')$('sound').click()}
-function up(e){keys[e.key.toLowerCase()]=false}
+let cutsceneHoldTimer=null,cutsceneHoldMode=null,cutsceneHoldKey=null,cutsceneHoldPointerId=null,cutsceneHoldBaseSpeed=1;
+function beginCutsceneHold(kind,token){if(!cutscene||transitionFade||cutsceneHoldMode)return;cutsceneHoldMode='pending';cutsceneHoldKey=kind==='key'?token:null;cutsceneHoldPointerId=kind==='pointer'?token:null;cutsceneHoldBaseSpeed=cutscene.speed||1;cutsceneHoldTimer=setTimeout(()=>{cutsceneHoldTimer=null;if(!cutscene||transitionFade||cutsceneHoldMode!=='pending')return;cutsceneHoldMode='fast';cutscene.speed=4;syncCutsceneControls();cinemaDirty=true;wakeLoop();},220);}
+function endCutsceneHold(kind,token,cancelled=false){if(!cutsceneHoldMode)return;if(kind==='key'&&cutsceneHoldKey!==token)return;if(kind==='pointer'&&cutsceneHoldPointerId!==token)return;if(cutsceneHoldTimer){clearTimeout(cutsceneHoldTimer);cutsceneHoldTimer=null;}const wasFast=cutsceneHoldMode==='fast';cutsceneHoldMode=null;cutsceneHoldKey=null;cutsceneHoldPointerId=null;if(cutscene){if(wasFast){cutscene.speed=cutsceneHoldBaseSpeed;syncCutsceneControls();cinemaDirty=true;}else if(!cancelled)advanceCutscene();wakeLoop();}}
+window.addEventListener('pointerup',e=>endCutsceneHold('pointer',e.pointerId));
+window.addEventListener('pointercancel',e=>endCutsceneHold('pointer',e.pointerId,true));
+function down(e){const key=e.key.toLowerCase();if(!started&&!$('overlay').classList.contains('hide')&&(key==='enter'||key===' ')){if(e.repeat)return;startStory(e);return;}if(transitionFade)return;wakeLoop();if(cutscene){if(e.repeat)return;if(key===' '||key==='e'){beginCutsceneHold('key',key);e.preventDefault();}else if(key==='enter'){advanceCutscene();e.preventDefault();}else if(key==='s'||key==='escape'){skipCutscene();e.preventDefault();}else if(key==='f'){toggleCutsceneSpeed();e.preventDefault();}return;}keys[key]=true;if(policeArrest&&policeArrest.phase==='escort'&&(key===' '||key==='e')){action();e.preventDefault();return;}if([' ','arrowup','arrowdown','arrowleft','arrowright'].includes(key))e.preventDefault();if(key===' '||key==='e'){if(!openingHelpActive)action();}if(key==='p')togglePause();if(key==='m')$('sound').click()}
+function up(e){const key=e.key.toLowerCase();keys[key]=false;if(cutsceneHoldMode==='pending'||cutsceneHoldMode==='fast')endCutsceneHold('key',key)}
 window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden&&started){saveGraffitiCheckpoint();if(!paused)togglePause();}});
 window.addEventListener('blur',()=>{if(started&&!paused)togglePause()});
