@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#171a22">
-<title>S.S — Street Stars | Story Build 0.10.79</title>
+<title>S.S — Street Stars | Story Build 0.10.80</title>
 <style>
 html.ss-render-suspended #vitals-panel *{animation-play-state:paused!important;}:root{color-scheme:dark;--ink:#fff5df;--muted:#c9c0ae;--lime:#e4f477;--pink:#ff8c83}
 *{box-sizing:border-box}html,body{margin:0;width:100%;height:100%;overflow:hidden;background:radial-gradient(ellipse at 50% 0%,#3b4650 0%,#20242e 58%,#171a22 100%);color:var(--ink);font-family:ui-rounded,"Avenir Next",system-ui,-apple-system,Segoe UI,sans-serif}
@@ -573,6 +573,9 @@ window.addEventListener('keydown',down);window.addEventListener('keyup',up);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(started)saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};cancelCutsceneHold();}else if(started&&!paused)wakeLoop();});
 window.addEventListener('blur',()=>{keys={};touch={};cancelCutsceneHold();});
 window.addEventListener('focus',()=>{if(started&&!paused)wakeLoop();});
+function restartLoopAfterViewportChange(){if(!started||paused||document.hidden)return;if(rafId)cancelAnimationFrame(rafId);rafId=0;last=performance.now();lastRender=0;document.documentElement.classList.remove('ss-render-suspended');wakeLoop();}
+window.addEventListener('resize',restartLoopAfterViewportChange,{passive:true});
+window.addEventListener('orientationchange',restartLoopAfterViewportChange,{passive:true});
 // Page teardown is a hard scene boundary: stop scheduled work and release the audio device.
 window.addEventListener('pagehide',e=>{window.__SS_PAGEHIDE_TRACE__={at:performance.now(),persisted:!!e.persisted,started,paused,viewportActive,documentHidden:document.hidden};saveGraffitiCheckpoint();if(rafId)cancelAnimationFrame(rafId);rafId=0;keys={};touch={};if(started&&!paused){paused=true;$('pause').textContent='▶ RESUME';}document.documentElement.classList.add('ss-render-suspended');releaseAudio();});
 window.addEventListener('pageshow',e=>{if(e.persisted&&started){paused=false;$('pause').textContent='Ⅱ PAUSE';document.documentElement.classList.toggle('ss-render-suspended',!viewportActive||document.hidden);wakeLoop();}});
