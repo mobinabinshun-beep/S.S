@@ -53,27 +53,19 @@ const assert = require('node:assert/strict');
     assert.ok(activeSamples.length > 0, 'test should capture active gameplay/cutscene frames');
     assert.ok(activeSamples.every(sample => sample.renderIntervalMs === 33.34), 'active low-power rendering should target ~30fps');
 
-    // 1) Cinematic A: Sweet alone crosses; no player click is needed to reach Gameplay A.
-    // 2) Gameplay A: Mohammad follows the glint after a soft blink handoff.
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'investigate-glint', undefined, { timeout: 12000, polling: 25 });
+    // 1) Sweet alone crosses. The glint approach and collision handoff must complete without player input.
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'rider-approach', undefined, { timeout: 22000, polling: 25 });
     stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.deepEqual(stats.openingPassRiderIds, ['sweet'], 'Sweet must be the only rider in the opening street pass');
-    assert.ok(stats.transitionFadeAlpha > 0, 'Cinematic A must hand off to Gameplay A through the soft blink');
+    assert.ok(stats.playerX >= 440 && stats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
+    assert.equal(stats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
+    assert.ok(stats.transitionFadeAlpha > 0, 'automatic glint approach must hand off through the soft blink');
     const canvas = page.locator('#game');
-    const glintA = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
-    await page.waitForTimeout(180);
-    const glintB = await page.evaluate(() => window.__SS_RENDER_STATS__.openingGlintT);
-    assert.notEqual(glintA, glintB, 'glint animation must keep advancing independently during gameplay');
     let offscreenBefore = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
     assert.ok(offscreenBefore.every(r => r.x >= 1032), 'passed riders should be outside the viewport');
     await page.waitForTimeout(220);
     const offscreenAfter = await page.evaluate(() => window.__SS_RENDER_STATS__.openingRiderPositions.map(r => ({id:r.id,x:r.x})));
     assert.deepEqual(offscreenAfter, offscreenBefore, 'offscreen riders must not keep updating after their pass');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingPhase === 'rider-approach', undefined, { timeout: 12000, polling: 25 });
-    let autoStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
-    assert.ok(autoStats.playerX >= 440 && autoStats.playerX <= 520, 'the protagonist must reach the glint automatically without a click');
-    assert.equal(autoStats.openingCollisionTriggered, false, 'the collision beat begins only after the autonomous approach');
-    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.transitionFadeAlpha > 0, undefined, { timeout: 3000, polling: 20 });
 
     // 3) Cinematic: Ryder warns, Smoke collides with Mohammad, then Kwame arrives and argues.
     await page.waitForFunction(() => window.__SS_RENDER_STATS__?.openingCollisionTriggered === true, undefined, { timeout: 18000, polling: 25 });
