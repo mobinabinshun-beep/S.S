@@ -69,7 +69,7 @@ const assert = require('node:assert/strict');
         s.openingPhase === 'investigate-glint' && s.transitionFadePhase === null;
     }, undefined, { timeout: 30000, polling: 25 }).catch(async error => {
       const state = await page.evaluate(() => ({stats:window.__SS_RENDER_STATS__,lifecycle:window.__SS_LIFECYCLE_EVENTS__,loopStop:window.__SS_LOOP_STOP_REASON__||null,pauseTrace:window.__SS_PAUSE_TRACE__||null,pagehide:window.__SS_PAGEHIDE_TRACE__||null,hidden:document.hidden,hasFocus:document.hasFocus()}));
-      throw new Error(error.message + ' handoff-state=' + JSON.stringify(state));
+      throw new Error(error.message + ' handoff-state=' + JSON.stringify(state) + ' page-errors=' + JSON.stringify(errors));
     });
     const handoffVisual = await page.evaluate(() => {
       const game = document.querySelector('#game').getContext('2d').getImageData(0, 0, 960, 540).data;
