@@ -90,6 +90,7 @@ const assert = require('node:assert/strict');
     assert.equal(cinematicStats.cutsceneSpeed, 1, 'each new cutscene must start at normal speed');
     const lineIndexBefore = cinematicStats.cutsceneIndex;
     await page.locator('#cutscene-speed').tap();
+    await page.waitForFunction(() => window.__SS_RENDER_STATS__?.cutsceneSpeed === 2, undefined, { timeout: 1500, polling: 25 });
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.cutsceneSpeed, 2, 'speed control must switch the whole cinematic simulation to 2x');
     assert.match(await page.locator('#cutscene-speed').textContent(), /2×/, 'speed button must expose the active playback rate');
