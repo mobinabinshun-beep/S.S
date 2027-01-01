@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.56 · **Status:** EP03-B01 cinematic choreography correction coded: time-based bicycle cadence, gradual skid, distinct anonymous incident rider, Kwame dismount/help animation; browser regression updated; CI and Pages deployment pending; manual visual/device QA pending  
+**Build:** 0.10.56 · **Status:** EP03-B01 cinematic choreography correction implemented; Actions #136/#137 browser CI PASS; Pages deployment not yet verified; manual visual/device QA pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: runtime commit `a6c03a91a0caddacfe956c5a18d9fd08486cac52`; `index.html` Build 0.10.56; blob `9671b433381f2a5b16e85e92b2e651afaceadd8a`. Animation refinement follow-up commit `4d7896f77c7ce192af7eced80ef739ca55c7e92b`; final rider-profile/cutscene commit `a6c03a91a0caddacfe956c5a18d9fd08486cac52`. Browser regression commit `d6b88d4429eb862644b1958ae5c6ad06c5965901` checks skid and Kwame dismount phases. CI and Pages deployment for Build 0.10.56 are pending; manual device QA and measured performance remain pending.
+Current source baseline: runtime commit `9dc4a49bdca2b5b41e00b6e84f2654abad58cdbc`; `index.html` Build 0.10.56; blob `51a425eea4bc0994f2a5a66a745c986065315c49`. Browser regression commit `0f427c5dda8fcb0f28d3401a00dd7f75a77fd1ea` checks skid and Kwame dismount progress. GitHub Actions #136 (`53083203025`) and #137 (`53083226327`) PASS. Pages deployment for Build 0.10.56 is not yet verified; manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
@@ -34,9 +34,9 @@ Current source baseline: runtime commit `a6c03a91a0caddacfe956c5a18d9fd08486cac5
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, opening cutscenes, two gameplay handoffs and machine/human acceptance.
-- Build 0.10.56: EP03-B01 keeps the documented two-gameplay structure. Sweet remains a named opening bicyclist with the older-child tier; the other two opening companions remain unnamed. Bicycle wheel and leg cadence now use simulation time. The post-glint skid rider has a separate neutral profile; skid deceleration, smoke trail, fall, Kwame dismount, and help/recovery choreography are distinct states.
+- Build 0.10.56: EP03-B01 keeps the documented two-gameplay structure. Sweet remains a named opening bicyclist with the older-child tier; the other two opening companions remain unnamed. Bicycle wheel and leg cadence now use simulation time. The post-glint skid rider has a separate neutral profile; skid deceleration, smoke trail, fall, Kwame dismount, and help/recovery choreography are distinct states. Actions #136/#137 browser CI PASS; Pages deployment and manual visual QA remain pending.
 
-## Performance / low-power behavior\n\n- Build 0.10.55 retains the existing single RAF and low-power pacing contract; no new renderer, scheduler or particle system was added.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; now asserts the named Sweet bicyclist is in the opening roster. Build 0.10.54 CI #122 passed; the additional Build 0.10.55 age-tier regression is pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
+## Performance / low-power behavior\n\n- Build 0.10.55 retains the existing single RAF and low-power pacing contract; no new renderer, scheduler or particle system was added.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; asserts Sweet identity/age tier, skid progress, Kwame dismount progress, dialogue handoff and right exit. Build 0.10.56 Actions #136/#137 PASS. These are pacing targets, not measured device FPS.\n\n## Current story coverage
 
 - **EP03-B01 / opening (Build 0.10.55):** the opening is now two playable sections separated by short cinematics. Sweet is explicitly identified as one of the three bicyclists making the one-way opening pass; Mohammad then follows a ground-level sunlit glint from the lower curb. A separate anonymous rider skids through a short smoke/dust effect; Mohammad falls, the rider exits, and Kwame helps him stand. The player clicks Kwame to meet him; Kwame departs cinematically, then Mohammad is player-controlled to the right-side exit. The glint/rider-skid details are owner-directed adaptations awaiting source-locator review. Browser regression passed in Actions #122 (`53081811926`); Pages deployment for this correction is unverified; manual device and human visual QA remain pending.
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
