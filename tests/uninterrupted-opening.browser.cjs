@@ -59,7 +59,7 @@ const assert = require('node:assert/strict');
       assert.equal(progressed.collision, true, profile.name + ': automatic story progression must reach the collision beat');
       assert.deepEqual(progressed.inputs, [], profile.name + ': no input is required for automatic opening progression');
 
-      console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + before.build);
+      console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + handoff.build);
       await context.close();
     }
   } finally {
