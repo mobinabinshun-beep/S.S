@@ -25,6 +25,7 @@
   function create(options = {}) {
     const maxDeltaFrames = clamp(options.maxDeltaFrames ?? 2, 0.01, 2);
     const modules = new Map();
+    const ownedDomains = new Set(Array.isArray(options.ownedDomains) ? options.ownedDomains.map(String) : []);
     let disposed = false;
     function register(adapter) {
       if (disposed) throw new Error('Interop bridge is disposed');
@@ -34,10 +35,13 @@
       if (!engine || typeof engine.createState !== 'function' || typeof engine.update !== 'function') {
         throw new TypeError('Adapter engine must implement createState() and update(state, dtFrames, input)');
       }
+      const domain = String(adapter.domain || adapter.id).trim();
+      if (ownedDomains.has(domain)) throw new Error('Physiology domain already has a host owner: ' + domain);
+      if (Array.from(modules.values()).some(record => record.domain === domain)) throw new Error('Duplicate physiology domain: ' + domain);
       const state = engine.createState(adapter.config || {});
       if (!state || typeof state !== 'object') throw new TypeError('Adapter createState() must return an object');
       const record = {
-        id: adapter.id, version: String(engine.version || 'unversioned'),
+        id: adapter.id, domain, version: String(engine.version || 'unversioned'),
         contract: adapter.contract || CONTRACT, engine, state, config: adapter.config || {},
         mapInput: typeof adapter.mapInput === 'function' ? adapter.mapInput : (host => host),
         status: 'ready', lastError: null
@@ -75,7 +79,7 @@
     }
     function list() {
       return Object.freeze(Array.from(modules.values(), r => Object.freeze({
-        id: r.id, version: r.version, contract: r.contract, status: r.status, lastError: r.lastError
+        id: r.id, domain: r.domain, version: r.version, contract: r.contract, status: r.status, lastError: r.lastError
       })));
     }
     function unregister(id) {
@@ -100,7 +104,7 @@
     }
     return Object.freeze({
       version: '1.0.0', contract: 'NUGS-PHYSIOLOGY-INTEROP/1',
-      clockOwner: 'host', maxDeltaFrames, register, update, snapshots, getSnapshot, list, unregister, reset, dispose
+      clockOwner: 'host', ownedDomains: Object.freeze(Array.from(ownedDomains)), maxDeltaFrames, register, update, snapshots, getSnapshot, list, unregister, reset, dispose
     });
   }
   return Object.freeze({ version: '1.0.0', contract: 'NUGS-PHYSIOLOGY-INTEROP/1', adapterContract: CONTRACT, create });
