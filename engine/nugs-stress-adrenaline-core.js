@@ -32,6 +32,13 @@
     });
     return out;
   }
+  function assertRanges(group, fields, label) {
+    fields.forEach(([key, min, max]) => {
+      if (!Number.isFinite(group[key]) || group[key] < min || group[key] > max) {
+        throw new RangeError('Invalid profile value: ' + label + '.' + key);
+      }
+    });
+  }
   function normalizeProfile(patch) {
     const p = mergeProfile(DEFAULT_PROFILE, patch || {});
     p.id = String(p.id || DEFAULT_PROFILE.id);
@@ -44,6 +51,13 @@
     if (!(h.min >= 30 && h.min <= h.baseline && h.baseline <= h.max && h.max <= 240)) {
       throw new RangeError('Invalid profile heart-rate bounds');
     }
+    assertRanges(p.modes, [['criticalThreat',0,100],['combatThreat',0,100],['socialPressure',0,100],['physicalLoad',0,100],['excitement',0,100],['releaseFrames',1,600]], 'modes');
+    assertRanges(p.adrenaline, [['min',0,100],['max',0,100],['threat',0,2],['physicalLoad',0,2],['socialPressure',0,2],['excitement',0,2],['impact',0,2],['rise',0,1],['fall',0,1],['speedTier2',0,100],['speedTier3',0,100]], 'adrenaline');
+    if (!(p.adrenaline.min <= p.adrenaline.max && p.adrenaline.speedTier2 < p.adrenaline.speedTier3)) throw new RangeError('Invalid profile adrenaline ordering');
+    assertRanges(p.stress, [['threat',0,2],['socialPressure',0,2],['physicalLoad',0,2],['impact',0,2],['excitement',0,2],['rise',0,1],['fall',0,1]], 'stress');
+    assertRanges(p.strain, [['onset',0,100],['multiplier',0,5],['max',0,100],['rise',0,1],['fall',0,1]], 'strain');
+    assertRanges(p.performance, [['focusStart',0,100],['focusStress',0,2],['focusStrain',0,2],['focusFatigue',0,2],['focusMin',0,100],['controlStart',0,100],['controlStress',0,2],['controlPhysical',0,2],['controlStrain',0,2],['controlFatigue',0,2],['controlMin',0,100]], 'performance');
+    assertRanges(h, [['adrenaline',0,2],['stress',0,2],['physicalLoad',0,2],['excitement',0,2],['smoothing',0,1]], 'heartRate');
     p.maxDeltaFrames = clamp(p.maxDeltaFrames, .01, 10);
     return freeze(p);
   }
