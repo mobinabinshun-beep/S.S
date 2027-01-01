@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.52 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01/B02 playable; syntax, StressEngine, desktop/mobile start and low-power pacing browser regression PASS (Actions run #98); manual device QA and measured performance pending  
+**Build:** 0.10.53 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01 two-gameplay opening implemented; browser regression extended for glint/Kwame/exit flow (CI pending); manual device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,13 +16,13 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: commit `dc9101fb2cf9ba2ad563b6c08e079b77467a3699`; S.S root runtime `index.html` Build 0.10.52; blob `2e71692666d9046631c3b3f884dcaf3dcd01e61b`. Automated syntax, StressEngine, desktop/mobile start and low-power browser regression PASS (Actions run #98). Manual device QA and measured performance remain pending.
+Current source baseline: commit `f25d596c926c40a434a5a710e3272daca60390b3`; S.S root runtime `index.html` Build 0.10.53; blob `b1fbd39eaa20394fdddf79a57db0efbbe3c0be59`. Previous runtime CI run #98 passed; the new EP03 opening-flow regression is awaiting its run result. Manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
-- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.212, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
+- [S.S / M-S.S strategic operational roadmap](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md) — canonical staged plan v1.0.213, rendering/resource lifecycle, maps, gameplay, art, audio and localization.
 - [S.S / M-S.S baseline audit and execution ledger](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md) — current gate, source evidence, blockers and batch read-back records (v1.0.53).
-- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.9).
+- [S.S / M-S.S execution control dossier](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md) — reconciled source baseline, operational rules and staged acceptance checklists (v1.1.10).
 - [S.S product identity & game-quality discovery — roadmap §69](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/MSS-STRATEGIC-OPERATIONAL-ROADMAP-001-fa.md#69-پرونده-کشف-هویت-محصول-و-ممیزی-استانداردهای-بازی-ss--discovery--product-quality-audit) — genre, art direction, gameplay, hostability, game standards, fun/audience testing and evidence-based quality rubric.
 
 
