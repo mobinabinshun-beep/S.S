@@ -95,6 +95,10 @@ const assert = require('node:assert/strict');
     assert.equal(cinematicStats.cutsceneSpeed, 2, 'speed control must switch the whole cinematic simulation to 2x');
     assert.match(await page.locator('#cutscene-speed').textContent(), /2×/, 'speed button must expose the active playback rate');
     await page.locator('#cutscene-next').tap();
+    await page.waitForFunction((before) => {
+      const s = window.__SS_RENDER_STATS__;
+      return !!s && (s.cutsceneIndex > before || (s.cutsceneIndex === before && s.cutsceneShown >= s.cutsceneLineLength));
+    }, lineIndexBefore, { timeout: 1500, polling: 25 });
     cinematicStats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(cinematicStats.openingPhase, 'kwame-argument', 'advancing dialogue must not change the choreography phase');
     assert.equal(cinematicStats.cutsceneActive, true, 'next-line control must keep the cutscene active');
