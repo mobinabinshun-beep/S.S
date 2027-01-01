@@ -47,6 +47,17 @@ const assert = require('node:assert/strict');
       assert.equal(handoff.moveTargetActive, true, profile.name + ': glint objective must start automatically');
       await page.waitForFunction(() => {
         const s = window.__SS_RENDER_STATS__;
+        return s?.scene === 0 && s.openingPhase === 'rider-approach';
+      }, undefined, { timeout: 20000, polling: 25 });
+      const arrival = await page.evaluate(() => ({
+        x: window.__SS_RENDER_STATS__?.playerX,
+        y: window.__SS_RENDER_STATS__?.playerY
+      }));
+      assert.ok(Math.abs(arrival.x - 480) <= 2, profile.name + ': Mohammad must reach the glint X coordinate');
+      assert.ok(Math.abs(arrival.y - 350) <= 2, profile.name + ': Mohammad must reach the glint Y coordinate');
+
+      await page.waitForFunction(() => {
+        const s = window.__SS_RENDER_STATS__;
         return s?.scene === 0 && s.openingCollisionTriggered === true;
       }, undefined, { timeout: 20000, polling: 25 });
       const progressed = await page.evaluate(() => ({
@@ -57,8 +68,6 @@ const assert = require('node:assert/strict');
       }));
       assert.equal(progressed.scene, 0, profile.name + ': opening must remain in scene zero');
       assert.equal(progressed.collision, true, profile.name + ': automatic story progression must reach the collision beat');
-      assert.ok(Math.abs(progressed.playerX - 480) <= 2, profile.name + ': Mohammad must reach the glint X coordinate before the collision beat');
-      assert.ok(Math.abs(progressed.playerY - 350) <= 2, profile.name + ': Mohammad must reach the glint Y coordinate before the collision beat');
       assert.deepEqual(progressed.inputs, [], profile.name + ': no input is required for automatic opening progression');
 
       console.log('PASS: player-gated dialogue and scene progression — ' + profile.name + ' — build ' + handoff.build);
