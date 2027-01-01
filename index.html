@@ -335,9 +335,10 @@ function updatePhysiology(dt){
  const socialPressure=scene===3&&combat?24:0;
  const excitement=scene===1&&ballPlayReady?28:0;
  const impact=openingFallPose?42:impactFlashT>0?18:0;
- StressEngine.update(physiology,dt,{combat,running,critical:policeChase,threat,physicalLoad,socialPressure,excitement,impact,fatigue:100-respiration.energy});
+ const respirationSnapshot=physiologyInterop.getSnapshot('nugs.respiration-oxygen')||respiration;
+ StressEngine.update(physiology,dt,{combat,running,critical:policeChase,threat,physicalLoad,socialPressure,excitement,impact,fatigue:100-respirationSnapshot.energy});
  const beatMsNow=60000/Math.max(1,physiology.heartRate),beatPhaseNow=clamp(physiology.beatClock/beatMsNow,0,.999);
- physiologyInterop.update(dt,{moving,sprinting:running,combat,critical:policeChase,stress:physiology.stress,adrenaline:physiology.adrenaline,heartRate:physiology.heartRate,beatPhase:beatPhaseNow,hypoxiaLoad:respiration.hypoxiaLoad||0});
+ physiologyInterop.update(dt,{moving,sprinting:running,combat,critical:policeChase,stress:physiology.stress,adrenaline:physiology.adrenaline,heartRate:physiology.heartRate,beatPhase:beatPhaseNow,hypoxiaLoad:respirationSnapshot.hypoxiaLoad||0});
  const panel=$('vitals-panel'),adrenaline=physiology.adrenaline,stress=physiology.stress,boost=physiology.speedMultiplier;
  const beatMs=60000/Math.max(1,physiology.heartRate),beatPhase=clamp(physiology.beatClock/beatMs,0,.999);
  const reducedVisuals=lowPowerMode||reducedMotion,heartPhase=reducedVisuals?0:Math.min(3,Math.floor(beatPhase*4));
