@@ -27,6 +27,7 @@ const assert = require('node:assert/strict');
     let stats = await page.evaluate(() => window.__SS_RENDER_STATS__);
     assert.equal(stats.lowPowerMode, true, 'low-power hardware tier should be detected');
     assert.ok(stats.openingRiderIds?.includes('sweet'), 'Sweet must be a named member of the opening bicycle group');
+    assert.ok(stats.openingRiderAgeTiers?.some(rider => rider.id === 'sweet' && rider.ageTier === 'older-child'), 'Sweet must retain the documented older-child age tier');
     assert.ok(stats.rafCallbacks <= 65, 'low-power simulation should not update at 60Hz');
     assert.ok(stats.rafCallbacks >= 15, 'low-power simulation should remain responsive');
     let activeSamples = stats.samples.filter(sample => sample.activeMotion);
