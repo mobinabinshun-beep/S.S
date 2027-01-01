@@ -1,6 +1,6 @@
 # S.S — Street Stars
 
-**Build:** 0.10.53 · **Status:** StressEngine 1.4.0 on portable core 1.1.0; EP03-B01 two-gameplay opening implemented; browser regression for glint/Kwame/exit flow PASS (Actions #113); final smoke-fade polish CI PASS (Actions #116); Pages deployment PASS (#768); manual device QA and measured performance pending  
+**Build:** 0.10.54 · **Status:** EP03-B01 opening identity correction: Sweet is explicitly represented as a named bicyclist in the opening group; regression updated; CI/deployment for this correction pending; manual device QA and measured performance pending  
 **IP:** N.U · **Source episode:** S.S 1 C *** — STREET STARS: Childhood Origins
 
 S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad game in `m-ss/`; they share narrative continuity, not an executable, character age portrayal, or gameplay loop.
@@ -16,7 +16,7 @@ S.S is the childhood story of Mohammad. M-S.S is the separate adult-Mohammad gam
 - Sound: M or the on-screen button.
 - Touch controls are available on supported mobile layouts.
 
-Current source baseline: commit `ac48eeb6ea1f7b443e84385b5cd62d3c8b3230e5`; S.S root runtime `index.html` Build 0.10.53; blob `bc4f84e4a73771951e6400b11deea8652a26da3f`. Full EP03 opening-flow browser regression passed in Actions #113 (`53079166981`); final smoke-fade polish passed in Actions #116 (`53079461780`); GitHub Pages deployment passed in run #768 (`53079459983`). Manual device QA and measured performance remain pending.
+Current source baseline: runtime correction commit `1e05b8434cf8106b61e5b634e25d4dea76e965e4`; S.S root runtime `index.html` Build 0.10.54; blob `7e9bba656e93951e283a90fb0d5306b7d459b723`. Browser regression update commit `fb6a8de9aeeb8e6b54c94881bc685bd6bf0b9cda` asserts that Sweet is present in the opening bicycle roster. CI and Pages deployment for this correction are pending; previous PASS evidence applies to Build 0.10.53 only. Manual device QA and measured performance remain pending.
 
 ## Canonical development control
 
@@ -34,11 +34,11 @@ Current source baseline: commit `ac48eeb6ea1f7b443e84385b5cd62d3c8b3230e5`; S.S 
 ## Cinematic execution reference
 
 - [S.S cinematic story and gameplay execution spec](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-CINEMATIC-STORY-EXECUTION-002-fa.md) — screenplay, camera/blocking, NPC choreography, opening cutscenes, two gameplay handoffs and machine/human acceptance.
-- Build 0.10.51: EP03-B01 opening cinematic is non-interactive and uses non-contact stumble choreography; G.S wall choreography and arm-silhouette correction remain integrated. Bicycle wheel/crank motion remains; full rider knee/hip pedaling sync is still open. Inline JavaScript compile-only validation passes; browser/device and human visual QA remain pending.
+- Build 0.10.54: EP03-B01 keeps the two-gameplay structure, but the opening bicycle roster now explicitly includes Sweet as a named bicyclist. The word “swift” is no longer used as a substitute for Sweet’s character identity. The separate post-glint skid rider remains a distinct adaptation actor until the story locator establishes otherwise.
 
-## Performance / low-power behavior\n\n- Build 0.10.52 keeps the existing single RAF and caps simulation updates at approximately 30Hz on detected low-power / Save-Data devices; active rendering targets approximately 30fps there, while the normal tier retains the 60fps target.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; CI result pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
+## Performance / low-power behavior\n\n- Build 0.10.54 retains the existing single RAF and low-power pacing contract; no new renderer, scheduler or particle system was added.\n- Expensive backdrop blur and decorative monitor effects are reduced on the low-power tier. Story, controls, mission logic and scene assets are unchanged.\n- Browser regression: `tests/render-performance.browser.cjs`; now asserts the named Sweet bicyclist is in the opening roster. CI result pending. These are pacing targets, not measured device FPS.\n\n## Current story coverage
 
-- **EP03-B01 / opening (Build 0.10.53):** the opening is now two playable sections separated by short cinematics. Three companions make a swift one-way pass; Mohammad then follows a ground-level sunlit glint from the lower curb. A separate anonymous rider skids through a short smoke/dust effect; Mohammad falls, the rider exits, and Kwame helps him stand. The player clicks Kwame to meet him; Kwame departs cinematically, then Mohammad is player-controlled to the right-side exit. The glint/rider-skid details are owner-directed adaptations awaiting source-locator review. Browser regression is pending; manual device and human visual QA remain pending.
+- **EP03-B01 / opening (Build 0.10.53):** the opening is now two playable sections separated by short cinematics. Sweet is explicitly identified as one of the three bicyclists making the one-way opening pass; Mohammad then follows a ground-level sunlit glint from the lower curb. A separate anonymous rider skids through a short smoke/dust effect; Mohammad falls, the rider exits, and Kwame helps him stand. The player clicks Kwame to meet him; Kwame departs cinematically, then Mohammad is player-controlled to the right-side exit. The glint/rider-skid details are owner-directed adaptations awaiting source-locator review. Browser regression is pending; manual device and human visual QA remain pending.
 - Age 3: first bicycle encounter with Kwame, ball chase, family meal, next-day TNS visit, alley conflict and first aid.
 - Age 4: the empty-lot playground is a playable sequence (the previous general no-fail wording is superseded by the owner-directed mission-scoped failure/Game Over contract): recover the ball, follow it when the lower-street children pass it away, check the bicycles after Ama's cue, regroup with Kwame after the staged fall/recovery, then lead the group toward the parents. This is a gameplay adaptation of the recorded story beats; browser/device QA and human acceptance remain pending.
 - Age 5: winter graffiti mission with Mohammad, Kwame and Ama, followed by police pursuit and a recoverable escape.
@@ -47,7 +47,7 @@ Current source baseline: commit `ac48eeb6ea1f7b443e84385b5cd62d3c8b3230e5`; S.S 
 ## Kwame's four-person cycling crew (build 0.10.12)
 
 - The opening crew is exactly four people: **Kwame + three green-clad friends**. It is not Kwame plus four additional riders.
-- The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps; runtime identifiers remain neutral and are not character aliases.
+- The three companions keep stable visual profiles across the opening encounter, family gathering and neighborhood steps; Sweet is a named bicyclist within the opening roster. Runtime identifiers for unnamed companions remain neutral and are not character aliases.
 - Their silhouettes, green wardrobe, headwear/eyewear and body language are identity cues so players can recognize them as Kwame's helpers across stages.
 - These are companion/supporting NPCs; Mohammad remains player-controlled.
 
