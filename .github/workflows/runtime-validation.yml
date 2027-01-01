@@ -45,3 +45,4 @@ jobs:
           node tests/start-button.browser.cjs
           node tests/render-performance.browser.cjs
           node tests/uninterrupted-opening.browser.cjs
+          node tests/cutscene-controls.browser.cjs
