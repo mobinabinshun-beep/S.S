@@ -272,4 +272,5 @@ Adult Mohammad is governed by the [Core Character Master Reference](https://gith
 - Existing canvas, renderer, RAF, clock and cache are reused; no parallel runtime was added.
 - Source commit: `4ef4a75ee09f66cdd341da9faddce61eb41f62f0`; `index.html` blob SHA: `7095cb1a23abf499ccf8397bf474cbc36fec4be8`.
 - Story/acceptance record: [Traceability §29](https://github.com/mobinabinshun-beep/Documentation/blob/main/05-PROJECT-SPECIFICATIONS/SS-STORY-TO-GAMEPLAY-TRACEABILITY-001-fa.md); [baseline §15](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-BASELINE-AUDIT-20261231-001-fa.md); [execution control §22](https://github.com/mobinabinshun-beep/Documentation/blob/main/01-REGISTERS/SS-MSS-EXECUTION-CONTROL-20261231-001-fa.md).
-- Automated validation and browser/device visual acceptance are pending; no measured FPS or performance improvement is claimed.
+- Automated runtime validation PASS: run `53067244691`; GitHub Pages deployment PASS: run `53067243547`.
+- Browser/device visual acceptance and measured FPS/performance remain pending; no measured performance improvement is claimed.
